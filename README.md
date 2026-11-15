@@ -44,3 +44,6 @@ The map geometry is shared by the landing preview and portal. State boundaries u
 - `npm run test` runs the existing server and data tests.
 
 The local API exposes `GET /api/status`, `POST /api/assistant` and `POST /api/speak` (alert text in, MP3 audio out). It has no flight-data endpoint and makes no OpenSky requests. API responses do not include secret values.
+
+
+<!-- Vercel deployment trigger -->
