@@ -2,6 +2,14 @@ import { createServer } from "node:http";
 import { pathToFileURL } from "node:url";
 import { aiStatus, askAssistant } from "./ai.mjs";
 import { speak, voiceStatus } from "./voice.mjs";
+import { assistantLimiter, clientIdOf, speechLimiter } from "./rateLimit.mjs";
+
+function limited(res, req, limiter, what) {
+  const verdict = limiter.check(clientIdOf(req));
+  if (verdict.ok) return false;
+  json(res, 429, { error: `Too many ${what} requests. Try again in ${verdict.retryAfterSeconds} seconds.` }, { "Retry-After": String(verdict.retryAfterSeconds) });
+  return true;
+}
 
 function json(res, status, payload, headers = {}) {
   res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...headers });
@@ -22,10 +30,12 @@ export async function handleApi(req, res) {
       return json(res, 200, { server: "ok", ai: aiStatus(), voice: voiceStatus() });
     }
     if (req.method === "POST" && url.pathname === "/api/assistant") {
+      if (limited(res, req, assistantLimiter, "AI assistant")) return;
       const result = await askAssistant(await readJson(req));
       return json(res, result.status, result.body);
     }
     if (req.method === "POST" && url.pathname === "/api/speak") {
+      if (limited(res, req, speechLimiter, "voice")) return;
       const result = await speak(await readJson(req));
       if (!result.audio) return json(res, result.status, result.body);
       res.writeHead(200, { "Content-Type": "audio/mpeg", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Content-Length": result.audio.length });

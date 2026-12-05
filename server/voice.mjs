@@ -4,9 +4,10 @@
 const DEFAULT_VOICE_ID = "onwK4e9ZLuTAKqWW03F9";
 const DEFAULT_MODEL_ID = "eleven_flash_v2_5";
 const MAX_TEXT = 300;
-const WINDOW_MS = 60_000;
-const MAX_REQUESTS_PER_WINDOW = 30;
-let recentRequests = [];
+// Simulation alerts repeat ("Runway closure at JFK", ...), so recent audio is kept
+// in memory and replayed instead of paying ElevenLabs again for the same words.
+const CACHE_LIMIT = 40;
+const audioCache = new Map();
 
 function cleanEnv(value, name) {
   let key = value?.trim() ?? "";
@@ -38,10 +39,13 @@ export async function speak(request) {
     : "";
   if (!text) return { status: 400, body: { error: "Send the alert text to read aloud." } };
 
-  const now = Date.now();
-  recentRequests = recentRequests.filter(time => now - time < WINDOW_MS);
-  if (recentRequests.length >= MAX_REQUESTS_PER_WINDOW) return { status: 429, body: { error: "Too many voice requests. Try again in a minute." } };
-  recentRequests.push(now);
+  const modelId = process.env.ELEVENLABS_MODEL_ID?.trim() || DEFAULT_MODEL_ID;
+  const cacheKey = `${voiceId()}|${modelId}|${text.toLowerCase()}`;
+  const cached = audioCache.get(cacheKey);
+  if (cached) {
+    audioCache.delete(cacheKey); audioCache.set(cacheKey, cached); // keep most recently used last
+    return { status: 200, audio: cached, cached: true };
+  }
 
   let response;
   try {
@@ -49,7 +53,7 @@ export async function speak(request) {
       method: "POST",
       signal: AbortSignal.timeout(15_000),
       headers: { "Content-Type": "application/json", Accept: "audio/mpeg", "xi-api-key": apiKey() },
-      body: JSON.stringify({ text, model_id: process.env.ELEVENLABS_MODEL_ID?.trim() || DEFAULT_MODEL_ID }),
+      body: JSON.stringify({ text, model_id: modelId }),
     });
   } catch {
     return { status: 502, body: { error: "ElevenLabs did not respond. The browser voice will be used instead." } };
@@ -61,5 +65,8 @@ export async function speak(request) {
       : `ElevenLabs returned an error (${response.status}).`;
     return { status: 502, body: { error: reason } };
   }
-  return { status: 200, audio: Buffer.from(await response.arrayBuffer()) };
+  const audio = Buffer.from(await response.arrayBuffer());
+  audioCache.set(cacheKey, audio);
+  if (audioCache.size > CACHE_LIMIT) audioCache.delete(audioCache.keys().next().value);
+  return { status: 200, audio };
 }
