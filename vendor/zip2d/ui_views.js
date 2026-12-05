@@ -133,6 +133,7 @@ function netPop(id) { // id: 'netL' | 'netR' | null; only one popover is open at
     const open = pop === id && $('#' + pop).hidden;
     $('#' + pop).hidden = !open; $('#' + btn).setAttribute('aria-expanded', String(open)); $('#' + btn).classList.toggle('on', open);
   }
+  document.body.classList.toggle('net-pop-open', !$('#netL').hidden || !$('#netR').hidden);
   if (id === 'netR' && !$('#netR').hidden) renderNetRip(S.sim);
 }
 function showNetCard(show) { const c = $('#netCard'); c.hidden = !show; if (show) renderNetSel(S.sim); }

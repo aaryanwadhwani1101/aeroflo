@@ -47,7 +47,7 @@ function updateChip() {
   const st = S.applied.stack, el = $('#scenChip');
   el.className = 'chip' + (st.length ? ' on' : '');
   el.innerHTML = st.length ? `Scenario: <b>${esc(st.map(s => SCEN[s.sid]?.name || s.sid).join(' + '))}</b>` : 'Baseline · no scenario';
-  tellParent({ type: 'airspace-zip-scenario', names: st.map(s => SCEN[s.sid]?.name || s.sid) });
+  tellParent({ type: 'airspace-zip-scenario', names: st.map(s => SCEN[s.sid]?.name || s.sid), ids: st.filter(s => SCEN[s.sid] && !SCEN[s.sid].custom).map(s => s.sid), focus: FOC });
   const badge = $('#nbScenN'); if (badge) { badge.hidden = !st.length; badge.textContent = st.length ? `${st.length} running` : ''; }
   el.title = st.length ? 'Click to clear the scenario and return to normal operations' : '';
   el.style.cursor = st.length ? 'pointer' : '';
@@ -88,13 +88,18 @@ function resize() {
 }
 function freeArea() { // area not covered by side panels
   if (PREVIEW_MODE) return { cx: W / 2, cy: H / 2, w: W, h: H };
+  // Narrow screens: the surface panel is a bottom sheet, so draw the airport above it.
+  if (S.view === 'sfc' && W <= 820) {
+    const top = EMBEDDED ? 16 : 58, bottom = Math.round(H * 0.42) + 100;
+    return { cx: W / 2, cy: top + (H - top - bottom) / 2, w: W, h: Math.max(60, H - top - bottom) };
+  }
   // The network map uses floating, on-demand panels, so it keeps the full width.
   const sidePanels = S.view === 'sfc';
   const l = sidePanels ? (W > 1100 ? 334 : Math.min(286, W * 0.62)) : 0;
   const r = sidePanels && W > 820 ? (W > 1100 ? 368 : 306) : 0;
   return { cx: l + (W - l - r) / 2, cy: 58 + (H - 58 - 96) / 2, w: W - l - r, h: H - 154 };
 }
-function fitUS() { if (typeof ZM !== 'undefined') ZM.s = null; const a = freeArea(); cam.x = 23.2; cam.y = 13.4; cam.s = Math.min(a.w / 47.5, a.h / 27.5); }
+function fitUS() { if (typeof ZM !== 'undefined') ZM.s = null; const a = freeArea(); cam.x = 23.2; cam.y = 13.4; cam.s = Math.max(0.5, Math.min(a.w / 47.5, a.h / 27.5)); }
 function focusNY() { if (typeof ZM !== 'undefined') ZM.s = null; const a = freeArea(); cam.x = lon2x(-74.6); cam.y = lat2y(40.6); cam.s = Math.min(a.w / 7.5, a.h / 6.5); }
 function focusAp(id) { if (typeof ZM !== 'undefined') ZM.s = null; const a = freeArea(); cam.x = AP[id].x; cam.y = AP[id].y; cam.s = Math.max(cam.s, 40); }
 const w2s = (x, y) => { const a = freeArea(); return [(x - cam.x) * cam.s + a.cx, (y - cam.y) * cam.s + a.cy]; };
@@ -374,5 +379,7 @@ function setView(v) {
 $('#zoomc').onclick = e => { const b = e.target.closest('[data-z]'); if (!b) return; if (b.dataset.z === 'fit') { ZM.s = null; fitUS(); } else zoomBy(b.dataset.z === 'in' ? 2 : 0.5); };
 $('#nav').onclick = e => { const b = e.target.closest('button'); if (b) setView(b.dataset.view); };
 addEventListener('hashchange', () => { const v = location.hash.slice(1); if (['net', 'sfc', 'lab', 'deg', 'alr'].includes(v)) setView(v); });
-addEventListener('resize', () => { resize(); });
+// If the map was fitted while its frame was still collapsed (common on phones), the zoom is
+// unusable; fit the U.S. again once the frame has a real size.
+addEventListener('resize', () => { resize(); if (!PREVIEW_MODE && S.view === 'net' && !(cam.s >= 2)) fitUS(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') S.pick = null; });

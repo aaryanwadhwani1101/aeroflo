@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { ArrowLeft, ArrowRight, Bot, CircleHelp, FlaskConical, Gauge, List, Map as MapIcon, MapPin, Plane, PlaneTakeoff, RotateCcw, Search, Settings, ShieldAlert, TriangleAlert, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bot, Check, Link2, CircleHelp, FlaskConical, Gauge, List, Map as MapIcon, MapPin, Plane, PlaneTakeoff, RotateCcw, Search, Settings, TriangleAlert, Volume2, VolumeX, X } from "lucide-react";
 import { Assistant } from "./Assistant";
 import { createAlertVoice, readMuted, saveMuted, type AlertSeverity } from "../alertVoice";
 import { locations } from "../data/locations";
@@ -37,17 +37,37 @@ const initialQuery = new URLSearchParams(window.location.search);
 // The simulator always runs in simulation mode: it is a superset of the old
 // synthetic demo and is the only mode that accepts assistant proposals.
 const mode: Mode = "simulation";
-const initialPanel: Panel = initialQuery.get("panel") === "status" ? "status" : initialQuery.get("panel") === "help" ? "help" : initialQuery.get("panel") === "assistant" ? "assistant" : "overview";
+const requestedPanel = initialQuery.get("panel");
+const initialPanel: Panel = requestedPanel === "assistant" ? "assistant"
+  : isLocalDevelopment() && (requestedPanel === "status" || requestedPanel === "help") ? requestedPanel : "overview";
 const initialZipView: ZipView = initialQuery.get("mode") === "simulation" ? "lab" : "net";
 const viewLabel: Record<ZipView, string> = { net: "Network map", sfc: "Surface", lab: "What-if lab", deg: "Degraded ops", alr: "Alerts & checks" };
-const viewIcon: Record<ZipView, typeof MapIcon> = { net: MapIcon, sfc: PlaneTakeoff, lab: FlaskConical, deg: ShieldAlert, alr: TriangleAlert };
 const views: ZipView[] = ["net", "sfc", "lab", "deg", "alr"];
+// The sidebar groups the five simulator views into four items: Degraded ops and
+// Alerts & checks are two tabs of one "Impact" item, since both show a scenario's effects.
+type NavItem = "net" | "sfc" | "lab" | "impact";
+const navGroups: Array<{ caption: string; items: NavItem[] }> = [
+  { caption: "Explore", items: ["net", "sfc"] },
+  { caption: "Simulate", items: ["lab", "impact"] },
+];
+const navLabel: Record<NavItem, string> = { net: "Network map", sfc: "Surface", lab: "What-if lab", impact: "Impact" };
+const navIcon: Record<NavItem, typeof MapIcon> = { net: MapIcon, sfc: PlaneTakeoff, lab: FlaskConical, impact: TriangleAlert };
+type ImpactView = "alr" | "deg";
+const isImpact = (view: ZipView): view is ImpactView => view === "alr" || view === "deg";
+const impactLabel: Record<ImpactView, string> = { alr: "Alerts & checks", deg: "Degraded ops" };
+// Developer-only panels (server status, API key setup) are hidden on the public site.
+const showDevPanels = isLocalDevelopment();
 type AlertCounts = { critical: number; warning: number; total: number };
 // Airports with a modeled surface layout. The focus airport drives the surface view,
 // queues, runways, scenarios and alerts in the simulator.
 const FOCUS_AIRPORTS = ["JFK", "LGA", "EWR"] as const;
 type FocusAirport = (typeof FOCUS_AIRPORTS)[number];
 type Place = (typeof locations)[number];
+// Shareable links: ?scenario=weather,runway&focus=LGA reopens the same simulation.
+const SCENARIO_ID = /^[a-z0-9_]{1,40}$/;
+const sharedScenarioIds = (initialQuery.get("scenario") ?? "").split(",").filter(id => SCENARIO_ID.test(id)).slice(0, 6);
+const sharedFocusParam = initialQuery.get("focus");
+const sharedFocus = (FOCUS_AIRPORTS as readonly string[]).includes(sharedFocusParam ?? "") ? sharedFocusParam as FocusAirport : null;
 function matchPlaces(list: Place[], query: string) {
   const value = query.trim().toLowerCase();
   if (!value) return [];
@@ -58,6 +78,8 @@ function matchPlaces(list: Place[], query: string) {
 
 export function Portal() {
   const [zipView, setZipView] = useState<ZipView>(initialZipView);
+  const [impactTab, setImpactTab] = useState<ImpactView>("alr");
+  useEffect(() => { if (isImpact(zipView)) setImpactTab(zipView); }, [zipView]);
   const [panel, setPanel] = useState<Panel>(initialPanel);
   const [searchText, setSearchText] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -69,6 +91,8 @@ export function Portal() {
   const [proposalHandoff, setProposalHandoff] = useState<ProposalHandoffState | null>(null);
   const [alerts, setAlerts] = useState<AlertCounts>({ critical: 0, warning: 0, total: 0 });
   const [scenarioNames, setScenarioNames] = useState<string[]>([]);
+  const [scenarioIds, setScenarioIds] = useState<string[]>([]);
+  const [linkCopied, setLinkCopied] = useState(false);
   const [muted, setMuted] = useState(readMuted);
   const mutedRef = useRef(muted);
   const serverVoiceRef = useRef(false);
@@ -132,6 +156,8 @@ export function Portal() {
       }
       if (event.data?.type === "airspace-zip-scenario" && Array.isArray(event.data.names)) {
         setScenarioNames(event.data.names.filter((name: unknown): name is string => typeof name === "string").slice(0, 6));
+        const ids: unknown[] = Array.isArray(event.data.ids) ? event.data.ids : [];
+        setScenarioIds(ids.filter((id): id is string => typeof id === "string" && SCENARIO_ID.test(id)).slice(0, 6));
         return;
       }
       if (event.data?.type === "airspace-zip-selected" && (typeof event.data.id === "string" || event.data.id === null)) {
@@ -153,6 +179,21 @@ export function Portal() {
     window.addEventListener("message", receive);
     return () => window.removeEventListener("message", receive);
   }, []);
+
+  // Keep the address bar in sync so the current scenario can be shared as a link.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (scenarioIds.length) url.searchParams.set("scenario", scenarioIds.join(","));
+    else url.searchParams.delete("scenario");
+    if (scenarioIds.length || focusAirport !== "JFK") url.searchParams.set("focus", focusAirport);
+    else url.searchParams.delete("focus");
+    url.search = url.searchParams.toString().replace(/%2C/g, ","); // keep "weather,runway" readable
+    if (url.href !== window.location.href) window.history.replaceState(null, "", url);
+  }, [scenarioIds, focusAirport]);
+  async function copyScenarioLink() {
+    try { await navigator.clipboard.writeText(window.location.href); setLinkCopied(true); setTimeout(() => setLinkCopied(false), 2000); }
+    catch { window.prompt("Copy this link:", window.location.href); }
+  }
 
   function showView(view: ZipView) {
     setZipView(view);
@@ -237,22 +278,25 @@ export function Portal() {
         {FOCUS_AIRPORTS.map(id => <button key={id} role="radio" aria-checked={focusAirport === id} className={focusAirport === id ? "on" : ""} onClick={() => chooseFocusAirport(id)}
           title={`Focus the queue, runways, surface view, scenarios and alerts on ${id}`}>{id}</button>)}
       </div>
-      <div className="sidebar-caption">Views</div>
-      <nav aria-label="Simulator views">
-        {views.map(view => {
-          const Icon = viewIcon[view];
-          const badge = view === "alr" && alerts.total > 0;
-          return <button key={view} className={zipView === view ? "active" : ""} aria-current={zipView === view ? "page" : undefined} onClick={() => showView(view)}>
-            <Icon size={16}/><span className="nav-text">{viewLabel[view]}</span>
-            {badge && <span className={`nav-badge ${alerts.critical ? "critical" : alerts.warning ? "warning" : "info"}`} aria-label={`${alerts.total} active alerts`}>{alerts.critical || alerts.warning || alerts.total}</span>}
-          </button>;
-        })}
-      </nav>
+      {navGroups.map(group => <div key={group.caption} className="nav-group">
+        <div className="sidebar-caption">{group.caption}</div>
+        <nav aria-label={`${group.caption} views`}>
+          {group.items.map(item => {
+            const Icon = navIcon[item];
+            const active = item === "impact" ? isImpact(zipView) : zipView === item;
+            const badge = item === "impact" && alerts.total > 0;
+            return <button key={item} className={active ? "active" : ""} aria-current={active ? "page" : undefined} onClick={() => showView(item === "impact" ? impactTab : item)}>
+              <Icon size={16}/><span className="nav-text">{navLabel[item]}</span>
+              {badge && <span className={`nav-badge ${alerts.critical ? "critical" : alerts.warning ? "warning" : "info"}`} aria-label={`${alerts.total} active alerts`}>{alerts.critical || alerts.warning || alerts.total}</span>}
+            </button>;
+          })}
+        </nav>
+      </div>)}
       <div className="sidebar-caption">Tools</div>
       <nav aria-label="Tools">
         <button className={panel === "flights" ? "active" : ""} aria-pressed={panel === "flights"} onClick={() => go("flights")}><List size={16}/><span className="nav-text">Flights</span></button>
         <button className={panel === "assistant" ? "active" : ""} aria-pressed={panel === "assistant"} onClick={() => go("assistant")}><Bot size={16}/><span className="nav-text">AI assistant</span></button>
-        <button className={panel === "status" ? "active" : ""} aria-pressed={panel === "status"} onClick={() => go("status")}><Gauge size={16}/><span className="nav-text">Data status</span></button>
+        {showDevPanels && <button className={panel === "status" ? "active" : ""} aria-pressed={panel === "status"} onClick={() => go("status")}><Gauge size={16}/><span className="nav-text">Data status</span></button>}
       </nav>
       <div className="sidebar-status" aria-live="polite">
         <span className="sidebar-status-label">Running</span>
@@ -260,6 +304,9 @@ export function Portal() {
         <button className="reset-button" onClick={resetToStart} title="Clear every scenario and advisory response and restart the clock at minute 0. Saved comparison runs are kept.">
           <RotateCcw size={14}/><span>Reset to start</span>
         </button>
+        {scenarioIds.length > 0 && <button className="reset-button share-button" onClick={copyScenarioLink} title="Copy a link that opens this scenario">
+          {linkCopied ? <Check size={14}/> : <Link2 size={14}/>}<span>{linkCopied ? "Link copied" : "Copy scenario link"}</span>
+        </button>}
         <span className="sidebar-advisory" title="AeroFlo never issues clearances, directs aircraft or activates procedures.">Advisory only · synthetic traffic</span>
         <button className={`voice-toggle ${muted ? "muted" : ""}`} aria-pressed={!muted} onClick={toggleMuted}
           title={muted ? "Alerts are silent. Click to have new alerts read aloud." : "New alerts are read aloud. Click to mute."}>
@@ -269,11 +316,19 @@ export function Portal() {
       </div>
       <div className="sidebar-bottom">
         <button onClick={openGuide}><CircleHelp size={16}/> How it works</button>
-        <button className={panel === "help" ? "active" : ""} onClick={() => go("help")}><Settings size={16}/> Setup & help</button>
+        {showDevPanels && <button className={panel === "help" ? "active" : ""} onClick={() => go("help")}><Settings size={16}/> Setup & help</button>}
         <a href="/"><ArrowLeft size={16}/> Landing page</a>
       </div>
     </aside>
-    <div className={`portal-main ${searchScope ? "" : "no-header"}`}>
+    <div className={`portal-main ${searchScope || isImpact(zipView) ? "" : "no-header"}`}>
+      {isImpact(zipView) && <header className="portal-header impact-header">
+        <div className="impact-tabs" role="tablist" aria-label="Impact views">
+          {(["alr", "deg"] as const).map(view => <button key={view} type="button" role="tab" aria-selected={zipView === view} className={zipView === view ? "on" : ""} onClick={() => showView(view)}>{impactLabel[view]}</button>)}
+        </div>
+        {scenarioNames.length
+          ? <span className="header-context">Impact of <strong>{scenarioNames.join(" + ")}</strong></span>
+          : <span className="header-context impact-empty">No scenario running, so everything is normal. <button type="button" className="text-button" onClick={() => showView("lab")}>Start one in the What-if lab →</button></span>}
+      </header>}
       {searchScope && <header className="portal-header">
         <div className="mobile-brand">AeroFlo</div>
         <form className="portal-search" role="search" onSubmit={submitSearch}
@@ -296,6 +351,7 @@ export function Portal() {
         zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-view", view: zipView }, window.location.origin);
         const pending = pendingProposalRef.current;
         if (pending) zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-scenario-proposal", ...pending }, window.location.origin);
+        if (sharedScenarioIds.length || sharedFocus) zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-load-scenarios", ids: sharedScenarioIds, focus: sharedFocus }, window.location.origin);
       }}/>
       {panel !== "overview" && <aside className={`portal-drawer ${panel === "assistant" ? "portal-drawer-assistant" : ""}`} aria-label={`${panel} panel`}>
         {panel === "assistant" ? <Assistant

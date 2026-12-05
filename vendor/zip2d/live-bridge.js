@@ -64,6 +64,18 @@ addEventListener('message', event => {
     else tellParent({ type: 'airspace-zip-focus-changed', id: FOC });
     return;
   }
+  // Shared links (?scenario=weather,runway&focus=LGA): load built-in scenarios by id.
+  if (event.data?.type === 'airspace-zip-load-scenarios') {
+    const focus = event.data.focus;
+    if (['JFK', 'LGA', 'EWR'].includes(focus) && focus !== FOC) setFocus(focus);
+    const ids = (Array.isArray(event.data.ids) ? event.data.ids : [])
+      .filter(id => typeof id === 'string' && SCEN[id] && !SCEN[id].custom).slice(0, 6);
+    if (ids.length) {
+      const c = newCfg(); c.stack = ids.map(id => mkInst(id)); S.cfg = c; newSim(c); refreshPanels(true);
+      toast('Loaded shared scenario: ' + ids.map(id => SCEN[id].name).join(' + '));
+    }
+    return;
+  }
   if (event.data?.type === 'airspace-zip-reset') {
     resetToStart();
     return;

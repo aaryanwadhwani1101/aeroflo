@@ -52,7 +52,7 @@ export function Assistant({ configured, providerState, context, proposalHandoff,
       ? "Ready"
       : providerState === "error"
         ? "Error"
-        : "Not tested";
+        : "Ready";
 
   return <section className="assistant-panel" aria-label="AeroFlo AI assistant">
     <header className="assistant-header">

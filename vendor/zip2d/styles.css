@@ -170,3 +170,5 @@ body.embedded .netbar{top:16px}
 body.embedded .panel.popR{top:58px;max-height:calc(100% - 168px)}
 body.embedded #netCard{top:16px;max-height:calc(100% - 260px)}
 @media (max-width:820px){.panel.popR{left:16px;right:16px;width:auto}#netCard{right:16px;width:auto}}
+body.net-pop-open .zoomc{display:none!important}
+@media (max-width:820px){body #sfcL.panel{left:8px;right:8px;width:auto;top:auto;bottom:92px;height:42%}}
