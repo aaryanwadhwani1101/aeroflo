@@ -95,10 +95,12 @@ test.describe("phone layout", () => {
 });
 
 test.describe("accessibility", () => {
-  for (const path of ["/", "/portal?mode=demo&view=us"]) {
+  for (const [path, ready] of [["/", "h1"], ["/portal?mode=demo&view=us", "iframe.zip2d-frame"]]) {
     test(`no WCAG A/AA violations on ${path}`, async ({ page }) => {
       await page.goto(path);
-      await page.waitForLoadState("networkidle");
+      // The live simulation keeps the network busy, so wait for content rather than "network idle".
+      await expect(page.locator(ready).first()).toBeVisible();
+      await page.waitForTimeout(1500);
       const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
       expect(results.violations.map(v => `${v.id}: ${v.help}`)).toEqual([]);
     });
