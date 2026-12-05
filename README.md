@@ -1,48 +1,131 @@
 # AeroFlo
 
-**Live site:** https://aeroflo.vercel.app
+[![CI](https://github.com/aaryanwadhwani1101/aeroflo/actions/workflows/ci.yml/badge.svg)](https://github.com/aaryanwadhwani1101/aeroflo/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
-AeroFlo is an aviation education and research portal built around a self-contained U.S. 2D traffic workspace. It includes a generated traffic demo, a separate synthetic scenario lab, aircraft inspection, replay, and an optional Groq-powered assistant. **It does not connect to OpenSky or show observed live flights.**
+**What happens to U.S. air traffic when an airport breaks?** AeroFlo is an air traffic "what-if" simulator. Start a storm, a runway closure, a radar outage or a power failure at New York's airports, then watch the delays ripple across 30 U.S. airports. An AI assistant turns plain-English questions ("what if LaGuardia lost a runway at 5pm?") into scenarios you can run.
 
-> Public flight data and simulations for education and research. Not for operational use.
+**Live site: [aeroflo.vercel.app](https://aeroflo.vercel.app)** · Try a shared scenario: [severe weather + runway closure at JFK](https://aeroflo.vercel.app/portal?mode=simulation&view=us&scenario=weather,runway&focus=JFK)
 
-## Start locally
+![AeroFlo network map with a severe weather and runway closure scenario running](docs/screenshots/network-map.png)
 
-1. Install Node.js 20 or newer.
-2. Run `npm install`.
-3. Copy `.env.example` to `.env.local` if you want the AI assistant.
-4. Add `GROQ_API_KEY` to `.env.local` (server only). `GROQ_MODEL` is optional.
-5. Run `npm run dev` and open the local URL, normally `http://localhost:5173`.
+> Educational and research tool. All traffic is synthetic and nothing here is operational guidance.
 
-The U.S. 2D map and synthetic simulation work without credentials. No map API key is needed. If the AI key is absent, the assistant shows its setup message while the rest of the portal keeps working.
+## Origin
 
-## Environment variables
+AeroFlo started as a team project at **Hack The Nest 2026**, where it won. <!-- TODO: add the Devpost link and the exact prize/track name -->
 
-| Variable | Used by | Purpose |
-| --- | --- | --- |
-| `GROQ_API_KEY` | Local API server | Optional server-side key for the AI assistant. Never add a `VITE_` prefix. |
-| `GROQ_MODEL` | Local API server | Optional Groq model override. Defaults to `openai/gpt-oss-20b`. |
-| `ELEVENLABS_API_KEY` | Local API server | Optional server-side key for spoken alerts. Without it, alerts use the browser's built-in voice. |
-| `ELEVENLABS_VOICE_ID` | Local API server | Optional ElevenLabs voice override. |
+Hackathon team:
+- [@Jeetski2980](https://github.com/Jeetski2980)
+- [@vyomruppar](https://github.com/vyomruppar)
+- [@aaryanwadhwani1101](https://github.com/aaryanwadhwani1101)
 
-Keep credentials in `.env.local`. `.env.local`, `.env`, and other local secret files are ignored by Git. The browser never receives the Groq key. For Vercel, add `GROQ_API_KEY` and optional `GROQ_MODEL` to the project’s server environment variables and make a new deployment after changing them.
+The original hackathon code is at [Jeetski2980/EMUHackathon](https://github.com/Jeetski2980/EMUHackathon).
 
-## What is included
+### Since the hackathon
 
-- **U.S. 2D workspace:** the project’s supplied ZIP interface, bundled state outlines, pan and zoom, airport and surface views, flight selection, route traces, replay timeline, and filters.
-- **Synthetic traffic demo:** deterministic illustrative traffic and a six-hour model timeline. It is not historical observed flight data.
-- **Simulation:** hypothetical model scenarios, custom effects, playback, and comparison. Results are synthetic estimates, not operational guidance.
-- **AI assistant:** when configured, Groq can explain a bounded snapshot of the visible 2D model and propose a hypothetical scenario. Proposals are labeled and must be reviewed before the What-If Lab is used.
-- **Voice alerts:** each new or escalated simulation alert plays a short tone and is read aloud, through ElevenLabs when `ELEVENLABS_API_KEY` is set and the browser's speech voice otherwise. The **Voice alerts** button in the sidebar mutes or unmutes them, and the choice is remembered in the browser.
-- **Data Status:** reports whether the 2D model is publishing snapshots and whether the optional AI provider is configured.
+[@aaryanwadhwani1101](https://github.com/aaryanwadhwani1101) has kept developing it on their own:
 
-The map geometry is shared by the landing preview and portal. State boundaries use Natural Earth Admin-1 geography, with Michigan represented as separate polygons for its Upper Peninsula, Lower Peninsula, and detached islands. The Michigan multipart coordinates are adapted from the [PublicaMundi U.S. states GeoJSON](https://github.com/PublicaMundi/MappingAPI/blob/master/data/geojson/us-states.json). Sector regions remain schematic and are not official ARTCC boundaries. The supplied ZIP map source and its original README are retained in `vendor/zip2d/`.
+- **Redeployed** the site on new infrastructure after the original deployment went down. It now has automatic deploys from `main`.
+- **Shareable scenario links.** The URL tracks the running scenarios and the focus airport, so `?scenario=weather,runway&focus=LGA` reopens the same simulation for anyone. Ids are allow-listed on both sides of the iframe boundary.
+- **API rate limiting.** A sliding-window limiter applies per-visitor and global caps to the AI and voice endpoints and returns `429` with `Retry-After`. Repeated voice alerts are served from an LRU audio cache, which cuts ElevenLabs spend.
+- **Decluttered map and navigation.** The network map is now full-width, and layers, scenarios and airport details open as on-demand popovers. The views are grouped into Explore and Simulate, and the separate alert and degraded-ops pages are merged into one Impact view.
+- **Phone layout.** The map, surface view and lab work on a 390 px screen.
+- **Accessibility.** The site passes automated WCAG 2 A/AA checks (axe-core), after contrast fixes and ARIA roles on tabs and toggles.
+- **Engineering.** Playwright browser tests, GitHub Actions CI, link-preview metadata and image, and Vercel Web Analytics.
 
-## Useful commands
+## Features
 
-- `npm run dev` starts Vite and the local API server.
-- `npm run build` packages the ZIP workspace and builds the frontend.
-- `npm run preview` serves the production build with the local API.
-- `npm run test` runs the existing server and data tests.
+| | |
+| --- | --- |
+| **Network map.** Synthetic flights move between 30 U.S. airports on a six-hour timeline, with weather cells, en-route sectors and airport congestion. | **What-if lab.** Stack scenarios such as severe weather, runway closure, comms loss, data-feed outage and power-failure cascade. Then test advisory responses (ground delay program, ground stop, diverting long holds) and compare runs. |
+| ![Network map](docs/screenshots/network-map.png) | ![What-if lab](docs/screenshots/what-if-lab.png) |
+| **Impact.** Alerts and consistency checks show how instructions diverge from observed activity as comms, radar and data degrade, and each alert explains its uncertainty. | **Surface.** Runway configuration, crosswind, departure queue, arrival flow and taxiway congestion for JFK, LGA and EWR. |
+| ![Impact view](docs/screenshots/impact.png) | ![Surface view](docs/screenshots/surface.png) |
 
-The local API exposes `GET /api/status`, `POST /api/assistant` and `POST /api/speak` (alert text in, MP3 audio out). It has no flight-data endpoint and makes no OpenSky requests. API responses do not include secret values.
+It also includes:
+
+- **AI assistant (Groq).** It answers questions about the current simulation snapshot and drafts scenarios. Every proposal is labeled and needs a human to apply it.
+- **Voice alerts (ElevenLabs).** New or escalating alerts are read aloud. Without a key, the browser's built-in voice is used, and you can mute alerts from the sidebar.
+- **Works on phones.**
+
+<img src="docs/screenshots/phone.png" alt="AeroFlo on a phone" width="260">
+
+## Tech stack
+
+- **Frontend:** React 19, TypeScript and Vite 7. The simulation engine and map are a Canvas 2D workspace (vanilla JS) embedded as a same-origin iframe.
+- **Backend:** a small Node.js API (`server/`). It runs locally as a standalone server and on Vercel as a serverless function (`api/[...path].mjs`).
+- **AI and voice:** Groq (OpenAI-compatible chat completions) and the ElevenLabs text-to-speech API. Keys stay on the server.
+- **Quality:** Node's built-in test runner for the API, Playwright and axe-core for browser and accessibility tests, and GitHub Actions for CI.
+- **Hosting:** Vercel, with Web Analytics.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Browser
+    P["React portal<br/>(nav, AI assistant, alerts, share links)"]
+    M["Simulation + Canvas map<br/>(iframe, vendor/zip2d)"]
+    P <-- "postMessage<br/>(view, focus, scenarios, snapshots)" --> M
+  end
+  P -- "/api/assistant" --> A["Node API<br/>rate limited"]
+  P -- "/api/speak" --> A
+  A --> G[(Groq)]
+  A --> E[(ElevenLabs)]
+```
+
+- The simulation runs entirely in the browser and is deterministic, with no flight-data feed. The iframe publishes a bounded, synthetic-only snapshot about once a second. The portal uses it for alerts, the flight list and the AI assistant's context.
+- Messages crossing the iframe boundary are origin-checked and validated, including scenario ids, airports and AI proposals.
+- `scripts/build-zip2d.mjs` bundles `vendor/zip2d/` into `public/zip2d/airspace.html` on every `dev` and `build` run. The generated file is not committed.
+
+## Run it locally
+
+Requires **Node.js 22.9 or newer**.
+
+```bash
+npm install
+cp .env.example .env.local   # optional: add API keys for the assistant and voice
+npm run dev                  # http://127.0.0.1:5173
+```
+
+The map and the simulation work without any keys. Without `GROQ_API_KEY`, the assistant shows a setup message. Without `ELEVENLABS_API_KEY`, alerts use the browser's voice.
+
+| Variable | Purpose |
+| --- | --- |
+| `GROQ_API_KEY` | Server-only key for the AI assistant. Never add a `VITE_` prefix. |
+| `GROQ_MODEL` | Optional model override. The default is `openai/gpt-oss-20b`. |
+| `ELEVENLABS_API_KEY` | Server-only key for spoken alerts. |
+| `ELEVENLABS_VOICE_ID` | Optional voice override. |
+
+Keep keys in `.env.local`, which Git ignores. On Vercel, add them as project environment variables and redeploy.
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Vite and the local API server |
+| `npm test` | API and data unit tests (`node --test`) |
+| `npm run test:e2e` | Playwright browser tests: navigation, map popovers, share links, phone layout and accessibility. The first time, run `npx playwright install chromium`. |
+| `npm run typecheck` | `tsc -b` |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serves the production build with the local API |
+
+## API
+
+| Endpoint | Notes |
+| --- | --- |
+| `GET /api/status` | Reports whether the AI and voice are configured. It never returns key values. |
+| `POST /api/assistant` | Groq-backed assistant. Limited to 8 requests a minute per visitor and 60 a minute overall. |
+| `POST /api/speak` | Takes alert text and returns MP3 audio. Limited to 20 a minute per visitor and 60 a minute overall, with cached repeats. |
+
+When a request is limited, the API returns `429 Too Many Requests` with a `Retry-After` header. The limiter is in memory (`server/rateLimit.mjs`), so on serverless it applies per warm instance. It is a cost guard, not a security boundary.
+
+## Data and credits
+
+- State boundaries come from Natural Earth Admin-1. Michigan's multipart outline is adapted from the [PublicaMundi U.S. states GeoJSON](https://github.com/PublicaMundi/MappingAPI/blob/master/data/geojson/us-states.json).
+- En-route sector regions are schematic, not official ARTCC boundaries.
+- All flights, callsigns, schedules and scenario outcomes are generated by the model, not observed data.
+
+## License
+
+[MIT](LICENSE)
