@@ -1,5 +1,5 @@
 export const VERCEL_ENVIRONMENT_SETTINGS_URL =
-  "https://vercel.com/jeetski2980s-projects/airspace-live-flight-tracking-simulation/settings/environment-variables";
+  "https://vercel.com/aw-2026/aeroflo/settings/environment-variables";
 export const GROQ_API_KEYS_URL = "https://console.groq.com/keys";
 
 export function isLocalDevelopment() {
