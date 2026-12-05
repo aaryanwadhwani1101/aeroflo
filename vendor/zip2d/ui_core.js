@@ -48,6 +48,7 @@ function updateChip() {
   el.className = 'chip' + (st.length ? ' on' : '');
   el.innerHTML = st.length ? `Scenario: <b>${esc(st.map(s => SCEN[s.sid]?.name || s.sid).join(' + '))}</b>` : 'Baseline · no scenario';
   tellParent({ type: 'airspace-zip-scenario', names: st.map(s => SCEN[s.sid]?.name || s.sid) });
+  const badge = $('#nbScenN'); if (badge) { badge.hidden = !st.length; badge.textContent = st.length ? `${st.length} running` : ''; }
   el.title = st.length ? 'Click to clear the scenario and return to normal operations' : '';
   el.style.cursor = st.length ? 'pointer' : '';
 }
@@ -87,7 +88,8 @@ function resize() {
 }
 function freeArea() { // area not covered by side panels
   if (PREVIEW_MODE) return { cx: W / 2, cy: H / 2, w: W, h: H };
-  const sidePanels = S.view === 'net' || S.view === 'sfc';
+  // The network map uses floating, on-demand panels, so it keeps the full width.
+  const sidePanels = S.view === 'sfc';
   const l = sidePanels ? (W > 1100 ? 334 : Math.min(286, W * 0.62)) : 0;
   const r = sidePanels && W > 820 ? (W > 1100 ? 368 : 306) : 0;
   return { cx: l + (W - l - r) / 2, cy: 58 + (H - 58 - 96) / 2, w: W - l - r, h: H - 154 };
@@ -125,7 +127,8 @@ CV.addEventListener('pointerup', e => {
     S.pick = null;
     parent.postMessage({ type: 'airspace-zip-selected', id: null }, location.origin);
     let best = null, bd = 18; for (const a of AIRPORTS) { const [x, y] = w2s(a.x, a.y); const d = Math.hypot(x - e.clientX, y - e.clientY); if (d < bd) { bd = d; best = a.id; } }
-    if (best) { S.sel = best; refreshPanels(true); }
+    if (best) { S.sel = best; showNetCard(true); refreshPanels(true); }
+    else { showNetCard(false); netPop(null); }
   }
 });
 /* smooth zoom: wheel / double-click / buttons / keys set a target; the loop eases toward it, keeping the point under the cursor fixed */

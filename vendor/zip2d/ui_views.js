@@ -108,18 +108,17 @@ function evalTasks(sim) {
 
 /* ---------- panel skeletons (static; created once) ---------- */
 const scenQuick = () => Object.values(SCEN).map(s => `<button data-q="${s.id}">${esc(s.name)}</button>`).join('') + `<button data-q="__clear" style="border-style:dashed">✕ Clear scenario</button>`;
-$('#netL').innerHTML = `
-  <div id="nlSel"></div>
+const popHead = (title, key) => `<div class="pop-head"><h3>${title}</h3><button type="button" class="pop-x" data-close="${key}" aria-label="Close ${title}">✕</button></div>`;
+$('#netL').innerHTML = `${popHead('Layers &amp; legend', 'netL')}
   <div class="sec"><h3>Layers</h3><div class="tog" id="nlLayers">${['jfk:JFK · LGA · EWR flights only', 'sectors:ARTCC sectors', 'wx:Rain & snow', 'cloud:Clouds', 'wind:Winds aloft', 'storm:Storm cells', 'xw:Airport weather', 'routes:All routes', 'aircraft:Aircraft', 'rings:Ripple', 'labels:Labels'].map(x => { const [k, l] = x.split(':'); return `<button data-l="${k}" class="${S.layers[k] ? 'on' : ''}">${l}</button>`; }).join('')}</div><label class="row" style="margin-top:8px;gap:8px;font-size:11.5px;color:var(--mut)">Weather strength<input id="wxAmt" type="range" min="0" max="1" step="0.05" value="${S.wxAmt}" style="flex:1"></label><div class="wxkey2"><div><i class="hz"></i><span><b>Rain &amp; snow</b>: <b style="color:#46c86e">green</b> light, <b style="color:#ebd746">yellow</b> moderate, <b style="color:#ff8c32">orange</b> and <b style="color:#f03c46">red</b> heavy.</span></div><div><i class="cl"></i><span><b>Clouds</b>: grey-white. Thicker means more cover.</span></div><div><i class="wd"></i><span><b>Winds aloft</b>: moving streaks at cruise altitude. Longer and warmer is faster; speeds in kt appear when zoomed in.</span></div><div><i class="st"></i><span><b>Storm cells</b>: ring with a bolt marks a severe thunderstorm.</span></div><div><i class="xa"></i><span><b>Airport weather</b> (standard station plot): circle fill = cloud cover, ring color = flight category, barb points to where the wind comes from (flag 50 kt, line 10, half 5), number = °F, symbol = rain, snow, fog or T-storm. <b style="color:#ff4d5e">XW</b> = crosswind.</span></div><div><i class="fr"></i><span><b>Blue line with triangles</b>: cold front, moving east.</span></div></div></div>
   <div class="sec"><h3>View</h3><div class="row"><button class="btn sm" data-v="us">Fit US</button><button class="btn sm" data-v="ny">NY metro</button><button class="btn sm" data-v="sel">Selected</button></div><div class="muted" style="font-size:10.5px;margin-top:6px">Zoom: scroll, double-click, + / − buttons or keys.</div></div>
   <div class="sec"><h3>Data classes</h3><div class="list" style="gap:5px;font-size:11.5px;color:var(--mut)">
     <div>${tag('PUBLIC')} airport locations, runway names, facilities</div><div>${tag('SYNTHETIC')} generated flights &amp; rotations</div>
     <div>${tag('ESTIMATED')} queues, ETAs, capacity, ripple</div><div>${tag('SIMULATED')} scenario failures &amp; weather</div></div></div>
   <div class="note">Map is a schematic. Sector regions are nearest-centre approximations, not official ARTCC boundaries.</div>`;
-$('#netR').innerHTML = `
+$('#netR').innerHTML = `${popHead('Scenarios', 'netR')}
   <div class="sec"><h3>Try a scenario <span class="sp"></span>${tag('SIMULATED')}</h3><div class="tog" id="nrQuick">${scenQuick()}</div><div class="note">Loads the scenario with default parameters into the simulation timeline. Build and compare your own in the What-If Lab.</div></div>
-  <div class="sec" id="nrRip"></div><div class="sec" id="nrAl"></div>
-  <div class="sec"><button class="btn" id="nrOpenAl" style="width:100%">Open alerts &amp; consistency checks →</button></div>`;
+  <div class="sec" id="nrRip"></div>`;
 $('#sfcL').innerHTML = `<div id="slA"></div><div id="slW"></div><div id="slB"></div><div id="slC"></div>`;
 $('#sfcR').innerHTML = `<div id="srA"></div><div id="srB"></div><div class="note">Schematic, not to scale. Queue positions, runway assignments and taxi flows are synthetic or estimated. Nothing here is a clearance or instruction.</div>`;
 $('#netL').addEventListener('click', e => {
@@ -128,7 +127,22 @@ $('#netL').addEventListener('click', e => {
 });
 $('#wxAmt').oninput = e => { S.wxAmt = +e.target.value; };
 $('#nrQuick').onclick = e => { const b = e.target.closest('[data-q]'); if (!b) return; if (b.dataset.q === '__clear') { const c0 = newCfg(); S.cfg = c0; newSim(c0); toast('Scenario cleared. Back to normal operations.'); return; } const c = newCfg(); c.stack = [mkInst(b.dataset.q)]; S.cfg = c; newSim(c); toast('Loaded: ' + SCEN[b.dataset.q].name); };
-$('#nrOpenAl').onclick = () => setView('alr');
+/* Network map: floating panels open on demand so the map keeps the full width. */
+function netPop(id) { // id: 'netL' | 'netR' | null; only one popover is open at a time
+  for (const [pop, btn] of [['netL', 'nbLayers'], ['netR', 'nbScen']]) {
+    const open = pop === id && $('#' + pop).hidden;
+    $('#' + pop).hidden = !open; $('#' + btn).setAttribute('aria-expanded', String(open)); $('#' + btn).classList.toggle('on', open);
+  }
+  if (id === 'netR' && !$('#netR').hidden) renderNetRip(S.sim);
+}
+function showNetCard(show) { const c = $('#netCard'); c.hidden = !show; if (show) renderNetSel(S.sim); }
+$('#nbLayers').onclick = () => netPop('netL');
+$('#nbScen').onclick = () => netPop('netR');
+$('#v-net').addEventListener('click', e => {
+  const x = e.target.closest('[data-close]'); if (!x) return;
+  if (x.dataset.close === 'netCard') showNetCard(false); else netPop(null);
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && S.view === 'net') { netPop(null); showNetCard(false); } });
 function toast(msg) { const t = document.createElement('div'); t.className = 'chip'; t.style.cssText = 'position:fixed;left:50%;top:58px;transform:translateX(-50%);z-index:60;color:var(--text);border-color:#3d6fb0'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
 
 /* ---------- refresh (dynamic zones) ---------- */
@@ -138,7 +152,7 @@ function refreshPanels(force) {
   bell.className = 'bell' + (nc ? ' show' : nw ? ' show w' : crit.length ? ' show i' : ''); bell.textContent = nc || nw || crit.length || '';
   const alertState = `${nc}/${nw}/${crit.length}`;
   if (alertState !== S.lastAlertState) { S.lastAlertState = alertState; tellParent({ type: 'airspace-zip-alerts', critical: nc, warning: nw, total: crit.length }); }
-  if (v === 'net') { renderNetSel(sim); renderNetRip(sim); }
+  if (v === 'net') { if (!$('#netCard').hidden) renderNetSel(sim); if (!$('#netR').hidden) renderNetRip(sim); }
   else if (v === 'sfc') renderSurface(sim);
   else if (v === 'deg') renderDeg(sim, force);
   else if (v === 'alr') renderAlerts(sim, force);
@@ -151,7 +165,7 @@ function airportFacilityChips(id) {
 }
 function renderNetSel(sim) {
   const a = AP[S.sel], A = sim.A[a.id], eff = A.aar * A.arrM, effD = A.adr * A.depM;
-  setHTML($('#nlSel'), `<div class="sec"><h3>Selected airport ${tag('PUBLIC')}</h3><h2>${a.id} <span class="muted" style="font-weight:400;font-size:13px">${esc(a.name)}</span></h2><div class="sub2" style="margin-bottom:9px">${a.ctr} · ${a.tracon || 'no TRACON modeled'} · click any airport on the map</div>
+  setHTML($('#netCard'), `<div class="sec"><div class="pop-head"><h3>Selected airport ${tag('PUBLIC')}</h3><button type="button" class="pop-x" data-close="netCard" aria-label="Close airport card">✕</button></div><h2>${a.id} <span class="muted" style="font-weight:400;font-size:13px">${esc(a.name)}</span></h2><div class="sub2" style="margin-bottom:9px">${a.ctr} · ${a.tracon || 'no TRACON modeled'} · click any airport on the map</div>
   <div class="kv"><div><label>Arrival rate</label><b>${f0(eff)}</b> <small>/ ${A.aar} hr</small></div><div><label>Departure rate</label><b>${f0(effD)}</b> <small>/ ${A.adr} hr</small></div>
   <div><label>Dep queue</label><b>${A.q.length}</b> <small>aircraft</small></div><div><label>Holding</label><b>${A.h.length}</b> <small>aircraft</small></div>
   <div><label>Avg delay 60m</label><b>${f1(A.delay60)}</b> <small>min</small></div><div><label>Capacity</label><b>${f0(A.arrM * 100)}%</b> <small>of normal</small></div></div>
@@ -168,8 +182,6 @@ function renderNetRip(sim) {
   <div class="list" style="gap:5px">${ent.slice(0, 7).map(([id, r]) => `<div><div class="row sb" style="font-size:12px"><span><b>${id}</b> <span class="muted">hop ${r.hop} · ${r.n} late deps${r.inb ? ' · ' + r.inb + ' inbound late' : ''}</span></span><span class="mono">${f0(r.sum)} min</span></div><div class="bar ${sevOf(r.sum, 80, 250, 600)}"><i style="width:${r.sum / mx * 100}%"></i></div></div>`).join('')}</div>
   <div class="note">Delay-minutes from departures made late by an aircraft that arrived late from a ${FOC}-affected leg, plus late aircraft still inbound. Delay reaches distant airports hours later. Orange arcs show the busiest links.</div>` : `<div class="empty">No measurable delay propagation from ${FOC} right now. Load a scenario above (or scrub the timeline into a scenario window) to see how a ${FOC} disruption spreads through aircraft rotations and connecting airports.</div>`}
   ${top.length ? `<h3 style="margin-top:14px">Sector (ARTCC) pressure</h3><div class="list" style="gap:5px">${top.map(([id, p]) => `<div class="row sb" style="font-size:12px"><span>${id} <span class="muted">${CTR[id].name.replace(' Center', '')}</span></span><span style="width:90px"><span class="bar ${sevOf(p, .1, .35, .65)}" style="display:block"><i style="width:${p * 100}%"></i></span></span></div>`).join('')}</div>` : ''}`);
-  const act = S.alerts.filter(a => a.active).slice(0, 3);
-  setHTML($('#nrAl'), `<h3>Latest active alerts</h3>${act.length ? `<div class="list">${act.map(a => `<div class="card ${a.sev === 'critical' ? 'crit' : a.sev === 'warning' ? 'warn' : ''}"><div class="row"><span class="sev ${a.sev}"></span><b style="font-size:12px">${esc(a.title)}</b></div><div class="muted" style="font-size:11px;margin-top:2px">${a.cat} · since ${clock(a.t)}</div></div>`).join('')}</div>` : '<div class="empty">No active alerts.</div>'}`);
 }
 function renderSurface(sim) {
   const J = sim.jfk, A = sim.A[FOC], cong = surfaceCong(sim), t = sim.t;
