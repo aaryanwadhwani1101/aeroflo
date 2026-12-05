@@ -1,5 +1,7 @@
 # AeroFlo
 
+**Live site:** https://aeroflo.vercel.app
+
 AeroFlo is an aviation education and research portal built around a self-contained U.S. 2D traffic workspace. It includes a generated traffic demo, a separate synthetic scenario lab, aircraft inspection, replay, and an optional Groq-powered assistant. **It does not connect to OpenSky or show observed live flights.**
 
 > Public flight data and simulations for education and research. Not for operational use.
@@ -44,6 +46,3 @@ The map geometry is shared by the landing preview and portal. State boundaries u
 - `npm run test` runs the existing server and data tests.
 
 The local API exposes `GET /api/status`, `POST /api/assistant` and `POST /api/speak` (alert text in, MP3 audio out). It has no flight-data endpoint and makes no OpenSky requests. API responses do not include secret values.
-
-
-<!-- Vercel deployment trigger -->
