@@ -275,3 +275,9 @@
   .impact-header{flex-wrap:wrap;gap:6px}
   .impact-tabs{width:100%}.impact-tabs button{flex:1}
 }
+
+/* Suggested response under the running scenario */
+.advice-link{display:flex;align-items:flex-start;gap:7px;width:100%;margin:2px 0 10px;padding:8px 10px;border-radius:9px;border:1px solid rgba(61,220,151,.35);background:rgba(61,220,151,.08);color:#bff3da;font-size:12px;line-height:1.35;text-align:left;cursor:pointer}
+.advice-link svg{flex:none;margin-top:1px;color:#3ddc97}
+.advice-link b{color:#fff;font-weight:600}
+.advice-link:hover{background:rgba(61,220,151,.14)}

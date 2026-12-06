@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { ArrowLeft, ArrowRight, Bot, Check, Link2, CircleHelp, FlaskConical, Gauge, List, Map as MapIcon, MapPin, Plane, PlaneTakeoff, RotateCcw, Search, Settings, TriangleAlert, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bot, Check, Link2, CircleHelp, FlaskConical, Gauge, Lightbulb, List, Map as MapIcon, MapPin, Plane, PlaneTakeoff, RotateCcw, Search, Settings, TriangleAlert, Volume2, VolumeX, X } from "lucide-react";
 import { Assistant } from "./Assistant";
 import { createAlertVoice, readMuted, saveMuted, type AlertSeverity } from "../alertVoice";
 import { locations } from "../data/locations";
@@ -19,8 +19,10 @@ type Zip2DSnapshot = {
   visibleCount: number; returnedCount: number; positionedCount: number;
   aircraft: ZipAircraft[]; altitudeAvailability: string;
   activeScenario: Array<{ id: string; name: string; startMinute: number; durationMinutes: number; restorationMinutes: number }>;
-  assumptions: string[]; receivedAt: number;
+  assumptions: string[]; responseRanking?: ResponseRanking; receivedAt: number;
 };
+type ResponseRanking = Array<{ response: string; disruptionChangePct: number; verdict: string; recommended: boolean; tradeoffs: string[]; benefits?: string[] }>;
+type Advice = { status: "none" | "running" | "done"; best: { name: string; pct: number } | null };
 type ServerStatus = { server: string; ai: { configured: boolean; state: string; provider: string }; voice?: { configured: boolean; provider: string } };
 type ProposalHandoff = {
   requestId: string;
@@ -91,6 +93,7 @@ export function Portal() {
   const [proposalHandoff, setProposalHandoff] = useState<ProposalHandoffState | null>(null);
   const [alerts, setAlerts] = useState<AlertCounts>({ critical: 0, warning: 0, total: 0 });
   const [scenarioNames, setScenarioNames] = useState<string[]>([]);
+  const [advice, setAdvice] = useState<Advice>({ status: "none", best: null });
   const [scenarioIds, setScenarioIds] = useState<string[]>([]);
   const [linkCopied, setLinkCopied] = useState(false);
   const [muted, setMuted] = useState(readMuted);
@@ -152,6 +155,11 @@ export function Portal() {
       }
       if (event.data?.type === "airspace-zip-focus-changed" && FOCUS_AIRPORTS.includes(event.data.id)) {
         setFocusAirport(event.data.id);
+        return;
+      }
+      if (event.data?.type === "airspace-zip-advice" && ["none", "running", "done"].includes(event.data.status)) {
+        const best = event.data.best;
+        setAdvice({ status: event.data.status, best: best && typeof best.name === "string" && Number.isFinite(best.pct) ? { name: best.name.slice(0, 120), pct: best.pct } : null });
         return;
       }
       if (event.data?.type === "airspace-zip-scenario" && Array.isArray(event.data.names)) {
@@ -266,6 +274,7 @@ export function Portal() {
     mapView: snapshot?.mapView ?? zipView, modelMinute: snapshot?.currentMinute ?? null,
     altitudeAvailability: snapshot?.altitudeAvailability ?? "not modeled by the ZIP simulation engine",
     activeScenario: snapshot?.activeScenario ?? [], assumptions: snapshot?.assumptions ?? [],
+    responseRanking: snapshot?.responseRanking ?? [],
     aircraft: snapshot?.aircraft.slice(0, 30) ?? [],
   };
   const updatedAt = snapshot?.receivedAt ? new Date(snapshot.receivedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "Waiting for map data";
@@ -301,6 +310,12 @@ export function Portal() {
       <div className="sidebar-status" aria-live="polite">
         <span className="sidebar-status-label">Running</span>
         <strong>{scenarioNames.length ? scenarioNames.join(" + ") : "Baseline, no scenario"}</strong>
+        {scenarioNames.length > 0 && advice.status !== "none" && <button className="advice-link" onClick={() => showView("alr")} title="See the recommended response in Impact">
+          <Lightbulb size={14}/>
+          {advice.status === "running" ? <span>Testing responses…</span>
+            : advice.best ? <span>Try <b>{advice.best.name}</b> · −{advice.best.pct}% disruption</span>
+            : <span>No response clearly helps</span>}
+        </button>}
         <button className="reset-button" onClick={resetToStart} title="Clear every scenario and advisory response and restart the clock at minute 0. Saved comparison runs are kept.">
           <RotateCcw size={14}/><span>Reset to start</span>
         </button>

@@ -155,3 +155,41 @@ test("Groq strips common copy-and-paste wrappers from its key", async () => {
     if (oldGroqModel === undefined) delete process.env.GROQ_MODEL; else process.env.GROQ_MODEL = oldGroqModel;
   }
 });
+
+test("the assistant receives the simulated response ranking, sanitized, for 'what should I do?'", async () => {
+  const oldGroqKey = process.env.GROQ_API_KEY;
+  const oldFetch = globalThis.fetch;
+  let sent;
+  try {
+    process.env.GROQ_API_KEY = "test_groq_key";
+    globalThis.fetch = async (_url, options) => {
+      sent = JSON.parse(options.body);
+      const output = { kind: "answer", answer: "Activate backup communications.", evidence: [], assumptions: [], proposal: null };
+      return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(output) } }] }), { status: 200 });
+    };
+    const response = await askAssistant({
+      message: "What should I do?",
+      context: {
+        mode: "simulation", view: "us", aircraft: [],
+        responseRanking: [
+          { response: "Activate backup communications", disruptionChangePct: -74, verdict: "helps", recommended: true, tradeoffs: [], benefits: ["the modeled risk index falls 29 points"] },
+          { response: "x".repeat(500), disruptionChangePct: 99999, verdict: "<script>", recommended: "yes", tradeoffs: "not-an-array" },
+        ],
+      },
+    });
+    assert.equal(response.status, 200);
+    const prompt = sent.messages.map(m => m.content).join("\n");
+    assert.match(prompt, /responseRanking/);
+    const input = JSON.parse(sent.messages.at(-1).content);
+    const [best, junk] = input.currentMapContext.responseRanking;
+    assert.deepEqual(best, { response: "Activate backup communications", disruptionChangePct: -74, verdict: "helps", recommended: true, tradeoffs: [], benefits: ["the modeled risk index falls 29 points"] });
+    assert.equal(junk.response.length, 120);
+    assert.equal(junk.disruptionChangePct, 1000);
+    assert.equal(junk.verdict, "none");
+    assert.equal(junk.recommended, false);
+    assert.deepEqual(junk.tradeoffs, []);
+  } finally {
+    if (oldGroqKey === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = oldGroqKey;
+    globalThis.fetch = oldFetch;
+  }
+});

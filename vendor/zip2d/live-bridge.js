@@ -167,6 +167,7 @@ if (zipMode === 'demo' || zipMode === 'simulation') {
       selectedAirport: S.sel,
       currentMinute: sim.t + Math.min(0.999, S.acc),
       activeScenario,
+      responseRanking: advForAssistant(),
       visibleCount: LASTHIT.length,
       returnedCount: sim.tails.length,
       positionedCount: LASTHIT.length,

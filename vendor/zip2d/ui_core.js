@@ -51,6 +51,7 @@ function updateChip() {
   const badge = $('#nbScenN'); if (badge) { badge.hidden = !st.length; badge.textContent = st.length ? `${st.length} running` : ''; }
   el.title = st.length ? 'Click to clear the scenario and return to normal operations' : '';
   el.style.cursor = st.length ? 'pointer' : '';
+  if (typeof advChanged === 'function') advChanged(); // start ranking responses for the new scenario
 }
 /* Back to the beginning: no scenarios or advisory responses, clock at minute 0.
    Saved comparison runs in the What-If Lab are kept. */
