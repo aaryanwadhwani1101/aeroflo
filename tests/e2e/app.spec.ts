@@ -78,6 +78,35 @@ test.describe("portal", () => {
   });
 });
 
+test.describe("recommended response", () => {
+  test("Impact recommends a tested response and can replay with it", async ({ page }) => {
+    await page.goto("/portal?mode=simulation&view=us&scenario=comms_tower&focus=JFK");
+    // The sidebar points at the suggestion once the responses have been simulated.
+    await expect(page.locator(".advice-link")).toContainText("Activate backup communications", { timeout: 20_000 });
+    await page.locator(".advice-link").click();
+    const card = mapFrame(page).locator("#alrAdv");
+    await expect(card).toContainText("Recommended response");
+    await expect(card.locator(".vd.best")).toContainText("disruption");
+    await expect(card).toContainText("Makes it worse");
+    await card.getByRole("button", { name: "Replay with this" }).click();
+    await expect(card).toContainText("Active in the live sim");
+  });
+
+  test("the lab ranks every response for the problem you pick", async ({ page }) => {
+    await page.goto("/portal?mode=simulation&view=us");
+    const map = mapFrame(page);
+    await map.locator('[data-add="feed"]').click();
+    await expect(map.locator('[data-unpick="feed"]')).toBeVisible();
+    await expect(map.locator('[data-verdict="manualProc"]')).toContainText("Recommended", { timeout: 20_000 });
+    await expect(map.locator('[data-verdict="backupComms"]')).toContainText("No effect here");
+    await map.getByRole("button", { name: "Use this" }).click();
+    await expect(map.locator('[data-m="manualProc"]')).toBeChecked();
+    // Saving a run shows plain-language results against a normal day.
+    await map.getByRole("button", { name: "Save run & compare" }).click();
+    await expect(map.locator("#labSummary")).toContainText("compared with a normal day");
+  });
+});
+
 test.describe("phone layout", () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
@@ -95,7 +124,7 @@ test.describe("phone layout", () => {
 });
 
 test.describe("accessibility", () => {
-  for (const [path, ready] of [["/", "h1"], ["/portal?mode=demo&view=us", "iframe.zip2d-frame"]]) {
+  for (const [path, ready] of [["/", "h1"], ["/portal?mode=demo&view=us", "iframe.zip2d-frame"], ["/portal?mode=simulation&view=us&scenario=weather,runway&focus=JFK", "iframe.zip2d-frame"]]) {
     test(`no WCAG A/AA violations on ${path}`, async ({ page }) => {
       await page.goto(path);
       // The live simulation keeps the network busy, so wait for content rather than "network idle".

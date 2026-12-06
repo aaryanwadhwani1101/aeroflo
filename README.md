@@ -27,6 +27,9 @@ The original hackathon code is at [Jeetski2980/EMUHackathon](https://github.com/
 [@aaryanwadhwani1101](https://github.com/aaryanwadhwani1101) has kept developing it on their own:
 
 - **Redeployed** the site on new infrastructure after the original deployment went down. It now has automatic deploys from `main`.
+- **Recommended response.** AeroFlo now tells you what to do, not just what's happening. For the running scenario it silently simulates every advisory response (and the best pairs and start times) with the same traffic and seed, then ranks them by a transparent disruption score. You see the best option, its trade-offs (for example, diversions), what makes things worse, and a one-click replay. The AI assistant answers "what should I do?" from the same ranking.
+- **Clearer What-if lab.** The lab is now four numbered steps: choose what goes wrong, set it up, choose a response (each one labeled Recommended, Helps, Makes it worse or No effect), and run it, with results shown in plain language against a normal day.
+- **Model fix.** The ground delay program now ends when the capacity problem ends. Before, it stayed on all day.
 - **Shareable scenario links.** The URL tracks the running scenarios and the focus airport, so `?scenario=weather,runway&focus=LGA` reopens the same simulation for anyone. Ids are allow-listed on both sides of the iframe boundary.
 - **API rate limiting.** A sliding-window limiter applies per-visitor and global caps to the AI and voice endpoints and returns `429` with `Retry-After`. Repeated voice alerts are served from an LRU audio cache, which cuts ElevenLabs spend.
 - **Decluttered map and navigation.** The network map is now full-width, and layers, scenarios and airport details open as on-demand popovers. The views are grouped into Explore and Simulate, and the separate alert and degraded-ops pages are merged into one Impact view.
@@ -38,9 +41,9 @@ The original hackathon code is at [Jeetski2980/EMUHackathon](https://github.com/
 
 | | |
 | --- | --- |
-| **Network map.** Synthetic flights move between 30 U.S. airports on a six-hour timeline, with weather cells, en-route sectors and airport congestion. | **What-if lab.** Stack scenarios such as severe weather, runway closure, comms loss, data-feed outage and power-failure cascade. Then test advisory responses (ground delay program, ground stop, diverting long holds) and compare runs. |
+| **Network map.** Synthetic flights move between 30 U.S. airports on a six-hour timeline, with weather cells, en-route sectors and airport congestion. | **What-if lab.** Four guided steps: stack scenarios such as severe weather, runway closure, comms loss, data-feed outage and power-failure cascade. Then test advisory responses (ground delay program, ground stop, diverting long holds) and compare runs. |
 | ![Network map](docs/screenshots/network-map.png) | ![What-if lab](docs/screenshots/what-if-lab.png) |
-| **Impact.** Alerts and consistency checks show how instructions diverge from observed activity as comms, radar and data degrade, and each alert explains its uncertainty. | **Surface.** Runway configuration, crosswind, departure queue, arrival flow and taxiway congestion for JFK, LGA and EWR. |
+| **Impact.** A recommended response, tested against the running scenario, sits at the top. Below it, alerts and consistency checks show how instructions diverge from observed activity as comms, radar and data degrade, and each alert explains its uncertainty. | **Surface.** Runway configuration, crosswind, departure queue, arrival flow and taxiway congestion for JFK, LGA and EWR. |
 | ![Impact view](docs/screenshots/impact.png) | ![Surface view](docs/screenshots/surface.png) |
 
 It also includes:
