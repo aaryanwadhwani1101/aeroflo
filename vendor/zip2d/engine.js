@@ -184,7 +184,8 @@ class Sim {
         if (A.depTok < 1) { keep.push(f); continue; }
         if (f.d === FOC) {
           if (this.mit('gstop', t) && t < mitBase(this.cfg) + this.cfg.mit.gstop.at + (this.cfg.mit.gstop.dur || 40)) { keep.push(f); this.stats.gsHeld++; continue; }
-          if (this.mit('gdp', t)) {
+          // A ground delay program covers the capacity problem; it is cancelled once the last scenario (incl. restoration) ends.
+          if (this.mit('gdp', t) && t < Math.max(...this.cfg.stack.map(x => x.start + x.dur + (x.restore || 0)), 0)) {
             const J2 = this.A[FOC];
             if (f.gdp == null) { const eta = t + f.plan + 8, slot = Math.max(eta, J2.nextSlot, t + f.plan); J2.nextSlot = slot + 60 / (J2.aar * J2.arrM * 0.97); f.gdp = t + Math.min(180, Math.max(0, slot - (t + f.plan))); this.stats.gdpMin += Math.max(0, f.gdp - t); }
             if (t < f.gdp) { keep.push(f); continue; }
@@ -284,7 +285,7 @@ class Sim {
     return {
       avgJfkDep: st.jfkDepN ? st.jfkDepDelay / st.jfkDepN : 0, avgJfkHold: st.jfkHoldN ? st.jfkHold / st.jfkHoldN : 0, avgNet: mean(W, 'net'),
       peakQ: Math.max(...S.map(s => s.q)), peakH: Math.max(...S.map(s => s.h)), thr: mean(W, 'thr'), peakRisk: Math.max(...S.map(s => s.risk)),
-      late: st.late, diverted: st.div, impacted, recovery: rec, dep: st.dep, groundMin: Math.round(st.gdpMin), longHolds: st.holdLong, windowStart: a, windowEnd: b,
+      late: st.late, diverted: st.div, depN: st.jfkDepN, holdN: st.jfkHoldN, impacted, recovery: rec, dep: st.dep, groundMin: Math.round(st.gdpMin), longHolds: st.holdLong, windowStart: a, windowEnd: b,
     };
   }
 }
