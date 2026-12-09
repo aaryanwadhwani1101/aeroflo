@@ -11,7 +11,8 @@
     "preview": "node scripts/dev.mjs --preview",
     "test": "node --test server/*.test.mjs src/data/*.test.mjs vendor/zip2d/*.test.mjs",
     "test:e2e": "playwright test",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "benchmark": "node scripts/benchmark.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",

@@ -16,6 +16,10 @@ function distNm(a, b) {
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * t) * Math.cos(b.lat * t) * Math.sin(dLon / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(h));
 }
+/* Model version: stamped on every saved run, export and share link. Bump it whenever a change alters results.
+   2.0.0 (2026-12-08): metrics cover only the 08:00–14:00 model day (the 4 h warm-up is excluded);
+                       95th-percentile delays; ground delay programs end with the capacity problem. */
+const MODEL = { name: 'AeroFlo ZIP 2D network model', version: '2.0.0', date: '2026-12-08', warmupMin: 240, aircraft: 720, focusShare: 0.15 };
 const newCfg = () => ({ stack: [], mit: {} });
 const mitBase = cfg => cfg.stack.length ? Math.min(...cfg.stack.map(s => s.start)) : 0;
 function mitOn(cfg, key, t) { const m = cfg.mit[key]; return !!(m && m.on && t >= mitBase(cfg) + (m.at || 0)); }
@@ -69,7 +73,7 @@ class Sim {
       for (const d of AIRPORTS) { if (d.id === o.id) continue; const dist = distNm(o, d); if (dist < 150) continue; const g = Math.exp(-(((dist - 950) / 1000) ** 2)) + 0.12; const w = d.w * g; tot += w; row.push([d.id, w]); }
       let c = 0; this.W[o.id] = row.map(([id, w]) => [id, c += w / tot]);
     }
-    this.stats = { dep: 0, late: 0, holdLong: 0, div: 0, jfkDepDelay: 0, jfkDepN: 0, jfkHold: 0, jfkHoldN: 0, gdpHeld: 0, gdpMin: 0, gsHeld: 0 };
+    this.resetStats();
     this.series = []; this.gev = []; this.incons = []; this.ledger = []; this.jfkOps = []; this.rwyOps = {};
     this.jfk = { cfg: 'SW', closedKnown: new Set(), closedTrue: new Set(), rr: { dep: 0, arr: 0 } };
     this.rwyRR = { dep: 0, arr: 0 }; this.nextUid = 1; this.onset = {};
@@ -80,6 +84,11 @@ class Sim {
     }
     this.fx = computeFx(this.cfg, this.t);
     while (this.t < 0) this.step();
+    this.resetStats(); // results describe the 08:00–14:00 model day, not the warm-up that fills the network
+  }
+  resetStats() {
+    this.stats = { dep: 0, late: 0, holdLong: 0, div: 0, jfkDepDelay: 0, jfkDepN: 0, jfkHold: 0, jfkHoldN: 0, jfkLate: 0, gdpHeld: 0, gdpMin: 0, gsHeld: 0 };
+    this.depDelays = []; this.holdWaits = []; // per-flight values at the focus airport, for percentiles
   }
   makeCs(i) { const p = CS_PREFIX[Math.floor(this.rng() * CS_PREFIX.length)]; return p + (100 + Math.floor(this.rng() * 2899)); }
   pickW() { let tot = 0; for (const a of AIRPORTS) tot += a.w; let r = this.rng() * tot; for (const a of AIRPORTS) { r -= a.w; if (r <= 0) return a.id; } return 'ATL'; }
@@ -167,7 +176,7 @@ class Sim {
       while (A.h.length && A.arrTok >= 1) {
         const f = A.h.shift(); A.arrTok -= 1; const w = t - f.hold0;
         A.ev.push({ t, v: w, k: 'arr' }); if (w > 10) this.stats.holdLong++;
-        if (id === FOC) { this.stats.jfkHold += w; this.stats.jfkHoldN++; this.jfkOps.push(t); this.assignArr(f, t); if (w >= 8) { f.lin = true; f.hop = 0; } }
+        if (id === FOC) { this.stats.jfkHold += w; this.stats.jfkHoldN++; this.holdWaits.push(w); this.jfkOps.push(t); this.assignArr(f, t); if (w >= 8) { f.lin = true; f.hop = 0; } }
         const taxi = id === FOC ? 6 + Math.min(14, 0.18 * A.q.length) + (fx.taxi.size ? 5 : 0) : 5;
         f.st = 'taxiin'; f.tin = t + taxi; f.o = id;
         if (f.div) { f.nextSched = f.tin + 40; f.ready = f.nextSched; f.div = false; f.sched = f.nextSched; f.lin = false; }
@@ -204,7 +213,7 @@ class Sim {
         }
         A.depTok -= 1; f.st = 'enroute'; f.from = id; f.dep = t; f.dur = f.plan + (this.rng() - 0.4) * 6; f.rwy = rw || '';
         const qw = t - f.qEnter, dd = t - f.sched; A.ev.push({ t, v: dd, k: 'dep', q: qw }); this.gev.push({ t, v: dd }); this.stats.dep++; if (dd > 15) this.stats.late++;
-        if (id === FOC) { this.stats.jfkDepDelay += dd; this.stats.jfkDepN++; this.jfkOps.push(t); if (qw >= 8) { f.lin = true; f.hop = 0; } }
+        if (id === FOC) { this.stats.jfkDepDelay += dd; this.stats.jfkDepN++; this.depDelays.push(dd); if (dd > 15) this.stats.jfkLate++; this.jfkOps.push(t); if (qw >= 8) { f.lin = true; f.hop = 0; } }
         else if (f.lin && f.prop > 3) A.rip.push({ t, v: f.prop, hop: f.hop, o: id, d: f.d });
         if (id === FOC && f.lin) A.rip.push({ t, v: f.prop + qw, hop: 0, o: id, d: f.d });
       }
@@ -282,7 +291,9 @@ class Sim {
     let rec = null; if (sc.length) { for (const s of S) if (s.t >= b && s.q <= 6 && s.h <= 2) { rec = s.t - b; break; } }
     const impacted = AIRPORTS.filter(x => x.id !== FOC && this.A[x.id].peak > 15).length;
     const st = this.stats;
+    const p95 = arr => { if (!arr.length) return 0; const v = [...arr].sort((x, y) => x - y); return v[Math.min(v.length - 1, Math.ceil(0.95 * v.length) - 1)]; };
     return {
+      p95JfkDep: p95(this.depDelays), p95JfkHold: p95(this.holdWaits), jfkLate: st.jfkLate,
       avgJfkDep: st.jfkDepN ? st.jfkDepDelay / st.jfkDepN : 0, avgJfkHold: st.jfkHoldN ? st.jfkHold / st.jfkHoldN : 0, avgNet: mean(W, 'net'),
       peakQ: Math.max(...S.map(s => s.q)), peakH: Math.max(...S.map(s => s.h)), thr: mean(W, 'thr'), peakRisk: Math.max(...S.map(s => s.risk)),
       late: st.late, diverted: st.div, depN: st.jfkDepN, holdN: st.jfkHoldN, impacted, recovery: rec, dep: st.dep, groundMin: Math.round(st.gdpMin), longHolds: st.holdLong, windowStart: a, windowEnd: b,
@@ -293,4 +304,4 @@ function runHeadless(cfg, horizon = 360, seed = 11) {
   const s = new Sim(cfg, { seed }); while (s.t < horizon) s.step();
   return { result: s.result(), series: s.series };
 }
-if (typeof module !== 'undefined') module.exports = { Sim, runHeadless, newCfg, computeFx };
+if (typeof module !== 'undefined') module.exports = { Sim, runHeadless, newCfg, computeFx, MODEL };

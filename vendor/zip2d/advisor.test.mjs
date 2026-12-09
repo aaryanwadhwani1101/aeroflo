@@ -1,24 +1,10 @@
 // Unit tests for the response advisor: loads the real model files into a sandbox and ranks responses.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import vm from "node:vm";
+import { loadModel } from "./model-node.mjs";
 
-const read = name => readFileSync(new URL(name, import.meta.url), "utf8").replace(/^if \(typeof module.*$/m, "");
-const sandbox = { Math, JSON, Map, setTimeout, console };
-vm.createContext(sandbox);
-vm.runInContext(`const f1 = v => (Math.round(v * 10) / 10).toFixed(1);\n${read("data.js")}\n${read("engine.js")}\n${read("advisor.js")}
-globalThis.api = { SCEN, MITS, runHeadless, advCfg, advRank, advPhase2, advOption, advCost };`, sandbox);
-const { SCEN, MITS, runHeadless, advCfg, advRank, advPhase2, advOption, advCost } = sandbox.api;
-
-const inst = sid => { const s = SCEN[sid], p = {}; for (const q of s.params || []) p[q.key] = q.def; return { uid: 1, sid, p, start: s.start, dur: s.dur, restore: s.restore }; };
-function rank(ids) {
-  const stack = ids.map(inst), runs = {};
-  const go = list => { for (const [id, on] of list) runs[id] = { on, r: runHeadless(advCfg(stack, on)).result }; };
-  go([["base", []], ...MITS.map(m => [m.key, [[m.key, 10]]])]);
-  go(advPhase2(runs));
-  return advRank(runs);
-}
+const { SCEN, MITS, runHeadless, advCfg, advRank, advOption, advCost, advSensitivity, advSeedCheck, inst, rank: rankStack } = loadModel();
+const rank = ids => rankStack(ids.map(sid => inst(sid)));
 
 test("recommends backup communications for a tower communications loss", () => {
   const a = rank(["comms_tower"]);
@@ -56,4 +42,27 @@ test("a ground delay program ends with the scenario instead of running all day",
   const r = runHeadless(advCfg(stack, [["gdp", 10]])).result;
   // Before the fix it assigned ~28,000 minutes of ground delay for a 2-hour storm.
   assert.ok(r.groundMin < 20000, `ground delay ${r.groundMin} min`);
+});
+
+test("score parts add up to the total cost", () => {
+  const base = runHeadless(advCfg([inst("weather")], [])).result, r = runHeadless(advCfg([inst("weather")], [["gdp", 10]])).result;
+  const parts = Object.values(loadModel().advParts(r, base)).reduce((a, b) => a + b, 0);
+  assert.ok(Math.abs(parts - advCost(r, base)) < 1e-6);
+});
+
+test("weight sensitivity and seed check report counts", () => {
+  const stack = [inst("comms_tower")], a = rank(["comms_tower"]);
+  const se = advSensitivity(a.runs);
+  assert.equal(se.total, 27);
+  assert.ok(se.same >= 1 && se.same <= 27);
+  const pairs = [1, 2].map(seed => ({ seed, base: runHeadless(advCfg(stack, []), 360, seed).result, r: runHeadless(advCfg(stack, a.best.on), 360, seed).result }));
+  const sc = advSeedCheck(pairs, a.best.on);
+  assert.equal(sc.n, 2);
+  assert.ok(sc.held <= 2 && sc.min <= sc.max);
+});
+
+test("percentile delays are reported and at least the average", () => {
+  const r = runHeadless(advCfg([inst("weather")], [])).result;
+  assert.ok(r.p95JfkDep >= r.avgJfkDep && r.p95JfkHold >= r.avgJfkHold);
+  assert.ok(r.jfkLate <= r.depN);
 });

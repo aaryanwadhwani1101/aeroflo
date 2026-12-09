@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { ArrowLeft, ArrowRight, Bot, Check, Link2, CircleHelp, FlaskConical, Gauge, Lightbulb, List, Map as MapIcon, MapPin, Plane, PlaneTakeoff, RotateCcw, Search, Settings, TriangleAlert, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Bot, Check, Link2, CircleHelp, FlaskConical, Gauge, Lightbulb, List, Map as MapIcon, MapPin, Plane, PlaneTakeoff, RotateCcw, Search, Settings, TriangleAlert, Volume2, VolumeX, X } from "lucide-react";
 import { Assistant } from "./Assistant";
 import { createAlertVoice, readMuted, saveMuted, type AlertSeverity } from "../alertVoice";
 import { locations } from "../data/locations";
@@ -42,7 +42,9 @@ const mode: Mode = "simulation";
 const requestedPanel = initialQuery.get("panel");
 const initialPanel: Panel = requestedPanel === "assistant" ? "assistant"
   : isLocalDevelopment() && (requestedPanel === "status" || requestedPanel === "help") ? requestedPanel : "overview";
-const initialZipView: ZipView = initialQuery.get("mode") === "simulation" ? "lab" : "net";
+// ?experiment=first opens a guided first experiment: severe weather at JFK, with the ranked responses in Impact.
+const firstExperimentParam = initialQuery.get("experiment") === "first";
+const initialZipView: ZipView = firstExperimentParam ? "alr" : initialQuery.get("mode") === "simulation" ? "lab" : "net";
 const viewLabel: Record<ZipView, string> = { net: "Network map", sfc: "Surface", lab: "What-if lab", deg: "Degraded ops", alr: "Alerts & checks" };
 const views: ZipView[] = ["net", "sfc", "lab", "deg", "alr"];
 // The sidebar groups the five simulator views into four items: Degraded ops and
@@ -70,6 +72,12 @@ const SCENARIO_ID = /^[a-z0-9_]{1,40}$/;
 const sharedScenarioIds = (initialQuery.get("scenario") ?? "").split(",").filter(id => SCENARIO_ID.test(id)).slice(0, 6);
 const sharedFocusParam = initialQuery.get("focus");
 const sharedFocus = (FOCUS_AIRPORTS as readonly string[]).includes(sharedFocusParam ?? "") ? sharedFocusParam as FocusAirport : null;
+// ?setup= is the exact setup (parameters, timing, responses) and ?model= the model version that made it.
+// The map validates both; here we only check the shape.
+const SETUP = /^[A-Za-z0-9_-]{1,2000}$/, MODEL_VERSION = /^[0-9A-Za-z.\-]{1,20}$/;
+const sharedSetupParam = initialQuery.get("setup"), sharedModelParam = initialQuery.get("model");
+const sharedSetup = sharedSetupParam && SETUP.test(sharedSetupParam) ? sharedSetupParam : null;
+const sharedModel = sharedModelParam && MODEL_VERSION.test(sharedModelParam) ? sharedModelParam : null;
 function matchPlaces(list: Place[], query: string) {
   const value = query.trim().toLowerCase();
   if (!value) return [];
@@ -95,6 +103,9 @@ export function Portal() {
   const [scenarioNames, setScenarioNames] = useState<string[]>([]);
   const [advice, setAdvice] = useState<Advice>({ status: "none", best: null });
   const [scenarioIds, setScenarioIds] = useState<string[]>([]);
+  const [scenarioSetup, setScenarioSetup] = useState<{ setup: string; model: string } | null>(null);
+  // Leave the address bar alone until the map has reported its scenario, so a reload during start-up keeps a shared link.
+  const [mapReported, setMapReported] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
   const [muted, setMuted] = useState(readMuted);
   const mutedRef = useRef(muted);
@@ -166,6 +177,9 @@ export function Portal() {
         setScenarioNames(event.data.names.filter((name: unknown): name is string => typeof name === "string").slice(0, 6));
         const ids: unknown[] = Array.isArray(event.data.ids) ? event.data.ids : [];
         setScenarioIds(ids.filter((id): id is string => typeof id === "string" && SCENARIO_ID.test(id)).slice(0, 6));
+        const { setup, model } = event.data;
+        setScenarioSetup(typeof setup === "string" && SETUP.test(setup) && typeof model === "string" && MODEL_VERSION.test(model) ? { setup, model } : null);
+        if (zipFrameReadyRef.current) setMapReported(true); // ignore the empty report the map sends while starting up
         return;
       }
       if (event.data?.type === "airspace-zip-selected" && (typeof event.data.id === "string" || event.data.id === null)) {
@@ -190,14 +204,18 @@ export function Portal() {
 
   // Keep the address bar in sync so the current scenario can be shared as a link.
   useEffect(() => {
+    if (!mapReported) return;
     const url = new URL(window.location.href);
     if (scenarioIds.length) url.searchParams.set("scenario", scenarioIds.join(","));
     else url.searchParams.delete("scenario");
     if (scenarioIds.length || focusAirport !== "JFK") url.searchParams.set("focus", focusAirport);
     else url.searchParams.delete("focus");
+    if (scenarioIds.length && scenarioSetup) { url.searchParams.set("setup", scenarioSetup.setup); url.searchParams.set("model", scenarioSetup.model); }
+    else { url.searchParams.delete("setup"); url.searchParams.delete("model"); }
+    url.searchParams.delete("experiment"); // the guided walkthrough runs once; shared links open the plain setup
     url.search = url.searchParams.toString().replace(/%2C/g, ","); // keep "weather,runway" readable
     if (url.href !== window.location.href) window.history.replaceState(null, "", url);
-  }, [scenarioIds, focusAirport]);
+  }, [mapReported, scenarioIds, scenarioSetup, focusAirport]);
   async function copyScenarioLink() {
     try { await navigator.clipboard.writeText(window.location.href); setLinkCopied(true); setTimeout(() => setLinkCopied(false), 2000); }
     catch { window.prompt("Copy this link:", window.location.href); }
@@ -217,6 +235,12 @@ export function Portal() {
   function resetToStart() {
     voiceRef.current?.stop();
     zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-reset" }, window.location.origin);
+  }
+  function startFirstExperiment() {
+    voiceRef.current?.stop();
+    setFocusAirport("JFK");
+    zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-load-scenarios", ids: ["weather"], focus: "JFK", first: true }, window.location.origin);
+    showView("alr");
   }
   function openGuide() {
     zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-guide" }, window.location.origin);
@@ -316,6 +340,9 @@ export function Portal() {
             : advice.best ? <span>Try <b>{advice.best.name}</b> · −{advice.best.pct}% disruption</span>
             : <span>No response clearly helps</span>}
         </button>}
+        {scenarioNames.length === 0 && <button className="first-run" onClick={startFirstExperiment} title="Start severe weather at JFK and see how AeroFlo compares the responses">
+          <FlaskConical size={14}/><span><b>Run your first experiment</b><small>Severe weather at JFK · about a minute</small></span>
+        </button>}
         <button className="reset-button" onClick={resetToStart} title="Clear every scenario and advisory response and restart the clock at minute 0. Saved comparison runs are kept.">
           <RotateCcw size={14}/><span>Reset to start</span>
         </button>
@@ -331,6 +358,7 @@ export function Portal() {
       </div>
       <div className="sidebar-bottom">
         <button onClick={openGuide}><CircleHelp size={16}/> How it works</button>
+        <a href="/methods" target="_blank" rel="noopener"><BookOpen size={16}/> Methods & limitations</a>
         {showDevPanels && <button className={panel === "help" ? "active" : ""} onClick={() => go("help")}><Settings size={16}/> Setup & help</button>}
         <a href="/"><ArrowLeft size={16}/> Landing page</a>
       </div>
@@ -366,7 +394,8 @@ export function Portal() {
         zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-view", view: zipView }, window.location.origin);
         const pending = pendingProposalRef.current;
         if (pending) zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-scenario-proposal", ...pending }, window.location.origin);
-        if (sharedScenarioIds.length || sharedFocus) zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-load-scenarios", ids: sharedScenarioIds, focus: sharedFocus }, window.location.origin);
+        if (firstExperimentParam) zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-load-scenarios", ids: ["weather"], focus: "JFK", first: true }, window.location.origin);
+        else if (sharedScenarioIds.length || sharedFocus) zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-load-scenarios", ids: sharedScenarioIds, focus: sharedFocus, setup: sharedSetup, model: sharedModel }, window.location.origin);
       }}/>
       {panel !== "overview" && <aside className={`portal-drawer ${panel === "assistant" ? "portal-drawer-assistant" : ""}`} aria-label={`${panel} panel`}>
         {panel === "assistant" ? <Assistant

@@ -182,7 +182,7 @@ test("the assistant receives the simulated response ranking, sanitized, for 'wha
     assert.match(prompt, /responseRanking/);
     const input = JSON.parse(sent.messages.at(-1).content);
     const [best, junk] = input.currentMapContext.responseRanking;
-    assert.deepEqual(best, { response: "Activate backup communications", disruptionChangePct: -74, verdict: "helps", recommended: true, tradeoffs: [], benefits: ["the modeled risk index falls 29 points"] });
+    assert.deepEqual(best, { response: "Activate backup communications", disruptionChangePct: -74, verdict: "helps", recommended: true, tradeoffs: [], benefits: ["the modeled risk index falls 29 points"], support: "" });
     assert.equal(junk.response.length, 120);
     assert.equal(junk.disruptionChangePct, 1000);
     assert.equal(junk.verdict, "none");

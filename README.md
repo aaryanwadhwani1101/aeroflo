@@ -48,11 +48,27 @@ The original hackathon code is at [Jeetski2980/EMUHackathon](https://github.com/
 
 It also includes:
 
-- **AI assistant (Groq).** It answers questions about the current simulation snapshot and drafts scenarios. Every proposal is labeled and needs a human to apply it.
+- **AI assistant (Groq).** It answers questions about the current simulation snapshot and drafts scenarios. Every proposal is labeled and needs a human to apply it, and its details are kept in exported run records. [What it sends to Groq](https://aeroflo.vercel.app/methods#ai) is documented.
 - **Voice alerts (ElevenLabs).** New or escalating alerts are read aloud. Without a key, the browser's built-in voice is used, and you can mute alerts from the sidebar.
 - **Works on phones.**
 
 <img src="docs/screenshots/phone.png" alt="AeroFlo on a phone" width="260">
+
+## Research use
+
+AeroFlo is a synthetic model, and its results are conditional model outputs, not operational advice. The full assumptions are on the [Methods & limitations](https://aeroflo.vercel.app/methods) page ([source](src/components/MethodsPage.tsx)).
+
+- **Reproducible runs.** The model is deterministic: the same setup, traffic seed and model version always give the same numbers.
+  - Every saved run records its model version (`MODEL` in [`engine.js`](vendor/zip2d/engine.js)), seed, focus airport, scenarios, responses with their timing, objective and baseline.
+  - Step 4 of the lab exports runs as JSON or CSV ([`records.js`](vendor/zip2d/records.js)).
+  - Records say `reproducible: false`, with reasons, when something is missing.
+  - Scenario links carry the exact setup (`?setup=`) and model version (`?model=`).
+- **Transparent ranking.** Each recommendation shows:
+  - the parts of its disruption score and every metric before and after, including 95th-percentile delays;
+  - how it did on 6 other traffic seeds;
+  - how many of 27 alternative weightings keep it first.
+- **Benchmark.** `npm run benchmark` compares no response, a fixed rule-based playbook, and AeroFlo's pick on 20 held-out seeds across seven disruptions. It reports mean ± SD, paired 95% intervals, and automatically flags weak or surprising results. The latest report is in [`docs/benchmark/JFK/README.md`](docs/benchmark/JFK/README.md). It is an internal comparison within the model, not independent validation.
+- **First experiment.** [`/portal?mode=simulation&experiment=first`](https://aeroflo.vercel.app/portal?mode=simulation&view=us&experiment=first) walks through one disruption and its recommended response.
 
 ## Tech stack
 
@@ -107,8 +123,9 @@ Keep keys in `.env.local`, which Git ignores. On Vercel, add them as project env
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Vite and the local API server |
-| `npm test` | API and data unit tests (`node --test`) |
-| `npm run test:e2e` | Playwright browser tests: navigation, map popovers, share links, phone layout and accessibility. The first time, run `npx playwright install chromium`. |
+| `npm test` | API, data, advisor and model-version unit tests (`node --test`) |
+| `npm run benchmark` | Multi-seed benchmark; writes `docs/benchmark/<airport>/` (about 40 s). Options: `--seeds 40 --focus LGA` |
+| `npm run test:e2e` | Playwright browser tests: navigation, map popovers, share and setup links, the first experiment, run export, phone layout and accessibility. The first time, run `npx playwright install chromium`. |
 | `npm run typecheck` | `tsc -b` |
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Serves the production build with the local API |

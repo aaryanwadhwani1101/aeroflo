@@ -9,7 +9,7 @@
 <style>/*CSS*/</style>
 </head>
 <body>
-<canvas id="cv"></canvas>
+<canvas id="cv" role="img" aria-label="Synthetic traffic map. Aircraft, airports and alerts are also listed in the Flights panel and the Impact view."></canvas>
 
 <div id="brand">
   <div class="logo">AeroFlo</div>
@@ -48,16 +48,16 @@
     <aside class="panel" id="labMain"></aside>
   </section>
   <section id="v-deg" class="view grid deg">
-    <aside class="panel advp" id="degAdv" aria-label="Recommended response"></aside>
+    <aside class="panel advp" id="degAdv" tabindex="0" aria-label="Recommended response"></aside>
     <aside class="panel" id="degMat"></aside>
     <aside class="panel" id="degCap"></aside>
     <aside class="panel" id="degTask"></aside>
     <aside class="panel" id="degRec"></aside>
   </section>
   <section id="v-alr" class="view grid alr">
-    <aside class="panel advp" id="alrAdv" aria-label="Recommended response"></aside>
+    <aside class="panel advp" id="alrAdv" tabindex="0" aria-label="Recommended response"></aside>
     <aside class="panel" id="alrFeed"></aside>
-    <aside class="panel" id="alrLedger"></aside>
+    <aside class="panel" id="alrLedger" tabindex="0" aria-label="Instruction and activity consistency"></aside>
     <aside class="panel" id="alrLog"></aside>
   </section>
 </main>
@@ -71,7 +71,7 @@
     <div class="spd" id="spd" title="Multiples of real time"><button data-s="1">Real time</button><button data-s="10" class="on">10×</button><button data-s="60">60×</button><button data-s="300">300×</button></div>
     <div id="clock" class="mono"></div>
   </div>
-  <div class="tlm"><canvas id="tlc"></canvas></div>
+  <div class="tlm"><canvas id="tlc" role="img" aria-label="Timeline of network average delay over the model day, with the baseline and the scenario window. Exact values are in the What-if lab comparison table."></canvas></div>
   <div class="tlr" id="tlLegend"></div>
 </footer>
 <div id="modal" class="modal"></div>

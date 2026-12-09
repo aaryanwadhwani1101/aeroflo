@@ -48,6 +48,8 @@ addEventListener('message', event => {
       id: scenarioId, name: scenarioName, cat: 'AI proposal', start, dur: duration, restore: 0,
       blurb: `${description} Assistant request: ${aircraftCount} synthetic-aircraft focus. This model applies effects to its full fixed synthetic network. ${modelNote}`,
       params: [], staticEvents, custom: true,
+      // Kept with the scenario so saved runs and exports show where it came from and what the model assumed.
+      ai: { source: 'AI assistant proposal (reviewed in the lab before running)', requestId, eventType, locationId, durationMinutes: duration, startMinute: start, syntheticAircraftCount: aircraftCount, description, modelAssumption: modelNote, proposedAt: new Date().toISOString() },
     });
     S.cfg.stack.push(mkInst(scenarioId, { start, dur: duration, restore: 0 }));
     S.aiProposalRequests.add(requestId);
@@ -70,9 +72,15 @@ addEventListener('message', event => {
     if (['JFK', 'LGA', 'EWR'].includes(focus) && focus !== FOC) setFocus(focus);
     const ids = (Array.isArray(event.data.ids) ? event.data.ids : [])
       .filter(id => typeof id === 'string' && SCEN[id] && !SCEN[id].custom).slice(0, 6);
-    if (ids.length) {
+    ADV.first = event.data.first === true; // guided first experiment: the Impact card explains each part
+    const exact = event.data.setup ? decodeSetup(event.data.setup) : null;
+    if (exact) {
+      S.cfg = exact; newSim(exact); refreshPanels(true);
+      const older = event.data.model && event.data.model !== MODEL.version;
+      toast(older ? `Loaded the shared setup. It was made with model ${String(event.data.model).slice(0, 12)}; this is ${MODEL.version}, so numbers may differ.` : 'Loaded the exact shared setup: ' + exact.stack.map(s => SCEN[s.sid].name).join(' + '));
+    } else if (ids.length) {
       const c = newCfg(); c.stack = ids.map(id => mkInst(id)); S.cfg = c; newSim(c); refreshPanels(true);
-      toast('Loaded shared scenario: ' + ids.map(id => SCEN[id].name).join(' + '));
+      toast((event.data.setup ? 'The shared setup could not be read, so default settings were loaded: ' : 'Loaded shared scenario: ') + ids.map(id => SCEN[id].name).join(' + '));
     }
     return;
   }

@@ -47,7 +47,8 @@ function updateChip() {
   const st = S.applied.stack, el = $('#scenChip');
   el.className = 'chip' + (st.length ? ' on' : '');
   el.innerHTML = st.length ? `Scenario: <b>${esc(st.map(s => SCEN[s.sid]?.name || s.sid).join(' + '))}</b>` : 'Baseline · no scenario';
-  tellParent({ type: 'airspace-zip-scenario', names: st.map(s => SCEN[s.sid]?.name || s.sid), ids: st.filter(s => SCEN[s.sid] && !SCEN[s.sid].custom).map(s => s.sid), focus: FOC });
+  tellParent({ type: 'airspace-zip-scenario', names: st.map(s => SCEN[s.sid]?.name || s.sid), ids: st.filter(s => SCEN[s.sid] && !SCEN[s.sid].custom).map(s => s.sid), focus: FOC,
+    setup: typeof encodeSetup === 'function' ? encodeSetup(S.applied) : null, model: MODEL.version });
   const badge = $('#nbScenN'); if (badge) { badge.hidden = !st.length; badge.textContent = st.length ? `${st.length} running` : ''; }
   el.title = st.length ? 'Click to clear the scenario and return to normal operations' : '';
   el.style.cursor = st.length ? 'pointer' : '';

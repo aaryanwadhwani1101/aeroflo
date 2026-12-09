@@ -281,3 +281,32 @@
 .advice-link svg{flex:none;margin-top:1px;color:#3ddc97}
 .advice-link b{color:#fff;font-weight:600}
 .advice-link:hover{background:rgba(61,220,151,.14)}
+.first-run{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;border:1px solid rgba(140,196,255,.45);background:rgba(140,196,255,.1);color:inherit;border-radius:8px;padding:8px 10px;margin:4px 0 6px;cursor:pointer;font:inherit}
+.first-run:hover{background:rgba(140,196,255,.18)}
+.first-run svg{flex:none;margin-top:2px}
+.first-run span{display:flex;flex-direction:column;gap:2px;font-size:12.5px}
+.first-run small{font-size:11px;opacity:.8}
+.hero-first{margin:12px 0 0;font-size:14px;max-width:520px;opacity:.8}
+.data-links{display:flex;flex-direction:column;gap:10px}
+/* Methods & limitations page */
+.methods{min-height:100vh;background:#f5f9fc;color:#14273a;font-size:16px;line-height:1.6}
+.methods-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 5%;border-bottom:1px solid #d6e3ee;background:#fff;flex-wrap:wrap}
+.methods-header nav{display:flex;gap:18px;flex-wrap:wrap}
+.methods-header nav a{display:inline-flex;align-items:center;gap:6px;color:#1d5f92;font-weight:600;text-decoration:none}
+.methods-header nav a:hover{text-decoration:underline}
+.methods-body{display:grid;grid-template-columns:230px minmax(0,760px);gap:48px;padding:40px 5% 64px;justify-content:center}
+.methods-toc{position:sticky;top:20px;align-self:start;font-size:14px}
+.methods-toc h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#4f6676;margin:0 0 8px}
+.methods-toc ol{margin:0;padding-left:18px}
+.methods-toc li{margin:4px 0}
+.methods-toc a,.methods main a{color:#1d5f92}
+.methods h1{font-size:36px;line-height:1.15;margin:0 0 16px}
+.methods h2{font-size:22px;margin:0 0 10px}
+.methods section{padding-top:24px;margin-top:8px;border-top:1px solid #dde7ef}
+.methods li{margin:6px 0}
+.methods code{background:#e6eef5;border-radius:4px;padding:1px 5px;font-size:.9em}
+.methods-banner{background:#fff4d6;border:1px solid #e8c766;border-radius:8px;padding:12px 14px;color:#4a3800}
+.methods-formula{background:#0d1b2b;color:#e5f0f6;border-radius:8px;padding:14px 16px;overflow:auto;font-size:14px;line-height:1.5}
+.methods-footer{text-align:center;padding:24px;border-top:1px solid #d6e3ee;color:#4f6676;font-size:14px}
+.methods :focus-visible{outline:3px solid #1d5f92;outline-offset:2px}
+@media(max-width:820px){.methods-body{grid-template-columns:1fr;gap:24px;padding-top:24px}.methods-toc{position:static}.methods h1{font-size:28px}}
