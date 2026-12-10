@@ -310,3 +310,4 @@
 .methods-footer{text-align:center;padding:24px;border-top:1px solid #d6e3ee;color:#4f6676;font-size:14px}
 .methods :focus-visible{outline:3px solid #1d5f92;outline-offset:2px}
 @media(max-width:820px){.methods-body{grid-template-columns:1fr;gap:24px;padding-top:24px}.methods-toc{position:static}.methods h1{font-size:28px}}
+.methods main p a,.methods main li a{text-decoration:underline;text-underline-offset:2px}

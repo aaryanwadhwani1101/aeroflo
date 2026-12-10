@@ -6,13 +6,26 @@
    "date": "2026-12-08",
    "warmupMin": 240,
    "aircraft": 720,
-   "focusShare": 0.15
+   "focusShare": 0.15,
+   "assumptions": {
+    "lossScale": 1,
+    "metroScale": 1,
+    "holdLimit": 55,
+    "divertHold": 20,
+    "backupComms": 0.5,
+    "manualProc": 0.55,
+    "rwycfgWx": 0.7,
+    "rwycfgRwy": 0.85,
+    "spacingCap": 0.92,
+    "gdpRate": 0.97,
+    "gdpMaxHold": 180
+   }
   },
   "focusAirport": "JFK",
-  "generated": "2026-12-09",
-  "commit": "3917224",
+  "generated": "2026-12-10",
+  "commit": "abdc5d3 (uncommitted changes)",
   "node": "v27.0.0-alpha.0.0.0",
-  "runtimeSec": 52,
+  "runtimeSec": 27,
   "evaluationSeeds": [
    1001,
    1002,

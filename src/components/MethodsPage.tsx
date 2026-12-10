@@ -7,7 +7,7 @@ export const MODEL_DATE = "2026-12-08";
 
 const sections: [string, string][] = [
   ["summary", "Summary"], ["traffic", "Synthetic traffic"], ["airports", "Airports and capacity"], ["disruptions", "Disruptions"],
-  ["responses", "Responses"], ["ranking", "How responses are ranked"], ["uncertainty", "Seeds and uncertainty"], ["benchmark", "Benchmark"],
+  ["responses", "Responses"], ["ranking", "How responses are ranked"], ["uncertainty", "Seeds and uncertainty"], ["benchmark", "Benchmark"], ["sensitivity", "Assumption sensitivity"],
   ["records", "Run records and links"], ["ai", "The AI assistant"], ["data", "External data and services"], ["not-simulated", "What is not simulated"],
   ["limitations", "Limitations and review needed"], ["version", "Version"],
 ];
@@ -91,7 +91,7 @@ export function MethodsPage() {
 
         <section id="uncertainty"><h2>Seeds and uncertainty</h2>
           <p>The ranking uses one traffic seed, so a response can win partly by luck of that particular day. After ranking, the app re-runs the top choice and no response on 6 other seeds (1–6). It shows the median change and how many seeds it helped in. The badge says "Smaller elsewhere" when the median is less than half the headline figure, and "Uncertain" when the response helps in fewer than two-thirds of seeds.</p>
-          <p>The traffic seed is the only modelled source of variation. Uncertainty in the model's own assumptions isn't sampled: capacity factors, response effects and the warm-up length could all reasonably be different. That uncertainty is probably larger than the seed-to-seed variation.</p>
+          <p>Inside the app, the traffic seed and the score weights are the only things varied. The model's own assumptions are uncertain too, and that uncertainty is probably larger than the seed-to-seed variation. They are tested offline by the assumption-sensitivity study (see <a href="#sensitivity">below</a>).</p>
         </section>
 
         <section id="benchmark"><h2>Benchmark</h2>
@@ -103,6 +103,24 @@ export function MethodsPage() {
           </ul>
           <p>It reports mean ± standard deviation for each metric and paired differences with 95% t-intervals. It automatically flags weak and surprising results. In the current run these include a runway-closure pick that doesn't hold up on new seeds, and a ground delay program that makes weather worse in this model. The output and report are in <code>docs/benchmark/</code>.</p>
           <p>This is an internal comparison. The playbook, scenarios, responses and score are all defined inside the same model, so it shows how the advisor behaves in the model, not how well any response would work in reality.</p>
+        </section>
+
+        <section id="sensitivity"><h2>Assumption sensitivity</h2>
+          <p>The model's uncertain assumptions all have named defaults, and the app always uses those defaults. They are:</p>
+          <ul>
+            <li>how severe disruptions are, and how far losses spill over to nearby airports;</li>
+            <li>holding limits before a diversion;</li>
+            <li>how much each response recovers;</li>
+            <li>the ground delay program's slot rate and maximum delay.</li>
+          </ul>
+          <p><code>npm run sensitivity</code> draws many assumption sets from a range for each one (Latin hypercube sampling). For each set, it repeats the advisor's choice and the comparison with no response and with the playbook. It reports:</p>
+          <ul>
+            <li>how often the recommendation stays the same;</li>
+            <li>how often it still helps;</li>
+            <li>which assumptions drive the result (rank correlations);</li>
+            <li>whether hypotheses written down before the first run are supported.</li>
+          </ul>
+          <p><b>The ranges are placeholders until aviation experts review them.</b> So the study shows where the model's conclusions are fragile, not whether they are right. Saved runs and exports list the assumption values used.</p>
         </section>
 
         <section id="records"><h2>Run records and links</h2>
@@ -174,7 +192,7 @@ export function MethodsPage() {
             <li>None of the capacity factors, response effects, rates or score weights are calibrated against real operations. A domain expert should review them before any result is used in research.</li>
             <li>The ground delay program is a simple first-come slot model with a 180-minute cap. In the benchmark it assigns about 140 flight-hours of ground delay for a two-hour storm at JFK and scores worse than doing nothing. That may say more about the model than about real ground delay programs.</li>
             <li>Results are for the lab's default severity and timing at one airport. Other settings can change the ranking.</li>
-            <li>Six extra seeds in the app and 20 in the benchmark give a rough sense of spread, not tight intervals.</li>
+            <li>Six extra seeds in the app and 20 in the benchmark give a rough sense of spread, not tight intervals. The assumption ranges in the sensitivity study are placeholders, not expert estimates.</li>
             <li>The advisor searches a small set of options (singles, pairs of the best three, and three start times). A better option may exist outside that set.</li>
           </ul>
         </section>

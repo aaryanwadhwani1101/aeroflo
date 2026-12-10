@@ -56,6 +56,7 @@ function runRecord(run, base) {
     focusAirport: run.focus || FOC, seed: run.seed ?? null,
     window: { modelDay: '08:00–14:00', horizonMin: HORIZON, warmupMin: MODEL.warmupMin, note: 'Metrics cover 08:00–14:00; the warm-up that fills the network is excluded.' },
     traffic: { kind: 'synthetic', aircraft: MODEL.aircraft, focusShare: MODEL.focusShare, note: 'Generated from the seed; no real schedules or flights.' },
+    assumptions: { ...MODEL.assumptions }, // the app always runs the defaults; listed so a sensitivity study can vary them
     scenarios, responses: recResponses(cfg),
     objective: { ...OBJECTIVE, weights: { hold: ADV_W.hold, diversion: ADV_W.diversion, missing: ADV_W.missing }, comparedWith: 'normal-day baseline (no scenario, same seed)' },
     baseline: { name: base.name, seed: base.seed ?? null, metrics: recMetrics(base.result), score: parts(base.result) },

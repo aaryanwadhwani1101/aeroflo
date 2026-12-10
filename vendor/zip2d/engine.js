@@ -20,6 +20,22 @@ function distNm(a, b) {
    2.0.0 (2026-12-08): metrics cover only the 08:00–14:00 model day (the 4 h warm-up is excluded);
                        95th-percentile delays; ground delay programs end with the capacity problem. */
 const MODEL = { name: 'AeroFlo ZIP 2D network model', version: '2.0.0', date: '2026-12-08', warmupMin: 240, aircraft: 720, focusShare: 0.15 };
+/* Modelling assumptions that are uncertain and not calibrated. The app always uses these defaults; the
+   sensitivity study (npm run sensitivity) varies them within the ranges in research/assumptions.json. */
+const ASSUME = Object.freeze({
+  lossScale: 1,       // multiplies every capacity loss from facilities, weather and runway closures (how bad a disruption is)
+  metroScale: 1,      // multiplies how much focus-airport capacity loss spills over to EWR/LGA (0.3) and PHL (0.1)
+  holdLimit: 55,      // minutes of airborne holding before a flight diverts
+  divertHold: 20,     // the same limit with the "Divert long holds" response
+  backupComms: 0.5,   // share of voice/datalink capacity loss that remains with backup communications
+  manualProc: 0.55,   // share of radar/ADS-B/flight-data/network loss that remains with manual procedures
+  rwycfgWx: 0.7,      // share of weather loss that remains after a runway configuration change
+  rwycfgRwy: 0.85,    // share of runway-closure loss that remains after a runway configuration change
+  spacingCap: 0.92,   // focus-airport capacity with increased spacing
+  gdpRate: 0.97,      // ground delay program slot rate, as a share of the reduced arrival rate
+  gdpMaxHold: 180,    // longest ground delay a program assigns to one flight, minutes
+});
+MODEL.assumptions = ASSUME;
 const newCfg = () => ({ stack: [], mit: {} });
 const mitBase = cfg => cfg.stack.length ? Math.min(...cfg.stack.map(s => s.start)) : 0;
 function mitOn(cfg, key, t) { const m = cfg.mit[key]; return !!(m && m.on && t >= mitBase(cfg) + (m.at || 0)); }
@@ -61,7 +77,7 @@ const CS_PREFIX = ['DAL', 'UAL', 'AAL', 'JBU', 'SWA', 'ASA', 'NKS', 'FFT', 'DAL'
 
 class Sim {
   constructor(cfg, opts = {}) {
-    this.cfg = cfg || newCfg(); this.seed = opts.seed || 11; this.rng = mulberry32(this.seed);
+    this.cfg = cfg || newCfg(); this.seed = opts.seed || 11; this.rng = mulberry32(this.seed); this.as = { ...ASSUME, ...(opts.assume || {}) };
     this.warm = opts.warm ?? 240; this.t = -this.warm; this.N = opts.tails || 720; this.pJFK = opts.pJFK ?? 0.15;
     this.ids = AIRPORTS.map(a => a.id);
     this.A = {};
@@ -102,9 +118,9 @@ class Sim {
 
   /* ---- capacity model ---- */
   pen(fac, src, t) {
-    const s = this.fx.src[fac + '|' + src]; if (!s) return 0; let p = 1 - IMPACT[src][s.st];
-    if ((src === 'VOICE' || src === 'DATALINK') && this.mit('backupComms', t)) p *= 0.5;
-    if ((src === 'RADAR' || src === 'ADSB' || src === 'FLIGHTDATA' || src === 'NETWORK') && this.mit('manualProc', t)) p *= 0.55;
+    const s = this.fx.src[fac + '|' + src]; if (!s) return 0; let p = Math.min(1, (1 - IMPACT[src][s.st]) * this.as.lossScale);
+    if ((src === 'VOICE' || src === 'DATALINK') && this.mit('backupComms', t)) p *= this.as.backupComms;
+    if ((src === 'RADAR' || src === 'ADSB' || src === 'FLIGHTDATA' || src === 'NETWORK') && this.mit('manualProc', t)) p *= this.as.manualProc;
     return p;
   }
   facM(fac, t) { let m = 1; for (const s of SRCS) m *= 1 - this.pen(fac, s, t); return m; }
@@ -114,18 +130,18 @@ class Sim {
       const A = this.A[id], a = A.ap; let m = this.facM(id + '_TWR', t);
       if (a.tracon) m *= Math.pow(this.facM(a.tracon, t), 0.7);
       m *= Math.pow(this.facM(a.ctr, t), 0.4);
-      const w = fx.wx[id]; if (w) m *= 1 - WX_LOSS[w.type] * w.sev * w.f * (this.mit('rwycfg', t) && id === FOC ? 0.7 : 1);
-      if (id === FOC && fx.rwy[FOC]) { let loss = 0; for (const r in fx.rwy[FOC]) loss += RWY_LOSS[r]; m *= 1 - Math.min(0.65, loss) * (this.mit('rwycfg', t) ? 0.85 : 1); }
+      const w = fx.wx[id]; if (w) m *= 1 - Math.min(0.95, WX_LOSS[w.type] * w.sev * w.f * this.as.lossScale) * (this.mit('rwycfg', t) && id === FOC ? this.as.rwycfgWx : 1);
+      if (id === FOC && fx.rwy[FOC]) { let loss = 0; for (const r in fx.rwy[FOC]) loss += RWY_LOSS[r]; m *= 1 - Math.min(0.65, loss * this.as.lossScale) * (this.mit('rwycfg', t) ? this.as.rwycfgRwy : 1); }
       if (fx.cap[id] != null) m *= fx.cap[id];
       A.base = m;
     }
     const j = this.A[FOC].base;
-    for (const [id, k] of [['EWR', 0.3], ['LGA', 0.3], ['PHL', 0.1]]) this.A[id].base *= 1 - k * (1 - j);   // metroplex coupling
+    for (const [id, k] of [['EWR', 0.3], ['LGA', 0.3], ['PHL', 0.1]]) this.A[id].base *= 1 - Math.min(1, k * this.as.metroScale) * (1 - j);   // metroplex coupling
     for (const id of this.ids) {
       const A = this.A[id]; A.arrM = A.depM = A.base;
       if (id === FOC) {
         A.depM *= Math.pow(this.facM(FOC + '_GND', t), 0.5) * Math.max(0.5, 1 - 0.18 * fx.taxi.size);
-        if (this.mit('spacing', t)) { A.arrM *= 0.92; A.depM *= 0.92; }
+        if (this.mit('spacing', t)) { A.arrM *= this.as.spacingCap; A.depM *= this.as.spacingCap; }
       }
       A.arrM = clamp(A.arrM, 0.04, 1); A.depM = clamp(A.depM, 0.04, 1);
     }
@@ -170,7 +186,7 @@ class Sim {
     for (const id of this.ids) {
       const A = this.A[id];
       for (const f of A.h.slice()) {
-        const w = t - f.hold0, lim = (id === FOC && this.mit('divert', t)) ? 20 : 55;
+        const w = t - f.hold0, lim = (id === FOC && this.mit('divert', t)) ? this.as.divertHold : this.as.holdLimit;
         if (w > lim) { A.h.splice(A.h.indexOf(f), 1); this.divert(f, A, t); }
       }
       while (A.h.length && A.arrTok >= 1) {
@@ -196,7 +212,7 @@ class Sim {
           // A ground delay program covers the capacity problem; it is cancelled once the last scenario (incl. restoration) ends.
           if (this.mit('gdp', t) && t < Math.max(...this.cfg.stack.map(x => x.start + x.dur + (x.restore || 0)), 0)) {
             const J2 = this.A[FOC];
-            if (f.gdp == null) { const eta = t + f.plan + 8, slot = Math.max(eta, J2.nextSlot, t + f.plan); J2.nextSlot = slot + 60 / (J2.aar * J2.arrM * 0.97); f.gdp = t + Math.min(180, Math.max(0, slot - (t + f.plan))); this.stats.gdpMin += Math.max(0, f.gdp - t); }
+            if (f.gdp == null) { const eta = t + f.plan + 8, slot = Math.max(eta, J2.nextSlot, t + f.plan); J2.nextSlot = slot + 60 / (J2.aar * J2.arrM * this.as.gdpRate); f.gdp = t + Math.min(this.as.gdpMaxHold, Math.max(0, slot - (t + f.plan))); this.stats.gdpMin += Math.max(0, f.gdp - t); }
             if (t < f.gdp) { keep.push(f); continue; }
           }
         }
@@ -300,8 +316,8 @@ class Sim {
     };
   }
 }
-function runHeadless(cfg, horizon = 360, seed = 11) {
-  const s = new Sim(cfg, { seed }); while (s.t < horizon) s.step();
+function runHeadless(cfg, horizon = 360, seed = 11, assume) {
+  const s = new Sim(cfg, { seed, assume }); while (s.t < horizon) s.step();
   return { result: s.result(), series: s.series };
 }
-if (typeof module !== 'undefined') module.exports = { Sim, runHeadless, newCfg, computeFx, MODEL };
+if (typeof module !== 'undefined') module.exports = { Sim, runHeadless, newCfg, computeFx, MODEL, ASSUME };

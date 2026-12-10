@@ -1,0 +1,17 @@
+{
+  "status": "PLACEHOLDER RANGES - not elicited from aviation experts. Replace each low/high with a reviewed range and note the source before treating sensitivity results as findings.",
+  "note": "default must match ASSUME in vendor/zip2d/engine.js (a unit test checks this). Integer parameters are rounded after sampling.",
+  "parameters": {
+    "lossScale":   { "default": 1,    "low": 0.6,  "high": 1.4,  "integer": false, "meaning": "Multiplies every capacity loss from facility outages, weather and runway closures (disruption severity)." },
+    "metroScale":  { "default": 1,    "low": 0.5,  "high": 1.5,  "integer": false, "meaning": "Multiplies how much focus-airport capacity loss spills over to nearby airports." },
+    "holdLimit":   { "default": 55,   "low": 40,   "high": 70,   "integer": true,  "meaning": "Minutes of airborne holding before a flight diverts." },
+    "divertHold":  { "default": 20,   "low": 15,   "high": 30,   "integer": true,  "meaning": "Holding limit with the Divert long holds response." },
+    "backupComms": { "default": 0.5,  "low": 0.3,  "high": 0.7,  "integer": false, "meaning": "Share of voice/datalink capacity loss remaining with backup communications." },
+    "manualProc":  { "default": 0.55, "low": 0.35, "high": 0.75, "integer": false, "meaning": "Share of radar/ADS-B/flight-data/network loss remaining with manual procedures." },
+    "rwycfgWx":    { "default": 0.7,  "low": 0.5,  "high": 0.9,  "integer": false, "meaning": "Share of weather loss remaining after a runway configuration change." },
+    "rwycfgRwy":   { "default": 0.85, "low": 0.7,  "high": 1.0,  "integer": false, "meaning": "Share of runway-closure loss remaining after a runway configuration change." },
+    "spacingCap":  { "default": 0.92, "low": 0.88, "high": 0.96, "integer": false, "meaning": "Focus-airport capacity with increased spacing." },
+    "gdpRate":     { "default": 0.97, "low": 0.9,  "high": 1.0,  "integer": false, "meaning": "Ground delay program slot rate as a share of the reduced arrival rate." },
+    "gdpMaxHold":  { "default": 180,  "low": 90,   "high": 180,  "integer": true,  "meaning": "Longest ground delay a program assigns to one flight, minutes." }
+  }
+}

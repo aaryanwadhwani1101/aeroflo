@@ -1,6 +1,6 @@
 # AeroFlo benchmark: JFK
 
-> Synthetic model output, not validation against real operations. Generated 2026-12-09 by `npm run benchmark` with AeroFlo ZIP 2D network model 2.0.0, commit 3917224.
+> Synthetic model output, not validation against real operations. Generated 2026-12-10 by `npm run benchmark` with AeroFlo ZIP 2D network model 2.0.0, commit abdc5d3 (uncommitted changes).
 
 ## Design
 

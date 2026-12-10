@@ -1,0 +1,169 @@
+disruption,sample,lossScale,metroScale,holdLimit,divertHold,backupComms,manualProc,rwycfgWx,rwycfgRwy,spacingCap,gdpRate,gdpMaxHold,pick,samePick,improve,playbookImprove,beatsPlaybook
+weather,1,1.198,1.424,65,16,0.539,0.561,0.69,0.993,0.937,0.93,97,Runway configuration change,true,0.397,-0.568,true
+weather,2,0.931,0.549,58,19,0.642,0.407,0.865,0.768,0.897,0.975,120,Runway configuration change,true,0.04,-1.135,true
+weather,3,0.792,1.229,53,22,0.376,0.731,0.571,0.817,0.951,0.92,137,Runway configuration change,true,0.245,-1.792,true
+weather,4,0.976,0.691,44,30,0.509,0.572,0.64,0.703,0.91,0.987,132,Runway configuration change,true,0.272,-1.319,true
+weather,5,1.142,0.97,48,28,0.448,0.436,0.54,0.794,0.886,0.957,93,Runway configuration change,true,0.398,-0.627,true
+weather,6,1.347,0.54,56,26,0.423,0.378,0.658,0.743,0.946,0.993,102,Runway configuration change,true,0.341,-0.525,true
+weather,7,0.81,0.621,69,23,0.674,0.531,0.72,0.758,0.93,0.91,165,Runway configuration change,true,0.275,-1.486,true
+weather,8,1.255,0.792,49,26,0.469,0.513,0.71,0.927,0.95,0.999,127,Runway configuration change,true,0.318,-0.793,true
+weather,9,0.695,1.165,69,17,0.412,0.671,0.589,0.805,0.936,0.902,149,No response,false,0,-2.089,true
+weather,10,1.377,0.734,62,24,0.663,0.659,0.784,0.786,0.89,0.916,144,Runway configuration change,true,0.252,-0.81,true
+weather,11,0.664,1.204,52,25,0.613,0.451,0.751,0.962,0.918,0.96,178,Runway configuration change,true,-0.098,-2.721,true
+weather,12,1.103,0.885,61,20,0.311,0.542,0.809,0.98,0.924,0.979,101,Runway configuration change,true,0.153,-0.56,true
+weather,13,0.868,1.067,45,23,0.522,0.419,0.742,0.915,0.881,0.925,152,Runway configuration change,true,0.17,-1.551,true
+weather,14,1.311,1.398,67,29,0.629,0.397,0.621,0.737,0.896,0.951,111,Runway configuration change,true,0.498,-0.61,true
+weather,15,0.626,0.834,56,29,0.396,0.709,0.771,0.848,0.942,0.989,157,Runway configuration change,true,-0.032,-2.934,true
+weather,16,1.225,1.038,59,25,0.319,0.644,0.616,0.867,0.922,0.905,142,Runway configuration change,true,0.225,-0.845,true
+weather,17,1.046,1.119,50,21,0.345,0.358,0.528,0.858,0.927,0.929,174,Runway configuration change,true,0.534,-1.13,true
+weather,18,1.299,1.373,41,21,0.595,0.616,0.83,0.944,0.957,0.946,160,Divert long holds + Runway configuration change,false,0.297,-0.946,true
+weather,19,0.756,1.283,45,15,0.358,0.739,0.667,0.875,0.914,0.968,163,Runway configuration change,true,0.157,-2.172,true
+weather,20,0.721,0.626,54,18,0.552,0.474,0.56,0.893,0.887,0.935,119,Runway configuration change,true,0.384,-1.605,true
+weather,21,1.012,0.956,65,16,0.583,0.499,0.511,0.721,0.902,0.963,170,Runway configuration change,true,0.481,-1.368,true
+weather,22,1.068,0.789,64,27,0.692,0.699,0.886,0.834,0.906,0.941,130,Divert long holds,false,-0.073,-0.953,true
+weather,23,0.866,1.311,46,20,0.458,0.632,0.868,0.909,0.91,0.983,107,Runway configuration change,true,0.18,-1.047,true
+weather,24,0.939,1.478,40,18,0.492,0.592,0.841,0.967,0.959,0.947,115,Runway configuration change,true,-0.154,-1.441,true
+runway,1,1.198,1.424,65,16,0.539,0.561,0.69,0.993,0.937,0.93,97,Divert long holds,false,-0.419,-0.164,false
+runway,2,0.931,0.549,58,19,0.642,0.407,0.865,0.768,0.897,0.975,120,No response,false,0,-0.013,true
+runway,3,0.792,1.229,53,22,0.376,0.731,0.571,0.817,0.951,0.92,137,Runway configuration change,true,0.049,0.002,true
+runway,4,0.976,0.691,44,30,0.509,0.572,0.64,0.703,0.91,0.987,132,No response,false,0,0.184,false
+runway,5,1.142,0.97,48,28,0.448,0.436,0.54,0.794,0.886,0.957,93,Ground stop (focus-airport-bound),false,0.057,0.39,false
+runway,6,1.347,0.54,56,26,0.423,0.378,0.658,0.743,0.946,0.993,102,Runway configuration change,true,0.286,0.286,true
+runway,7,0.81,0.621,69,23,0.674,0.531,0.72,0.758,0.93,0.91,165,No response,false,0,0.041,false
+runway,8,1.255,0.792,49,26,0.469,0.513,0.71,0.927,0.95,0.999,127,Runway configuration change,true,0.219,0.098,true
+runway,9,0.695,1.165,69,17,0.412,0.671,0.589,0.805,0.936,0.902,149,No response,false,0,0.044,false
+runway,10,1.377,0.734,62,24,0.663,0.659,0.784,0.786,0.89,0.916,144,Runway configuration change,true,0.282,0.282,true
+runway,11,0.664,1.204,52,25,0.613,0.451,0.751,0.962,0.918,0.96,178,No response,false,0,-0.142,true
+runway,12,1.103,0.885,61,20,0.311,0.542,0.809,0.98,0.924,0.979,101,Ground stop (focus-airport-bound),false,0.018,0.086,false
+runway,13,0.868,1.067,45,23,0.522,0.419,0.742,0.915,0.881,0.925,152,No response,false,0,-0.687,true
+runway,14,1.311,1.398,67,29,0.629,0.397,0.621,0.737,0.896,0.951,111,Runway configuration change,true,0.316,0.316,true
+runway,15,0.626,0.834,56,29,0.396,0.709,0.771,0.848,0.942,0.989,157,No response,false,0,-0.379,true
+runway,16,1.225,1.038,59,25,0.319,0.644,0.616,0.867,0.922,0.905,142,No response,false,0,0.058,false
+runway,17,1.046,1.119,50,21,0.345,0.358,0.528,0.858,0.927,0.929,174,Runway configuration change,true,0.216,-0.027,true
+runway,18,1.299,1.373,41,21,0.595,0.616,0.83,0.944,0.957,0.946,160,Runway configuration change,true,-0.072,-0.072,true
+runway,19,0.756,1.283,45,15,0.358,0.739,0.667,0.875,0.914,0.968,163,No response,false,0,-0.192,true
+runway,20,0.721,0.626,54,18,0.552,0.474,0.56,0.893,0.887,0.935,119,Runway configuration change,true,-0.116,-0.116,true
+runway,21,1.012,0.956,65,16,0.583,0.499,0.511,0.721,0.902,0.963,170,Runway configuration change,true,0.055,0.055,true
+runway,22,1.068,0.789,64,27,0.692,0.699,0.886,0.834,0.906,0.941,130,No response,false,0,0.3,false
+runway,23,0.866,1.311,46,20,0.458,0.632,0.868,0.909,0.91,0.983,107,No response,false,0,-0.216,true
+runway,24,0.939,1.478,40,18,0.492,0.592,0.841,0.967,0.959,0.947,115,Runway configuration change,true,-0.24,-0.228,false
+comms_tower,1,1.198,1.424,65,16,0.539,0.561,0.69,0.993,0.937,0.93,97,Activate backup communications,true,0.71,0.68,true
+comms_tower,2,0.931,0.549,58,19,0.642,0.407,0.865,0.768,0.897,0.975,120,Activate backup communications,true,0.348,0.348,true
+comms_tower,3,0.792,1.229,53,22,0.376,0.731,0.571,0.817,0.951,0.92,137,Activate backup communications,true,0.591,0.591,true
+comms_tower,4,0.976,0.691,44,30,0.509,0.572,0.64,0.703,0.91,0.987,132,Activate backup communications,true,0.512,0.28,true
+comms_tower,5,1.142,0.97,48,28,0.448,0.436,0.54,0.794,0.886,0.957,93,Activate backup communications,true,0.586,0.536,true
+comms_tower,6,1.347,0.54,56,26,0.423,0.378,0.658,0.743,0.946,0.993,102,Activate backup communications,true,0.783,0.711,true
+comms_tower,7,0.81,0.621,69,23,0.674,0.531,0.72,0.758,0.93,0.91,165,Activate backup communications,true,0.238,0.262,false
+comms_tower,8,1.255,0.792,49,26,0.469,0.513,0.71,0.927,0.95,0.999,127,Activate backup communications,true,0.756,0.719,true
+comms_tower,9,0.695,1.165,69,17,0.412,0.671,0.589,0.805,0.936,0.902,149,Activate backup communications,true,0.329,0.329,true
+comms_tower,10,1.377,0.734,62,24,0.663,0.659,0.784,0.786,0.89,0.916,144,Activate backup communications,true,0.456,0.44,true
+comms_tower,11,0.664,1.204,52,25,0.613,0.451,0.751,0.962,0.918,0.96,178,Activate backup communications,true,0.35,0.166,true
+comms_tower,12,1.103,0.885,61,20,0.311,0.542,0.809,0.98,0.924,0.979,101,Activate backup communications,true,0.606,0.736,false
+comms_tower,13,0.868,1.067,45,23,0.522,0.419,0.742,0.915,0.881,0.925,152,Activate backup communications,true,0.372,0.362,true
+comms_tower,14,1.311,1.398,67,29,0.629,0.397,0.621,0.737,0.896,0.951,111,Activate backup communications,true,0.582,0.512,true
+comms_tower,15,0.626,0.834,56,29,0.396,0.709,0.771,0.848,0.942,0.989,157,Activate backup communications,true,0.172,0.172,true
+comms_tower,16,1.225,1.038,59,25,0.319,0.644,0.616,0.867,0.922,0.905,142,Activate backup communications,true,0.706,0.778,false
+comms_tower,17,1.046,1.119,50,21,0.345,0.358,0.528,0.858,0.927,0.929,174,Activate backup communications,true,0.721,0.743,false
+comms_tower,18,1.299,1.373,41,21,0.595,0.616,0.83,0.944,0.957,0.946,160,Activate backup communications,true,0.509,0.509,true
+comms_tower,19,0.756,1.283,45,15,0.358,0.739,0.667,0.875,0.914,0.968,163,Activate backup communications,true,0.185,-0.057,true
+comms_tower,20,0.721,0.626,54,18,0.552,0.474,0.56,0.893,0.887,0.935,119,Divert long holds,false,-0.396,0.241,false
+comms_tower,21,1.012,0.956,65,16,0.583,0.499,0.511,0.721,0.902,0.963,170,Activate backup communications,true,0.516,0.378,true
+comms_tower,22,1.068,0.789,64,27,0.692,0.699,0.886,0.834,0.906,0.941,130,Activate backup communications,true,0.275,0.378,false
+comms_tower,23,0.866,1.311,46,20,0.458,0.632,0.868,0.909,0.91,0.983,107,Activate backup communications,true,0.442,0.442,true
+comms_tower,24,0.939,1.478,40,18,0.492,0.592,0.841,0.967,0.959,0.947,115,Activate backup communications,true,0.494,0.513,false
+comms_collapse,1,1.198,1.424,65,16,0.539,0.561,0.69,0.993,0.937,0.93,97,Activate backup communications + Divert long holds,true,0.429,0.096,true
+comms_collapse,2,0.931,0.549,58,19,0.642,0.407,0.865,0.768,0.897,0.975,120,Activate backup communications + Divert long holds,true,0.435,0.137,true
+comms_collapse,3,0.792,1.229,53,22,0.376,0.731,0.571,0.817,0.951,0.92,137,Activate backup communications,false,0.558,0.554,true
+comms_collapse,4,0.976,0.691,44,30,0.509,0.572,0.64,0.703,0.91,0.987,132,Activate backup communications,false,0.251,0.218,true
+comms_collapse,5,1.142,0.97,48,28,0.448,0.436,0.54,0.794,0.886,0.957,93,Activate backup communications + Divert long holds,true,0.433,0.196,true
+comms_collapse,6,1.347,0.54,56,26,0.423,0.378,0.658,0.743,0.946,0.993,102,Activate backup communications + Divert long holds,true,0.474,0.098,true
+comms_collapse,7,0.81,0.621,69,23,0.674,0.531,0.72,0.758,0.93,0.91,165,Activate backup communications + Divert long holds,true,0.444,0.038,true
+comms_collapse,8,1.255,0.792,49,26,0.469,0.513,0.71,0.927,0.95,0.999,127,Activate backup communications + Divert long holds,true,0.403,0.135,true
+comms_collapse,9,0.695,1.165,69,17,0.412,0.671,0.589,0.805,0.936,0.902,149,Activate backup communications,false,0.672,0.597,true
+comms_collapse,10,1.377,0.734,62,24,0.663,0.659,0.784,0.786,0.89,0.916,144,Divert long holds,false,0.108,0.061,true
+comms_collapse,11,0.664,1.204,52,25,0.613,0.451,0.751,0.962,0.918,0.96,178,Activate backup communications,false,0.3,0.3,true
+comms_collapse,12,1.103,0.885,61,20,0.311,0.542,0.809,0.98,0.924,0.979,101,Activate backup communications,false,0.574,0.472,true
+comms_collapse,13,0.868,1.067,45,23,0.522,0.419,0.742,0.915,0.881,0.925,152,Activate backup communications,false,0.2,0.2,true
+comms_collapse,14,1.311,1.398,67,29,0.629,0.397,0.621,0.737,0.896,0.951,111,Divert long holds,false,0.247,-0.052,true
+comms_collapse,15,0.626,0.834,56,29,0.396,0.709,0.771,0.848,0.942,0.989,157,Activate backup communications,false,0.608,0.608,true
+comms_collapse,16,1.225,1.038,59,25,0.319,0.644,0.616,0.867,0.922,0.905,142,Activate backup communications + Divert long holds,true,0.534,0.336,true
+comms_collapse,17,1.046,1.119,50,21,0.345,0.358,0.528,0.858,0.927,0.929,174,Activate backup communications + Divert long holds,true,0.59,0.393,true
+comms_collapse,18,1.299,1.373,41,21,0.595,0.616,0.83,0.944,0.957,0.946,160,Activate backup communications + Divert long holds,true,0.215,0.062,true
+comms_collapse,19,0.756,1.283,45,15,0.358,0.739,0.667,0.875,0.914,0.968,163,Activate backup communications,false,0.517,0.517,true
+comms_collapse,20,0.721,0.626,54,18,0.552,0.474,0.56,0.893,0.887,0.935,119,Activate backup communications + Divert long holds,true,0.482,0.347,true
+comms_collapse,21,1.012,0.956,65,16,0.583,0.499,0.511,0.721,0.902,0.963,170,Activate backup communications + Divert long holds,true,0.452,0.111,true
+comms_collapse,22,1.068,0.789,64,27,0.692,0.699,0.886,0.834,0.906,0.941,130,Activate backup communications + Divert long holds,true,0.323,0.114,true
+comms_collapse,23,0.866,1.311,46,20,0.458,0.632,0.868,0.909,0.91,0.983,107,Activate backup communications,false,0.424,0.374,true
+comms_collapse,24,0.939,1.478,40,18,0.492,0.592,0.841,0.967,0.959,0.947,115,Activate backup communications + Divert long holds,true,0.442,0.219,true
+feed,1,1.198,1.424,65,16,0.539,0.561,0.69,0.993,0.937,0.93,97,Manual coordination procedures,true,0.562,0.562,true
+feed,2,0.931,0.549,58,19,0.642,0.407,0.865,0.768,0.897,0.975,120,Manual coordination procedures,true,0.535,0.436,true
+feed,3,0.792,1.229,53,22,0.376,0.731,0.571,0.817,0.951,0.92,137,Manual coordination procedures,true,0.365,0.365,true
+feed,4,0.976,0.691,44,30,0.509,0.572,0.64,0.703,0.91,0.987,132,Manual coordination procedures,true,0.494,0.505,false
+feed,5,1.142,0.97,48,28,0.448,0.436,0.54,0.794,0.886,0.957,93,Manual coordination procedures,true,0.684,0.684,true
+feed,6,1.347,0.54,56,26,0.423,0.378,0.658,0.743,0.946,0.993,102,Manual coordination procedures,true,0.566,0.566,true
+feed,7,0.81,0.621,69,23,0.674,0.531,0.72,0.758,0.93,0.91,165,Manual coordination procedures,true,0.294,0.262,true
+feed,8,1.255,0.792,49,26,0.469,0.513,0.71,0.927,0.95,0.999,127,Manual coordination procedures,true,0.549,0.49,true
+feed,9,0.695,1.165,69,17,0.412,0.671,0.589,0.805,0.936,0.902,149,No response,false,0,0.187,false
+feed,10,1.377,0.734,62,24,0.663,0.659,0.784,0.786,0.89,0.916,144,Divert long holds + Manual coordination procedures,false,0.362,0.376,false
+feed,11,0.664,1.204,52,25,0.613,0.451,0.751,0.962,0.918,0.96,178,Manual coordination procedures,true,0.508,0.513,false
+feed,12,1.103,0.885,61,20,0.311,0.542,0.809,0.98,0.924,0.979,101,Manual coordination procedures,true,0.485,0.485,true
+feed,13,0.868,1.067,45,23,0.522,0.419,0.742,0.915,0.881,0.925,152,Manual coordination procedures,true,0.597,0.599,false
+feed,14,1.311,1.398,67,29,0.629,0.397,0.621,0.737,0.896,0.951,111,Manual coordination procedures,true,0.627,0.561,true
+feed,15,0.626,0.834,56,29,0.396,0.709,0.771,0.848,0.942,0.989,157,Manual coordination procedures,true,-0.316,-0.316,true
+feed,16,1.225,1.038,59,25,0.319,0.644,0.616,0.867,0.922,0.905,142,Manual coordination procedures,true,0.443,0.406,true
+feed,17,1.046,1.119,50,21,0.345,0.358,0.528,0.858,0.927,0.929,174,Manual coordination procedures,true,0.712,0.691,true
+feed,18,1.299,1.373,41,21,0.595,0.616,0.83,0.944,0.957,0.946,160,Manual coordination procedures,true,0.451,0.386,true
+feed,19,0.756,1.283,45,15,0.358,0.739,0.667,0.875,0.914,0.968,163,Manual coordination procedures,true,0.031,0.125,false
+feed,20,0.721,0.626,54,18,0.552,0.474,0.56,0.893,0.887,0.935,119,Manual coordination procedures,true,0.479,0.48,false
+feed,21,1.012,0.956,65,16,0.583,0.499,0.511,0.721,0.902,0.963,170,Manual coordination procedures,true,0.555,0.555,true
+feed,22,1.068,0.789,64,27,0.692,0.699,0.886,0.834,0.906,0.941,130,Manual coordination procedures,true,0.361,0.304,true
+feed,23,0.866,1.311,46,20,0.458,0.632,0.868,0.909,0.91,0.983,107,Manual coordination procedures,true,0.343,0.343,true
+feed,24,0.939,1.478,40,18,0.492,0.592,0.841,0.967,0.959,0.947,115,Manual coordination procedures,true,0.381,0.381,true
+power,1,1.198,1.424,65,16,0.539,0.561,0.69,0.993,0.937,0.93,97,Divert long holds + Manual coordination procedures,true,0.179,-0.047,true
+power,2,0.931,0.549,58,19,0.642,0.407,0.865,0.768,0.897,0.975,120,Activate backup communications + Divert long holds,false,0.105,0.088,true
+power,3,0.792,1.229,53,22,0.376,0.731,0.571,0.817,0.951,0.92,137,Divert long holds + Manual coordination procedures,true,0.06,0.072,false
+power,4,0.976,0.691,44,30,0.509,0.572,0.64,0.703,0.91,0.987,132,Divert long holds,false,0.089,0.064,true
+power,5,1.142,0.97,48,28,0.448,0.436,0.54,0.794,0.886,0.957,93,Divert long holds,false,0.125,0.081,true
+power,6,1.347,0.54,56,26,0.423,0.378,0.658,0.743,0.946,0.993,102,Divert long holds + Manual coordination procedures,true,0.222,-0.024,true
+power,7,0.81,0.621,69,23,0.674,0.531,0.72,0.758,0.93,0.91,165,Divert long holds + Manual coordination procedures,true,0.312,0.161,true
+power,8,1.255,0.792,49,26,0.469,0.513,0.71,0.927,0.95,0.999,127,Divert long holds,false,0.118,0.01,true
+power,9,0.695,1.165,69,17,0.412,0.671,0.589,0.805,0.936,0.902,149,Divert long holds,false,0.098,0.206,false
+power,10,1.377,0.734,62,24,0.663,0.659,0.784,0.786,0.89,0.916,144,Divert long holds + Ground stop (focus-airport-bound),false,0.141,-0.027,true
+power,11,0.664,1.204,52,25,0.613,0.451,0.751,0.962,0.918,0.96,178,Divert long holds + Manual coordination procedures,true,0.296,0.118,true
+power,12,1.103,0.885,61,20,0.311,0.542,0.809,0.98,0.924,0.979,101,Activate backup communications + Divert long holds,false,0.183,-0.058,true
+power,13,0.868,1.067,45,23,0.522,0.419,0.742,0.915,0.881,0.925,152,Activate backup communications + Divert long holds,false,0.029,0.011,true
+power,14,1.311,1.398,67,29,0.629,0.397,0.621,0.737,0.896,0.951,111,Divert long holds,false,0.216,0.101,true
+power,15,0.626,0.834,56,29,0.396,0.709,0.771,0.848,0.942,0.989,157,Divert long holds + Ground stop (focus-airport-bound),false,-0.126,0.064,false
+power,16,1.225,1.038,59,25,0.319,0.644,0.616,0.867,0.922,0.905,142,Divert long holds,false,0.13,-0.016,true
+power,17,1.046,1.119,50,21,0.345,0.358,0.528,0.858,0.927,0.929,174,Activate backup communications + Divert long holds,false,0.161,0.009,true
+power,18,1.299,1.373,41,21,0.595,0.616,0.83,0.944,0.957,0.946,160,Divert long holds,false,-0.008,0.004,false
+power,19,0.756,1.283,45,15,0.358,0.739,0.667,0.875,0.914,0.968,163,Divert long holds,false,-0.071,-0.028,false
+power,20,0.721,0.626,54,18,0.552,0.474,0.56,0.893,0.887,0.935,119,Divert long holds + Manual coordination procedures,true,0.24,0.167,true
+power,21,1.012,0.956,65,16,0.583,0.499,0.511,0.721,0.902,0.963,170,Divert long holds + Ground stop (focus-airport-bound),false,0.077,-0.021,true
+power,22,1.068,0.789,64,27,0.692,0.699,0.886,0.834,0.906,0.941,130,Activate backup communications + Divert long holds,false,0.23,0.027,true
+power,23,0.866,1.311,46,20,0.458,0.632,0.868,0.909,0.91,0.983,107,Manual coordination procedures,false,-0.07,-0.022,false
+power,24,0.939,1.478,40,18,0.492,0.592,0.841,0.967,0.959,0.947,115,No response,false,0,0.033,false
+surface,1,1.198,1.424,65,16,0.539,0.561,0.69,0.993,0.937,0.93,97,No response,true,0,0,true
+surface,2,0.931,0.549,58,19,0.642,0.407,0.865,0.768,0.897,0.975,120,No response,true,0,0,true
+surface,3,0.792,1.229,53,22,0.376,0.731,0.571,0.817,0.951,0.92,137,No response,true,0,0,true
+surface,4,0.976,0.691,44,30,0.509,0.572,0.64,0.703,0.91,0.987,132,No response,true,0,0,true
+surface,5,1.142,0.97,48,28,0.448,0.436,0.54,0.794,0.886,0.957,93,No response,true,0,0,true
+surface,6,1.347,0.54,56,26,0.423,0.378,0.658,0.743,0.946,0.993,102,No response,true,0,0,true
+surface,7,0.81,0.621,69,23,0.674,0.531,0.72,0.758,0.93,0.91,165,No response,true,0,0,true
+surface,8,1.255,0.792,49,26,0.469,0.513,0.71,0.927,0.95,0.999,127,No response,true,0,0,true
+surface,9,0.695,1.165,69,17,0.412,0.671,0.589,0.805,0.936,0.902,149,No response,true,0,0,true
+surface,10,1.377,0.734,62,24,0.663,0.659,0.784,0.786,0.89,0.916,144,No response,true,0,0,true
+surface,11,0.664,1.204,52,25,0.613,0.451,0.751,0.962,0.918,0.96,178,No response,true,0,0,true
+surface,12,1.103,0.885,61,20,0.311,0.542,0.809,0.98,0.924,0.979,101,No response,true,0,0,true
+surface,13,0.868,1.067,45,23,0.522,0.419,0.742,0.915,0.881,0.925,152,No response,true,0,0,true
+surface,14,1.311,1.398,67,29,0.629,0.397,0.621,0.737,0.896,0.951,111,No response,true,0,0,true
+surface,15,0.626,0.834,56,29,0.396,0.709,0.771,0.848,0.942,0.989,157,No response,true,0,0,true
+surface,16,1.225,1.038,59,25,0.319,0.644,0.616,0.867,0.922,0.905,142,No response,true,0,0,true
+surface,17,1.046,1.119,50,21,0.345,0.358,0.528,0.858,0.927,0.929,174,No response,true,0,0,true
+surface,18,1.299,1.373,41,21,0.595,0.616,0.83,0.944,0.957,0.946,160,No response,true,0,0,true
+surface,19,0.756,1.283,45,15,0.358,0.739,0.667,0.875,0.914,0.968,163,No response,true,0,0,true
+surface,20,0.721,0.626,54,18,0.552,0.474,0.56,0.893,0.887,0.935,119,No response,true,0,0,true
+surface,21,1.012,0.956,65,16,0.583,0.499,0.511,0.721,0.902,0.963,170,No response,true,0,0,true
+surface,22,1.068,0.789,64,27,0.692,0.699,0.886,0.834,0.906,0.941,130,No response,true,0,0,true
+surface,23,0.866,1.311,46,20,0.458,0.632,0.868,0.909,0.91,0.983,107,No response,true,0,0,true
+surface,24,0.939,1.478,40,18,0.492,0.592,0.841,0.967,0.959,0.947,115,No response,true,0,0,true

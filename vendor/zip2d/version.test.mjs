@@ -15,3 +15,19 @@ test("checked-in benchmark was produced by the current model version", () => {
   assert.equal(bench.meta.model.version, MODEL.version, "re-run `npm run benchmark` after changing the model");
   assert.ok(!bench.meta.evaluationSeeds.includes(bench.meta.selectionSeed), "evaluation seeds must not include the selection seed");
 });
+
+test("research/assumptions.json defaults match the engine, and ranges contain them", () => {
+  const { ASSUME } = loadModel(), { parameters } = JSON.parse(readFileSync(new URL("../../research/assumptions.json", import.meta.url), "utf8"));
+  assert.deepEqual(Object.keys(parameters).sort(), Object.keys(ASSUME).sort());
+  for (const [k, p] of Object.entries(parameters)) {
+    assert.equal(p.default, ASSUME[k], k);
+    assert.ok(p.low <= p.default && p.default <= p.high, `${k} default outside its range`);
+  }
+});
+
+test("assumption overrides change results only when given", () => {
+  const M = loadModel(), cfg = () => M.advCfg([M.inst("weather")], []);
+  const a = M.runHeadless(cfg(), 360, 5).result, b = M.runHeadless(cfg(), 360, 5, {}).result, c = M.runHeadless(cfg(), 360, 5, { lossScale: 1.4 }).result;
+  assert.deepEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(b)));
+  assert.ok(c.avgJfkDep > a.avgJfkDep, "a more severe disruption should delay departures more");
+});

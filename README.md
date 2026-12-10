@@ -68,6 +68,7 @@ AeroFlo is a synthetic model, and its results are conditional model outputs, not
   - how it did on 6 other traffic seeds;
   - how many of 27 alternative weightings keep it first.
 - **Benchmark.** `npm run benchmark` compares no response, a fixed rule-based playbook, and AeroFlo's pick on 20 held-out seeds across seven disruptions. It reports mean ± SD, paired 95% intervals, and automatically flags weak or surprising results. The latest report is in [`docs/benchmark/JFK/README.md`](docs/benchmark/JFK/README.md). It is an internal comparison within the model, not independent validation.
+- **Assumption sensitivity.** `npm run sensitivity` varies the model's own uncertain assumptions (severity, spill-over, holding limits, response effects, ground delay program settings) by Latin hypercube sampling. It reports how stable each recommendation is, which assumptions drive it, and whether the hypotheses written beforehand hold. The ranges in [`research/assumptions.json`](research/assumptions.json) are placeholders until reviewed by aviation experts. See [`research/README.md`](research/README.md) for a student-project protocol and [`docs/research/JFK/README.md`](docs/research/JFK/README.md) for the latest results.
 - **First experiment.** [`/portal?mode=simulation&experiment=first`](https://aeroflo.vercel.app/portal?mode=simulation&view=us&experiment=first) walks through one disruption and its recommended response.
 
 ## Tech stack
@@ -124,6 +125,7 @@ Keep keys in `.env.local`, which Git ignores. On Vercel, add them as project env
 | --- | --- |
 | `npm run dev` | Vite and the local API server |
 | `npm test` | API, data, advisor and model-version unit tests (`node --test`) |
+| `npm run sensitivity` | Assumption-sensitivity sweep; writes `docs/research/<airport>/` (a few minutes). Options: `--samples 64 --seeds 6 --focus EWR` |
 | `npm run benchmark` | Multi-seed benchmark; writes `docs/benchmark/<airport>/` (about 40 s). Options: `--seeds 40 --focus LGA` |
 | `npm run test:e2e` | Playwright browser tests: navigation, map popovers, share and setup links, the first experiment, run export, phone layout and accessibility. The first time, run `npx playwright install chromium`. |
 | `npm run typecheck` | `tsc -b` |

@@ -1,0 +1,17 @@
+{
+  "note": "Written before the first sensitivity run (2026-12-09). Do not edit after seeing results: add new hypotheses with a new id and date instead. The sweep records a hash of this file with its results.",
+  "hypotheses": [
+    { "id": "H1", "added": "2026-12-09", "disruption": "comms_tower", "test": "improves", "atLeast": 0.9,
+      "statement": "For a tower communications loss, AeroFlo's pick lowers the disruption score by at least 3% versus no response in at least 90% of assumption samples." },
+    { "id": "H2", "added": "2026-12-09", "disruption": "feed", "test": "improves", "atLeast": 0.9,
+      "statement": "For a data-feed outage, AeroFlo's pick lowers the score by at least 3% versus no response in at least 90% of assumption samples." },
+    { "id": "H3", "added": "2026-12-09", "disruption": "power", "test": "improves", "atLeast": 0.9,
+      "statement": "For a power failure cascade, AeroFlo's pick lowers the score by at least 3% versus no response in at least 90% of assumption samples." },
+    { "id": "H4", "added": "2026-12-09", "disruption": "weather", "test": "beatsPlaybook", "atLeast": 0.8,
+      "statement": "For severe weather, AeroFlo's pick scores at least as well as the rule-based playbook in at least 80% of assumption samples." },
+    { "id": "H5", "added": "2026-12-09", "disruption": "runway", "test": "improves", "atLeast": 0.5,
+      "statement": "For a runway closure, AeroFlo's pick lowers the score by at least 3% versus no response in at least half of assumption samples." },
+    { "id": "H6", "added": "2026-12-09", "disruption": "comms_tower", "test": "pickStable", "atLeast": 0.8,
+      "statement": "For a tower communications loss, the advisor picks the same response as under the default assumptions in at least 80% of assumption samples." }
+  ]
+}

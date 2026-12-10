@@ -13,8 +13,8 @@
 //
 // Writes docs/benchmark/<focus>/results.json, results.csv and README.md.
 import { mkdirSync, writeFileSync } from "node:fs";
-import { execSync } from "node:child_process";
 import { loadModel } from "../vendor/zip2d/model-node.mjs";
+import { DISRUPTIONS, PLAYBOOK, gitCommit, playbookText } from "./study.mjs";
 
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
 const N_SEEDS = Math.max(2, Math.min(200, Number(arg("seeds", 20)) || 20));
@@ -26,20 +26,7 @@ if (!["JFK", "LGA", "EWR"].includes(FOCUS)) throw new Error("--focus must be JFK
 M.applyAirfield(FOCUS);
 if (EVAL_SEEDS.includes(M.ADV_SELECT_SEED) || EVAL_SEEDS.some(s => M.ADV_CHECK_SEEDS.includes(s))) throw new Error("evaluation seeds overlap selection seeds");
 
-// Representative disruptions: severe weather, runway closure, communications and data degradation, plus
-// infrastructure and surface cases where no response may help (kept in on purpose).
-const DISRUPTIONS = ["weather", "runway", "comms_tower", "comms_collapse", "feed", "power", "surface"];
-
-// The rule-based playbook: one fixed response per category, started 10 min after onset. Written from the
-// response descriptions, not tuned on results.
-const PLAYBOOK = {
-  Weather: [["gdp", 10]],                                  // meter arrivals to the reduced capacity
-  "Airport surface": [["rwycfg", 10]],                     // move to the best available runway configuration
-  Communications: [["backupComms", 10]],                   // switch to backup frequencies
-  Data: [["manualProc", 10]],                              // fall back to manual coordination
-  Infrastructure: [["backupComms", 10], ["manualProc", 10]],
-};
-const PLAYBOOK_TEXT = Object.entries(PLAYBOOK).map(([c, on]) => `${c} → ${on.map(([k, at]) => `${M.MITS.find(m => m.key === k).name} (+${at} min)`).join(" + ")}`);
+const PLAYBOOK_TEXT = playbookText(M);
 
 const METRICS = [
   ["score", "Disruption score", "weighted min", "lo"],
@@ -96,7 +83,7 @@ for (const sid of DISRUPTIONS) {
   process.stdout.write(`${sid.padEnd(15)} AeroFlo: ${policies[2].label}\n`);
 }
 
-let commit = "unknown"; try { commit = execSync("git rev-parse --short HEAD", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim() + (execSync("git status --porcelain", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim() ? " (uncommitted changes)" : ""); } catch { /* not a git checkout */ }
+const commit = gitCommit();
 const meta = {
   model: M.MODEL, focusAirport: FOCUS, generated: new Date().toISOString().slice(0, 10), commit, node: process.version, runtimeSec: Math.round((Date.now() - t0) / 1000),
   evaluationSeeds: EVAL_SEEDS, selectionSeed: M.ADV_SELECT_SEED, inAppCheckSeeds: M.ADV_CHECK_SEEDS,
