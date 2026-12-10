@@ -7,7 +7,7 @@
   },
   "focusAirport": "JFK",
   "generated": "2026-12-10",
-  "commit": "abdc5d3 (uncommitted changes)",
+  "commit": "670a555",
   "node": "v27.0.0-alpha.0.0.0",
   "samples": 24,
   "sampleSeed": 2026,
@@ -23,7 +23,7 @@
   "hypothesesHash": "8659ed07215206ad",
   "rangesStatus": "PLACEHOLDER RANGES - not elicited from aviation experts. Replace each low/high with a reviewed range and note the source before treating sensitivity results as findings.",
   "correlationThreshold": 0.409,
-  "runtimeSec": 188
+  "runtimeSec": 239
  },
  "hypotheses": [
   {
