@@ -61,8 +61,25 @@ function runRecord(run, base) {
     objective: { ...OBJECTIVE, weights: { hold: ADV_W.hold, diversion: ADV_W.diversion, missing: ADV_W.missing }, comparedWith: 'normal-day baseline (no scenario, same seed)' },
     baseline: { name: base.name, seed: base.seed ?? null, metrics: recMetrics(base.result), score: parts(base.result) },
     metrics: recMetrics(run.result), score: parts(run.result),
+    evaluationDesign: { selectionSeed: ADV_SELECT_SEED, evaluationSeeds: advEvalSeeds(ADV.nEval), limitedSampleBelow: ADV_LIMITED_N,
+      method: 'The response is chosen on the selection seed and evaluated against no response on the separate evaluation seeds; reported as the median change and counts of seeds improved, worse and unchanged.' },
+    recommendation: recRecommendation(cfg),
     config: cloneCfg(cfg),
   };
+}
+
+/* The advisor's result for this run's scenarios, if it has been computed (never started just for an export). */
+function recRecommendation(cfg) {
+  if (!cfg.stack.length) return null;
+  const a = ADV.cache.get(advKey(cfg.stack));
+  if (!a || a.status !== 'done') return { status: 'not computed', note: 'Open Impact or the lab with this setup to compute it, then export again.' };
+  if (!a.best) return { status: 'done', response: null, note: 'No tested response cut the disruption score by 3% or more on the selection seed.' };
+  const e = a.evaluation;
+  return { status: 'done', response: a.best.label, startsMinAfterProblem: a.best.on.map(([k, at]) => ({ key: k, at })),
+    evaluation: { seeds: e.seeds, n: e.n, limitedSample: e.limited, medianScoreChange: -e.score.median, improved: e.score.improved, worsened: e.score.worsened, unchanged: e.score.unchanged,
+      metrics: e.metrics.map(m => m.unavailable ? { key: m.key, unavailable: m.unavailable } : { key: m.key, unit: m.unit, betterWhen: m.dir === 'lo' ? 'lower' : 'higher', medianChange: m.median, improved: m.improved, worsened: m.worsened, unchanged: m.unchanged, n: m.n }) },
+    selectionSeedResult: { seed: a.seed, scoreChange: -a.best.pct, note: 'The seed used to choose the response; optimistic.' },
+    scoreWeights: `first in ${a.sensitivity.same} of the ${a.sensitivity.total} tested score-weight combinations` };
 }
 
 /* CSV in long format: one row per run and metric, with the setup columns repeated so each row stands alone. */
@@ -100,7 +117,9 @@ const unb64u = s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(
 function encodeSetup(cfg) {
   if (!cfg.stack.length || cfg.stack.some(s => !SCEN[s.sid] || SCEN[s.sid].custom)) return null;
   const m = MITS.filter(x => cfg.mit[x.key] && cfg.mit[x.key].on).map(x => [x.key, cfg.mit[x.key].at, cfg.mit[x.key].dur]);
-  return b64u(JSON.stringify({ s: cfg.stack.map(x => [x.sid, x.p, x.start, x.dur, x.restore || 0]), m }));
+  const out = { s: cfg.stack.map(x => [x.sid, x.p, x.start, x.dur, x.restore || 0]), m };
+  if (ADV.nEval !== ADV_EVAL_DEFAULT) out.e = ADV.nEval; // evaluation sample size, when not the default
+  return b64u(JSON.stringify(out));
 }
 const intIn = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
 /* Validate everything: the string comes from a URL. Returns a config or null. */
@@ -123,5 +142,6 @@ function decodeSetup(str) {
     if (!c.mit[k] || !intIn(at, 0, 300) || !intIn(dur, 5, 240)) return null;
     c.mit[k] = { on: true, at, dur };
   }
+  if (d.e != null) { if (!ADV_EVAL_OPTIONS.includes(d.e)) return null; c._nEval = d.e; }
   return c;
 }

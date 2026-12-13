@@ -4,6 +4,19 @@ import { ArrowLeft, FlaskConical, Plane } from "lucide-react";
 // Keep in step with MODEL in vendor/zip2d/engine.js (a unit test checks this).
 export const MODEL_VERSION = "2.0.0";
 export const MODEL_DATE = "2026-12-08";
+// Facts the page states about the method. vendor/zip2d/version.test.mjs compares every value with the model,
+// the advisor and the checked-in benchmark and sensitivity outputs, so the page cannot drift from the code.
+export const FACTS = {
+  selectionSeed: 11,
+  evalSeedStart: 101, evalDefault: 16, evalOptions: [8, 16, 32], limitedBelow: 30,
+  weights: { hold: 1.5, diversion: 120, missing: 120 }, helpsPct: 3,
+  weightGrid: { hold: [1, 1.5, 2.5], diversion: [60, 120, 240], missing: [60, 120, 240] },
+  benchmarkSeeds: [1001, 1020],
+  sensitivity: { samples: 24, seeds: [2001, 2004] },
+};
+const evalLast = FACTS.evalSeedStart + FACTS.evalDefault - 1;
+const gridSize = FACTS.weightGrid.hold.length * FACTS.weightGrid.diversion.length * FACTS.weightGrid.missing.length;
+const benchN = FACTS.benchmarkSeeds[1] - FACTS.benchmarkSeeds[0] + 1;
 
 const sections: [string, string][] = [
   ["summary", "Summary"], ["traffic", "Synthetic traffic"], ["airports", "Airports and capacity"], ["disruptions", "Disruptions"],
@@ -42,7 +55,7 @@ export function MethodsPage() {
             <li><b>Flight times.</b> Leg time is the great-circle distance at 430 kt, plus 22 minutes, with a minimum of 42 minutes and up to 5 minutes of random variation.</li>
             <li><b>Turnarounds.</b> The next leg is scheduled 45 minutes after the last one was planned to arrive. It can't leave sooner than 28–36 minutes after taxi-in, so late arrivals cause late departures.</li>
             <li><b>Warm-up.</b> The network runs for a 4-hour warm-up so queues and delays exist at 08:00. Metrics exclude the warm-up (since model 2.0.0).</li>
-            <li><b>Randomness.</b> Every random choice comes from one seeded pseudo-random generator (mulberry32). The traffic seed fixes the whole day. The app uses seed 11, and the benchmark uses other seeds. The only randomness outside the seed is the drifting weather-haze animation, which does not affect results.</li>
+            <li><b>Randomness.</b> Every random choice comes from one seeded pseudo-random generator (mulberry32). The traffic seed fixes the whole day. The app chooses responses on seed {FACTS.selectionSeed} and evaluates them on seeds {FACTS.evalSeedStart}–{evalLast}; the benchmark and the sensitivity study use their own seeds. The only randomness outside the seed is the drifting weather-haze animation, which does not affect results.</li>
           </ul>
         </section>
 
@@ -75,52 +88,62 @@ export function MethodsPage() {
         </section>
 
         <section id="ranking"><h2>How responses are ranked</h2>
-          <p>For the disruption you set up, AeroFlo simulates the day with no response and with each of the seven responses started 10 minutes after onset, all on the same traffic seed. It then tries pairs of the three best, and earlier (0 min) and later (25 min) start times for the best one. Each run gets a <b>disruption score</b> in weighted flight-minutes at the focus airport:</p>
+          <p>For the disruption you set up, AeroFlo simulates the day with no response and with each of the seven responses started 10 minutes after onset, all on the same traffic seed, the <b>selection seed</b> ({FACTS.selectionSeed}). It then tries pairs of the three best, and earlier (0 min) and later (25 min) start times for the best one. Each run gets a <b>disruption score</b> in weighted flight-minutes at the focus airport:</p>
           <pre className="methods-formula" tabIndex={0} aria-label="Disruption score formula">score = departure delay minutes
       + ground-delay minutes at origin airports
-      + 1.5 × airborne holding minutes
-      + 120 × diversions
-      + 120 × flights that no longer operate by 14:00 (vs no response)</pre>
+      + {FACTS.weights.hold} × airborne holding minutes
+      + {FACTS.weights.diversion} × diversions
+      + {FACTS.weights.missing} × flights that no longer operate by 14:00 (vs no response)</pre>
           <ul>
             <li>Holding costs more than waiting on the ground because it burns fuel and adds workload. A diversion or a cancelled-in-effect flight counts as two hours of delay. Without that charge, stopping traffic would look like a cure.</li>
-            <li>A response "helps" if it lowers the score by at least 3%. If it doesn't, but it lowers peak risk by 8 or more points, it is "safer but slower". A combination is preferred over a single response only if it is at least 5 points better.</li>
+            <li>A response "helps" if it lowers the score by at least {FACTS.helpsPct}%. If it doesn't, but it lowers peak risk by 8 or more points, it is "safer but slower". A combination is preferred over a single response only if it is at least 5 points better.</li>
             <li>The weights are design choices, not calibrated costs. The full comparison in the app always shows the parts of the score and the individual metrics, so you can weigh them differently.</li>
-            <li><b>Weight sensitivity.</b> The same runs are re-scored under 27 weightings: holding × 1, 1.5 or 2.5; diversion 60, 120 or 240 min; flight not operated 60, 120 or 240 min. The app reports how many of them keep the same first choice.</li>
+            <li><b>Weight sensitivity.</b> The same selection-seed runs are re-scored under {gridSize} combinations: holding × {FACTS.weightGrid.hold.join(", ")}; diversion {FACTS.weightGrid.diversion.join(", ")} min; flight not operated {FACTS.weightGrid.missing.join(", ")} min. The app says "First in X of the {gridSize} tested score-weight combinations". That covers only this grid; it does not show the pick is robust to weights in general.</li>
           </ul>
         </section>
 
         <section id="uncertainty"><h2>Seeds and uncertainty</h2>
-          <p>The ranking uses one traffic seed, so a response can win partly by luck of that particular day. After ranking, the app re-runs the top choice and no response on 6 other seeds (1–6). It shows the median change and how many seeds it helped in. The badge says "Smaller elsewhere" when the median is less than half the headline figure, and "Uncertain" when the response helps in fewer than two-thirds of seeds.</p>
-          <p>Inside the app, the traffic seed and the score weights are the only things varied. The model's own assumptions are uncertain too, and that uncertainty is probably larger than the seed-to-seed variation. They are tested offline by the assumption-sensitivity study (see <a href="#sensitivity">below</a>).</p>
+          <p>The ranking uses one traffic seed, so the chosen response is likely to look better on that day than on others: it won partly on that day's luck. So the app separates <b>selection</b> from <b>evaluation</b>:</p>
+          <ul>
+            <li><b>Selection seed</b> ({FACTS.selectionSeed}): used to choose the response. Its figure is shown second and labelled "Selection-seed result", because it is optimistic.</li>
+            <li><b>Evaluation seeds</b> ({FACTS.evalSeedStart}–{evalLast} by default, n = {FACTS.evalDefault}; {FACTS.evalOptions.join(", ")} can be chosen in the card): different synthetic traffic days, never used for choosing. The chosen response and no response are run on each one.</li>
+            <li><b>Headline</b>: the median change in the disruption score across the evaluation seeds, and how many seeds improved, got worse or stayed the same (a change under {FACTS.helpsPct}%), with n beside them. It starts with "Mixed result" when the median change is under {FACTS.helpsPct}% or fewer than two-thirds of seeds improved. Fewer than {FACTS.limitedBelow} seeds is labelled a limited, preliminary sample.</li>
+            <li><b>Individual measures</b>: for each of average and 95th-percentile departure delay, departures 15+ min late, average and 95th-percentile airborne holding, operations per hour, flights operated, diversions and peak risk, the card shows the median change and the counts, in that measure's own direction (more operations and flights are better; everything else is better lower). A measure that cannot be calculated, for example holding when no flight held, is shown as unavailable, not zero. The per-seed values can be exported as CSV or JSON.</li>
+          </ul>
+          <p><b>Why {FACTS.evalDefault} seeds?</b> In the benchmark, the chosen response's score change varies from seed to seed by about 20 percentage points (standard deviation) for most disruptions. With {FACTS.evalDefault} seeds, that gives roughly ±10 points of precision on the average (1.96 × 20 / √{FACTS.evalDefault}), and it adds about 32 simulated days, around a second in a desktop browser. Some cases, such as a runway closure, vary far more and stay imprecise at any practical size, which the counts make visible.</p>
+          <p>Three sources of variation are kept apart. <b>Traffic seeds</b> and <b>score weights</b> are varied in the app. <b>Model assumptions</b> are not; their uncertainty is probably larger than the seed-to-seed variation and is tested offline by the assumption-sensitivity study (see <a href="#sensitivity">below</a>).</p>
         </section>
 
         <section id="benchmark"><h2>Benchmark</h2>
-          <p><code>npm run benchmark</code> compares three policies for seven disruptions on 20 traffic seeds (1001–1020) that are never used for selection:</p>
+          <p><code>npm run benchmark</code> compares three policies for seven disruptions on {benchN} traffic seeds ({FACTS.benchmarkSeeds[0]}–{FACTS.benchmarkSeeds[1]}). None of them is the selection seed or an in-app evaluation seed, and every policy runs on the same seeds and scenario settings:</p>
           <ul>
             <li>no response;</li>
             <li>a fixed rule-based playbook: weather → ground delay program; airport surface → runway configuration change; communications → backup communications; data → manual procedures; infrastructure → both;</li>
-            <li>AeroFlo's pick, chosen on seed 11.</li>
+            <li>AeroFlo's pick, chosen on seed {FACTS.selectionSeed}.</li>
           </ul>
-          <p>It reports mean ± standard deviation for each metric and paired differences with 95% t-intervals. It automatically flags weak and surprising results. In the current run these include a runway-closure pick that doesn't hold up on new seeds, and a ground delay program that makes weather worse in this model. The output and report are in <code>docs/benchmark/</code>.</p>
+          <p>For each policy and measure it reports mean ± standard deviation and median [min–max]. Paired, same-seed comparisons give the median difference and how many seeds were better, worse or tied, per measure; the score also gets a 95% t-interval. It flags weak, mixed and surprising results automatically and lists them before the results. The report ends with the command, model version, seeds and code fingerprint needed to reproduce it, and <code>npm test</code> fails if the model changes without re-running it. In the current run these include a runway-closure pick that doesn't hold up on new seeds, and a ground delay program that makes weather worse in this model. The output and report are in <code>docs/benchmark/</code>.</p>
           <p>This is an internal comparison. The playbook, scenarios, responses and score are all defined inside the same model, so it shows how the advisor behaves in the model, not how well any response would work in reality.</p>
         </section>
 
         <section id="sensitivity"><h2>Assumption sensitivity</h2>
-          <p>The model's uncertain assumptions all have named defaults, and the app always uses those defaults. They are:</p>
+          <p>The model's uncertain assumptions all have named defaults, and the app always uses those defaults. The study varies:</p>
           <ul>
-            <li>how severe disruptions are, and how far losses spill over to nearby airports;</li>
+            <li>normal airport capacity, how severe disruptions are, and how far losses spill over to nearby airports;</li>
+            <li>the warm-up time before 08:00;</li>
             <li>holding limits before a diversion;</li>
             <li>how much each response recovers;</li>
             <li>the ground delay program's slot rate and maximum delay.</li>
           </ul>
           <p><code>npm run sensitivity</code> draws many assumption sets from a range for each one (Latin hypercube sampling). For each set, it repeats the advisor's choice and the comparison with no response and with the playbook. It reports:</p>
           <ul>
-            <li>how often the recommendation stays the same;</li>
-            <li>how often it still helps;</li>
+            <li>how often the recommendation stays the same, which responses are preferred instead, and which assumptions go with the change;</li>
+            <li>how often it still helps, and how each individual measure changes across assumption sets;</li>
             <li>which assumptions drive the result (rank correlations);</li>
+            <li>side by side, the three separate sources of variation: traffic seed, assumption ranges, and score weights alone;</li>
             <li>whether hypotheses written down before the first run are supported.</li>
           </ul>
-          <p><b>The ranges are placeholders until aviation experts review them.</b> So the study shows where the model's conclusions are fragile, not whether they are right. Saved runs and exports list the assumption values used.</p>
+          <p>Not varied: individual facility impact factors and per-weather-type or per-runway losses (only scaled together), traffic volume and mix, turnaround and leg times, the ground delay program's structure, risk-index weights, and correlations between assumptions. The study's report lists these in full.</p>
+          <p>The default run uses {FACTS.sensitivity.samples} assumption sets and traffic seeds {FACTS.sensitivity.seeds[0]}–{FACTS.sensitivity.seeds[1]}. <b>The ranges are placeholders until aviation experts review them.</b> So the study shows where the model's conclusions are fragile, not whether they are right. Saved runs and exports list the assumption values used.</p>
         </section>
 
         <section id="records"><h2>Run records and links</h2>
@@ -128,6 +151,7 @@ export function MethodsPage() {
           <ul>
             <li>every scenario with its parameters and timing, plus the full definition of custom and AI-proposed scenarios;</li>
             <li>every response, with its start time and duration;</li>
+            <li>the evaluation design (selection seed and evaluation seeds) and, if it has been computed, the recommendation with its evaluation-seed result;</li>
             <li>the objective, its weights and assumptions;</li>
             <li>the normal-day baseline;</li>
             <li>all metrics and the parts of the score.</li>
@@ -192,7 +216,7 @@ export function MethodsPage() {
             <li>None of the capacity factors, response effects, rates or score weights are calibrated against real operations. A domain expert should review them before any result is used in research.</li>
             <li>The ground delay program is a simple first-come slot model with a 180-minute cap. In the benchmark it assigns about 140 flight-hours of ground delay for a two-hour storm at JFK and scores worse than doing nothing. That may say more about the model than about real ground delay programs.</li>
             <li>Results are for the lab's default severity and timing at one airport. Other settings can change the ranking.</li>
-            <li>Six extra seeds in the app and 20 in the benchmark give a rough sense of spread, not tight intervals. The assumption ranges in the sensitivity study are placeholders, not expert estimates.</li>
+            <li>{FACTS.evalDefault} evaluation seeds in the app and {benchN} in the benchmark give a rough sense of spread, not tight intervals. The assumption ranges in the sensitivity study are placeholders, not expert estimates.</li>
             <li>The advisor searches a small set of options (singles, pairs of the best three, and three start times). A better option may exist outside that set.</li>
           </ul>
         </section>

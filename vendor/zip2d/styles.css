@@ -249,3 +249,17 @@ details.more summary:hover{color:var(--text)}
 .adv-table th[scope=row]{width:42%}
 @media(max-width:600px){.adv-table{font-size:11px}.adv-table td,.adv-table th{padding:3px 4px}.adv-table th[scope=col]{font-size:10px;letter-spacing:0}}
 .adv-support .vd,.adv-others .vd{white-space:normal;max-width:100%;height:auto;line-height:1.35}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.adv-headline{margin:6px 0 4px;font-size:13px;line-height:1.6}
+.adv-selection{font-size:12px}
+.adv-screen-note{margin:0 0 4px;font-size:11.5px;color:var(--mut)}
+.adv-scroll{max-width:100%;overflow-x:auto}
+.adv-eval{max-width:none;margin-top:12px}
+.adv-eval th[scope=row]{width:34%}
+.adv-tools{gap:6px;flex-wrap:wrap;margin:8px 0}
+.adv-n select{margin-left:6px}
+.adv-sources{margin:6px 0 10px 18px;padding:0;font-size:12px;line-height:1.5}
+.adv-sources li{margin:3px 0}
+.adv-details h4{margin:10px 0 2px;font-size:12px}
+.adv-run{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.adv-run .bar{flex:1 1 160px}

@@ -84,11 +84,14 @@ test.describe("recommended response", () => {
     await page.goto("/portal?mode=simulation&view=us&scenario=comms_tower&focus=JFK");
     // The sidebar points at the suggestion once the responses have been simulated.
     await expect(page.locator(".advice-link")).toContainText("Activate backup communications", { timeout: 20_000 });
+    // ...summarized by its evaluation-seed result, not the selection seed.
+    await expect(page.locator(".advice-link")).toContainText(/median [−+]\d+% disruption, \d+ of 16 seeds improved/);
     await page.locator(".advice-link").click();
     const card = mapFrame(page).locator("#alrAdv");
     await expect(card).toContainText("Recommended response");
     await expect(card.locator(".vd.best")).toContainText("disruption");
     await expect(card).toContainText("Makes it worse");
+    await expect(card).toContainText("Other options, screened on selection seed 11 only");
     await card.getByRole("button", { name: "Replay with this" }).click();
     await expect(card).toContainText("Active in the live sim");
   });
@@ -98,7 +101,7 @@ test.describe("recommended response", () => {
     const map = mapFrame(page);
     await map.locator('[data-add="feed"]').click();
     await expect(map.locator('[data-unpick="feed"]')).toBeVisible();
-    await expect(map.locator('[data-verdict="manualProc"]')).toContainText("Recommended", { timeout: 20_000 });
+    await expect(map.locator('[data-verdict="manualProc"]')).toContainText(/Recommended.*median [−+]\d+%, \d+ of 16 seeds improved/, { timeout: 20_000 });
     await expect(map.locator('[data-verdict="backupComms"]')).toContainText("No effect here");
     await map.getByRole("button", { name: "Use this" }).click();
     await expect(map.locator('[data-m="manualProc"]')).toBeChecked();
@@ -115,18 +118,65 @@ test.describe("research workflow", () => {
     const card = mapFrame(page).locator("#alrAdv");
     await expect(card).toContainText("Your first experiment");
     await expect(card).toContainText("Severe weather (08:30–10:30) at JFK");
-    // The summary says what was compared, how many seeds and weightings agree, and the limits.
-    await expect(card).toContainText(/Other seeds: median/, { timeout: 30_000 });
-    await expect(card).toContainText(/Ranked first in \d+ of 27 weightings/);
-    await expect(card).toContainText("compared with the same scenario and traffic with no response");
+    // The headline is the evaluation across separate seeds, with n and counts, before the selection-seed result.
+    const headline = card.locator(".adv-headline");
+    await expect(headline).toContainText(/Median [−+]\d+% disruption score across 16 evaluation seeds \(n = 16\): \d+ of 16 improved, \d+ worse, \d+ unchanged/, { timeout: 30_000 });
+    await expect(headline).toContainText("Limited sample · preliminary");
+    await expect(card.locator(".adv-selection")).toContainText(/Selection-seed result: [−+]\d+% on seed 11\. That is the traffic day used to choose this response/);
+    const order = await card.evaluate(el => { const t = el.textContent || ""; return [t.indexOf("evaluation seeds (n ="), t.indexOf("Selection-seed result")]; });
+    expect(order[0]).toBeGreaterThan(-1);
+    expect(order[0]).toBeLessThan(order[1]);
+    await expect(card).toContainText(/First in \d+ of the 27 tested score-weight combinations/);
     await expect(card).toContainText("not operational advice");
-    await card.getByText("Full comparison, score breakdown and limitations").click();
-    await expect(card.getByRole("table").first()).toContainText("95th-percentile departure delay");
+    // Each measure across the evaluation seeds, in its own direction, as an accessible table.
+    const measures = card.getByRole("table", { name: /Individual measures across 16 evaluation seeds/ });
+    await expect(measures.getByRole("row", { name: /Operations per hour.*Higher/ })).toBeVisible();
+    await expect(measures.getByRole("row", { name: /95th-percentile departure delay.*Lower/ })).toBeVisible();
+    await card.getByText("Per-seed values, selection-seed detail, method and limitations").click();
+    await expect(card.getByRole("table", { name: /Disruption score per evaluation seed/ }).getByRole("row")).toHaveCount(17);
+    await expect(card).toContainText("Model assumptions");
+    // The evaluation exports per seed and per measure.
+    const [csv] = await Promise.all([page.waitForEvent("download"), card.getByRole("button", { name: "Export evaluation (CSV)" }).click()]);
+    const lines = readFileSync(await csv.path(), "utf8").trim().split("\n");
+    expect(lines[0]).toMatch(/selection seed 11; evaluation seeds 101–116/);
+    expect(lines[1]).toBe("seed,measure,unit,better_when,no_response,with_response,change,outcome");
+    expect(lines.filter(l => l.startsWith("101,"))).toHaveLength(10);
+    const [json] = await Promise.all([page.waitForEvent("download"), card.getByRole("button", { name: "Export evaluation (JSON)" }).click()]);
+    const ev = JSON.parse(readFileSync(await json.path(), "utf8"));
+    expect(ev).toMatchObject({ selectionSeed: 11, limitedSample: true });
+    expect(ev.evaluationSeeds).toHaveLength(16);
+    expect(ev.evaluationSeeds).not.toContain(11);
+    expect(ev.evaluation.metrics.map((m: { key: string }) => m.key)).toContain("thr");
     // Shared links from here open the plain setup, not the walkthrough.
     await expect(page).not.toHaveURL(/experiment=/);
     await expect(page).toHaveURL(/setup=.+&model=2\.0\.0/);
     const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
     expect(axe.violations.map(v => `${v.id}: ${v.help} @ ${v.nodes.map(n => n.target.join(" ")).join(" | ")}`)).toEqual([]);
+  });
+
+  test("the analysis can be cancelled and re-run, and announces its progress", async ({ page }) => {
+    await page.goto("/portal?mode=simulation&view=us&scenario=runway&focus=JFK");
+    await page.locator(".advice-link").click();
+    const map = mapFrame(page), card = map.locator("#alrAdv");
+    await card.getByRole("button", { name: "Cancel" }).click();
+    await expect(card.getByRole("alert")).toContainText("Analysis cancelled");
+    await expect(map.locator("#advLive")).toHaveText("Analysis cancelled.");
+    await card.getByRole("button", { name: "Run it again" }).click();
+    await expect(card.locator(".adv-headline, .adv-best.none").first()).toBeVisible({ timeout: 30_000 });
+    await expect(map.locator("#advLive")).toContainText(/Recommendation ready|no response clearly helps/);
+  });
+
+  test("the evaluation sample size can be changed and travels with the link", async ({ page }) => {
+    await page.goto("/portal?mode=simulation&view=us&scenario=comms_tower&focus=JFK");
+    await page.locator(".advice-link").click();
+    const card = mapFrame(page).locator("#alrAdv");
+    await expect(card.locator(".adv-headline")).toContainText("16 evaluation seeds", { timeout: 30_000 });
+    await card.getByText("Per-seed values, selection-seed detail, method and limitations").click();
+    await card.getByLabel("Number of evaluation seeds").selectOption("8");
+    await expect(card.locator(".adv-headline")).toContainText("across 8 evaluation seeds (n = 8)", { timeout: 30_000 });
+    await expect(page).toHaveURL(/setup=/);
+    const setup = new URL(page.url()).searchParams.get("setup") || "";
+    expect(JSON.parse(Buffer.from(setup, "base64url").toString())).toMatchObject({ e: 8 });
   });
 
   test("a setup link restores exact parameters and responses", async ({ page }) => {
@@ -178,6 +228,16 @@ test.describe("research workflow", () => {
 
 test.describe("phone layout", () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test("the recommendation card fits a phone screen without sideways scrolling", async ({ page }) => {
+    await page.goto("/portal?mode=simulation&view=us&scenario=comms_tower&focus=JFK");
+    const map = mapFrame(page);
+    await expect(map.locator("#scenChip")).toContainText("Scenario");
+    await page.evaluate(() => (document.querySelector("iframe.zip2d-frame") as HTMLIFrameElement).contentWindow?.postMessage({ type: "airspace-zip-view", view: "alr" }, location.origin));
+    await expect(map.locator("#alrAdv .adv-headline")).toBeVisible({ timeout: 30_000 });
+    const overflow = await map.locator("body").evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
 
   test("the map fills the screen below the navigation", async ({ page }) => {
     await page.goto("/portal?mode=simulation&view=us");

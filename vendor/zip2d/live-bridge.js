@@ -75,6 +75,7 @@ addEventListener('message', event => {
     ADV.first = event.data.first === true; // guided first experiment: the Impact card explains each part
     const exact = event.data.setup ? decodeSetup(event.data.setup) : null;
     if (exact) {
+      ADV.nEval = exact._nEval || ADV_EVAL_DEFAULT;
       S.cfg = exact; newSim(exact); refreshPanels(true);
       const older = event.data.model && event.data.model !== MODEL.version;
       toast(older ? `Loaded the shared setup. It was made with model ${String(event.data.model).slice(0, 12)}; this is ${MODEL.version}, so numbers may differ.` : 'Loaded the exact shared setup: ' + exact.stack.map(s => SCEN[s.sid].name).join(' + '));

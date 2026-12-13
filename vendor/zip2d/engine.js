@@ -19,10 +19,12 @@ function distNm(a, b) {
 /* Model version: stamped on every saved run, export and share link. Bump it whenever a change alters results.
    2.0.0 (2026-12-08): metrics cover only the 08:00–14:00 model day (the 4 h warm-up is excluded);
                        95th-percentile delays; ground delay programs end with the capacity problem. */
-const MODEL = { name: 'AeroFlo ZIP 2D network model', version: '2.0.0', date: '2026-12-08', warmupMin: 240, aircraft: 720, focusShare: 0.15 };
+const MODEL = { name: 'AeroFlo ZIP 2D network model', version: '2.0.0', date: '2026-12-08', aircraft: 720, focusShare: 0.15 };
 /* Modelling assumptions that are uncertain and not calibrated. The app always uses these defaults; the
    sensitivity study (npm run sensitivity) varies them within the ranges in research/assumptions.json. */
 const ASSUME = Object.freeze({
+  capacityScale: 1,   // multiplies every airport's normal arrival and departure rate (how much spare capacity the network has)
+  warmupMin: 240,     // minutes simulated before 08:00 to fill the network; excluded from results
   lossScale: 1,       // multiplies every capacity loss from facilities, weather and runway closures (how bad a disruption is)
   metroScale: 1,      // multiplies how much focus-airport capacity loss spills over to EWR/LGA (0.3) and PHL (0.1)
   holdLimit: 55,      // minutes of airborne holding before a flight diverts
@@ -35,7 +37,7 @@ const ASSUME = Object.freeze({
   gdpRate: 0.97,      // ground delay program slot rate, as a share of the reduced arrival rate
   gdpMaxHold: 180,    // longest ground delay a program assigns to one flight, minutes
 });
-MODEL.assumptions = ASSUME;
+MODEL.assumptions = ASSUME; MODEL.warmupMin = ASSUME.warmupMin;
 const newCfg = () => ({ stack: [], mit: {} });
 const mitBase = cfg => cfg.stack.length ? Math.min(...cfg.stack.map(s => s.start)) : 0;
 function mitOn(cfg, key, t) { const m = cfg.mit[key]; return !!(m && m.on && t >= mitBase(cfg) + (m.at || 0)); }
@@ -78,10 +80,10 @@ const CS_PREFIX = ['DAL', 'UAL', 'AAL', 'JBU', 'SWA', 'ASA', 'NKS', 'FFT', 'DAL'
 class Sim {
   constructor(cfg, opts = {}) {
     this.cfg = cfg || newCfg(); this.seed = opts.seed || 11; this.rng = mulberry32(this.seed); this.as = { ...ASSUME, ...(opts.assume || {}) };
-    this.warm = opts.warm ?? 240; this.t = -this.warm; this.N = opts.tails || 720; this.pJFK = opts.pJFK ?? 0.15;
+    this.warm = opts.warm ?? this.as.warmupMin; this.t = -this.warm; this.N = opts.tails || 720; this.pJFK = opts.pJFK ?? 0.15;
     this.ids = AIRPORTS.map(a => a.id);
     this.A = {};
-    for (const a of AIRPORTS) this.A[a.id] = { id: a.id, ap: a, aar: a.cap, adr: a.cap, arrM: 1, depM: 1, base: 1, arrTok: 1, depTok: 1, q: [], h: [], ev: [], rip: [], peak: 0, nextSlot: 0 };
+    for (const a of AIRPORTS) this.A[a.id] = { id: a.id, ap: a, aar: a.cap * this.as.capacityScale, adr: a.cap * this.as.capacityScale, arrM: 1, depM: 1, base: 1, arrTok: 1, depTok: 1, q: [], h: [], ev: [], rip: [], peak: 0, nextSlot: 0 };
     // destination weight matrix
     this.W = {};
     for (const o of AIRPORTS) {
@@ -307,10 +309,10 @@ class Sim {
     let rec = null; if (sc.length) { for (const s of S) if (s.t >= b && s.q <= 6 && s.h <= 2) { rec = s.t - b; break; } }
     const impacted = AIRPORTS.filter(x => x.id !== FOC && this.A[x.id].peak > 15).length;
     const st = this.stats;
-    const p95 = arr => { if (!arr.length) return 0; const v = [...arr].sort((x, y) => x - y); return v[Math.min(v.length - 1, Math.ceil(0.95 * v.length) - 1)]; };
+    const p95 = arr => { if (!arr.length) return null; const v = [...arr].sort((x, y) => x - y); return v[Math.min(v.length - 1, Math.ceil(0.95 * v.length) - 1)]; };
     return {
       p95JfkDep: p95(this.depDelays), p95JfkHold: p95(this.holdWaits), jfkLate: st.jfkLate,
-      avgJfkDep: st.jfkDepN ? st.jfkDepDelay / st.jfkDepN : 0, avgJfkHold: st.jfkHoldN ? st.jfkHold / st.jfkHoldN : 0, avgNet: mean(W, 'net'),
+      avgJfkDep: st.jfkDepN ? st.jfkDepDelay / st.jfkDepN : null, avgJfkHold: st.jfkHoldN ? st.jfkHold / st.jfkHoldN : null, avgNet: mean(W, 'net'),
       peakQ: Math.max(...S.map(s => s.q)), peakH: Math.max(...S.map(s => s.h)), thr: mean(W, 'thr'), peakRisk: Math.max(...S.map(s => s.risk)),
       late: st.late, diverted: st.div, depN: st.jfkDepN, holdN: st.jfkHoldN, impacted, recovery: rec, dep: st.dep, groundMin: Math.round(st.gdpMin), longHolds: st.holdLong, windowStart: a, windowEnd: b,
     };

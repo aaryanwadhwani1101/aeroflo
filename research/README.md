@@ -4,8 +4,8 @@ AeroFlo's results are conditional on a synthetic model. Three tools in this repo
 
 | Question | Tool | Output |
 |---|---|---|
-| Does a result depend on the particular synthetic traffic day? | In-app seed check (6 seeds) and `npm run benchmark` (20 held-out seeds) | [`docs/benchmark/`](../docs/benchmark/) |
-| Does it depend on how the score weights holding, diversions and missing flights? | In-app weight check (27 weightings) | Impact card and lab |
+| Does a result depend on the particular synthetic traffic day? | In-app evaluation seeds (16 by default, 101–116) and `npm run benchmark` (20 held-out seeds, 1001–1020) | [`docs/benchmark/`](../docs/benchmark/) |
+| Does it depend on how the score weights holding, diversions and missing flights? | In-app weight check (27 tested combinations; a small grid, not general robustness) | Impact card and lab |
 | Does it depend on the model's own assumptions? | `npm run sensitivity` | [`docs/research/`](../docs/research/) |
 
 ## Files here
@@ -19,4 +19,4 @@ AeroFlo's results are conditional on a synthetic model. Three tools in this repo
 2. **Pre-register.** Add your hypotheses to `hypotheses.json` with a new id and today's date, and commit before running anything. Keep the existing ones; never edit a hypothesis after seeing results. Supported tests are `improves`, `beatsPlaybook` and `pickStable`.
 3. **Run.** For example: `npm run sensitivity -- --samples 64 --seeds 6` for each of `--focus JFK`, `LGA` and `EWR`. Each run takes several minutes. Commit the outputs together with the commit they name.
 4. **Report.** For each disruption, report how stable the recommendation is, the spread of its effect, and which assumptions drive it. Report every hypothesis, including those not supported. Say plainly that this is a sensitivity analysis of a synthetic model.
-5. **Extend (optional).** Vary disruption timing and severity alongside the assumptions. Compare more policies, for example a smarter playbook. Or test whether the advisor's six-seed check predicts which picks survive the sweep.
+5. **Extend (optional).** Vary disruption timing and severity alongside the assumptions. Compare more policies, for example a smarter playbook. Or test whether the in-app evaluation-seed result predicts which picks survive the sweep.

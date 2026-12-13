@@ -21,8 +21,11 @@ type Zip2DSnapshot = {
   activeScenario: Array<{ id: string; name: string; startMinute: number; durationMinutes: number; restorationMinutes: number }>;
   assumptions: string[]; responseRanking?: ResponseRanking; receivedAt: number;
 };
-type ResponseRanking = Array<{ response: string; disruptionChangePct: number; verdict: string; recommended: boolean; tradeoffs: string[]; benefits?: string[] }>;
-type Advice = { status: "none" | "running" | "done"; best: { name: string; pct: number } | null };
+type ResponseRanking = Array<{ response: string; selectionSeedChangePct: number; verdict: string; recommended: boolean; tradeoffs: string[]; benefits?: string[];
+  evaluation?: { seeds: number; medianChangePct: number; improved: number; worsened: number; unchanged: number; limitedSample: boolean; scoreWeights: string } | null }>;
+// The live scenario's recommended response, summarized by its evaluation-seed result (not the selection seed).
+type Advice = { status: "none" | "running" | "done" | "cancelled" | "error"; best: { name: string; median: number; improved: number; n: number } | null };
+const isCount = (v: unknown): v is number => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 1000;
 type ServerStatus = { server: string; ai: { configured: boolean; state: string; provider: string }; voice?: { configured: boolean; provider: string } };
 type ProposalHandoff = {
   requestId: string;
@@ -168,9 +171,10 @@ export function Portal() {
         setFocusAirport(event.data.id);
         return;
       }
-      if (event.data?.type === "airspace-zip-advice" && ["none", "running", "done"].includes(event.data.status)) {
+      if (event.data?.type === "airspace-zip-advice" && ["none", "running", "done", "cancelled", "error"].includes(event.data.status)) {
         const best = event.data.best;
-        setAdvice({ status: event.data.status, best: best && typeof best.name === "string" && Number.isFinite(best.pct) ? { name: best.name.slice(0, 120), pct: best.pct } : null });
+        const ok = best && typeof best.name === "string" && Number.isFinite(best.median) && isCount(best.improved) && isCount(best.n) && best.n > 0;
+        setAdvice({ status: event.data.status, best: ok ? { name: best.name.slice(0, 120), median: best.median, improved: best.improved, n: best.n } : null });
         return;
       }
       if (event.data?.type === "airspace-zip-scenario" && Array.isArray(event.data.names)) {
@@ -337,7 +341,8 @@ export function Portal() {
         {scenarioNames.length > 0 && advice.status !== "none" && <button className="advice-link" onClick={() => showView("alr")} title="See the recommended response in Impact">
           <Lightbulb size={14}/>
           {advice.status === "running" ? <span>Testing responses…</span>
-            : advice.best ? <span>Try <b>{advice.best.name}</b> · −{advice.best.pct}% disruption</span>
+            : advice.status === "cancelled" || advice.status === "error" ? <span>Analysis stopped · open Impact to run it again</span>
+            : advice.best ? <span>Try <b>{advice.best.name}</b> · median {advice.best.median >= 0 ? "−" : "+"}{Math.abs(advice.best.median)}% disruption, {advice.best.improved} of {advice.best.n} seeds improved</span>
             : <span>No response clearly helps</span>}
         </button>}
         {scenarioNames.length === 0 && <button className="first-run" onClick={startFirstExperiment} title="Start severe weather at JFK and see how AeroFlo compares the responses">

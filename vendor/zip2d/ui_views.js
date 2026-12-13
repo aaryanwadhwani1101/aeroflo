@@ -318,7 +318,7 @@ function renderLab() {
   <div class="list" id="labStack">${has ? cfg.stack.map(inst => { const s = SCEN[inst.sid]; return `<div class="card"><div class="row sb"><h4>${esc(s.name)}</h4><span class="when mono" data-when="${inst.uid}">${winTxt(inst)}</span><button class="btn sm dng" data-rm="${inst.uid}" aria-label="Remove ${esc(s.name)}">Remove</button></div>
     <div class="row setup">${(s.params || []).map(q => paramField(inst, q)).join('')}
     <div class="field"><label>Starts (min after 08:00)</label><input type="number" min="0" max="340" value="${inst.start}" data-uid="${inst.uid}" data-n="start" aria-label="${esc(s.name)}: starts, minutes after 08:00"></div><div class="field"><label>Lasts (min)</label><input type="number" min="5" max="300" value="${inst.dur}" data-uid="${inst.uid}" data-n="dur" aria-label="${esc(s.name)}: lasts, minutes"></div><div class="field"><label>Recovery (min)</label><input type="number" min="0" max="120" value="${inst.restore}" data-uid="${inst.uid}" data-n="restore" aria-label="${esc(s.name)}: recovery, minutes"></div></div></div>`; }).join('') : '<div class="empty">Nothing picked yet. Choose a problem in step 1, for example <b>Severe weather</b>.</div>'}</div></section>
-  <section class="step">${stepHead(3, 'Choose a response', 'AeroFlo simulates every response against your setup and ranks them. Tick the ones you want to try.')}
+  <section class="step">${stepHead(3, 'Choose a response', 'AeroFlo screens every response on one synthetic traffic day (the selection seed), then checks the best one on separate days. Tick the ones you want to try.')}
   <div id="labAdv" class="adv-box"></div>
   <div class="list resp" style="gap:6px">${MITS.map(m => { const c = cfg.mit[m.key]; return `<div class="card resp-row${c.on ? ' on' : ''}" data-row="${m.key}"><label class="resp-main"><input type="checkbox" data-m="${m.key}" ${c.on ? 'checked' : ''}><span class="grow"><span class="row" style="gap:8px;flex-wrap:wrap"><b>${m.name}</b><span class="verdict" data-verdict="${m.key}"></span></span><span class="muted resp-desc">${m.desc}</span></span></label>
     <div class="resp-time"><span>starts</span><input type="number" min="0" max="300" value="${c.at}" data-ma="${m.key}" aria-label="${m.name}: minutes after the problem starts"><span>min after the problem</span>${m.extra ? `<span>for</span><input type="number" min="5" max="240" value="${c.dur}" data-md="${m.key}" aria-label="${m.name}: duration in minutes"><span>min</span>` : ''}</div></div>`; }).join('')}</div></section>
@@ -334,15 +334,17 @@ function renderLab() {
 /* Step 3: the recommendation box and a verdict next to each response, for the setup being edited. */
 function renderLabAdv() {
   const box = $('#labAdv'); if (!box) return;
-  const a = advise(S.cfg.stack); setHTML(box, advCardHTML(a, true));
+  const a = advise(S.cfg.stack); advPaint(box, a, true);
   const byKey = {}; if (a.status === 'done') for (const o of a.singles) byKey[o.on[0][0]] = o;
   for (const m of MITS) {
     const el = document.querySelector(`[data-verdict="${m.key}"]`); if (!el) continue;
     const o = byKey[m.key], best = a.status === 'done' && a.best && a.best.on.some(([k]) => k === m.key);
+    // The recommended response shows its evaluation-seed result; the others show selection-seed screening only.
+    const ev = a.status === 'done' && a.evaluation, sel = o ? `${pctTxt(o)} on seed ${a.seed}` : '';
     const html = a.status === 'none' ? '' : a.status === 'running' ? '<span class="vd none">testing…</span>'
-      : !o ? '' : best ? `<span class="vd best">★ Recommended${a.best.on.length > 1 ? ' (combined)' : ''} · ${pctTxt(o)}</span>`
-      : o.verdict === 'helps' ? `<span class="vd good">Helps · ${pctTxt(o)}</span>` : o.verdict === 'worse' ? `<span class="vd bad">Makes it worse · ${pctTxt(o)}</span>`
-      : o.verdict === 'safer' ? `<span class="vd warn">Safer, but ${pctTxt(o)} disruption</span>` : '<span class="vd none">No effect here</span>';
+      : a.status !== 'done' || !o ? '' : best && ev ? `<span class="vd best">★ Recommended${a.best.on.length > 1 ? ' (combined)' : ''} · median ${pctOf(ev.score.median)}, ${ev.score.improved} of ${ev.n} seeds improved</span>`
+      : o.verdict === 'helps' ? `<span class="vd good">Helps · ${sel}</span>` : o.verdict === 'worse' ? `<span class="vd bad">Makes it worse · ${sel}</span>`
+      : o.verdict === 'safer' ? `<span class="vd warn">Safer, but ${sel}</span>` : '<span class="vd none">No effect here</span>';
     setHTML(el, html);
   }
 }
