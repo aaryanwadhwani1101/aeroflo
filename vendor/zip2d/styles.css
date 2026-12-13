@@ -234,6 +234,7 @@ details.more summary:hover{color:var(--text)}
 .adv-limit{font-size:11px;color:var(--mut);margin:8px 0 0}
 .adv-details p{font-size:12px;line-height:1.5;margin:8px 0}
 .adv-table{width:100%;max-width:760px;border-collapse:collapse;margin-top:10px;font-size:12px}
+.adv-table tr.adv-scope th{color:var(--mut);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;padding-top:10px}
 .adv-table caption{text-align:left;font-size:11.5px;color:var(--mut);padding-bottom:4px}
 .adv-table th[scope=row]{font-weight:400;color:var(--text);text-transform:none;letter-spacing:0;font-size:12px;cursor:help}
 .adv-table td,.adv-table th{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left}
@@ -263,3 +264,7 @@ details.more summary:hover{color:var(--text)}
 .adv-details h4{margin:10px 0 2px;font-size:12px}
 .adv-run{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .adv-run .bar{flex:1 1 160px}
+
+.cmp{margin-top:12px}
+.cmp-picks{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px}
+.cmp-pick{font:600 11px 'Geist Mono',monospace;color:var(--text);display:inline-flex;gap:4px;align-items:center}

@@ -143,11 +143,15 @@ test.describe("research workflow", () => {
     const [csv] = await Promise.all([page.waitForEvent("download"), card.getByRole("button", { name: "Export evaluation (CSV)" }).click()]);
     const lines = readFileSync(await csv.path(), "utf8").trim().split("\n");
     expect(lines[0]).toMatch(/selection seed 11; evaluation seeds 101–116/);
-    expect(lines[1]).toBe("seed,measure,unit,better_when,no_response,with_response,change,outcome");
-    expect(lines.filter(l => l.startsWith("101,"))).toHaveLength(10);
+    expect(lines[0]).toMatch(/focus airport JFK \(profile 1\.0\.0\)/);
+    expect(lines[1]).toBe("airport,scope,seed,measure,unit,better_when,no_response,with_response,change,outcome");
+    // seed 101: the score, then each focus-airport and network measure, each row labelled with its scope
+    expect(lines.filter(l => /^JFK,\w+,101,/.test(l))).toHaveLength(14);
+    expect(lines.some(l => l.startsWith("JFK,network,101,avgNet,"))).toBe(true);
+    expect(lines.some(l => l.startsWith("JFK,airport,101,avgJfkDep,"))).toBe(true);
     const [json] = await Promise.all([page.waitForEvent("download"), card.getByRole("button", { name: "Export evaluation (JSON)" }).click()]);
     const ev = JSON.parse(readFileSync(await json.path(), "utf8"));
-    expect(ev).toMatchObject({ selectionSeed: 11, limitedSample: true });
+    expect(ev).toMatchObject({ selectionSeed: 11, limitedSample: true, focusAirport: "JFK", airportProfile: { id: "JFK", detailed: true } });
     expect(ev.evaluationSeeds).toHaveLength(16);
     expect(ev.evaluationSeeds).not.toContain(11);
     expect(ev.evaluation.metrics.map((m: { key: string }) => m.key)).toContain("thr");
@@ -156,6 +160,49 @@ test.describe("research workflow", () => {
     await expect(page).toHaveURL(/setup=.+&model=2\.0\.0/);
     const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
     expect(axe.violations.map(v => `${v.id}: ${v.help} @ ${v.nodes.map(n => n.target.join(" ")).join(" | ")}`)).toEqual([]);
+  });
+
+  test("every detailed airport can be the focus, labelled apart from network-only airports", async ({ page }) => {
+    await page.goto("/portal?mode=simulation&view=us");
+    const group = page.getByRole("radiogroup", { name: /Focus airport/ });
+    await expect(group.getByRole("radio")).toHaveCount(8);
+    await expect(page.locator(".focus-note")).toHaveText("8 detailed · 22 network-only");
+    const map = mapFrame(page);
+    for (const id of ["LAX", "ORD", "DFW", "IAH", "DTW", "LGA", "EWR", "JFK"]) {
+      await group.getByRole("radio", { name: id, exact: true }).click();
+      await expect(group.getByRole("radio", { name: id, exact: true })).toHaveAttribute("aria-checked", "true");
+      await expect.poll(() => map.locator("body").evaluate(() => (0, eval)("FOC + '|' + RWY.length + '|' + S.runs.length"))).toMatch(new RegExp(`^${id}\\|\\d+\\|1$`));
+    }
+    await group.getByRole("radio", { name: "ORD", exact: true }).click();
+    await page.getByRole("button", { name: "Surface" }).click();
+    await expect(page.locator(".header-context")).toContainText("ORD");
+    await expect(map.locator("body")).toContainText(/27 \/ 28 flow/); // ORD flows from its profile
+  });
+
+  test("the first experiment runs at the chosen airport and compares airports on the same seeds", async ({ page }) => {
+    test.setTimeout(240_000);
+    await page.goto("/portal?mode=simulation&view=us&focus=LAX");
+    await page.getByRole("button", { name: /Run your first experiment.*Severe weather at LAX/ }).click();
+    const card = mapFrame(page).locator("#alrAdv");
+    // LAX's profile gives the default storm a recommendation (ORD, DFW, IAH, DTW and LGA show "No response clearly helps").
+    await expect(card.locator(".adv-headline")).toBeVisible(ANALYSIS);
+    await expect(card).toContainText("at LAX");
+    await expect(card.locator(".adv-headline")).toContainText(/across 16 evaluation seeds \(n = 16\)/);
+    await expect(card.getByRole("table", { name: /Individual measures/ })).toContainText(/At LAX \(focus airport\)/);
+    await expect(card.getByRole("table", { name: /Individual measures/ })).toContainText(/Network-wide/);
+    await card.getByText("Compare across airports").click();
+    for (const id of ["LGA", "EWR", "ORD", "DFW", "IAH", "DTW"]) await card.locator(`[data-cmp-pick="${id}"]`).uncheck();
+    await card.getByRole("button", { name: "Compare 2 airports" }).click();
+    const results = card.getByRole("table", { name: /Median change with the response vs no response/ });
+    await expect(results.getByRole("row")).toHaveCount(3, ANALYSIS);
+    await expect(results).toContainText("JFK");
+    await expect(card.getByRole("table", { name: /Profile assumptions that differ/ })).toContainText(/not controlled/);
+    const [csv] = await Promise.all([page.waitForEvent("download"), card.getByRole("button", { name: "Download comparison CSV" }).click()]);
+    const lines = readFileSync(await csv.path(), "utf8").trim().split("\n");
+    expect(lines[0]).toMatch(/chosen at LAX.*seeds 101–116/);
+    expect(lines[1]).toBe("airport,scope,seed,measure,no_response,with_response,change");
+    for (const id of ["JFK", "LAX"]) expect(lines.filter(l => l.startsWith(`${id},score,`))).toHaveLength(16);
+    expect(await mapFrame(page).locator("body").evaluate(() => (0, eval)("FOC"))).toBe("LAX"); // the live map stayed on the focus airport
   });
 
   test("the analysis can be cancelled and re-run, and announces its progress", async ({ page }) => {
@@ -209,14 +256,18 @@ test.describe("research workflow", () => {
     const [json] = await Promise.all([page.waitForEvent("download"), map.getByRole("button", { name: "Export runs (JSON)" }).click()]);
     const recs = JSON.parse(readFileSync(await json.path(), "utf8"));
     expect(recs).toHaveLength(1);
-    expect(recs[0]).toMatchObject({ schema: "aeroflo.run-record/1", reproducible: true, seed: 11, focusAirport: "JFK", model: { version: "2.0.0" } });
+    expect(recs[0]).toMatchObject({ schema: "aeroflo.run-record/2", reproducible: true, seed: 11, focusAirport: "JFK", model: { version: "2.0.0" }, airportProfile: { id: "JFK", detailed: true, profileVersion: "1.0.0" } });
+    expect(Object.keys(recs[0].metrics)).toEqual(["airport", "network"]);
+    expect(recs[0].metrics.network).toHaveProperty("avgNet");
+    expect(recs[0].metrics.airport).not.toHaveProperty("avgNet");
     expect(recs[0].scenarios[0]).toMatchObject({ id: "weather", startClock: "08:30" });
     expect(recs[0].responses.find((r: { key: string }) => r.key === "rwycfg")).toMatchObject({ on: true, startsMinAfterProblem: 10 });
     expect(Object.keys(recs[0].objective.weights)).toEqual(["hold", "diversion", "missing"]);
     expect(JSON.stringify(recs[0])).not.toMatch(/gsk_|GROQ_API_KEY|apiKey/i);
     const [csv] = await Promise.all([page.waitForEvent("download"), map.getByRole("button", { name: "Export runs (CSV)" }).click()]);
     const lines = readFileSync(await csv.path(), "utf8").trim().split("\n");
-    expect(lines[0]).toContain("run_id,run_name,model_version,seed");
+    expect(lines[0]).toContain("run_id,run_name,model_version,profile_version,seed,focus_airport");
+    expect(lines.some(l => l.includes(",network,avgNet,"))).toBe(true);
     expect(lines.some(l => l.includes(",p95JfkDep,"))).toBe(true);
   });
 

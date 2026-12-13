@@ -1,0 +1,829 @@
+{
+ "source": "FAA National Flight Data Center (NFDC) airport display, NASR / Form 5010 runway fields",
+ "urlTemplate": "https://nfdc.faa.gov/nfdcApps/services/ajv5/airportDisplay.jsp?airportId=<ID>",
+ "retrieved": "2026-12-13",
+ "note": "Extracted by script from the FAA pages: runway designators, length and width (ft), and each runway end's true alignment and latitude/longitude. DTW also lists '04X/22X' with no dimensions; it is excluded. Nothing here is a capacity or operating rate.",
+ "airports": {
+  "JFK": {
+   "name": "JOHN F KENNEDY INTL",
+   "effective": "11/26/2026 - 12/24/2026",
+   "arp": [
+    40.63993,
+    -73.77869
+   ],
+   "runways": [
+    {
+     "id": "04L/22R",
+     "lengthFt": 12079,
+     "widthFt": 200,
+     "ends": [
+      {
+       "id": "04L",
+       "trueDeg": 31,
+       "lat": 40.622021,
+       "lon": -73.785584
+      },
+      {
+       "id": "22R",
+       "trueDeg": 211,
+       "lat": 40.650509,
+       "lon": -73.763322
+      }
+     ]
+    },
+    {
+     "id": "04R/22L",
+     "lengthFt": 8400,
+     "widthFt": 200,
+     "ends": [
+      {
+       "id": "04R",
+       "trueDeg": 31,
+       "lat": 40.625428,
+       "lon": -73.770346
+      },
+      {
+       "id": "22L",
+       "trueDeg": 211,
+       "lat": 40.645237,
+       "lon": -73.754862
+      }
+     ]
+    },
+    {
+     "id": "13L/31R",
+     "lengthFt": 10000,
+     "widthFt": 200,
+     "ends": [
+      {
+       "id": "13L",
+       "trueDeg": 121,
+       "lat": 40.657764,
+       "lon": -73.790239
+      },
+      {
+       "id": "31R",
+       "trueDeg": 301,
+       "lat": 40.643725,
+       "lon": -73.759273
+      }
+     ]
+    },
+    {
+     "id": "13R/31L",
+     "lengthFt": 14511,
+     "widthFt": 200,
+     "ends": [
+      {
+       "id": "13R",
+       "trueDeg": 121,
+       "lat": 40.648361,
+       "lon": -73.816715
+      },
+      {
+       "id": "31L",
+       "trueDeg": 301,
+       "lat": 40.627994,
+       "lon": -73.771781
+      }
+     ]
+    }
+   ]
+  },
+  "LGA": {
+   "name": "LAGUARDIA",
+   "effective": "11/26/2026 - 12/24/2026",
+   "arp": [
+    40.77724,
+    -73.87261
+   ],
+   "runways": [
+    {
+     "id": "04/22",
+     "lengthFt": 7002,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "04",
+       "trueDeg": 32,
+       "lat": 40.769163,
+       "lon": -73.884119
+      },
+      {
+       "id": "22",
+       "trueDeg": 212,
+       "lat": 40.785437,
+       "lon": -73.870673
+      }
+     ]
+    },
+    {
+     "id": "13/31",
+     "lengthFt": 7002,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "13",
+       "trueDeg": 122,
+       "lat": 40.782296,
+       "lon": -73.878519
+      },
+      {
+       "id": "31",
+       "trueDeg": 302,
+       "lat": 40.772071,
+       "lon": -73.857112
+      }
+     ]
+    }
+   ]
+  },
+  "EWR": {
+   "name": "NEWARK LIBERTY INTL",
+   "effective": "11/26/2026 - 12/24/2026",
+   "arp": [
+    40.69248,
+    -74.16869
+   ],
+   "runways": [
+    {
+     "id": "04L/22R",
+     "lengthFt": 11000,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "04L",
+       "trueDeg": 26,
+       "lat": 40.675381,
+       "lon": -74.179449
+      },
+      {
+       "id": "22R",
+       "trueDeg": 206,
+       "lat": 40.70256,
+       "lon": -74.162172
+      }
+     ]
+    },
+    {
+     "id": "04R/22L",
+     "lengthFt": 9999,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "04R",
+       "trueDeg": 26,
+       "lat": 40.677584,
+       "lon": -74.174245
+      },
+      {
+       "id": "22L",
+       "trueDeg": 206,
+       "lat": 40.702289,
+       "lon": -74.158538
+      }
+     ]
+    },
+    {
+     "id": "11/29",
+     "lengthFt": 6725,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "11",
+       "trueDeg": 95,
+       "lat": 40.702804,
+       "lon": -74.180707
+      },
+      {
+       "id": "29",
+       "trueDeg": 275,
+       "lat": 40.701199,
+       "lon": -74.156544
+      }
+     ]
+    }
+   ]
+  },
+  "LAX": {
+   "name": "LOS ANGELES INTL",
+   "effective": "11/26/2026 - 12/24/2026",
+   "arp": [
+    33.9425,
+    -118.40805
+   ],
+   "runways": [
+    {
+     "id": "06L/24R",
+     "lengthFt": 8926,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "06L",
+       "trueDeg": 83,
+       "lat": 33.949112,
+       "lon": -118.43116
+      },
+      {
+       "id": "24R",
+       "trueDeg": 263,
+       "lat": 33.952104,
+       "lon": -118.401949
+      }
+     ]
+    },
+    {
+     "id": "06R/24L",
+     "lengthFt": 10885,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "06R",
+       "trueDeg": 83,
+       "lat": 33.946816,
+       "lon": -118.434668
+      },
+      {
+       "id": "24L",
+       "trueDeg": 263,
+       "lat": 33.950463,
+       "lon": -118.399046
+      }
+     ]
+    },
+    {
+     "id": "07L/25R",
+     "lengthFt": 12923,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "07L",
+       "trueDeg": 83,
+       "lat": 33.935552,
+       "lon": -118.422065
+      },
+      {
+       "id": "25R",
+       "trueDeg": 263,
+       "lat": 33.939878,
+       "lon": -118.379778
+      }
+     ]
+    },
+    {
+     "id": "07R/25L",
+     "lengthFt": 11095,
+     "widthFt": 200,
+     "ends": [
+      {
+       "id": "07R",
+       "trueDeg": 83,
+       "lat": 33.933649,
+       "lon": -118.419018
+      },
+      {
+       "id": "25L",
+       "trueDeg": 263,
+       "lat": 33.937363,
+       "lon": -118.382714
+      }
+     ]
+    }
+   ]
+  },
+  "ORD": {
+   "name": "CHICAGO O'HARE INTL",
+   "effective": "11/26/2026 - 12/24/2026",
+   "arp": [
+    41.97694,
+    -87.90815
+   ],
+   "runways": [
+    {
+     "id": "04L/22R",
+     "lengthFt": 7500,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "04L",
+       "trueDeg": 39,
+       "lat": 41.981656,
+       "lon": -87.913918
+      },
+      {
+       "id": "22R",
+       "trueDeg": 219,
+       "lat": 41.997537,
+       "lon": -87.896371
+      }
+     ]
+    },
+    {
+     "id": "04R/22L",
+     "lengthFt": 8075,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "04R",
+       "trueDeg": 42,
+       "lat": 41.953327,
+       "lon": -87.899419
+      },
+      {
+       "id": "22L",
+       "trueDeg": 222,
+       "lat": 41.969922,
+       "lon": -87.879743
+      }
+     ]
+    },
+    {
+     "id": "09C/27C",
+     "lengthFt": 11245,
+     "widthFt": 200,
+     "ends": [
+      {
+       "id": "09C",
+       "trueDeg": 90,
+       "lat": 41.988303,
+       "lon": -87.931571
+      },
+      {
+       "id": "27C",
+       "trueDeg": 270,
+       "lat": 41.98831,
+       "lon": -87.89021
+      }
+     ]
+    },
+    {
+     "id": "09L/27R",
+     "lengthFt": 7500,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "09L",
+       "trueDeg": 90,
+       "lat": 42.002832,
+       "lon": -87.926676
+      },
+      {
+       "id": "27R",
+       "trueDeg": 270,
+       "lat": 42.002831,
+       "lon": -87.899083
+      }
+     ]
+    },
+    {
+     "id": "09R/27L",
+     "lengthFt": 11260,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "09R",
+       "trueDeg": 90,
+       "lat": 41.983894,
+       "lon": -87.931569
+      },
+      {
+       "id": "27L",
+       "trueDeg": 270,
+       "lat": 41.9839,
+       "lon": -87.890155
+      }
+     ]
+    },
+    {
+     "id": "10C/28C",
+     "lengthFt": 10800,
+     "widthFt": 200,
+     "ends": [
+      {
+       "id": "10C",
+       "trueDeg": 90,
+       "lat": 41.965701,
+       "lon": -87.931522
+      },
+      {
+       "id": "28C",
+       "trueDeg": 270,
+       "lat": 41.965766,
+       "lon": -87.89181
+      }
+     ]
+    },
+    {
+     "id": "10L/28R",
+     "lengthFt": 13000,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "10L",
+       "trueDeg": 90,
+       "lat": 41.968995,
+       "lon": -87.931532
+      },
+      {
+       "id": "28R",
+       "trueDeg": 270,
+       "lat": 41.96907,
+       "lon": -87.883729
+      }
+     ]
+    },
+    {
+     "id": "10R/28L",
+     "lengthFt": 7500,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "10R",
+       "trueDeg": 90,
+       "lat": 41.957201,
+       "lon": -87.927861
+      },
+      {
+       "id": "28L",
+       "trueDeg": 270,
+       "lat": 41.957246,
+       "lon": -87.900288
+      }
+     ]
+    }
+   ]
+  },
+  "DFW": {
+   "name": "DALLAS-FORT WORTH INTL",
+   "effective": "11/26/2026 - 12/24/2026",
+   "arp": [
+    32.89723,
+    -97.03769
+   ],
+   "runways": [
+    {
+     "id": "13L/31R",
+     "lengthFt": 9000,
+     "widthFt": 200,
+     "ends": [
+      {
+       "id": "13L",
+       "trueDeg": 135,
+       "lat": 32.912555,
+       "lon": -97.021478
+      },
+      {
+       "id": "31R",
+       "trueDeg": 315,
+       "lat": 32.894981,
+       "lon": -97.000844
+      }
+     ]
+    },
+    {
+     "id": "13R/31L",
+     "lengthFt": 9300,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "13R",
+       "trueDeg": 139,
+       "lat": 32.909576,
+       "lon": -97.083132
+      },
+      {
+       "id": "31L",
+       "trueDeg": 319,
+       "lat": 32.89027,
+       "lon": -97.063276
+      }
+     ]
+    },
+    {
+     "id": "17C/35C",
+     "lengthFt": 13400,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "17C",
+       "trueDeg": 180,
+       "lat": 32.915707,
+       "lon": -97.025975
+      },
+      {
+       "id": "35C",
+       "trueDeg": 0,
+       "lat": 32.878879,
+       "lon": -97.026172
+      }
+     ]
+    },
+    {
+     "id": "17L/35R",
+     "lengthFt": 8500,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "17L",
+       "trueDeg": 180,
+       "lat": 32.89832,
+       "lon": -97.009779
+      },
+      {
+       "id": "35R",
+       "trueDeg": 0,
+       "lat": 32.874959,
+       "lon": -97.009908
+      }
+     ]
+    },
+    {
+     "id": "17R/35L",
+     "lengthFt": 13400,
+     "widthFt": 200,
+     "ends": [
+      {
+       "id": "17R",
+       "trueDeg": 180,
+       "lat": 32.915722,
+       "lon": -97.029883
+      },
+      {
+       "id": "35L",
+       "trueDeg": 0,
+       "lat": 32.878895,
+       "lon": -97.03008
+      }
+     ]
+    },
+    {
+     "id": "18L/36R",
+     "lengthFt": 13401,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "18L",
+       "trueDeg": 180,
+       "lat": 32.9158,
+       "lon": -97.050736
+      },
+      {
+       "id": "36R",
+       "trueDeg": 0,
+       "lat": 32.878971,
+       "lon": -97.050926
+      }
+     ]
+    },
+    {
+     "id": "18R/36L",
+     "lengthFt": 13400,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "18R",
+       "trueDeg": 180,
+       "lat": 32.915813,
+       "lon": -97.054646
+      },
+      {
+       "id": "36L",
+       "trueDeg": 0,
+       "lat": 32.878986,
+       "lon": -97.054833
+      }
+     ]
+    }
+   ]
+  },
+  "IAH": {
+   "name": "GEORGE BUSH INTCNTL/HOUSTON",
+   "effective": "11/26/2026 - 12/24/2026",
+   "arp": [
+    29.98444,
+    -95.34144
+   ],
+   "runways": [
+    {
+     "id": "08L/26R",
+     "lengthFt": 9000,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "08L",
+       "trueDeg": 90,
+       "lat": 30.007162,
+       "lon": -95.358791
+      },
+      {
+       "id": "26R",
+       "trueDeg": 270,
+       "lat": 30.007184,
+       "lon": -95.330358
+      }
+     ]
+    },
+    {
+     "id": "08R/26L",
+     "lengthFt": 9402,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "08R",
+       "trueDeg": 90,
+       "lat": 29.993417,
+       "lon": -95.354964
+      },
+      {
+       "id": "26L",
+       "trueDeg": 270,
+       "lat": 29.993439,
+       "lon": -95.325265
+      }
+     ]
+    },
+    {
+     "id": "09/27",
+     "lengthFt": 10000,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "09",
+       "trueDeg": 90,
+       "lat": 29.977593,
+       "lon": -95.334108
+      },
+      {
+       "id": "27",
+       "trueDeg": 270,
+       "lat": 29.977613,
+       "lon": -95.302526
+      }
+     ]
+    },
+    {
+     "id": "15L/33R",
+     "lengthFt": 12001,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "15L",
+       "trueDeg": 152,
+       "lat": 29.98789,
+       "lon": -95.35787
+      },
+      {
+       "id": "33R",
+       "trueDeg": 332,
+       "lat": 29.958764,
+       "lon": -95.340052
+      }
+     ]
+    },
+    {
+     "id": "15R/33L",
+     "lengthFt": 10000,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "15R",
+       "trueDeg": 152,
+       "lat": 29.987808,
+       "lon": -95.3614
+      },
+      {
+       "id": "33L",
+       "trueDeg": 332,
+       "lat": 29.963541,
+       "lon": -95.34655
+      }
+     ]
+    }
+   ]
+  },
+  "DTW": {
+   "name": "DETROIT METRO WAYNE COUNTY",
+   "effective": "11/26/2026 - 12/24/2026",
+   "arp": [
+    42.21243,
+    -83.35339
+   ],
+   "runways": [
+    {
+     "id": "03L/21R",
+     "lengthFt": 8501,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "03L",
+       "trueDeg": 29,
+       "lat": 42.207836,
+       "lon": -83.351219
+      },
+      {
+       "id": "21R",
+       "trueDeg": 209,
+       "lat": 42.228294,
+       "lon": -83.336141
+      }
+     ]
+    },
+    {
+     "id": "03R/21L",
+     "lengthFt": 10001,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "03R",
+       "trueDeg": 29,
+       "lat": 42.195614,
+       "lon": -83.351802
+      },
+      {
+       "id": "21L",
+       "trueDeg": 209,
+       "lat": 42.219682,
+       "lon": -83.33407
+      }
+     ]
+    },
+    {
+     "id": "04L/22R",
+     "lengthFt": 10000,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "04L",
+       "trueDeg": 29,
+       "lat": 42.202173,
+       "lon": -83.384
+      },
+      {
+       "id": "22R",
+       "trueDeg": 209,
+       "lat": 42.226245,
+       "lon": -83.366281
+      }
+     ]
+    },
+    {
+     "id": "04R/22L",
+     "lengthFt": 12003,
+     "widthFt": 200,
+     "ends": [
+      {
+       "id": "04R",
+       "trueDeg": 29,
+       "lat": 42.202324,
+       "lon": -83.371269
+      },
+      {
+       "id": "22L",
+       "trueDeg": 209,
+       "lat": 42.231212,
+       "lon": -83.34999
+      }
+     ]
+    },
+    {
+     "id": "09L/27R",
+     "lengthFt": 8708,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "09L",
+       "trueDeg": 89,
+       "lat": 42.216967,
+       "lon": -83.363168
+      },
+      {
+       "id": "27R",
+       "trueDeg": 269,
+       "lat": 42.217506,
+       "lon": -83.331032
+      }
+     ]
+    },
+    {
+     "id": "09R/27L",
+     "lengthFt": 8500,
+     "widthFt": 150,
+     "ends": [
+      {
+       "id": "09R",
+       "trueDeg": 89,
+       "lat": 42.199015,
+       "lon": -83.361729
+      },
+      {
+       "id": "27L",
+       "trueDeg": 269,
+       "lat": 42.199538,
+       "lon": -83.330369
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -31,19 +31,57 @@ test("Methods page facts match the advisor: seeds, sample size, weights and grid
   assert.doesNotMatch(page, /\b27 weightings\b|seeds \(1–6\)|6 other seeds/);
 });
 
-const studies = [
-  { name: "benchmark", file: "docs/benchmark/JFK/results.json", extra: ["scripts/benchmark.mjs"], cmd: "npm run benchmark" },
-  { name: "sensitivity study", file: "docs/research/JFK/sensitivity.json", extra: ["scripts/sensitivity.mjs", "research/assumptions.json", "research/hypotheses.json"], cmd: "npm run sensitivity" },
-];
+const AIRPORTS = loadModel().DETAILED_IDS;
+const studies = [...AIRPORTS].flatMap(id => [
+  { name: `${id} benchmark`, file: `docs/benchmark/${id}/results.json`, extra: ["scripts/benchmark.mjs"], cmd: "npm run benchmark" },
+  { name: `${id} sensitivity study`, file: `docs/research/${id}/sensitivity.json`, extra: ["scripts/sensitivity.mjs", "research/assumptions.json", "research/hypotheses.json"], cmd: "npm run sensitivity" },
+]);
 for (const s of studies) {
   test(`checked-in ${s.name} exists and is not stale`, () => {
     assert.ok(existsSync(root(s.file)), `${s.file} is missing; run \`${s.cmd}\``);
     const { meta } = json(s.file), { MODEL } = loadModel();
     assert.equal(meta.model.version, MODEL.version, `re-run \`${s.cmd}\` after changing the model`);
     assert.equal(meta.fingerprint?.hash, fingerprint(s.extra).hash, `the model or script changed since ${s.file} was generated; re-run \`${s.cmd}\``);
-    for (const out of ["README.md", s.name === "benchmark" ? "results.csv" : "sensitivity.csv"]) assert.ok(existsSync(root(s.file.replace(/[^/]+$/, out))), `${out} is missing`);
+    for (const out of ["README.md", s.name.endsWith("benchmark") ? "results.csv" : "sensitivity.csv"]) assert.ok(existsSync(root(s.file.replace(/[^/]+$/, out))), `${out} is missing`);
   });
 }
+
+test("Methods page lists the detailed airports and profile version", () => {
+  const M = loadModel();
+  assert.deepEqual(FACTS.detailedAirports, [...M.DETAILED_IDS]);
+  assert.equal(FACTS.profileVersion, M.PROFILE_VERSION);
+  assert.equal(FACTS.networkAirports, M.AIRPORTS.length);
+  assert.equal(FACTS.faaEffective, M.FAA_RUNWAY_SOURCE.effective);
+});
+
+test("airport benchmark: every airport ran the same disruptions, policies and seeds; the summary keeps airport and network apart", () => {
+  const all = [...AIRPORTS].map(id => ({ id, ...json(`docs/benchmark/${id}/results.json`) })), ref = all[0].meta;
+  for (const a of all) {
+    assert.equal(a.meta.focusAirport, a.id);
+    assert.deepEqual(a.meta.evaluationSeeds, ref.evaluationSeeds, `${a.id} seeds`);
+    assert.equal(a.meta.selectionSeed, ref.selectionSeed);
+    assert.deepEqual(a.summary.map(s => s.disruption), all[0].summary.map(s => s.disruption), `${a.id} disruptions`);
+    assert.deepEqual(a.summary.map(s => s.policies.map(p => p.id)), all[0].summary.map(s => s.policies.map(p => p.id)));
+    assert.deepEqual(a.meta.policies, ref.policies, `${a.id} policy definitions`);
+    assert.ok(a.meta.airportProfile && a.meta.airportProfile.detailed && a.meta.airportProfile.faa.url, `${a.id} records its profile`);
+    assert.ok(a.rows.every(r => r.airport === a.id));
+    for (const m of a.meta.metrics) assert.ok(m.scope === "airport" || m.scope === "network", m.key);
+  }
+  const cross = json("docs/benchmark/airports.json");
+  assert.deepEqual(cross.meta.airports, [...AIRPORTS]);
+  assert.deepEqual(cross.meta.evaluationSeeds, ref.evaluationSeeds);
+  assert.equal(cross.rows.length, AIRPORTS.length * all[0].summary.length);
+  for (const r of cross.rows) assert.ok("airportDepDelay" in r && "networkDepDelay" in r && "networkDiversions" in r);
+  assert.ok(existsSync(root("docs/benchmark/README.md")) && existsSync(root("docs/benchmark/airports.csv")));
+});
+
+test("cross-airport sensitivity summary covers every airport with the same design", () => {
+  const cross = json("docs/research/airports.json");
+  assert.deepEqual(cross.meta.airports, [...AIRPORTS]);
+  for (const id of AIRPORTS) { const { meta } = json(`docs/research/${id}/sensitivity.json`);
+    assert.equal(meta.samples, cross.meta.samples); assert.deepEqual(meta.evaluationSeeds, cross.meta.evaluationSeeds); assert.equal(meta.focusAirport, id); }
+  assert.equal(cross.rows.length, AIRPORTS.length * 7);
+});
 
 test("benchmark: seeds are disjoint from selection and in-app evaluation, and every policy ran the same seeds and scenario", () => {
   const M = loadModel(), { meta, summary, rows } = json("docs/benchmark/JFK/results.json");

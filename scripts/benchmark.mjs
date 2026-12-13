@@ -8,23 +8,28 @@
 // so the comparison is out-of-sample with respect to seed. It is NOT independent validation: the playbook,
 // the scenarios, the responses and the score all live inside the same synthetic model.
 //
-//   npm run benchmark                       # 20 evaluation seeds, focus JFK
+// Every detailed airport (vendor/zip2d/profiles.js) runs the same disruption templates, policies and seeds.
+// Airports keep their own profiles (capacity, runways, flows, neighbours), which the benchmark does not hold
+// fixed, so results describe each airport's own synthetic setup; they are not a like-for-like airport ranking.
+//
+//   npm run benchmark                       # 20 evaluation seeds, all 8 detailed airports
 //   npm run benchmark -- --seeds 40 --focus LGA
 //
-// Writes docs/benchmark/<focus>/results.json, results.csv and README.md.
+// Writes docs/benchmark/<airport>/results.json, results.csv and README.md for each airport, and
+// docs/benchmark/README.md, airports.json and airports.csv comparing them.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { loadModel } from "../vendor/zip2d/model-node.mjs";
 import { DISRUPTIONS, PLAYBOOK, fingerprint, gitCommit, playbookText } from "./study.mjs";
 
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
 const N_SEEDS = Math.max(2, Math.min(200, Number(arg("seeds", 20)) || 20));
-const FOCUS = String(arg("focus", "JFK")).toUpperCase();
+const FOCUS_ARG = String(arg("focus", "all")).toUpperCase();
 const BENCH_SEED_START = 1001;
 const EVAL_SEEDS = Array.from({ length: N_SEEDS }, (_, i) => BENCH_SEED_START + i);
 
 const M = loadModel();
-if (!["JFK", "LGA", "EWR"].includes(FOCUS)) throw new Error("--focus must be JFK, LGA or EWR");
-M.applyAirfield(FOCUS);
+const FOCI = FOCUS_ARG === "ALL" ? [...M.DETAILED_IDS] : [FOCUS_ARG];
+for (const f of FOCI) if (!M.AIRPORT_PROFILES[f]) throw new Error(`--focus must be "all" or one of ${M.DETAILED_IDS.join(", ")} (detailed airport profiles); got ${f}`);
 // The benchmark seeds must not overlap the advisor's selection seed or any seed the app evaluates on.
 const appSeeds = M.advEvalSeeds(Math.max(...M.ADV_EVAL_OPTIONS));
 if (EVAL_SEEDS.includes(M.ADV_SELECT_SEED) || EVAL_SEEDS.some(s => appSeeds.includes(s))) throw new Error("benchmark seeds overlap the selection or in-app evaluation seeds");
@@ -32,19 +37,25 @@ if (EVAL_SEEDS.includes(M.ADV_SELECT_SEED) || EVAL_SEEDS.some(s => appSeeds.incl
 const PLAYBOOK_TEXT = playbookText(M);
 
 // key, label, unit, better when (lo = lower, hi = higher). The composite score comes first and is kept apart.
+// Scope: "airport" = the focus airport only; "network" = all network airports, including the focus airport.
 const METRICS = [
-  ["score", "Disruption score", "weighted min", "lo"],
-  ["avgJfkDep", "Avg departure delay", "min", "lo"],
-  ["p95JfkDep", "95th-pct departure delay", "min", "lo"],
-  ["jfkLate", "Departures 15+ min late", "flights", "lo"],
-  ["avgJfkHold", "Avg airborne holding", "min", "lo"],
-  ["p95JfkHold", "95th-pct airborne holding", "min", "lo"],
-  ["thr", "Operations per hour (window)", "ops/hr", "hi"],
-  ["ops", "Flights operated", "flights", "hi"],
-  ["diverted", "Diversions", "flights", "lo"],
-  ["groundMin", "Origin ground delay", "min", "lo"],
-  ["peakRisk", "Peak risk index", "0–100", "lo"],
+  ["score", "Disruption score", "weighted min", "lo", "airport"],
+  ["avgJfkDep", "Avg departure delay", "min", "lo", "airport"],
+  ["p95JfkDep", "95th-pct departure delay", "min", "lo", "airport"],
+  ["jfkLate", "Departures 15+ min late", "flights", "lo", "airport"],
+  ["avgJfkHold", "Avg airborne holding", "min", "lo", "airport"],
+  ["p95JfkHold", "95th-pct airborne holding", "min", "lo", "airport"],
+  ["thr", "Operations per hour (window)", "ops/hr", "hi", "airport"],
+  ["ops", "Flights operated", "flights", "hi", "airport"],
+  ["focusDiverted", "Arrivals diverted away", "flights", "lo", "airport"],
+  ["peakRisk", "Peak risk index", "0–100", "lo", "airport"],
+  ["avgNet", "Avg departure delay, all airports", "min", "lo", "network"],
+  ["late", "Departures 15+ min late, all airports", "flights", "lo", "network"],
+  ["diverted", "Diversions, all airports", "flights", "lo", "network"],
+  ["impacted", "Other airports with peak delay over 15 min", "airports", "lo", "network"],
+  ["groundMin", "Origin ground delay (GDP)", "min", "lo", "network"],
 ];
+const scopeTxt = sc => sc === "airport" ? "airport" : "network";
 const num = v => typeof v === "number" && Number.isFinite(v) ? v : null;
 
 // Student-t critical values (two-sided 95%) for small samples; normal approximation above 30.
@@ -62,9 +73,13 @@ function stats(all) {
 const r2 = v => Math.round(v * 100) / 100;
 const round = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Array.isArray(v) ? v.map(r2) : typeof v === "number" ? r2(v) : v]));
 
+const allAirports = [];
+for (const FOCUS of FOCI) allAirports.push(runFocus(FOCUS));
+function runFocus(FOCUS) {
+M.applyAirfield(FOCUS);
 const t0 = Date.now(), rows = [], summary = [];
 for (const sid of DISRUPTIONS) {
-  const scen = M.SCEN[sid], stack = [M.inst(sid)];
+  const scen = M.SCEN[sid], tpl = M.advTemplateFor([M.inst(sid)], FOCUS), stack = tpl.stack; // the scenario template at this airport (lab defaults resolve to its own runways)
   const scenario = { id: sid, name: scen.name, category: scen.cat, params: stack[0].p, startMin: stack[0].start, durationMin: stack[0].dur, recoveryMin: stack[0].restore || 0 };
   const pick = M.rank(stack).best; // selection on seed 11 only
   const policies = [
@@ -78,7 +93,7 @@ for (const sid of DISRUPTIONS) {
     const res = {};
     for (const p of policies) res[p.id] = M.runHeadless(M.advCfg(stack, p.on), 360, seed).result; // same stack, same seed for every policy
     for (const p of policies) {
-      const r = res[p.id], row = { disruption: sid, policy: p.id, response: p.label, seed,
+      const r = res[p.id], row = { airport: FOCUS, disruption: sid, policy: p.id, response: p.label, seed,
         score: M.advCost(r, res.baseline), ops: num(r.depN) != null && num(r.holdN) != null ? r.depN + r.holdN : null, normalOps: (normal.depN || 0) + (normal.holdN || 0) };
       for (const [k] of METRICS) if (!(k in row)) row[k] = num(r[k]);
       rows.push(row); (per[p.id] ||= []).push(row);
@@ -96,22 +111,24 @@ for (const sid of DISRUPTIONS) {
   summary.push({ disruption: sid, name: scen.name, category: scen.cat, scenario, window: `${scen.start}–${scen.start + scen.dur} min`,
     aeroflo: { label: policies[2].label, selectedOnSeed: M.ADV_SELECT_SEED, selectionPct: pick ? r2(pick.pct * 100) : null, evaluationMedianPct: r2(median([...pct].sort((a, b) => a - b)) * 100) },
     policies: pol, paired: { aerofloVsBaseline: cmp("aeroflo", "baseline"), playbookVsBaseline: cmp("playbook", "baseline"), aerofloVsPlaybook: cmp("aeroflo", "playbook") } });
-  process.stdout.write(`${sid.padEnd(15)} AeroFlo: ${policies[2].label}\n`);
+  process.stdout.write(`${FOCUS} ${sid.padEnd(15)} AeroFlo: ${policies[2].label}\n`);
 }
 
 const commit = gitCommit(), command = `npm run benchmark -- --seeds ${N_SEEDS} --focus ${FOCUS}`;
 const meta = {
-  model: M.MODEL, focusAirport: FOCUS, generated: new Date().toISOString().slice(0, 10), commit, node: process.version, runtimeSec: Math.round((Date.now() - t0) / 1000),
+  model: M.MODEL, focusAirport: FOCUS, airportProfile: M.profileSummary(FOCUS), generated: new Date().toISOString().slice(0, 10), commit, node: process.version, runtimeSec: Math.round((Date.now() - t0) / 1000),
   command, fingerprint: fingerprint(["scripts/benchmark.mjs"]),
   evaluationSeeds: EVAL_SEEDS, selectionSeed: M.ADV_SELECT_SEED, inAppEvaluationSeeds: { start: M.ADV_EVAL_START, default: M.ADV_EVAL_DEFAULT, max: Math.max(...M.ADV_EVAL_OPTIONS) },
   horizonMin: 360, scoreWeights: { hold: M.ADV_W.hold, diversion: M.ADV_W.diversion, missing: M.ADV_W.missing }, helpsThreshold: M.ADV_W.helps,
   policies: { baseline: "The disruption with no response.", playbook: PLAYBOOK_TEXT, aeroflo: `The in-app advisor's pick: every response at +${M.ADV_DEFAULT_AT} min, then the best pairs and start times, ranked on selection seed ${M.ADV_SELECT_SEED} only.` },
-  metrics: METRICS.map(([key, label, unit, dir]) => ({ key, label, unit, betterWhen: dir === "lo" ? "lower" : "higher" })),
+  metrics: METRICS.map(([key, label, unit, dir, scope]) => ({ key, label, unit, betterWhen: dir === "lo" ? "lower" : "higher", scope })),
+  scopes: { airport: `${FOCUS} only`, network: "all network airports, including the focus airport" },
   outputs: [`docs/benchmark/${FOCUS}/README.md`, `docs/benchmark/${FOCUS}/results.json`, `docs/benchmark/${FOCUS}/results.csv`],
   caveats: [
     "All traffic is synthetic and generated from the seed; nothing is observed data.",
     "The AeroFlo response is selected on seed 11 and evaluated on different seeds, but the playbook, scenarios, responses and score are all defined inside the same model, so this is an internal comparison, not independent validation.",
-    "Scenario parameters are the lab defaults; results at other severities, timings or airports may differ.",
+    "Scenario parameters are the lab defaults at this airport (for a runway closure: the runway with the largest modeled loss share); results at other severities or timings may differ.",
+    "Airport profiles differ in capacity, runway layout, flows and neighbours; flows, loss shares and capacities are synthetic assumptions. Runway layouts are FAA data. Results at different airports are not a like-for-like comparison.",
     "The disruption score is a design choice; component metrics are reported so readers can weigh them differently.",
     "Model assumptions are fixed at their defaults here; see docs/research for the assumption-sensitivity study.",
   ],
@@ -120,7 +137,7 @@ const meta = {
 const dir = new URL(`../docs/benchmark/${FOCUS}/`, import.meta.url);
 mkdirSync(dir, { recursive: true });
 
-const cols = ["disruption", "policy", "response", "seed", ...METRICS.map(([k]) => k), "normalOps"];
+const cols = ["airport", "disruption", "policy", "response", "seed", ...METRICS.map(([k]) => k), "normalOps"];
 writeFileSync(new URL("results.csv", dir), [cols.join(","), ...rows.map(r => cols.map(c => { const v = r[c]; const s = typeof v === "number" ? String(r2(v)) : String(v ?? ""); return /[",]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(","))].join("\n") + "\n");
 
 // Human-readable report.
@@ -146,11 +163,11 @@ for (const s of summary) {
   const sc = s.scenario;
   md.push(`### ${s.name}`, "", `Scenario: \`${sc.id}\`, starts at minute ${sc.startMin}, lasts ${sc.durationMin} min${sc.recoveryMin ? `, ${sc.recoveryMin} min recovery` : ""}; parameters \`${JSON.stringify(sc.params)}\`.`, "",
     `AeroFlo's pick: **${s.aeroflo.label}**${s.aeroflo.selectionPct != null ? ` (${pctTxt(s.aeroflo.selectionPct)} score on its selection seed; ${pctTxt(s.aeroflo.evaluationMedianPct)} median on the evaluation seeds)` : ""}.`, "");
-  md.push(`| Measure (better when) | ${s.policies.map(p => `${p.id === "baseline" ? "No response" : p.id === "playbook" ? "Playbook: " + p.label : "AeroFlo: " + p.label}`).join(" | ")} |`, `|---|${s.policies.map(() => "---").join("|")}|`);
-  for (const [k, l, u, dir] of METRICS) md.push(`| ${l} (${u}; ${dir === "lo" ? "lower" : "higher"}) | ${s.policies.map(p => fmt(p.metrics[k])).join(" | ")} |`);
+  md.push(`| Measure (scope; better when) | ${s.policies.map(p => `${p.id === "baseline" ? "No response" : p.id === "playbook" ? "Playbook: " + p.label : "AeroFlo: " + p.label}`).join(" | ")} |`, `|---|${s.policies.map(() => "---").join("|")}|`);
+  for (const [k, l, u, dir, sc] of METRICS) md.push(`| ${l} (${u}; ${scopeTxt(sc)}; ${dir === "lo" ? "lower" : "higher"}) | ${s.policies.map(p => fmt(p.metrics[k])).join(" | ")} |`);
   md.push("", "Paired, same seed (median difference; seeds better / worse / tied):", "",
     "| Measure | AeroFlo vs no response | Playbook vs no response | AeroFlo vs playbook |", "|---|---|---|---|");
-  for (const [k, l] of METRICS) md.push(`| ${l} | ${["aerofloVsBaseline", "playbookVsBaseline", "aerofloVsPlaybook"].map(c => { const x = s.paired[c][k]; return x.unavailable ? "unavailable" : `${sgn(x.median)}; ${x.better} / ${x.worse} / ${x.ties}`; }).join(" | ")} |`);
+  for (const [k, l, , , sc] of METRICS) md.push(`| ${l} (${scopeTxt(sc)}) | ${["aerofloVsBaseline", "playbookVsBaseline", "aerofloVsPlaybook"].map(c => { const x = s.paired[c][k]; return x.unavailable ? "unavailable" : `${sgn(x.median)}; ${x.better} / ${x.worse} / ${x.ties}`; }).join(" | ")} |`);
   const a = s.paired.aerofloVsBaseline.score;
   md.push("", `Mean score difference, AeroFlo vs no response: ${a.mean.toFixed(0)} (95% CI ${a.ci95[0].toFixed(0)} to ${a.ci95[1].toFixed(0)}).`, "");
 }
@@ -166,10 +183,11 @@ for (const s of summary) {
   if (b.ci95[0] > 0) flags.push(`${s.name}: the playbook (${s.policies[1].label}) makes the score worse than doing nothing in this model (worse in ${b.worse} of ${b.n} seeds). Check whether the modeled response is realistic before reading this as a finding.`);
   if (samePolicy && s.aeroflo.selectionPct != null) flags.push(`${s.name}: AeroFlo picked exactly the playbook's response, so the two cannot differ here.`);
   else if (s.aeroflo.selectionPct != null && c.ci95[0] <= 0 && c.ci95[1] >= 0) flags.push(`${s.name}: AeroFlo and the playbook are not distinguishable (${c.better} better, ${c.worse} worse, ${c.ties} tied).`);
-  for (const [k, l, , dir] of METRICS.slice(1)) { const x = s.paired.aerofloVsBaseline[k];
-    if (!x.unavailable && s.aeroflo.selectionPct != null && x.worse > x.n / 2) flags.push(`${s.name}: AeroFlo's pick worsens ${l.toLowerCase()} on ${x.worse} of ${x.n} seeds (${dir === "lo" ? "higher" : "lower"} than no response).`); }
+  for (const [k, l, , dir, sc] of METRICS.slice(1)) { const x = s.paired.aerofloVsBaseline[k];
+    if (!x.unavailable && s.aeroflo.selectionPct != null && x.worse > x.n / 2) flags.push(`${s.name}: AeroFlo's pick worsens ${l.toLowerCase()} (${scopeTxt(sc)}) on ${x.worse} of ${x.n} seeds (${dir === "lo" ? "higher" : "lower"} than no response).`); }
 }
 md.splice(md.indexOf("## Design"), 0, "## Weak, mixed or surprising results", "", ...(flags.length ? flags.map(f => `- ${f}`) : ["- None flagged."]), "");
+md.push("## Airport profile", "", `${meta.airportProfile.name} (${FOCUS}), profile ${meta.airportProfile.profileVersion}. Runways (FAA data, ${meta.airportProfile.faa.effective}): ${meta.airportProfile.faa.runways.map(r => r.id).join(", ")}. Modeled hourly rate ${M.AP[FOCUS].cap} (synthetic). Synthetic: flows ${Object.values(meta.airportProfile.synthetic.flows).map(f => f.name).join(" / ")}; runway-loss shares ${Object.entries(meta.airportProfile.synthetic.runwayLossShare).map(([r, v]) => `${r} ${Math.round(v * 100)}%`).join(", ")}; metro neighbours ${meta.airportProfile.metro.filter(x => x !== FOCUS).join(", ") || "none in the network"}.`, "");
 md.push("## Reproduce", "", "```bash", command, "```", "",
   `- Model: ${meta.model.name} ${meta.model.version} (${meta.model.date}); code fingerprint \`${meta.fingerprint.hash}\` over ${meta.fingerprint.files.map(f => `\`${f}\``).join(", ")}. \`npm test\` fails if these files change without re-running the benchmark.`,
   `- Seeds: selection ${meta.selectionSeed}; evaluation ${EVAL_SEEDS[0]}–${EVAL_SEEDS[EVAL_SEEDS.length - 1]} (n = ${N_SEEDS}). Horizon ${meta.horizonMin} min; focus airport ${FOCUS}; default model assumptions.`,
@@ -178,3 +196,38 @@ md.push("## Reproduce", "", "```bash", command, "```", "",
 writeFileSync(new URL("README.md", dir), md.join("\n"));
 writeFileSync(new URL("results.json", dir), JSON.stringify({ meta, flags, summary, rows }, null, 1) + "\n");
 console.log(`\n${rows.length} runs on ${N_SEEDS} evaluation seeds in ${meta.runtimeSec}s → docs/benchmark/${FOCUS}/`);
+return { FOCUS, meta, flags, summary };
+}
+
+/* Across airports: one row per airport and disruption. Airport and network results are separate columns. */
+if (FOCI.length > 1) {
+  const net = (s, k) => { const x = s.paired.aerofloVsBaseline[k]; return x.unavailable ? null : { median: x.median, better: x.better, worse: x.worse, ties: x.ties }; };
+  const table = allAirports.flatMap(({ FOCUS, summary }) => summary.map(s => ({ airport: FOCUS, disruption: s.disruption, name: s.name, pick: s.aeroflo.label, selectionPct: s.aeroflo.selectionPct, evaluationMedianPct: s.aeroflo.selectionPct == null ? null : s.aeroflo.evaluationMedianPct,
+    baselineScoreMedian: s.policies[0].metrics.score.median, vsNoResponse: (({ better, worse, ties }) => ({ better, worse, ties }))(s.paired.aerofloVsBaseline.score), vsPlaybook: (({ better, worse, ties }) => ({ better, worse, ties }))(s.paired.aerofloVsPlaybook.score),
+    airportDepDelay: net(s, "avgJfkDep"), networkDepDelay: net(s, "avgNet"), networkDiversions: net(s, "diverted"), otherAirportsImpacted: net(s, "impacted") })));
+  const command = `npm run benchmark -- --seeds ${N_SEEDS}`, d = new URL("../docs/benchmark/", import.meta.url);
+  const meta = { model: M.MODEL, profileVersion: M.PROFILE_VERSION, airports: FOCI, generated: new Date().toISOString().slice(0, 10), commit: gitCommit(), command, fingerprint: fingerprint(["scripts/benchmark.mjs"]),
+    evaluationSeeds: EVAL_SEEDS, selectionSeed: M.ADV_SELECT_SEED, disruptions: DISRUPTIONS, faaSource: M.FAA_RUNWAY_SOURCE,
+    design: "Each airport runs the same disruption templates (lab defaults resolved at that airport), the same three policies and the same evaluation seeds. Airport profiles are not held equal, so differences between airports reflect their synthetic profiles as much as the response." };
+  writeFileSync(new URL("airports.json", d), JSON.stringify({ meta, rows: table, flags: Object.fromEntries(allAirports.map(a => [a.FOCUS, a.flags])) }, null, 1) + "\n");
+  const v = x => x == null ? "" : String(Math.round(x * 100) / 100);
+  writeFileSync(new URL("airports.csv", d), ["airport,disruption,aeroflo_pick,selection_pct,evaluation_median_pct,no_response_score_median,vs_no_response_better,vs_no_response_worse,vs_no_response_tied,vs_playbook_better,vs_playbook_worse,vs_playbook_tied,airport_dep_delay_median_change,network_dep_delay_median_change,network_diversions_median_change,other_airports_impacted_median_change",
+    ...table.map(r => [r.airport, r.disruption, `"${r.pick}"`, v(r.selectionPct), v(r.evaluationMedianPct), v(r.baselineScoreMedian), r.vsNoResponse.better, r.vsNoResponse.worse, r.vsNoResponse.ties, r.vsPlaybook.better, r.vsPlaybook.worse, r.vsPlaybook.ties, v(r.airportDepDelay?.median), v(r.networkDepDelay?.median), v(r.networkDiversions?.median), v(r.otherAirportsImpacted?.median)].join(","))].join("\n") + "\n");
+  const pc = x => x == null ? "—" : `${x >= 0 ? "−" : "+"}${Math.abs(Math.round(x))}%`, sg = x => x == null ? "unavailable" : `${x.median > 0 ? "+" : x.median < 0 ? "−" : ""}${Math.abs(x.median).toFixed(1)}`;
+  const md = ["# AeroFlo benchmark across detailed airports", "",
+    `> **Internal comparison inside a synthetic model, not real-world evidence, not validation against real airport performance, and not for operational use.** Generated ${meta.generated} by \`${command}\` with ${M.MODEL.name} ${M.MODEL.version}, airport profiles ${M.PROFILE_VERSION}, commit ${meta.commit}.`, "",
+    "## Design", "",
+    `- **Airports**: ${FOCI.join(", ")}: every airport with a detailed profile in \`vendor/zip2d/profiles.js\`. Runway layouts are FAA data (${M.FAA_RUNWAY_SOURCE.name}, effective ${M.FAA_RUNWAY_SOURCE.effective}); hourly rates, flows, runway-loss shares and surface items are synthetic assumptions.`,
+    `- **Matched setup**: at every airport, the same ${DISRUPTIONS.length} disruption templates (lab defaults resolved at that airport; a runway closure closes the runway with the largest modeled loss share), the same three policies (no response, the fixed playbook, AeroFlo's pick on selection seed ${M.ADV_SELECT_SEED}) and the same ${N_SEEDS} evaluation seeds (${EVAL_SEEDS[0]}–${EVAL_SEEDS[EVAL_SEEDS.length - 1]}).`,
+    "- **Not controlled**: each airport keeps its own capacity, runway layout, traffic share and neighbours. Only New York has metro neighbours in the network, so only New York airports pass capacity loss to neighbours. Read differences between airports as differences between synthetic profiles, not as findings about real airports.",
+    "- **Scopes**: \"airport\" columns are the focus airport only; \"network\" columns are all 30 network airports, including the focus airport.", "",
+    "## AeroFlo's pick vs no response, by airport", "",
+    "Score change (negative is better) on the selection seed and the median across evaluation seeds; the no-response score shows how much disruption there was to reduce (a large percentage of a small score is a few minutes). Then evaluation seeds better / worse / tied, and the median paired change in airport and network measures.", "",
+    "| Airport | Disruption | AeroFlo's pick | Selection seed | Evaluation median | No-response score | vs no response (b/w/t) | vs playbook (b/w/t) | Airport: avg dep delay | Network: avg dep delay | Network: diversions |", "|---|---|---|---|---|---|---|---|---|---|---|",
+    ...table.map(r => `| ${r.airport} | ${r.name} | ${r.pick} | ${pc(r.selectionPct)} | ${pc(r.evaluationMedianPct)} | ${r.baselineScoreMedian == null ? "unavailable" : Math.round(r.baselineScoreMedian)} | ${r.vsNoResponse.better} / ${r.vsNoResponse.worse} / ${r.vsNoResponse.ties} | ${r.vsPlaybook.better} / ${r.vsPlaybook.worse} / ${r.vsPlaybook.ties} | ${sg(r.airportDepDelay)} | ${sg(r.networkDepDelay)} | ${sg(r.networkDiversions)} |`), "",
+    "## Weak, mixed or surprising results", "", ...allAirports.flatMap(a => a.flags.length ? a.flags.map(f => `- **${a.FOCUS}**: ${f}`) : [`- **${a.FOCUS}**: none flagged.`]), "",
+    "## Per-airport reports", "", ...FOCI.map(f => `- [${f}](${f}/README.md): per-policy, per-measure, per-seed results ([CSV](${f}/results.csv), [JSON](${f}/results.json)).`), "",
+    "## Reproduce", "", "```bash", command, "```", "", `Deterministic: the same command and code give the same numbers. Outputs: \`docs/benchmark/README.md\`, \`docs/benchmark/airports.json\`, \`docs/benchmark/airports.csv\` and \`docs/benchmark/<airport>/\`.`, ""];
+  writeFileSync(new URL("README.md", d), md.join("\n"));
+  console.log(`Cross-airport summary → docs/benchmark/README.md, airports.json, airports.csv`);
+}

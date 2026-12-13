@@ -4,7 +4,7 @@
    when it is custom or AI-proposed), every response with its timing, the scoring objective and the
    baseline it was compared with. `reproducible` is false, with reasons, whenever something is missing. */
 
-const RECORD_SCHEMA = 'aeroflo.run-record/1';
+const RECORD_SCHEMA = 'aeroflo.run-record/2'; // 2: airport profile, and metrics split into airport and network scopes
 const OBJECTIVE = {
   name: 'Disruption score (weighted flight-minutes at the focus airport; lower is better)',
   formula: 'departure delay minutes + origin-airport ground-delay minutes + hold × airborne holding minutes + diversion × diversions + missing × flights not operated',
@@ -35,9 +35,15 @@ function recResponses(cfg) {
   return MITS.map(m => { const c = (cfg.mit || {})[m.key] || { on: false }; return { ...MIT_FIELDS(m), on: !!c.on,
     startsMinAfterProblem: c.on ? c.at : null, startClock: c.on && first != null ? recClock(first + c.at) : null, durationMin: c.on && m.extra ? c.dur : null }; });
 }
+/* Metrics in two scopes that are never mixed: the focus airport only, and the whole network (all airports,
+   including the focus airport). A value that could not be calculated is null, never zero. */
+const REC_SCOPES = {
+  airport: ['avgJfkDep', 'p95JfkDep', 'avgJfkHold', 'p95JfkHold', 'jfkLate', 'thr', 'depN', 'holdN', 'focusDiverted', 'peakQ', 'peakH', 'recovery', 'peakRisk'],
+  network: ['avgNet', 'late', 'diverted', 'impacted', 'longHolds', 'groundMin'],
+};
 function recMetrics(r) {
-  const keep = ['avgJfkDep', 'p95JfkDep', 'avgJfkHold', 'p95JfkHold', 'jfkLate', 'late', 'thr', 'depN', 'holdN', 'diverted', 'groundMin', 'longHolds', 'peakQ', 'peakH', 'avgNet', 'impacted', 'recovery', 'peakRisk'];
-  const o = {}; for (const k of keep) o[k] = r[k] == null ? null : Math.round(r[k] * 100) / 100; return o;
+  const v = k => typeof r[k] === 'number' && isFinite(r[k]) ? Math.round(r[k] * 100) / 100 : null;
+  return Object.fromEntries(Object.entries(REC_SCOPES).map(([sc, keys]) => [sc, Object.fromEntries(keys.map(k => [k, v(k)]))]));
 }
 /* The full record for a saved run. `base` is the normal-day run it is compared with. */
 function runRecord(run, base) {
@@ -47,13 +53,20 @@ function runRecord(run, base) {
   const scenarios = cfg.stack.map(recScenario);
   for (const s of scenarios) if (s.missingDefinition) missing.push(`definition of scenario "${s.id}" is not available`);
   if (run.model && run.model.version !== MODEL.version) missing.push(`saved with model ${run.model.version}; this app runs ${MODEL.version}`);
+  const focus = run.focus || null;
+  if (!focus) missing.push('focus airport not recorded');
+  else if (!AIRPORT_PROFILES[focus]) missing.push(`focus airport ${focus} has no detailed airport profile in this app`);
+  if (run.profileVersion == null) missing.push('airport profile version not recorded');
+  else if (run.profileVersion !== PROFILE_VERSION) missing.push(`saved with airport profiles ${run.profileVersion}; this app has ${PROFILE_VERSION}`);
   const parts = r => { const p = advParts(r, base.result); return Object.fromEntries(Object.entries(p).map(([k, v]) => [k, Math.round(v)])); };
   return {
     schema: RECORD_SCHEMA, model: run.model || null, savedAt: run.savedAt || null,
     reproducible: missing.length === 0, missing,
     disclaimer: 'Synthetic simulation for research and teaching. Not observed data and not operational guidance.',
     run: { id: run.id, name: run.name },
-    focusAirport: run.focus || FOC, seed: run.seed ?? null,
+    focusAirport: focus, seed: run.seed ?? null,
+    airportProfile: focus ? profileSummary(focus) : null,
+    metricScopes: { airport: `${focus || 'focus airport'} only`, network: 'all network airports, including the focus airport' },
     window: { modelDay: '08:00–14:00', horizonMin: HORIZON, warmupMin: MODEL.warmupMin, note: 'Metrics cover 08:00–14:00; the warm-up that fills the network is excluded.' },
     traffic: { kind: 'synthetic', aircraft: MODEL.aircraft, focusShare: MODEL.focusShare, note: 'Generated from the seed; no real schedules or flights.' },
     assumptions: { ...MODEL.assumptions }, // the app always runs the defaults; listed so a sensitivity study can vary them
@@ -77,7 +90,7 @@ function recRecommendation(cfg) {
   const e = a.evaluation;
   return { status: 'done', response: a.best.label, startsMinAfterProblem: a.best.on.map(([k, at]) => ({ key: k, at })),
     evaluation: { seeds: e.seeds, n: e.n, limitedSample: e.limited, medianScoreChange: -e.score.median, improved: e.score.improved, worsened: e.score.worsened, unchanged: e.score.unchanged,
-      metrics: e.metrics.map(m => m.unavailable ? { key: m.key, unavailable: m.unavailable } : { key: m.key, unit: m.unit, betterWhen: m.dir === 'lo' ? 'lower' : 'higher', medianChange: m.median, improved: m.improved, worsened: m.worsened, unchanged: m.unchanged, n: m.n }) },
+      metrics: e.metrics.map(m => m.unavailable ? { key: m.key, scope: m.scope, unavailable: m.unavailable } : { key: m.key, scope: m.scope, unit: m.unit, betterWhen: m.dir === 'lo' ? 'lower' : 'higher', medianChange: m.median, improved: m.improved, worsened: m.worsened, unchanged: m.unchanged, n: m.n }) },
     selectionSeedResult: { seed: a.seed, scoreChange: -a.best.pct, note: 'The seed used to choose the response; optimistic.' },
     scoreWeights: `first in ${a.sensitivity.same} of the ${a.sensitivity.total} tested score-weight combinations` };
 }
@@ -85,13 +98,13 @@ function recRecommendation(cfg) {
 /* CSV in long format: one row per run and metric, with the setup columns repeated so each row stands alone. */
 const csvCell = v => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 function recordsCSV(recs) {
-  const head = ['run_id', 'run_name', 'model_version', 'seed', 'focus_airport', 'reproducible', 'scenarios', 'responses', 'metric', 'value', 'baseline_value', 'unit', 'definition'];
-  const units = { avgJfkDep: 'min', p95JfkDep: 'min', avgJfkHold: 'min', p95JfkHold: 'min', thr: 'ops/hr', groundMin: 'min', recovery: 'min', avgNet: 'min', peakRisk: 'index 0-100' };
+  const head = ['run_id', 'run_name', 'model_version', 'profile_version', 'seed', 'focus_airport', 'reproducible', 'scenarios', 'responses', 'scope', 'metric', 'value', 'baseline_value', 'unit', 'definition'];
+  const units = { avgJfkDep: 'min', p95JfkDep: 'min', avgJfkHold: 'min', p95JfkHold: 'min', thr: 'ops/hr', groundMin: 'min', recovery: 'min', avgNet: 'min', peakRisk: 'index 0-100', impacted: 'airports' };
   const rows = [head.join(',')];
   for (const r of recs) {
     const sc = r.scenarios.map(s => `${s.name} ${s.startClock}+${s.durationMin}m`).join(' + ') || 'none';
     const rs = r.responses.filter(x => x.on).map(x => `${x.name} @+${x.startsMinAfterProblem}m`).join(' + ') || 'none';
-    for (const [k, v] of Object.entries(r.metrics)) rows.push([r.run.id, r.run.name, r.model && r.model.version, r.seed, r.focusAirport, r.reproducible, sc, rs, k, v, r.baseline.metrics[k], units[k] || 'count', (METRIC_DEFS[k] || [])[2] || ''].map(csvCell).join(','));
+    for (const sc2 of Object.keys(r.metrics)) for (const [k, v] of Object.entries(r.metrics[sc2])) rows.push([r.run.id, r.run.name, r.model && r.model.version, r.airportProfile && r.airportProfile.profileVersion, r.seed, r.focusAirport, r.reproducible, sc, rs, sc2, k, v ?? 'unavailable', r.baseline.metrics[sc2][k] ?? 'unavailable', units[k] || 'count', (METRIC_DEFS[k] || [])[2] || ''].map(csvCell).join(','));
   }
   return rows.join('\n') + '\n';
 }
@@ -132,7 +145,7 @@ function decodeSetup(str) {
     if (!Array.isArray(e)) return null; const [sid, p, start, dur, restore] = e, s = SCEN[sid];
     if (!s || s.custom || !intIn(start, 0, 340) || !intIn(dur, 5, 300) || !intIn(restore, 0, 240) || typeof p !== 'object' || !p) return null;
     const inst = mkInst(sid, { start, dur, restore });
-    for (const q of s.params || []) { const v = p[q.key]; if (v == null) continue;
+    for (const q of s.params || []) { const v = SCOPE_ALIAS[p[q.key]] || p[q.key]; if (v == null) continue; // older links use "NY metro" / "Northeast"
       if (q.type === 'select') { if (!q.options.includes(v)) return null; } else if (typeof v !== 'number' || v < q.min || v > q.max) return null;
       inst.p[q.key] = v; }
     c.stack.push(inst);

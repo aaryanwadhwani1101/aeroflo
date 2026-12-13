@@ -2,7 +2,7 @@
 /* ============================================================
    AIRSPACE — UI views: alerts, tasks, panels, What-If Lab
    ============================================================ */
-const NYSET = { includes: f => ['JFK_TWR', 'JFK_GND', 'LGA_TWR', 'LGA_GND', 'EWR_TWR', 'EWR_GND', 'N90', 'ZNY'].includes(f) };
+const NYSET = { includes: f => FAC_GROUPS['Metro area'].includes(f) }; // facilities of the focus airport's metro area
 const ST_RANK = { ok: 0, degraded: 1, lost: 2 };
 const SRC_RECS = {
   VOICE: ['Review backup / contingency communication options per the facility-approved procedure', 'Consider asking an adjacent facility to relay time-critical instructions', 'Consider reducing the acceptance rate until voice is reliable'],
@@ -167,6 +167,7 @@ function airportFacilityChips(id) {
 function renderNetSel(sim) {
   const a = AP[S.sel], A = sim.A[a.id], eff = A.aar * A.arrM, effD = A.adr * A.depM;
   setHTML($('#netCard'), `<div class="sec"><div class="pop-head"><h3>Selected airport ${tag('PUBLIC')}</h3><button type="button" class="pop-x" data-close="netCard" aria-label="Close airport card">✕</button></div><h2>${a.id} <span class="muted" style="font-weight:400;font-size:13px">${esc(a.name)}</span></h2><div class="sub2" style="margin-bottom:9px">${a.ctr} · ${a.tracon || 'no TRACON modeled'} · click any airport on the map</div>
+  <div class="note" style="margin:0 0 9px">${a.detailed ? `<b>Detailed model</b>: runways from FAA airport data, flows and losses are synthetic assumptions. ${a.id === FOC ? 'This is the focus airport.' : `<button type="button" class="btn sm" data-focus="${a.id}">Make ${a.id} the focus airport</button>`}` : '<b>Network-only</b>: one synthetic hourly rate, no runways or surface model.'}</div>
   <div class="kv"><div><label>Arrival rate</label><b>${f0(eff)}</b> <small>/ ${A.aar} hr</small></div><div><label>Departure rate</label><b>${f0(effD)}</b> <small>/ ${A.adr} hr</small></div>
   <div><label>Dep queue</label><b>${A.q.length}</b> <small>aircraft</small></div><div><label>Holding</label><b>${A.h.length}</b> <small>aircraft</small></div>
   <div><label>Avg delay 60m</label><b>${f1(A.delay60)}</b> <small>min</small></div><div><label>Capacity</label><b>${f0(A.arrM * 100)}%</b> <small>of normal</small></div></div>
@@ -213,11 +214,11 @@ const CAPS = [
   { n: 'Facility power', s: ['POWER'], fb: 'Backup-power runtime check; pre-brief next steps.' },
 ];
 function worstSt(sim, srcs, all) {
-  const rs = srcs.map(s => Math.max(...[FOC + '_TWR', 'N90', 'ZNY'].map(f => ST_RANK[(sim.fx.src[f + '|' + s] || { st: 'ok' }).st])));
+  const rs = srcs.map(s => Math.max(...[FOC + '_TWR', focusTracon(), focusCtr()].map(f => ST_RANK[(sim.fx.src[f + '|' + s] || { st: 'ok' }).st])));
   const mx = Math.max(...rs), mn = Math.min(...rs); if (all) return mn === 2 ? 'lost' : mx > 0 ? 'degraded' : 'ok'; return ['ok', 'degraded', 'lost'][mx];
 }
 function renderDeg(sim, force) {
-  const fx = sim.fx, t = sim.t, rows = [...new Set([FOC + '_TWR', FOC + '_GND', 'N90', 'ZNY', 'JFK_TWR', 'LGA_TWR', 'EWR_TWR', 'ZBW', 'ZDC'])];
+  const fx = sim.fx, t = sim.t, g = metroOf(FOC), rows = [...new Set([FOC + '_TWR', FOC + '_GND', focusTracon(), focusCtr(), ...metroMembers(FOC).map(id => id + '_TWR'), ...(g ? g.regionCenters : [])])];
   const cell = (fac, src) => { const r = fx.src[fac + '|' + src]; if (!r) return `<td><div class="cell ok">OK</div></td>`; const age = Math.max(0, t - r.onset); return `<td><div class="cell ${r.restoring ? 'restoring' : r.st}">${r.restoring ? 'RESTORING' : r.st === 'lost' ? 'LOST' : 'DEGRADED'}<br><span style="opacity:.75">${f0(age)}m</span></div></td>`; };
   const rest = FACILITIES.filter(f => !rows.includes(f.id)), agg = src => { const L = rest.filter(f => fx.src[f.id + '|' + src]); const lost = L.filter(f => fx.src[f.id + '|' + src].st === 'lost').length; return `<td><div class="cell ${L.length ? (lost ? 'lost' : 'degraded') : 'ok'}">${L.length ? L.length + ' fac.' : 'OK'}</div></td>`; };
   setHTML($('#degMat'), `<h3>Information sources by facility <span class="sp"></span>${tag('SIMULATED')}<span class="muted" style="text-transform:none;letter-spacing:0">age = minutes since the status changed</span></h3>
@@ -373,7 +374,7 @@ function addRun(name, cfg) {
   S.runs.push({ id, name: name || `Run ${id} · ${auto}${Object.values(c.mit).some(m => m.on) ? ' + responses' : ''}`, color: RUN_COLORS[S.runs.length % RUN_COLORS.length], cfg: c, result: r.result, series: r.series, ...meta });
 }
 /* What a run record needs besides the setup: seed, model version, airport and time saved. */
-const runMeta = () => ({ seed: SEED, model: { ...MODEL }, focus: FOC, savedAt: new Date().toISOString() });
+const runMeta = () => ({ seed: SEED, model: { ...MODEL }, focus: FOC, profileVersion: PROFILE_VERSION, savedAt: new Date().toISOString() });
 function labClick(e) {
   const t = e.target;
   let b;
@@ -465,16 +466,19 @@ $('#guide').onclick = () => { const m = $('#modal'); m.classList.add('on'); m.in
   <div><b>Alerts &amp; Checks</b> — every alert explains its trigger, sources and uncertainty; instruction-vs-observed checks flag inconsistencies. Decisions are logged for human review.</div></div>
   <div class="row" style="margin-top:14px;gap:6px;flex-wrap:wrap">${tag('PUBLIC')}${tag('SYNTHETIC')}${tag('ESTIMATED')}${tag('SIMULATED')}<span class="muted" style="font-size:11.5px">every panel labels what kind of data it shows. Drag the timeline to scrub; the scenario windows are shaded.</span></div></div>`; };
 
-/* ---------- focus airport (JFK / LGA / EWR) ---------- */
+/* ---------- focus airport: any airport with a detailed profile (profiles.js) ---------- */
 function setFocus(id) {
   if (!AIRFIELD[id] || id === FOC) return;
   applyAirfield(id); S.sel = id; S.pick = null; S.runs = []; S.cfg = newCfg(); S.applied = newCfg(); S.selTaxi = null; S.cmpSeed = 0;
   const b = runHeadless(newCfg(), HORIZON, SEED); S.runs.push({ id: 0, name: 'Baseline (no scenario)', color: RUN_COLORS[0], cfg: newCfg(), result: b.result, series: b.series, ...runMeta() });
-  newSim(S.cfg); $$('#focsw button').forEach(x => x.classList.toggle('on', x.dataset.f === id)); labCat = 'All';
+  newSim(S.cfg); $$('#focsw button').forEach(x => { x.classList.toggle('on', x.dataset.f === id); x.setAttribute('aria-pressed', x.dataset.f === id); }); labCat = 'All';
   refreshPanels(true); if (S.view === 'lab') renderLab(); toast('Focus airport: ' + id);
   tellParent({ type: 'airspace-zip-focus-changed', id });
 }
+// Focus switch: one button per detailed airport profile.
+$('#focsw').innerHTML = DETAILED_IDS.map(id => `<button type="button" data-f="${id}" class="${id === FOC ? 'on' : ''}" aria-pressed="${id === FOC}" title="${esc(AIRPORT_PROFILES[id].name)} · detailed model">${id}</button>`).join('');
 $('#focsw').onclick = e => { const b = e.target.closest('button'); if (b) setFocus(b.dataset.f); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-focus]'); if (b && AIRFIELD[b.dataset.focus]) setFocus(b.dataset.focus); });
 
 /* ---------- init ---------- */
 (function init() {

@@ -45,7 +45,8 @@ const mode: Mode = "simulation";
 const requestedPanel = initialQuery.get("panel");
 const initialPanel: Panel = requestedPanel === "assistant" ? "assistant"
   : isLocalDevelopment() && (requestedPanel === "status" || requestedPanel === "help") ? requestedPanel : "overview";
-// ?experiment=first opens a guided first experiment: severe weather at JFK, with the ranked responses in Impact.
+// ?experiment=first opens a guided first experiment: severe weather at the focus airport (JFK unless &focus= names
+// another detailed airport), with the ranked responses in Impact.
 const firstExperimentParam = initialQuery.get("experiment") === "first";
 const initialZipView: ZipView = firstExperimentParam ? "alr" : initialQuery.get("mode") === "simulation" ? "lab" : "net";
 const viewLabel: Record<ZipView, string> = { net: "Network map", sfc: "Surface", lab: "What-if lab", deg: "Degraded ops", alr: "Alerts & checks" };
@@ -65,9 +66,11 @@ const impactLabel: Record<ImpactView, string> = { alr: "Alerts & checks", deg: "
 // Developer-only panels (server status, API key setup) are hidden on the public site.
 const showDevPanels = isLocalDevelopment();
 type AlertCounts = { critical: number; warning: number; total: number };
-// Airports with a modeled surface layout. The focus airport drives the surface view,
-// queues, runways, scenarios and alerts in the simulator.
-const FOCUS_AIRPORTS = ["JFK", "LGA", "EWR"] as const;
+// Airports with a detailed profile (vendor/zip2d/profiles.js): runways from FAA airport data, synthetic flows and
+// losses, and a surface view. The focus airport drives the surface view, queues, runways, scenarios and alerts.
+// The other network airports are network-only: one synthetic hourly rate each.
+const FOCUS_AIRPORTS = ["JFK", "LGA", "EWR", "LAX", "ORD", "DFW", "IAH", "DTW"] as const;
+const NETWORK_AIRPORT_COUNT = locations.length;
 type FocusAirport = (typeof FOCUS_AIRPORTS)[number];
 type Place = (typeof locations)[number];
 // Shareable links: ?scenario=weather,runway&focus=LGA reopens the same simulation.
@@ -97,7 +100,7 @@ export function Portal() {
   const [searchText, setSearchText] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
-  const [focusAirport, setFocusAirport] = useState<FocusAirport>("JFK");
+  const [focusAirport, setFocusAirport] = useState<FocusAirport>(sharedFocus ?? "JFK");
   const [serverStatus, setServerStatus] = useState<ServerStatus | null>(null);
   const [snapshot, setSnapshot] = useState<Zip2DSnapshot | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -120,7 +123,7 @@ export function Portal() {
   const pendingProposalRef = useRef<ProposalHandoff | null>(null);
 
   // Search only appears where it does something: the network map (pan to any modeled
-  // airport) and the surface view (switch between the three airports with surface layouts).
+  // airport) and the surface view (switch between the detailed airports, which have surface layouts).
   const searchScope: "network" | "surface" | null = zipView === "net" ? "network" : zipView === "sfc" ? "surface" : null;
   const searchable = useMemo(() => searchScope === "surface" ? locations.filter(place => (FOCUS_AIRPORTS as readonly string[]).includes(place.id)) : locations, [searchScope]);
   const searchMatches = useMemo(() => matchPlaces(searchable, searchText).slice(0, 6), [searchable, searchText]);
@@ -242,8 +245,7 @@ export function Portal() {
   }
   function startFirstExperiment() {
     voiceRef.current?.stop();
-    setFocusAirport("JFK");
-    zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-load-scenarios", ids: ["weather"], focus: "JFK", first: true }, window.location.origin);
+    zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-load-scenarios", ids: ["weather"], focus: focusAirport, first: true }, window.location.origin);
     showView("alr");
   }
   function openGuide() {
@@ -264,7 +266,7 @@ export function Portal() {
     if (!place) {
       setSearchOpen(false);
       setSearchError(searchScope === "surface"
-        ? "Surface layouts exist for JFK, LGA and EWR. Use the Network map to find other airports."
+        ? `Detailed surface models exist for ${FOCUS_AIRPORTS.join(", ")}. Use the Network map to find other airports.`
         : "No modeled airport matches that. Try a code like ATL or a city like Denver.");
       return;
     }
@@ -310,10 +312,13 @@ export function Portal() {
   return <div className="portal">
     <aside className="portal-sidebar">
       <a className="portal-brand" href="/"><span className="brand-glyph"><Plane size={20} fill="currentColor"/></span><span>AeroFlo</span></a>
-      <div className="sidebar-caption">Focus airport</div>
-      <div className="focus-switch" role="radiogroup" aria-label="Focus airport">
+      <div className="sidebar-caption">Focus airport · detailed model</div>
+      <div className="focus-switch" role="radiogroup" aria-label="Focus airport (detailed model)">
         {FOCUS_AIRPORTS.map(id => <button key={id} role="radio" aria-checked={focusAirport === id} className={focusAirport === id ? "on" : ""} onClick={() => chooseFocusAirport(id)}
           title={`Focus the queue, runways, surface view, scenarios and alerts on ${id}`}>{id}</button>)}
+      </div>
+      <div className="focus-note" title="Detailed airports have FAA runway layouts with synthetic flows, losses and surface items. Network-only airports are one synthetic hourly rate each.">
+        {FOCUS_AIRPORTS.length} detailed · {NETWORK_AIRPORT_COUNT - FOCUS_AIRPORTS.length} network-only
       </div>
       {navGroups.map(group => <div key={group.caption} className="nav-group">
         <div className="sidebar-caption">{group.caption}</div>
@@ -345,8 +350,8 @@ export function Portal() {
             : advice.best ? <span>Try <b>{advice.best.name}</b> · median {advice.best.median >= 0 ? "−" : "+"}{Math.abs(advice.best.median)}% disruption, {advice.best.improved} of {advice.best.n} seeds improved</span>
             : <span>No response clearly helps</span>}
         </button>}
-        {scenarioNames.length === 0 && <button className="first-run" onClick={startFirstExperiment} title="Start severe weather at JFK and see how AeroFlo compares the responses">
-          <FlaskConical size={14}/><span><b>Run your first experiment</b><small>Severe weather at JFK · about a minute</small></span>
+        {scenarioNames.length === 0 && <button className="first-run" onClick={startFirstExperiment} title={`Start severe weather at ${focusAirport} and see how AeroFlo compares the responses. Pick another focus airport above to run it there.`}>
+          <FlaskConical size={14}/><span><b>Run your first experiment</b><small>Severe weather at {focusAirport} · about a minute</small></span>
         </button>}
         <button className="reset-button" onClick={resetToStart} title="Clear every scenario and advisory response and restart the clock at minute 0. Saved comparison runs are kept.">
           <RotateCcw size={14}/><span>Reset to start</span>
@@ -384,12 +389,12 @@ export function Portal() {
           onKeyDown={event => { if (event.key === "Escape") setSearchOpen(false); }}>
           <Search size={18}/>
           <input aria-label={searchScope === "surface" ? "Switch surface airport" : "Search airports on the map"} autoComplete="off"
-            placeholder={searchScope === "surface" ? "Switch airport · JFK, LGA or EWR" : "Search 30 airports · ATL, Denver…"}
+            placeholder={searchScope === "surface" ? `Switch airport · ${FOCUS_AIRPORTS.length} detailed airports` : `Search ${NETWORK_AIRPORT_COUNT} airports · ATL, Denver…`}
             value={searchText} onFocus={() => setSearchOpen(true)} onChange={event => { setSearchText(event.target.value); setSearchOpen(true); setSearchError(null); }}/>
           <button type="submit" aria-label={searchScope === "surface" ? "Switch airport" : "Show on map"}><ArrowRight size={17}/></button>
           {searchOpen && searchText.trim() && <div className="search-menu">{searchMatches.length
             ? searchMatches.map(place => <button key={place.id} type="button" onClick={() => chooseLocation(place)}><MapPin size={16}/><span><strong>{place.id}</strong> {place.name}<small>{place.city}{searchScope === "surface" && place.id === focusAirport ? " · showing now" : ""}</small></span></button>)
-            : <div className="search-empty">{searchScope === "surface" ? "Surface layouts exist for JFK, LGA and EWR." : "No modeled airport matches."}</div>}</div>}
+            : <div className="search-empty">{searchScope === "surface" ? `Detailed surface models exist for ${FOCUS_AIRPORTS.join(", ")}.` : "No modeled airport matches."}</div>}</div>}
         </form>
         {searchScope === "surface" && <span className="header-context">Showing <strong>{focusAirport}</strong> surface</span>}
       </header>}
@@ -399,7 +404,7 @@ export function Portal() {
         zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-view", view: zipView }, window.location.origin);
         const pending = pendingProposalRef.current;
         if (pending) zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-scenario-proposal", ...pending }, window.location.origin);
-        if (firstExperimentParam) zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-load-scenarios", ids: ["weather"], focus: "JFK", first: true }, window.location.origin);
+        if (firstExperimentParam) zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-load-scenarios", ids: ["weather"], focus: sharedFocus ?? "JFK", first: true }, window.location.origin);
         else if (sharedScenarioIds.length || sharedFocus) zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-load-scenarios", ids: sharedScenarioIds, focus: sharedFocus, setup: sharedSetup, model: sharedModel }, window.location.origin);
       }}/>
       {panel !== "overview" && <aside className={`portal-drawer ${panel === "assistant" ? "portal-drawer-assistant" : ""}`} aria-label={`${panel} panel`}>

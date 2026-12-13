@@ -107,17 +107,24 @@ function advSensitivity(runs) {
 
 /* Individual measures summarized across evaluation seeds. `dir` says which way is better; `tol` is the change
    treated as "unchanged" (0 for counts, 0.1 for minutes, operations per hour and index points). */
+/* [key, label, unit, better when, unchanged tolerance, scope]. Scope 'airport' = the focus airport only;
+   'network' = all network airports (including the focus airport). The two are always reported apart. */
 const EVAL_METRICS = [
-  ['avgJfkDep', 'Avg departure delay', 'min', 'lo', 0.1],
-  ['p95JfkDep', '95th-percentile departure delay', 'min', 'lo', 0.1],
-  ['jfkLate', 'Departures 15+ min late', 'flights', 'lo', 0],
-  ['avgJfkHold', 'Avg airborne holding', 'min', 'lo', 0.1],
-  ['p95JfkHold', '95th-percentile airborne holding', 'min', 'lo', 0.1],
-  ['thr', 'Operations per hour', 'ops/hr', 'hi', 0.1],
-  ['ops', 'Flights operated', 'flights', 'hi', 0],
-  ['diverted', 'Diversions', 'flights', 'lo', 0],
-  ['peakRisk', 'Peak risk index', '0–100', 'lo', 0.1],
+  ['avgJfkDep', 'Avg departure delay', 'min', 'lo', 0.1, 'airport'],
+  ['p95JfkDep', '95th-percentile departure delay', 'min', 'lo', 0.1, 'airport'],
+  ['jfkLate', 'Departures 15+ min late', 'flights', 'lo', 0, 'airport'],
+  ['avgJfkHold', 'Avg airborne holding', 'min', 'lo', 0.1, 'airport'],
+  ['p95JfkHold', '95th-percentile airborne holding', 'min', 'lo', 0.1, 'airport'],
+  ['thr', 'Operations per hour', 'ops/hr', 'hi', 0.1, 'airport'],
+  ['ops', 'Flights operated', 'flights', 'hi', 0, 'airport'],
+  ['focusDiverted', 'Arrivals diverted away', 'flights', 'lo', 0, 'airport'],
+  ['peakRisk', 'Peak risk index', '0–100', 'lo', 0.1, 'airport'],
+  ['avgNet', 'Avg departure delay, all airports', 'min', 'lo', 0.1, 'network'],
+  ['late', 'Departures 15+ min late, all airports', 'flights', 'lo', 0, 'network'],
+  ['diverted', 'Diversions, all airports', 'flights', 'lo', 0, 'network'],
+  ['impacted', 'Other airports with peak delay over 15 min', 'airports', 'lo', 0, 'network'],
 ];
+const METRIC_SCOPE = { airport: 'Focus airport', network: 'Network-wide (all airports, including the focus airport)' };
 const evalVal = (r, k) => { const v = k === 'ops' ? (r.depN == null || r.holdN == null ? null : r.depN + r.holdN) : r[k]; return typeof v === 'number' && isFinite(v) ? v : null; };
 const median = xs => { if (!xs.length) return null; const v = [...xs].sort((a, b) => a - b), m = Math.floor(v.length / 2); return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
 
@@ -131,10 +138,10 @@ function advEvaluate(pairs, on) {
   const pcts = perSeed.map(x => x.pct);
   const score = { median: median(pcts), improved: pcts.filter(v => v >= ADV_W.helps).length, worsened: pcts.filter(v => v <= -ADV_W.helps).length,
     unchanged: pcts.filter(v => Math.abs(v) < ADV_W.helps).length, min: Math.min(...pcts), max: Math.max(...pcts), n: pcts.length };
-  const metrics = EVAL_METRICS.map(([key, label, unit, dir, tol]) => {
+  const metrics = EVAL_METRICS.map(([key, label, unit, dir, tol, scope]) => {
     const rows = pairs.map(p => ({ seed: p.seed, base: evalVal(p.base, key), with: evalVal(p.r, key) }));
     const ok = rows.filter(x => x.base != null && x.with != null), missing = rows.length - ok.length;
-    const m = { key, label, unit, dir, tol, perSeed: rows, n: ok.length, missing };
+    const m = { key, label, unit, dir, tol, scope, perSeed: rows, n: ok.length, missing };
     if (!ok.length) return { ...m, unavailable: `not calculated for any of the ${rows.length} seeds (no flights of this kind in the model day)` };
     const deltas = ok.map(x => x.with - x.base), better = d => dir === 'lo' ? d < -tol : d > tol, worse = d => dir === 'lo' ? d > tol : d < -tol;
     return { ...m, median: median(deltas), improved: deltas.filter(better).length, worsened: deltas.filter(worse).length,
@@ -144,7 +151,37 @@ function advEvaluate(pairs, on) {
     method: 'Per seed, the response is compared with no response on the same traffic. Reported: the median change across seeds and how many seeds improved, worsened or were unchanged.' };
 }
 
-if (typeof module !== 'undefined') module.exports = { advCost, advParts, advCfg, advOption, advRank, advPhase2, advSensitivity, advEvaluate, advEvalSeeds, EVAL_METRICS, ADV_W, ADV_SENS, ADV_SELECT_SEED, ADV_EVAL_DEFAULT, ADV_EVAL_OPTIONS, ADV_EVAL_START, ADV_LIMITED_N };
+/* ---------- cross-airport comparison (pure) ----------
+   The same scenario template and the same response, run at other detailed airports on the same evaluation seeds.
+   Each airport keeps its own profile (capacity, runways, flows, neighbours): the comparison shows how one template
+   plays out under each airport's own assumptions. It is not a like-for-like ranking of airports, because the model
+   does not hold those differences fixed. Call with applyAirfield(id) already active for the target airport. */
+function advTemplateFor(stack, id) {
+  const changes = [];
+  const out = stack.map(s => {
+    const sc = SCEN[s.sid], p = { ...s.p };
+    for (const q of sc.params || []) {
+      if (SCOPE_ALIAS[p[q.key]]) p[q.key] = SCOPE_ALIAS[p[q.key]]; // older New York names → the focus airport's metro / region
+      if (q.type === 'select' && !q.options.includes(p[q.key])) { changes.push(`${sc.name}: ${q.label} ${p[q.key]} is not at ${id}; uses ${q.def}`); p[q.key] = q.def; }
+    }
+    return { ...s, p };
+  });
+  return { stack: out, changes };
+}
+/* What differs between airport profiles, for the comparison table. All values come from the profiles. */
+function advProfileFacts(id, stack) {
+  const a = AP[id], f = AIRFIELD[id], g = metroOf(id), rw = stack && stack.find(s => s.sid === 'runway');
+  return { id, cap: a.cap, runways: Object.keys(f.rwy).length, flows: Object.values(f.cfg).map(c => c.name), defaultFlow: f.cfg[f.defaultFlow].name,
+    closure: rw ? { runway: rw.p.r1, lossShare: f.rwy[rw.p.r1] ?? null } : null, metro: g ? g.members.filter(x => x !== id) : [],
+    alternates: f.alternates || 'nearest network airports', geometry: f.rule ? 'FAA runway ends; illustrative taxiways' : 'hand-drawn schematic' };
+}
+/* Summarise one airport's matched runs: pairs = [{ seed, base, r }] from that airport. */
+function advCompareSummary(id, pairs, on, changes, stack) {
+  const e = advEvaluate(pairs, on);
+  return { airport: id, detailed: !!AIRPORT_PROFILES[id], profile: advProfileFacts(id, stack), templateChanges: changes, evaluation: e };
+}
+
+if (typeof module !== 'undefined') module.exports = { advTemplateFor, advProfileFacts, advCompareSummary, advCost, advParts, advCfg, advOption, advRank, advPhase2, advSensitivity, advEvaluate, advEvalSeeds, EVAL_METRICS, METRIC_SCOPE, ADV_W, ADV_SENS, ADV_SELECT_SEED, ADV_EVAL_DEFAULT, ADV_EVAL_OPTIONS, ADV_EVAL_START, ADV_LIMITED_N };
 
 /* ---------- background runner (browser) ---------- */
 // Loaded right after engine.js (see scripts/build-zip2d.mjs), so this state exists before the map starts.
@@ -247,7 +284,11 @@ const METRIC_DEFS = {
   p95JfkHold: ['95th-percentile airborne holding', 'min', 'The holding time that only the worst 5% of arrivals exceeded.'],
   jfkLate: ['Departures 15+ min late', 'flights', 'Departures from the focus airport that left more than 15 minutes after schedule (the common on-time threshold).'],
   thr: ['Operations per hour', 'per hour', 'Average landings plus takeoffs per hour at the focus airport while the scenario is active, and for an hour after.'],
-  diverted: ['Diversions', 'flights', 'Flights sent to an alternate airport anywhere in the network after holding too long.'],
+  diverted: ['Diversions, all airports', 'flights', 'Network-wide: flights sent to an alternate airport anywhere in the network after holding too long.'],
+  focusDiverted: ['Arrivals diverted away', 'flights', 'Focus airport: arrivals to the focus airport sent to an alternate after holding too long.'],
+  avgNet: ['Avg departure delay, all airports', 'min', 'Network-wide: average departure delay across every network airport, including the focus airport, while the scenario is active and for an hour after.'],
+  late: ['Departures 15+ min late, all airports', 'flights', 'Network-wide: departures from any network airport that left more than 15 minutes after schedule.'],
+  impacted: ['Other airports with peak delay over 15 min', 'airports', 'Network-wide: how many airports other than the focus airport saw average delay above 15 minutes at some point in the day.'],
   ops: ['Flights operated', 'flights', 'Departures plus arrivals completed at the focus airport during the model day.'],
   groundH: ['Waiting at origin airports', 'flight-hours', 'Delay assigned on the ground at other airports by a ground delay program.'],
   peakRisk: ['Peak risk index', '0–100', 'A modeled composite of queues, holding, data quality and communications. Not an operational safety rating.'],
@@ -285,10 +326,11 @@ function advHeadlineHTML(a) {
     `<p class="adv-sub adv-selection"><b>Selection-seed result:</b> ${pctTxt(a.best)} on seed ${a.seed}. That is the traffic day used to choose this response from ${a.tested} options, so it is optimistic. The evaluation seeds (${seedRange(e.seeds)}) are different synthetic traffic days that estimate how it performs elsewhere.</p>`;
 }
 /* Individual measures across evaluation seeds, kept separate from the composite score. */
-function advEvalTableHTML(e) {
-  const rows = e.metrics.map(m => m.unavailable
+function advEvalTableHTML(e, focus) {
+  const head = sc => `<tr class="adv-scope"><th scope="rowgroup" colspan="7">${sc === 'airport' ? `At ${esc(focus || FOC)} (focus airport)` : esc(METRIC_SCOPE.network)}</th></tr>`;
+  const rows = e.metrics.map((m, i) => (i === 0 || e.metrics[i - 1].scope !== m.scope ? head(m.scope) : '') + (m.unavailable
     ? `<tr><th scope="row">${esc(m.label)} <span class="muted">(${m.unit})</span></th><td colspan="6">Unavailable: ${esc(m.unavailable)}</td></tr>`
-    : `<tr><th scope="row" ${METRIC_DEFS[m.key] ? defAttr(m.key) : ''}>${esc(m.label)} <span class="muted">(${m.unit})</span></th><td>${m.dir === 'lo' ? 'Lower' : 'Higher'}</td><td class="mono">${signed(m.median)}</td><td class="mono">${m.improved}</td><td class="mono">${m.worsened}</td><td class="mono">${m.unchanged}</td><td class="mono">${m.n}${m.note ? ` <span class="muted">(${esc(m.note)})</span>` : ''}</td></tr>`).join('');
+    : `<tr><th scope="row" ${METRIC_DEFS[m.key] ? defAttr(m.key) : ''}>${esc(m.label)} <span class="muted">(${m.unit})</span></th><td>${m.dir === 'lo' ? 'Lower' : 'Higher'}</td><td class="mono">${signed(m.median)}</td><td class="mono">${m.improved}</td><td class="mono">${m.worsened}</td><td class="mono">${m.unchanged}</td><td class="mono">${m.n}${m.note ? ` <span class="muted">(${esc(m.note)})</span>` : ''}</td></tr>`)).join('');
   return `<div class="adv-scroll" tabindex="0" role="region" aria-label="Measures across evaluation seeds"><table class="adv-table adv-eval"><caption>Individual measures across ${e.n} evaluation seeds: with the response minus no response, same seed. "Unchanged" means within ${EVAL_METRICS.find(x => x[4] > 0)[4]} for times and rates, exactly equal for counts.</caption>
     <thead><tr><th scope="col">Measure</th><th scope="col">Better when</th><th scope="col">Median change</th><th scope="col">Improved</th><th scope="col">Worse</th><th scope="col">Unchanged</th><th scope="col">n</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
@@ -330,7 +372,7 @@ function advCardHTML(a, lab) {
   const head = `<h3>${lab ? 'Recommended for this setup' : 'Recommended response'} <span class="sp"></span>${tag('SIMULATED')}<button class="link" data-adv-how aria-expanded="${ADV.showHow}">${ADV.showHow ? 'Hide method' : 'How is this ranked?'}</button><a class="link" href="/methods#ranking" target="_blank" rel="noopener">Methods</a></h3>`;
   const how = ADV.showHow ? `<div class="note">${ADV_HOW}</div>` : '';
   const intro = !lab && ADV.first && a.status !== 'none' ? `<div class="first-run-note" role="note"><b>Your first experiment.</b><ol>
-    <li><b>The problem:</b> severe weather cuts capacity at JFK from 08:30 to 10:30. All traffic is synthetic.</li>
+    <li><b>The problem:</b> severe weather cuts capacity at ${esc(a.focus || FOC)} from 08:30 to 10:30${metroOf(a.focus || FOC) ? `, and less at its metro neighbours (${metroMembers(a.focus || FOC).filter(x => x !== (a.focus || FOC)).join(', ')})` : ''}. All traffic is synthetic.</li>
     <li><b>The test:</b> AeroFlo tries each of the ${MITS.length} responses, plus a few combinations and start times, on one traffic day (the selection seed) and picks the one with the lowest disruption score.</li>
     <li><b>The check:</b> the pick is then compared with doing nothing on ${ADV.nEval} different traffic days (evaluation seeds). That median, and how many days improved, is the main result.</li>
     <li><b>Then:</b> <i>Replay with this</i> plays it on the map; <i>Open in lab</i> lets you change the severity, timing or response.</li></ol>
@@ -348,11 +390,11 @@ function advCardHTML(a, lab) {
     ${advHeadlineHTML(a)}
     <div class="adv-sub">${modeled} Start it ${whenTxt(b)}. ${weightTxt(a.sensitivity)}. Model-assumption ranges are not varied here.</div>
     ${b.plus.length ? `<div class="adv-plus"><b>Bonus (selection seed):</b> ${esc(b.plus.join('; '))}.</div>` : ''}${b.trade.length ? `<div class="adv-trade"><b>Trade-off (selection seed):</b> ${esc(b.trade.join('; '))}.</div>` : ''}
-  </div><div class="adv-act">${act}</div></div>${advEvalTableHTML(a.evaluation)}${advOthersHTML(a)}<p class="adv-limit">Synthetic model output (v${MODEL.version}), not operational advice and not validated against real operations. See <a href="/methods" target="_blank" rel="noopener">Methods &amp; limitations</a>.</p>${advDetailsHTML(a)}${how}`;
+  </div><div class="adv-act">${act}</div></div>${advEvalTableHTML(a.evaluation, a.focus)}${lab ? '' : '<div class="cmp-slot" data-cmp-slot></div>'}${advOthersHTML(a)}<p class="adv-limit">Synthetic model output (v${MODEL.version}), not operational advice and not validated against real operations. See <a href="/methods" target="_blank" rel="noopener">Methods &amp; limitations</a>.</p>${advDetailsHTML(a)}${how}`;
 }
 function renderAdvPanels() {
   const a = advise(S.applied.stack);
-  for (const id of ['alrAdv', 'degAdv']) { const el = document.getElementById(id); if (el) advPaint(el, a, false); }
+  for (const id of ['alrAdv', 'degAdv']) { const el = document.getElementById(id); if (el) { advPaint(el, a, false); const slot = el.querySelector('[data-cmp-slot]'); if (slot && !slot.childElementCount) cmpPaint(slot); } }
 }
 /* The evaluation as a file: every seed, the composite score and every measure, with the design that produced it. */
 function advExport(kind, a) {
@@ -360,14 +402,14 @@ function advExport(kind, a) {
   const e = a.evaluation, name = `aeroflo-evaluation-${a.focus}-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}`;
   const design = { model: a.model, focusAirport: a.focus, scenarios: a.stack.map(s => ({ id: s.sid, name: SCEN[s.sid]?.name || s.sid, params: s.p, startMin: s.start, durationMin: s.dur, recoveryMin: s.restore || 0 })),
     response: { label: a.best.label, on: a.best.on.map(([k, at]) => ({ key: k, startsMinAfterProblem: at })) }, selectionSeed: a.seed, evaluationSeeds: e.seeds, method: e.method,
-    scoreWeights: a.weights, limitedSample: e.limited, disclaimer: 'Synthetic simulation for research and teaching. Not observed data and not operational guidance.' };
+    airportProfile: profileSummary(a.focus), scoreWeights: a.weights, limitedSample: e.limited, disclaimer: 'Synthetic simulation for research and teaching. Not observed data and not operational guidance.' };
   if (kind === 'json') { download(name + '.json', JSON.stringify({ ...design, selectionSeedResult: { scoreChange: -a.best.pct }, evaluation: { score: e.score, perSeed: e.perSeed, metrics: e.metrics }, scoreWeightSensitivity: a.sensitivity }, null, 2), 'application/json'); return; }
-  const rows = [['seed', 'measure', 'unit', 'better_when', 'no_response', 'with_response', 'change', 'outcome'].join(',')];
+  const rows = [['airport', 'scope', 'seed', 'measure', 'unit', 'better_when', 'no_response', 'with_response', 'change', 'outcome'].join(',')];
   const outcome = (d, dir, tol) => d == null ? 'unavailable' : (dir === 'lo' ? d < -tol : d > tol) ? 'improved' : (dir === 'lo' ? d > tol : d < -tol) ? 'worse' : 'unchanged';
-  for (const x of e.perSeed) rows.push([x.seed, 'disruption_score', 'weighted min', 'lower', f1(x.baseScore), f1(x.withScore), f1(x.withScore - x.baseScore), x.pct >= ADV_W.helps ? 'improved' : x.pct <= -ADV_W.helps ? 'worse' : 'unchanged'].join(','));
+  for (const x of e.perSeed) rows.push([a.focus, 'score', x.seed, 'disruption_score', 'weighted min', 'lower', f1(x.baseScore), f1(x.withScore), f1(x.withScore - x.baseScore), x.pct >= ADV_W.helps ? 'improved' : x.pct <= -ADV_W.helps ? 'worse' : 'unchanged'].join(','));
   for (const m of e.metrics) for (const x of m.perSeed) { const d = x.base == null || x.with == null ? null : x.with - x.base;
-    rows.push([x.seed, m.key, `"${m.unit}"`, m.dir === 'lo' ? 'lower' : 'higher', x.base ?? '', x.with ?? '', d == null ? '' : Math.round(d * 100) / 100, outcome(d, m.dir, m.tol)].join(',')); }
-  download(name + '.csv', `# ${a.best.label}; ${a.focus}; model ${a.model.version}; selection seed ${a.seed}; evaluation seeds ${seedRange(e.seeds)}\n` + rows.join('\n') + '\n', 'text/csv');
+    rows.push([a.focus, m.scope, x.seed, m.key, `"${m.unit}"`, m.dir === 'lo' ? 'lower' : 'higher', x.base ?? '', x.with ?? '', d == null ? '' : Math.round(d * 100) / 100, outcome(d, m.dir, m.tol)].join(',')); }
+  download(name + '.csv', `# ${a.best.label}; focus airport ${a.focus} (profile ${PROFILE_VERSION}); scope: airport = ${a.focus} only, network = all airports; model ${a.model.version}; selection seed ${a.seed}; evaluation seeds ${seedRange(e.seeds)}\n` + rows.join('\n') + '\n', 'text/csv');
 }
 /* Apply a ranked option: replay the live scenario with it, or load it into the lab. */
 function advPick(a, where) {
@@ -391,4 +433,90 @@ if (typeof document !== 'undefined') {
     const t = e.target.closest('[data-adv-n]'); if (!t) return;
     const n = +t.value; if (ADV_EVAL_OPTIONS.includes(n)) { ADV.nEval = n; if (typeof updateChip === 'function') updateChip(); else advChanged(); } // updateChip also refreshes the share link
   });
+}
+
+/* ---------- cross-airport comparison (browser runner) ----------
+   One (airport, seed) pair per tick: switch the airfield, run no-response and with-response, switch back, so the
+   live map never sees another airport. Cached by response, airports, seeds and model version; cancellable. */
+const CMP = { open: false, pick: new Set(DETAILED_IDS), cache: new Map(), job: null };
+const cmpKey = (a, ids) => `${a.key}|${a.best.on.map(x => x.join('@')).join('+')}|${ids.join(',')}|n${a.evaluation.n}`;
+function cmpStart(a) {
+  const ids = DETAILED_IDS.filter(id => CMP.pick.has(id)); if (!ids.length || !a.best) return;
+  const key = cmpKey(a, ids); if (CMP.cache.has(key) && CMP.cache.get(key).status === 'done') { CMP.last = key; return cmpChanged(); }
+  const seeds = a.evaluation.seeds, queue = ids.flatMap(id => seeds.map(sd => [id, sd]));
+  CMP.job = { key, a, ids, seeds, queue, runs: {}, changes: {}, done: 0, total: queue.length }; CMP.last = key;
+  CMP.cache.set(key, { status: 'running', key }); setTimeout(cmpTick, 0); cmpChanged();
+}
+function cmpTick() {
+  const job = CMP.job; if (!job) return;
+  const home = FOC;
+  try {
+    const next = job.queue.shift();
+    if (next) {
+      const [id, sd] = next; applyAirfield(id);
+      try {
+        const t = advTemplateFor(job.a.stack, id); job.changes[id] = t.changes;
+        (job.runs[id] = job.runs[id] || []).push({ seed: sd, base: runHeadless(advCfg(t.stack, []), HORIZON, sd).result, r: runHeadless(advCfg(t.stack, job.a.best.on), HORIZON, sd).result });
+      } finally { applyAirfield(home); }
+      job.done++; cmpChanged(); setTimeout(cmpTick, 0); return;
+    }
+    const rows = job.ids.map(id => { applyAirfield(id); try { const t = advTemplateFor(job.a.stack, id); return advCompareSummary(id, job.runs[id], job.a.best.on, job.changes[id], t.stack); } finally { applyAirfield(home); } });
+    CMP.cache.set(job.key, { status: 'done', key: job.key, response: job.a.best.label, on: job.a.best.on, chosenAt: job.a.focus, seeds: job.seeds, model: { ...job.a.model }, profileVersion: PROFILE_VERSION, stack: job.a.stack, rows });
+    CMP.job = null; cmpChanged();
+  } catch (err) { applyAirfield(home); CMP.cache.set(job.key, { status: 'error', key: job.key, message: String(err && err.message || err).slice(0, 200) }); CMP.job = null; cmpChanged(); }
+}
+function cmpCancel() { const job = CMP.job; if (!job) return; CMP.job = null; CMP.cache.set(job.key, { status: 'cancelled', key: job.key }); cmpChanged(); }
+function cmpChanged() { if (S.view === 'alr' || S.view === 'deg') document.querySelectorAll('[data-cmp-slot]').forEach(cmpPaint); }
+function cmpPaint(el) {
+  const a = advise(S.applied.stack);
+  if (a.status !== 'done' || !a.best) { el.innerHTML = ''; return; }
+  const mine = k => k && k.startsWith(a.key + '|'), res = mine(CMP.last) && CMP.cache.get(CMP.last), job = CMP.job && mine(CMP.job.key) ? CMP.job : null;
+  const bar = el.querySelector('[data-cmp-progress]');
+  if (job && res && res.status === 'running' && bar) { bar.value = job.done; bar.max = job.total; const t = el.querySelector('[data-cmp-count]'); if (t) t.textContent = `${job.done} of ${job.total} airport-seed pairs`; return; }
+  el.innerHTML = cmpHTML(a, res, job);
+}
+function cmpHTML(a, res, job) {
+  const boxes = DETAILED_IDS.map(id => `<label class="cmp-pick"><input type="checkbox" data-cmp-pick="${id}" ${CMP.pick.has(id) ? 'checked' : ''}> ${id}</label>`).join('');
+  const intro = `<p class="adv-sub">Runs <b>${esc(a.stack.map(s => SCEN[s.sid]?.name || s.sid).join(' + '))}</b> with <b>${esc(a.best.label)}</b> (chosen at ${esc(a.focus)}, not re-chosen per airport) at each selected detailed airport, on the same ${a.evaluation.n} evaluation seeds (${seedRange(a.evaluation.seeds)}) and model ${MODEL.version}. Each airport keeps its own profile: capacity, runways, flows and neighbours differ, and the model does not hold them fixed. So this shows how one template plays out under each airport's assumptions, not a like-for-like ranking of airports.</p>`;
+  const controls = `<div class="cmp-picks" role="group" aria-label="Airports to compare">${boxes}</div><div class="row" style="gap:6px;margin-top:6px"><button class="btn sm" data-cmp-run ${job ? 'disabled' : ''}>Compare ${CMP.pick.size} airport${CMP.pick.size === 1 ? '' : 's'}</button><span class="muted" style="font-size:11px">about ${Math.max(1, Math.round(CMP.pick.size * a.evaluation.n * 2 * 0.025))} s</span></div>`;
+  let body = '';
+  if (job && res && res.status === 'running') body = `<div class="adv-progress"><progress data-cmp-progress value="${job.done}" max="${job.total}"></progress> <span data-cmp-count>${job.done} of ${job.total} airport-seed pairs</span> <button class="btn sm" data-cmp-cancel>Cancel</button></div>`;
+  else if (res && res.status === 'cancelled') body = `<div class="empty" role="alert">Comparison cancelled.</div>`;
+  else if (res && res.status === 'error') body = `<div class="empty" role="alert">The comparison failed: ${esc(res.message)}</div>`;
+  else if (res && res.status === 'done') body = cmpTableHTML(res);
+  return `<details class="more cmp" ${CMP.open ? 'open' : ''} data-cmp-details><summary>Compare across airports</summary>${intro}${controls}${body}</details>`;
+}
+function cmpTableHTML(res) {
+  const med = (e, k) => { const m = e.metrics.find(x => x.key === k); return !m || m.unavailable ? '<span class="muted">unavailable</span>' : `${signed(m.median)} <span class="muted">(${m.improved}↑ ${m.worsened}↓ ${m.unchanged}=)</span>`; };
+  const scoreCell = e => `<b>${pctOf(e.score.median)}</b> <span class="muted">${e.score.improved}/${e.n} improved, ${e.score.worsened} worse, ${e.score.unchanged} unchanged</span>`;
+  const rows = res.rows.map(r => `<tr><th scope="row">${r.airport}</th><td class="mono">${f0(median(r.evaluation.perSeed.map(x => x.baseScore)))}</td><td>${scoreCell(r.evaluation)}</td><td class="mono">${med(r.evaluation, 'avgJfkDep')}</td><td class="mono">${med(r.evaluation, 'avgJfkHold')}</td><td class="mono">${med(r.evaluation, 'avgNet')}</td><td class="mono">${med(r.evaluation, 'diverted')}</td></tr>`).join('');
+  const prof = res.rows.map(r => { const p = r.profile; return `<tr><th scope="row">${r.airport}</th><td class="mono">${p.cap}/hr</td><td class="mono">${p.runways}</td><td>${esc(p.defaultFlow)}</td><td>${p.closure ? `${esc(p.closure.runway)} (${p.closure.lossShare == null ? 'unavailable' : Math.round(p.closure.lossShare * 100) + '%'})` : '—'}</td><td>${p.metro.length ? esc(p.metro.join(', ')) : 'none in network'}</td><td>${esc(p.geometry)}</td><td>${r.templateChanges.length ? esc(r.templateChanges.join('; ')) : 'none'}</td></tr>`; }).join('');
+  return `<div class="adv-scroll" tabindex="0" role="region" aria-label="Airport comparison results"><table class="adv-table"><caption>Median change with the response vs no response, same seed, at each airport (n = ${res.seeds.length} seeds each). Score and the first two measures are at that airport; the last two are network-wide. Where the no-response score is small, a large percentage is a small number of minutes.</caption>
+    <thead><tr><th scope="col">Airport</th><th scope="col">No-response score (median, weighted min)</th><th scope="col">Disruption score change</th><th scope="col">Airport: avg dep delay (min)</th><th scope="col">Airport: avg holding (min)</th><th scope="col">Network: avg dep delay (min)</th><th scope="col">Network: diversions</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="adv-scroll" tabindex="0" role="region" aria-label="Profile assumptions that differ"><table class="adv-table"><caption>Profile assumptions that differ between these airports (all synthetic except runway count, which is FAA data). These differences are not controlled.</caption>
+    <thead><tr><th scope="col">Airport</th><th scope="col">Modeled rate</th><th scope="col">Runways</th><th scope="col">Default flow</th><th scope="col">Closed runway (loss share)</th><th scope="col">Metro neighbours</th><th scope="col">Surface geometry</th><th scope="col">Template changes</th></tr></thead><tbody>${prof}</tbody></table></div>
+    <div class="row" style="gap:6px;margin-top:6px"><button class="btn sm" data-cmp-export="csv">Download comparison CSV</button><button class="btn sm" data-cmp-export="json">Download JSON</button></div>`;
+}
+function cmpExport(kind) {
+  const res = CMP.last && CMP.cache.get(CMP.last); if (!res || res.status !== 'done') return;
+  const name = `aeroflo-airport-comparison-${res.rows.map(r => r.airport).join('-')}-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}`;
+  const design = { model: res.model, profileVersion: res.profileVersion, response: { label: res.response, on: res.on, chosenAt: res.chosenAt }, evaluationSeeds: res.seeds, selectionSeed: ADV_SELECT_SEED,
+    scenarios: res.stack.map(s => ({ id: s.sid, params: s.p, startMin: s.start, durationMin: s.dur })), scopes: METRIC_SCOPE,
+    note: 'Same scenario template, response and seeds at each airport; each airport keeps its own profile, so differences between airports are not controlled. Synthetic simulation, not operational guidance.' };
+  if (kind === 'json') { download(name + '.json', JSON.stringify({ ...design, airports: res.rows.map(r => ({ ...r, profileSummary: profileSummary(r.airport) })) }, null, 2), 'application/json'); return; }
+  const out = [['airport', 'scope', 'seed', 'measure', 'no_response', 'with_response', 'change'].join(',')];
+  for (const r of res.rows) { const e = r.evaluation;
+    for (const x of e.perSeed) out.push([r.airport, 'score', x.seed, 'disruption_score', f1(x.baseScore), f1(x.withScore), f1(x.withScore - x.baseScore)].join(','));
+    for (const m of e.metrics) for (const x of m.perSeed) out.push([r.airport, m.scope, x.seed, m.key, x.base ?? '', x.with ?? '', x.base == null || x.with == null ? '' : Math.round((x.with - x.base) * 100) / 100].join(',')); }
+  download(name + '.csv', `# ${res.response} (chosen at ${res.chosenAt}); model ${res.model.version}; profiles ${res.profileVersion}; seeds ${seedRange(res.seeds)}; airport scope = that airport only, network = all airports; differences between airports are not controlled\n` + out.join('\n') + '\n', 'text/csv');
+}
+if (typeof document !== 'undefined') {
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-cmp-run],[data-cmp-cancel],[data-cmp-export]'); if (!t) return;
+    if (t.hasAttribute('data-cmp-run')) cmpStart(advise(S.applied.stack));
+    else if (t.hasAttribute('data-cmp-cancel')) cmpCancel();
+    else cmpExport(t.dataset.cmpExport);
+  });
+  document.addEventListener('change', e => { const t = e.target.closest('[data-cmp-pick]'); if (!t) return; t.checked ? CMP.pick.add(t.dataset.cmpPick) : CMP.pick.delete(t.dataset.cmpPick); cmpChanged(); });
+  document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('[data-cmp-details]')) CMP.open = e.target.open; }, true);
 }

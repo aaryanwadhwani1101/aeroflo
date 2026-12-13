@@ -72,11 +72,13 @@ function wxAirport(id, t) {
     else { vis = Math.min(vis, 2.8 - 1.8 * s); ceil = Math.min(ceil, 1500 - 800 * s); if (type === "Nor'easter") { wind = Math.max(wind, 16 + 20 * s); dir = 55; } if (type === 'Thunderstorms') wind = Math.max(wind, 12 + 10 * s); if (type === 'Snow / ice') temp = Math.min(temp, 31); } }
   const cat = (vis < 1 || ceil < 500) ? 'LIFR' : (vis < 3 || ceil < 1000) ? 'IFR' : (vis <= 5 || ceil <= 3000) ? 'MVFR' : 'VFR';
   const kts = wind * 0.869, gust = kts * (type === 'Thunderstorms' ? 1.9 : type === "Nor'easter" || type === 'High crosswind' ? 1.6 : 1.4);
-  const xw = Math.min(...(id === 'EWR' ? [40, 110] : [40, 130]).map(ax => Math.abs(kts * Math.sin((dir - ax) * Math.PI / 180)))); // best-runway crosswind using each airport's runway axes (JFK/LGA 04-22 + 13-31, EWR 04-22 + 11-29); assumed for others
+  const xw = Math.min(...rwyAxes(id).map(ax => Math.abs(kts * Math.sin((dir - ax) * Math.PI / 180)))); // best-runway crosswind: runway axes from the airport's profile; 040/130 assumed for network-only airports
   return { cat, temp, wind, dir, vis, ceil, type, pp: Math.min(100, v * 140), kts, gust, xw, xwg: xw * gust / Math.max(1, kts) };
 }
 const wxXwCol = x => x >= 22 ? '#ff4d5e' : x >= 15 ? '#f5b942' : 'rgba(215,222,235,.8)';
-const WX_HDG = { '4': 40, '22': 220, '13': 130, '31': 310, '11': 110, '29': 290, '4L': 40, '4R': 40, '22L': 220, '22R': 220, '13L': 130, '13R': 130, '31L': 310, '31R': 310 };
+// Runway-end heading from its designator (runway number x 10, magnetic, as painted); a profile's runways give the axes.
+const rwyHdg = e => (parseInt(e, 10) * 10) % 360, WX_HDG = new Proxy({}, { get: (_, e) => rwyHdg(String(e)) });
+function rwyAxes(id) { const p = AIRPORT_PROFILES[id]; return p ? [...new Set(p.faa.runways.map(r => rwyHdg(r[0]) % 180))] : [40, 130]; }
 function wxWindBlock() { // focus-airport runway-by-runway wind components, for the Surface view
   const w = wxAirport(FOC, S.sim.t), rows = RWY.map(r => { const [e1, e2] = r.split('/'), c = e => w.kts * Math.cos((w.dir - WX_HDG[e]) * Math.PI / 180), end = c(e1) >= c(e2) ? e1 : e2, hw = c(end), xw = Math.abs(w.kts * Math.sin((w.dir - WX_HDG[end]) * Math.PI / 180));
     return `<div class="row sb" style="font-size:11.5px;gap:6px;white-space:nowrap"><span class="mono">${r}</span><span class="mono muted">${end}: head ${Math.round(hw)} · <b style="color:${wxXwCol(xw)}">cross ${Math.round(xw)}</b> kt</span></div>`; }).join('');

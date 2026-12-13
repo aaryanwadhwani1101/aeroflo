@@ -26,7 +26,9 @@ const ASSUME = Object.freeze({
   capacityScale: 1,   // multiplies every airport's normal arrival and departure rate (how much spare capacity the network has)
   warmupMin: 240,     // minutes simulated before 08:00 to fill the network; excluded from results
   lossScale: 1,       // multiplies every capacity loss from facilities, weather and runway closures (how bad a disruption is)
-  metroScale: 1,      // multiplies how much focus-airport capacity loss spills over to EWR/LGA (0.3) and PHL (0.1)
+  focusCapScale: 1,   // multiplies the focus airport's own modeled rate only (its profile's synthetic capacity)
+  rwyLossScale: 1,    // multiplies the focus airport profile's runway-closure loss shares only
+  metroScale: 1,      // multiplies how much focus-airport capacity loss spills over to its metro neighbours (New York only: 0.3 each, PHL 0.1)
   holdLimit: 55,      // minutes of airborne holding before a flight diverts
   divertHold: 20,     // the same limit with the "Divert long holds" response
   backupComms: 0.5,   // share of voice/datalink capacity loss that remains with backup communications
@@ -83,7 +85,7 @@ class Sim {
     this.warm = opts.warm ?? this.as.warmupMin; this.t = -this.warm; this.N = opts.tails || 720; this.pJFK = opts.pJFK ?? 0.15;
     this.ids = AIRPORTS.map(a => a.id);
     this.A = {};
-    for (const a of AIRPORTS) this.A[a.id] = { id: a.id, ap: a, aar: a.cap * this.as.capacityScale, adr: a.cap * this.as.capacityScale, arrM: 1, depM: 1, base: 1, arrTok: 1, depTok: 1, q: [], h: [], ev: [], rip: [], peak: 0, nextSlot: 0 };
+    for (const a of AIRPORTS) this.A[a.id] = { id: a.id, ap: a, aar: a.cap * this.as.capacityScale * (a.id === FOC ? this.as.focusCapScale : 1), adr: a.cap * this.as.capacityScale * (a.id === FOC ? this.as.focusCapScale : 1), arrM: 1, depM: 1, base: 1, arrTok: 1, depTok: 1, q: [], h: [], ev: [], rip: [], peak: 0, nextSlot: 0 };
     // destination weight matrix
     this.W = {};
     for (const o of AIRPORTS) {
@@ -93,7 +95,7 @@ class Sim {
     }
     this.resetStats();
     this.series = []; this.gev = []; this.incons = []; this.ledger = []; this.jfkOps = []; this.rwyOps = {};
-    this.jfk = { cfg: 'SW', closedKnown: new Set(), closedTrue: new Set(), rr: { dep: 0, arr: 0 } };
+    this.jfk = { cfg: AIRFIELD[FOC].defaultFlow, closedKnown: new Set(), closedTrue: new Set(), rr: { dep: 0, arr: 0 } };
     this.rwyRR = { dep: 0, arr: 0 }; this.nextUid = 1; this.onset = {};
     this.tails = [];
     for (let i = 0; i < this.N; i++) {
@@ -105,14 +107,18 @@ class Sim {
     this.resetStats(); // results describe the 08:00–14:00 model day, not the warm-up that fills the network
   }
   resetStats() {
-    this.stats = { dep: 0, late: 0, holdLong: 0, div: 0, jfkDepDelay: 0, jfkDepN: 0, jfkHold: 0, jfkHoldN: 0, jfkLate: 0, gdpHeld: 0, gdpMin: 0, gsHeld: 0 };
+    this.stats = { dep: 0, late: 0, holdLong: 0, div: 0, focusDiv: 0, jfkDepDelay: 0, jfkDepN: 0, jfkHold: 0, jfkHoldN: 0, jfkLate: 0, gdpHeld: 0, gdpMin: 0, gsHeld: 0 };
     this.depDelays = []; this.holdWaits = []; // per-flight values at the focus airport, for percentiles
   }
   makeCs(i) { const p = CS_PREFIX[Math.floor(this.rng() * CS_PREFIX.length)]; return p + (100 + Math.floor(this.rng() * 2899)); }
   pickW() { let tot = 0; for (const a of AIRPORTS) tot += a.w; let r = this.rng() * tot; for (const a of AIRPORTS) { r -= a.w; if (r <= 0) return a.id; } return 'ATL'; }
   pickDest(o) {
     const r = this.rng();
-    if (o !== FOC) { const oth = FOCUS_IDS.filter(x => x !== FOC), ny = FOCUS_IDS.includes(o); if (r < this.pJFK) return FOC; if (r < this.pJFK + 0.05 && !ny && o !== 'PHL') return oth[0]; if (r < this.pJFK + 0.09 && !ny && o !== 'BOS') return oth[1]; }
+    if (o !== FOC) { // a share of flights go to the focus airport; in New York, some also to the other metro airports
+      if (r < this.pJFK) return FOC;
+      const g = metroOf(FOC); if (g && !g.members.includes(o)) { const oth = g.members.filter(x => x !== FOC); let c = this.pJFK;
+        for (let i = 0; i < g.extraTraffic.length; i++) { const [p, skip] = g.extraTraffic[i]; c += p; if (r < c && o !== skip) return oth[i]; } }
+    }
     const row = this.W[o], x = this.rng(); for (const [id, c] of row) if (x <= c) return id; return row[row.length - 1][0];
   }
   legMin(o, d) { return Math.max(42, distNm(AP[o], AP[d]) * 60 / 430 + 22) + this.rng() * 5; }
@@ -133,12 +139,12 @@ class Sim {
       if (a.tracon) m *= Math.pow(this.facM(a.tracon, t), 0.7);
       m *= Math.pow(this.facM(a.ctr, t), 0.4);
       const w = fx.wx[id]; if (w) m *= 1 - Math.min(0.95, WX_LOSS[w.type] * w.sev * w.f * this.as.lossScale) * (this.mit('rwycfg', t) && id === FOC ? this.as.rwycfgWx : 1);
-      if (id === FOC && fx.rwy[FOC]) { let loss = 0; for (const r in fx.rwy[FOC]) loss += RWY_LOSS[r]; m *= 1 - Math.min(0.65, loss * this.as.lossScale) * (this.mit('rwycfg', t) ? this.as.rwycfgRwy : 1); }
+      if (id === FOC && fx.rwy[FOC]) { let loss = 0; for (const r in fx.rwy[FOC]) loss += RWY_LOSS[r]; m *= 1 - Math.min(0.65, loss * this.as.lossScale * this.as.rwyLossScale) * (this.mit('rwycfg', t) ? this.as.rwycfgRwy : 1); }
       if (fx.cap[id] != null) m *= fx.cap[id];
       A.base = m;
     }
-    const j = this.A[FOC].base;
-    for (const [id, k] of [['EWR', 0.3], ['LGA', 0.3], ['PHL', 0.1]]) this.A[id].base *= 1 - Math.min(1, k * this.as.metroScale) * (1 - j);   // metroplex coupling
+    const j = this.A[FOC].base, g = metroOf(FOC); // metroplex coupling: the focus airport's loss spills to its metro neighbours
+    if (g) for (const [id, k] of [...g.members.filter(x => x !== FOC).map(x => [x, g.spill]), ...Object.entries(g.spillOther)]) this.A[id].base *= 1 - Math.min(1, k * this.as.metroScale) * (1 - j);
     for (const id of this.ids) {
       const A = this.A[id]; A.arrM = A.depM = A.base;
       if (id === FOC) {
@@ -152,11 +158,11 @@ class Sim {
   updateJfkRunways(t) {
     const J = this.jfk, fx = this.fx, cl = fx.rwy[FOC] || {};
     J.closedTrue = new Set(Object.keys(cl));
-    const worst = Math.max(RANK[(fx.src[FOC + '_TWR|FLIGHTDATA'] || { st: 'ok' }).st], RANK[(fx.src[FOC + '_TWR|NETWORK'] || { st: 'ok' }).st], RANK[(fx.src['N90|NETWORK'] || { st: 'ok' }).st], RANK[(fx.src['N90|FLIGHTDATA'] || { st: 'ok' }).st]);
+    const tr = focusTracon(), worst = Math.max(RANK[(fx.src[FOC + '_TWR|FLIGHTDATA'] || { st: 'ok' }).st], RANK[(fx.src[FOC + '_TWR|NETWORK'] || { st: 'ok' }).st], RANK[(fx.src[tr + '|NETWORK'] || { st: 'ok' }).st], RANK[(fx.src[tr + '|FLIGHTDATA'] || { st: 'ok' }).st]);
     J.lag = [0, 6, 18][worst];
     J.closedKnown = new Set(Object.keys(cl).filter(r => t >= cl[r] + J.lag));
     let best = J.cfg, bs = 1e9;
-    for (const k of Object.keys(CFG_RWY)) { const c = CFG_RWY[k]; const s = [...c.arr, ...c.dep].filter(e => J.closedKnown.has(END2PHYS[e])).length * 10 + (k === J.cfg ? 0 : 1) - (this.mit('rwycfg', t) && k === 'NE' && fx.wx[FOC] ? 0.5 : 0); if (s < bs) { bs = s; best = k; } }
+    for (const k of Object.keys(CFG_RWY)) { const c = CFG_RWY[k]; const s = [...c.arr, ...c.dep].filter(e => J.closedKnown.has(END2PHYS[e])).length * 10 + (k === J.cfg ? 0 : 1) - (this.mit('rwycfg', t) && k === AIRFIELD[FOC].wxFlow && fx.wx[FOC] ? 0.5 : 0); if (s < bs) { bs = s; best = k; } }
     J.cfg = best;
     const open = e => !J.closedKnown.has(END2PHYS[e]);
     J.dep = CFG_RWY[J.cfg].dep.filter(open); J.arr = CFG_RWY[J.cfg].arr.filter(open);
@@ -164,7 +170,7 @@ class Sim {
     if (!J.arr.length) J.arr = J.dep.slice();
   }
   noteIncons(t, kind, sev, cs, detail, srcs, unc) { this.incons.push({ t, kind, sev, cs, detail, srcs, unc }); if (this.incons.length > 200) this.incons.shift(); }
-  surveillanceQuality(t) { return (1 - this.pen(FOC + '_TWR', 'RADAR', t)) * (1 - this.pen(FOC + '_TWR', 'ADSB', t)) * (1 - this.pen('N90', 'RADAR', t)); }
+  surveillanceQuality(t) { return (1 - this.pen(FOC + '_TWR', 'RADAR', t)) * (1 - this.pen(FOC + '_TWR', 'ADSB', t)) * (1 - this.pen(focusTracon(), 'RADAR', t)); }
   commsQuality(t) { return (1 - this.pen(FOC + '_TWR', 'VOICE', t)) * (1 - this.pen(FOC + '_TWR', 'DATALINK', t)); }
 
   /* ---- one simulated minute ---- */
@@ -255,9 +261,11 @@ class Sim {
   }
   divert(f, A, t) {
     let best = null, bs = -1;
-    const cand = A.id === FOC ? ['EWR', 'PHL', 'BOS', 'BWI', 'LGA'] : this.ids.filter(i => i !== A.id).sort((a, b) => distNm(AP[A.id], AP[a]) - distNm(AP[A.id], AP[b])).slice(0, 4);
+    // alternates: the profile's list (New York), otherwise the nearest network airports (5 for the focus airport, 4 elsewhere)
+    const near = n => this.ids.filter(i => i !== A.id).sort((a, b) => distNm(AP[A.id], AP[a]) - distNm(AP[A.id], AP[b])).slice(0, n);
+    const cand = A.id === FOC ? (AIRFIELD[FOC].alternates || near(5)) : near(4);
     for (const c of cand) { const B = this.A[c], s = B.arrM / (1 + B.h.length / 8); if (s > bs) { bs = s; best = c; } }
-    f.from = A.id; f.d = best; f.st = 'enroute'; f.dep = t; f.dur = 12 + this.rng() * 8; f.div = true; f.hop = f.lin ? 1 : 9; this.stats.div++;
+    f.from = A.id; f.d = best; f.st = 'enroute'; f.dep = t; f.dur = 12 + this.rng() * 8; f.div = true; f.hop = f.lin ? 1 : 9; this.stats.div++; if (A.id === FOC) this.stats.focusDiv++;
     this.noteIncons(t, 'divert', 'info', f.cs, `${f.cs} diverted from ${A.id} to ${best} after ${Math.round(t - f.hold0)} min holding.`, ['FLIGHTDATA'], 'Estimated alternate chosen by modeled headroom; fuel state not modeled.');
   }
   assignArr(f, t) {
@@ -314,7 +322,7 @@ class Sim {
       p95JfkDep: p95(this.depDelays), p95JfkHold: p95(this.holdWaits), jfkLate: st.jfkLate,
       avgJfkDep: st.jfkDepN ? st.jfkDepDelay / st.jfkDepN : null, avgJfkHold: st.jfkHoldN ? st.jfkHold / st.jfkHoldN : null, avgNet: mean(W, 'net'),
       peakQ: Math.max(...S.map(s => s.q)), peakH: Math.max(...S.map(s => s.h)), thr: mean(W, 'thr'), peakRisk: Math.max(...S.map(s => s.risk)),
-      late: st.late, diverted: st.div, depN: st.jfkDepN, holdN: st.jfkHoldN, impacted, recovery: rec, dep: st.dep, groundMin: Math.round(st.gdpMin), longHolds: st.holdLong, windowStart: a, windowEnd: b,
+      focus: FOC, late: st.late, diverted: st.div, focusDiverted: st.focusDiv, netDep: st.dep, depN: st.jfkDepN, holdN: st.jfkHoldN, impacted, recovery: rec, dep: st.dep, groundMin: Math.round(st.gdpMin), longHolds: st.holdLong, windowStart: a, windowEnd: b,
     };
   }
 }

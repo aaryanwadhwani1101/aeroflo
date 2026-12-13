@@ -33,7 +33,7 @@ import { readFileSync } from "node:fs";
 const ROOT = new URL("../", import.meta.url);
 const sha = text => createHash("sha256").update(text).digest("hex").slice(0, 16);
 const fileText = p => { const t = readFileSync(new URL(p, ROOT), "utf8"); return p.endsWith("advisor.js") ? t.slice(0, t.indexOf("/* ---------- background runner")) : t; };
-export const MODEL_FILES = ["vendor/zip2d/data.js", "vendor/zip2d/engine.js", "vendor/zip2d/advisor.js", "scripts/study.mjs"];
+export const MODEL_FILES = ["vendor/zip2d/profiles.js", "vendor/zip2d/data.js", "vendor/zip2d/engine.js", "vendor/zip2d/advisor.js", "scripts/study.mjs"];
 export function fingerprint(extra = []) {
   const files = [...MODEL_FILES, ...extra];
   return { files, hash: sha(files.map(p => p + "\n" + fileText(p)).join("\n")) };

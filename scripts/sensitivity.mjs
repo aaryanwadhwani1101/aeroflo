@@ -6,12 +6,16 @@
 //   - which assumptions drive the result?
 // It also checks the pre-registered hypotheses in research/hypotheses.json.
 //
-//   npm run sensitivity                          # 24 assumption samples, 4 traffic seeds each, focus JFK
+//   npm run sensitivity                          # 24 assumption samples, 4 traffic seeds each, all 8 detailed airports
 //   npm run sensitivity -- --samples 64 --seeds 6 --focus EWR
 //
-// Writes docs/research/<focus>/README.md, sensitivity.json and sensitivity.csv.
+// Writes docs/research/<airport>/README.md, sensitivity.json and sensitivity.csv. With --focus all (the default)
+// each airport runs in its own process and docs/research/README.md, airports.json and airports.csv compare them.
 // The assumption ranges are placeholders until reviewed by aviation experts; see research/README.md.
 import { createHash } from "node:crypto";
+import { spawn } from "node:child_process";
+import { availableParallelism } from "node:os";
+import { fileURLToPath } from "node:url";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { loadModel } from "../vendor/zip2d/model-node.mjs";
 import { DISRUPTIONS, PLAYBOOK, fingerprint, gitCommit, playbookLabel } from "./study.mjs";
@@ -19,7 +23,7 @@ import { DISRUPTIONS, PLAYBOOK, fingerprint, gitCommit, playbookLabel } from "./
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
 const N = Math.max(4, Math.min(500, Number(arg("samples", 24)) || 24));
 const K = Math.max(1, Math.min(20, Number(arg("seeds", 4)) || 4));
-const FOCUS = String(arg("focus", "JFK")).toUpperCase();
+const FOCUS = String(arg("focus", "all")).toUpperCase();
 const SAMPLE_SEED = 2026;                                            // fixes which assumption sets are drawn
 const EVAL_SEEDS = Array.from({ length: K }, (_, i) => 2001 + i);    // traffic seeds, disjoint from selection (11)
 
@@ -30,8 +34,8 @@ const RANGES = JSON.parse(rangesText).parameters, NOT_TESTED = JSON.parse(ranges
 const PARAMS = Object.keys(RANGES);
 
 const M = loadModel();
-if (!["JFK", "LGA", "EWR"].includes(FOCUS)) throw new Error("--focus must be JFK, LGA or EWR");
-M.applyAirfield(FOCUS);
+if (FOCUS !== "ALL" && !M.AIRPORT_PROFILES[FOCUS]) throw new Error(`--focus must be "all" or one of ${M.DETAILED_IDS.join(", ")}; got ${FOCUS}`);
+if (FOCUS !== "ALL") M.applyAirfield(FOCUS);
 for (const p of PARAMS) if (M.ASSUME[p] !== RANGES[p].default) throw new Error(`research/assumptions.json default for ${p} (${RANGES[p].default}) does not match the engine (${M.ASSUME[p]})`);
 
 // Latin hypercube sample: each parameter's range is cut into N strata and every stratum is used once, so
@@ -62,7 +66,8 @@ const pct = v => { const r = Math.round(v * 100); return r === 0 ? "0%" : `${r >
 const f1 = v => v == null ? "—" : (Math.round(v * 10) / 10).toFixed(1).replace(/^-0\.0$/, "0.0");
 
 // Individual measures whose change (pick minus no response) is tracked across assumption sets.
-const MEASURES = M.EVAL_METRICS.map(([key, label, unit, dir]) => ({ key, label, unit, dir }));
+const MEASURES = M.EVAL_METRICS.map(([key, label, unit, dir, , scope]) => ({ key, label, unit, dir, scope }));
+const scopeTxt = sc => sc === "airport" ? `${FOCUS} only` : "all airports";
 const measure = (r, k) => k === "ops" ? (r.depN == null || r.holdN == null ? null : r.depN + r.holdN) : (typeof r[k] === "number" && Number.isFinite(r[k]) ? r[k] : null);
 const mean = xs => { const v = xs.filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
 
@@ -86,6 +91,7 @@ function evaluate(sid, assume) {
     perSeed, change: Object.fromEntries(MEASURES.map(m => [m.key, mean(deltas[m.key])])), runs: ranked.runs };
 }
 
+if (FOCUS === "ALL") { await runAll(); process.exit(0); }
 const t0 = Date.now(), rows = [], summary = [];
 for (const sid of DISRUPTIONS) {
   const scen = M.SCEN[sid], ref = evaluate(sid, {}); // defaults, for reference and pick stability
@@ -98,7 +104,7 @@ for (const sid of DISRUPTIONS) {
   const changed = res.map(r => r.pick === ref.pick ? 0 : 1);
   const pickDrivers = changed.some(Boolean) ? PARAMS.map(p => ({ param: p, rho: r3(spearman(samples.map(s => s[p]), changed)) })).sort((a, b) => Math.abs(b.rho) - Math.abs(a.rho)) : [];
   const measures = MEASURES.map(m => { const v = res.map(r => r.change[m.key]).filter(x => x != null), at = ref.change[m.key];
-    return { key: m.key, label: m.label, unit: m.unit, betterWhen: m.dir === "lo" ? "lower" : "higher", atDefaults: r3(at), n: v.length, p10: r3(quantile(v, 0.1)), median: r3(quantile(v, 0.5)), p90: r3(quantile(v, 0.9)),
+    return { key: m.key, label: m.label, unit: m.unit, scope: m.scope, betterWhen: m.dir === "lo" ? "lower" : "higher", atDefaults: r3(at), n: v.length, p10: r3(quantile(v, 0.1)), median: r3(quantile(v, 0.5)), p90: r3(quantile(v, 0.9)),
       worseShare: v.length ? r3(v.filter(x => m.dir === "lo" ? x > 0.1 : x < -0.1).length / v.length) : null }; });
   const picks = {}; for (const r of res) picks[r.pick] = (picks[r.pick] || 0) + 1;
   const imp = res.map(r => r.improve);
@@ -123,10 +129,10 @@ const hypotheses = HYP.map(h => { const s = summary.find(x => x.disruption === h
 
 const critical = r3(1.96 / Math.sqrt(N - 1)); // rough two-sided 5% threshold for a rank correlation with N samples
 const meta = {
-  model: { name: M.MODEL.name, version: M.MODEL.version, date: M.MODEL.date }, focusAirport: FOCUS, generated: new Date().toISOString().slice(0, 10), commit: gitCommit(), node: process.version,
+  model: { name: M.MODEL.name, version: M.MODEL.version, date: M.MODEL.date }, focusAirport: FOCUS, airportProfile: M.profileSummary(FOCUS), scoreWeightGrid: M.ADV_SENS, generated: new Date().toISOString().slice(0, 10), commit: gitCommit(), node: process.version,
   samples: N, sampleSeed: SAMPLE_SEED, sampling: "Latin hypercube over research/assumptions.json ranges", evaluationSeeds: EVAL_SEEDS, selectionSeed: M.ADV_SELECT_SEED,
   assumptionsHash: hashOf(rangesText), hypothesesHash: hashOf(hypText), rangesStatus: JSON.parse(rangesText).status, correlationThreshold: critical,
-  runtimeSec: Math.round((Date.now() - t0) / 1000), command: `npm run sensitivity -- --samples ${N} --seeds ${K} --focus ${FOCUS}`,
+  runtimeSec: Math.round((Date.now() - t0) / 1000), command: `npm run sensitivity -- --samples ${N} --seeds ${K} --focus ${FOCUS}`, heldFixed: "Everything not listed under tested: the airport profile's structure, scenario settings (lab defaults), traffic volume and the response definitions.",
   fingerprint: fingerprint(["scripts/sensitivity.mjs", "research/assumptions.json", "research/hypotheses.json"]),
   tested: PARAMS, notTested: NOT_TESTED,
 };
@@ -141,6 +147,9 @@ const md = [`# AeroFlo assumption sensitivity: ${FOCUS}`, "",
   "## Design", "",
   `- **What varies:** ${PARAMS.length} model assumptions (listed below), drawn by Latin hypercube sampling: ${N} assumption sets, sample seed ${SAMPLE_SEED}. Ranges are in [\`research/assumptions.json\`](../../../research/assumptions.json) (hash \`${meta.assumptionsHash}\`).`,
   `- **For each disruption and assumption set:** the advisor picks a response on selection seed ${M.ADV_SELECT_SEED}, exactly as the app does. No response, the rule-based playbook and the pick are then scored on ${K} traffic seeds (${EVAL_SEEDS.join(", ")}), and the mean scores are compared.`,
+  `- **Score weights grid** (exact values): hold ∈ {${M.ADV_SENS.hold.join(", ")}}, diversion ∈ {${M.ADV_SENS.diversion.join(", ")}} min, missing flight ∈ {${M.ADV_SENS.missing.join(", ")}} min: ${M.ADV_SENS.hold.length * M.ADV_SENS.diversion.length * M.ADV_SENS.missing.length} weightings, defaults hold ${M.ADV_W.hold}, diversion ${M.ADV_W.diversion}, missing ${M.ADV_W.missing}.`,
+  `- **Airport profile**: ${FOCUS} (${M.AIRPORT_PROFILES[FOCUS].name}), profile ${M.PROFILE_VERSION}. \`focusCapScale\` and \`rwyLossScale\` vary this profile's synthetic rate and runway-loss shares; its FAA runway layout, flows, alternates and metro group stay fixed.`,
+  `- **Scope of measures**: "${FOCUS} only" measures are at the focus airport; "all airports" measures are network-wide, including ${FOCUS}.`,
   `- **"Improves"** means the pick lowers the mean disruption score by at least ${Math.round(M.ADV_W.helps * 100)}% versus no response. **"Beats playbook"** means its mean score is no worse than the playbook's.`,
   `- **Drivers** are Spearman rank correlations between each assumption and the pick's improvement. With ${N} samples, |ρ| below about ${critical} is indistinguishable from noise.`,
   `- **Hypotheses** were written before the first run in [\`research/hypotheses.json\`](../../../research/hypotheses.json) (hash \`${meta.hypothesesHash}\`).`, "",
@@ -163,8 +172,8 @@ for (const s of summary) {
     `- **Picks across samples:** ${s.picks.map(p => `${p.label} (${p.n})`).join(", ")}.`,
     `- **Assumptions that matter most:** ${strong.length ? strong.slice(0, 4).map(d => `\`${d.param}\` (ρ = ${d.rho})`).join(", ") : `none clearly. The largest is \`${s.drivers[0].param}\` (ρ = ${s.drivers[0].rho})`}. Positive ρ means a higher value makes the pick help more.`,
     `- **When the pick changes:** ${s.pickDrivers.length ? `in ${Math.round((1 - s.shares.samePick) * 100)}% of samples; most associated with ${s.pickDrivers.slice(0, 3).map(d => `\`${d.param}\` (ρ = ${d.rho})`).join(", ")}. Positive ρ means a higher value makes a different pick more likely.` : "never in these samples."}`, "",
-    `| Measure (better when) | At defaults | Across assumption sets: 10th pct / median / 90th pct | Samples where the pick made it worse |`, "|---|---|---|---|",
-    ...s.measures.map(m => m.n ? `| ${m.label}, ${m.unit} (${m.betterWhen}) | ${f1(m.atDefaults)} | ${f1(m.p10)} / ${f1(m.median)} / ${f1(m.p90)} | ${Math.round(m.worseShare * 100)}% |` : `| ${m.label} | unavailable | unavailable: no samples had a value | — |`),
+    `| Measure (scope; better when) | At defaults | Across assumption sets: 10th pct / median / 90th pct | Samples where the pick made it worse |`, "|---|---|---|---|",
+    ...s.measures.map(m => m.n ? `| ${m.label}, ${m.unit} (${scopeTxt(m.scope)}; ${m.betterWhen}) | ${f1(m.atDefaults)} | ${f1(m.p10)} / ${f1(m.median)} / ${f1(m.p90)} | ${Math.round(m.worseShare * 100)}% |` : `| ${m.label} | unavailable | unavailable: no samples had a value | — |`),
     "", "Values are the pick's mean change versus no response over the evaluation seeds.", "");
 }
 md.push("## Assumptions varied", "", "| Assumption | Default | Range | Meaning |", "|---|---|---|---|",
@@ -177,7 +186,48 @@ md.push("## Assumptions varied", "", "| Assumption | Default | Range | Meaning |
   "- The ranges are placeholders. Until aviation experts review them, a result here says the model's conclusion depends on an assumption, not that it is right or wrong.",
   "- Assumptions are varied independently. Real ones may be correlated: for example, a severe disruption may also make responses less effective.",
   `- Each assumption set uses ${K} traffic seeds, so seed noise is mixed into each result. Use \`--seeds\` to reduce it.`,
-  "- The playbook, scenarios, responses and score are all defined inside the same model. This is an internal analysis, not validation.", "",
+  "- The playbook, scenarios, responses and score are all defined inside the same model. This is an internal analysis, not validation, and it says nothing about real-world validity.", "",
   "Per-sample rows: [`sensitivity.csv`](sensitivity.csv). Full output: [`sensitivity.json`](sensitivity.json).", "");
 writeFileSync(new URL("README.md", dir), md.join("\n"));
 console.log(`\n${hypotheses.filter(h => h.result === "supported").length} of ${hypotheses.length} hypotheses supported; ${N} samples × ${DISRUPTIONS.length} disruptions in ${meta.runtimeSec}s → docs/research/${FOCUS}/`);
+
+/* --focus all: one child process per detailed airport (in parallel), then a cross-airport summary. */
+async function runAll() {
+  const ids = [...M.DETAILED_IDS], self = fileURLToPath(import.meta.url), width = Math.max(1, Math.min(ids.length, availableParallelism() - 1));
+  const t0 = Date.now(), queue = [...ids];
+  const one = id => new Promise((ok, bad) => { const c = spawn(process.execPath, [self, "--samples", String(N), "--seeds", String(K), "--focus", id], { stdio: ["ignore", "pipe", "inherit"] });
+    c.stdout.on("data", d => process.stdout.write(String(d).split("\n").filter(Boolean).map(l => `[${id}] ${l}`).join("\n") + "\n")); c.on("exit", code => code ? bad(new Error(`${id} failed (${code})`)) : ok()); });
+  await Promise.all(Array.from({ length: width }, async () => { while (queue.length) await one(queue.shift()); }));
+  const res = ids.map(id => ({ id, ...JSON.parse(readText(`docs/research/${id}/sensitivity.json`)) }));
+  const rows = res.flatMap(r => r.summary.map(s => {
+    const mv = k => { const m = s.measures.find(x => x.key === k); return m && m.n ? { p10: m.p10, median: m.median, p90: m.p90, worseShare: m.worseShare } : null; };
+    return { airport: r.id, disruption: s.disruption, name: s.name, defaultPick: s.defaults.pick, samePick: s.shares.samePick, improves: s.shares.improves, beatsPlaybook: s.shares.beatsPlaybook,
+      alternatives: s.picks.filter(p => p.label !== s.defaults.pick), improve: s.improve, topDriver: s.drivers[0], pickDriver: s.pickDrivers[0] || null,
+      airportDepDelay: mv("avgJfkDep"), networkDepDelay: mv("avgNet"), networkDiversions: mv("diverted") };
+  }));
+  const meta = { model: M.MODEL, profileVersion: M.PROFILE_VERSION, airports: ids, samples: N, seeds: K, evaluationSeeds: EVAL_SEEDS, sampleSeed: SAMPLE_SEED, selectionSeed: M.ADV_SELECT_SEED,
+    command: `npm run sensitivity -- --samples ${N} --seeds ${K}`, generated: new Date().toISOString().slice(0, 10), commit: gitCommit(), wallSec: Math.round((Date.now() - t0) / 1000), tested: PARAMS, notTested: NOT_TESTED, scoreWeightGrid: M.ADV_SENS };
+  const dir = new URL("../docs/research/", import.meta.url);
+  writeFileSync(new URL("airports.json", dir), JSON.stringify({ meta, rows }, null, 1) + "\n");
+  const q = v => v == null ? "" : String(v);
+  writeFileSync(new URL("airports.csv", dir), ["airport,disruption,default_pick,same_pick_share,improves_share,beats_playbook_share,improve_p10,improve_median,improve_p90,top_driver,top_driver_rho,alternatives,airport_dep_delay_change_median,network_dep_delay_change_median,network_diversions_change_median",
+    ...rows.map(r => [r.airport, r.disruption, `"${r.defaultPick}"`, r.samePick, r.improves, r.beatsPlaybook, r.improve.p10, r.improve.median, r.improve.p90, r.topDriver.param, r.topDriver.rho, `"${r.alternatives.map(a => `${a.label} (${a.n})`).join("; ")}"`, q(r.airportDepDelay?.median), q(r.networkDepDelay?.median), q(r.networkDiversions?.median)].join(","))].join("\n") + "\n");
+  const P = v => Math.round(v * 100) + "%", D = x => x == null ? "unavailable" : `${f1(x.p10)} / ${f1(x.median)} / ${f1(x.p90)}`;
+  const md = ["# AeroFlo assumption sensitivity across detailed airports", "",
+    `> Synthetic model output with **placeholder assumption ranges** (not expert-reviewed). It shows where each airport's result depends on an assumption; it says nothing about real-world validity. Generated ${meta.generated} by \`${meta.command}\`, ${M.MODEL.name} ${M.MODEL.version}, airport profiles ${M.PROFILE_VERSION}, commit ${meta.commit}.`, "",
+    "## Design", "",
+    `- **Varied** (${PARAMS.length}, independently, Latin hypercube, ${N} sets, sample seed ${SAMPLE_SEED}): ${PARAMS.map(p => `\`${p}\` ${RANGES[p].low}–${RANGES[p].high}`).join("; ")}. Ranges and meanings: [\`research/assumptions.json\`](../../research/assumptions.json).`,
+    `- **Profile-level**: \`focusCapScale\` (the focus airport's own synthetic rate) and \`rwyLossScale\` (its runway-loss shares) act through each airport's profile; \`capacityScale\` and \`lossScale\` act on every airport.`,
+    `- **Held fixed**: ${NOT_TESTED.join("; ")}.`,
+    `- **Same at every airport**: the ${N} assumption sets, the selection seed ${M.ADV_SELECT_SEED}, the ${K} evaluation seeds (${EVAL_SEEDS.join(", ")}), the disruption templates and the score-weight grid (hold ∈ {${M.ADV_SENS.hold.join(", ")}}, diversion ∈ {${M.ADV_SENS.diversion.join(", ")}}, missing ∈ {${M.ADV_SENS.missing.join(", ")}}). Airport profiles differ and are not held equal.`,
+    "- Seed variation, assumption variation and score-weight variation are reported separately in each airport's report and are not added together.", "",
+    "## Results", "",
+    "Shares are of the assumption sets. Pick's score change: worst 10% / median / best 10% across assumption sets (negative is better). Measure changes: pick minus no response, 10th pct / median / 90th pct; airport = the focus airport only, network = all airports.", "",
+    "| Airport | Disruption | Default pick | Same pick | Improves | Beats playbook | Pick's score change | Alternatives preferred instead (sets) | Strongest driver (ρ) | Airport: avg dep delay (min) | Network: avg dep delay (min) | Network: diversions |", "|---|---|---|---|---|---|---|---|---|---|---|---|",
+    ...rows.map(r => `| ${r.airport} | ${r.name} | ${r.defaultPick} | ${P(r.samePick)} | ${P(r.improves)} | ${P(r.beatsPlaybook)} | ${pct(r.improve.p10)} / ${pct(r.improve.median)} / ${pct(r.improve.p90)} | ${r.alternatives.length ? r.alternatives.map(a => `${a.label} (${a.n})`).join("; ") : "none"} | \`${r.topDriver.param}\` (${r.topDriver.rho}) | ${D(r.airportDepDelay)} | ${D(r.networkDepDelay)} | ${D(r.networkDiversions)} |`), "",
+    `With ${N} samples, |ρ| below about ${r3(1.96 / Math.sqrt(N - 1))} is indistinguishable from noise.`, "",
+    "## Per-airport reports", "", ...ids.map(id => `- [${id}](${id}/README.md) ([CSV](${id}/sensitivity.csv), [JSON](${id}/sensitivity.json))`), "",
+    "## Reproduce", "", "```bash", meta.command, "```", "", `Runs one process per airport (${width} at a time; ${meta.wallSec}s wall time here). Deterministic. Hypotheses in \`research/hypotheses.json\` are checked in each airport's report; they were written for JFK.`, ""];
+  writeFileSync(new URL("README.md", dir), md.join("\n"));
+  console.log(`Cross-airport sensitivity → docs/research/README.md, airports.json, airports.csv (${meta.wallSec}s)`);
+}

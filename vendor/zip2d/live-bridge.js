@@ -62,14 +62,14 @@ addEventListener('message', event => {
     return;
   }
   if (event.data?.type === 'airspace-zip-set-focus') {
-    if (['JFK', 'LGA', 'EWR'].includes(event.data.id)) setFocus(event.data.id);
+    if (AIRFIELD[event.data.id]) setFocus(event.data.id);
     else tellParent({ type: 'airspace-zip-focus-changed', id: FOC });
     return;
   }
   // Shared links (?scenario=weather,runway&focus=LGA): load built-in scenarios by id.
   if (event.data?.type === 'airspace-zip-load-scenarios') {
     const focus = event.data.focus;
-    if (['JFK', 'LGA', 'EWR'].includes(focus) && focus !== FOC) setFocus(focus);
+    if (AIRFIELD[focus] && focus !== FOC) setFocus(focus);
     const ids = (Array.isArray(event.data.ids) ? event.data.ids : [])
       .filter(id => typeof id === 'string' && SCEN[id] && !SCEN[id].custom).slice(0, 6);
     ADV.first = event.data.first === true; // guided first experiment: the Impact card explains each part

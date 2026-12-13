@@ -154,7 +154,8 @@ CV.addEventListener('dblclick', e => { if (S.view === 'net') zoomBy(e.shiftKey ?
 addEventListener('keydown', e => { if (S.view !== 'net' || e.metaKey || e.ctrlKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (e.key === '+' || e.key === '=') zoomBy(1.8); else if (e.key === '-' || e.key === '_') zoomBy(1 / 1.8); else if (e.key === '0') { ZM.s = null; fitUS(); } });
 
 /* ---------- aircraft helpers ---------- */
-const NYAP = new Set(['JFK', 'LGA', 'EWR']);
+// airports emphasised on the map: the focus airport's metro group (New York: JFK, LGA, EWR; elsewhere the focus alone)
+const NYAP = { has: id => metroMembers(FOC).includes(id) };
 const PLANE = new Path2D('M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z'); // generic top-down airliner silhouette (Material Icons, Apache 2.0)
 function drawPlane(x, y, ang, sz, fill) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(ang + Math.PI / 2); const k = sz / 24; ctx.scale(k, k); ctx.translate(-12, -12);
@@ -290,7 +291,7 @@ function drawSurface() {
   // land + bay hints
   ctx.fillStyle = '#0a0e15'; ctx.strokeStyle = '#232c3b'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.roundRect(40, 90, 900, 540, 26); ctx.fill(); ctx.stroke();
   ctx.fillStyle = 'rgba(90,169,255,.05)'; ctx.beginPath(); ctx.ellipse(220, 560, 190, 55, -0.1, 0, 7); ctx.fill(); ctx.ellipse(800, 160, 130, 40, 0.2, 0, 7); ctx.fill();
-  ctx.fillStyle = 'rgba(138,150,168,.55)'; ctx.font = '500 11px Geist Mono,monospace'; ctx.textAlign = 'left'; ctx.fillText('SCHEMATIC — NOT TO SCALE · SYNTHETIC TRAFFIC', 58, 116);
+  ctx.fillStyle = 'rgba(138,150,168,.55)'; ctx.font = '500 11px Geist Mono,monospace'; ctx.textAlign = 'left'; ctx.fillText(AIRFIELD[FOC].rule ? 'RUNWAYS FROM FAA DATA, NORTH UP · TAXIWAYS AND RAMPS ILLUSTRATIVE · SYNTHETIC TRAFFIC' : 'SCHEMATIC — NOT TO SCALE · SYNTHETIC TRAFFIC', 58, 116);
   const cong = surfaceCong(sim);
   // taxiways
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';

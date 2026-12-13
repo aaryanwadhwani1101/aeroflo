@@ -47,6 +47,8 @@ const AIRPORTS = [
   ['SEA', 'Seattle–Tacoma', -122.31, 47.45, 50, 3, 'ZSE', null],
   ['PDX', 'Portland Intl', -122.60, 45.59, 35, 1.3, 'ZSE', null],
 ].map(a => ({ id: a[0], name: a[1], lon: a[2], lat: a[3], cap: a[4], w: a[5], ctr: a[6], tracon: a[7], x: lon2x(a[2]), y: lat2y(a[3]) }));
+// Detailed airports take their TRACON from their profile (profiles.js); the hourly rates above stay synthetic for all.
+for (const a of AIRPORTS) if (AIRPORT_PROFILES[a.id]) { a.tracon = AIRPORT_PROFILES[a.id].tracon; a.detailed = true; }
 const AP = Object.fromEntries(AIRPORTS.map(a => [a.id, a]));
 
 const CENTERS = [
@@ -60,11 +62,11 @@ const CENTERS = [
 ].map(c => ({ id: c[0], name: c[1], lon: c[2], lat: c[3], x: lon2x(c[2]), y: lat2y(c[3]) }));
 const CTR = Object.fromEntries(CENTERS.map(c => [c.id, c]));
 
-// Facilities: every airport tower, JFK ground/ramp, N90 TRACON, every ARTCC
+// Facilities: every airport tower, ground/ramp and TRACON of each detailed airport, every ARTCC
 const FACILITIES = [
   ...AIRPORTS.map(a => ({ id: a.id + '_TWR', name: a.id + ' Tower', kind: 'tower', ap: a.id })),
-  ...['JFK', 'LGA', 'EWR'].map(id => ({ id: id + '_GND', name: id + ' Ground / Ramp', kind: 'ground', ap: id })),
-  { id: 'N90', name: 'New York TRACON (N90)', kind: 'tracon', ap: 'JFK' },
+  ...DETAILED_IDS.map(id => ({ id: id + '_GND', name: id + ' Ground / Ramp', kind: 'ground', ap: id })),
+  ...[...new Set(DETAILED_IDS.map(id => AIRPORT_PROFILES[id].tracon))].map(t => ({ id: t, name: DETAILED_IDS.map(id => AIRPORT_PROFILES[id]).find(p => p.tracon === t).traconName, kind: 'tracon', ap: DETAILED_IDS.find(id => AIRPORT_PROFILES[id].tracon === t) })),
   ...CENTERS.map(c => ({ id: c.id, name: c.name, kind: 'center' })),
 ];
 const FAC = Object.fromEntries(FACILITIES.map(f => [f.id, f]));
@@ -80,76 +82,54 @@ const IMPACT = {
 };
 const WX_LOSS = { 'Thunderstorms': 0.6, "Nor'easter": 0.65, 'Low visibility / fog': 0.45, 'Snow / ice': 0.5, 'High crosswind': 0.4 };
 
-/* ---- Airfields: runways, flow configurations and a schematic surface layout for each focus airport (not to scale) ---- */
-const FOCUS_IDS = ['JFK', 'LGA', 'EWR'];
+/* ---- Airfields: built from the airport profiles (profiles.js), one per detailed airport ---- */
+const FOCUS_IDS = DETAILED_IDS; // every airport with a detailed profile can be the focus airport
 let FOC = 'JFK';
-const AIRFIELD = {
-  JFK: {
-    fam: { '4L/22R': 'NE', '4R/22L': 'NE', '13L/31R': 'NW', '13R/31L': 'NW' },
-    rwy: { '4L/22R': 0.3, '4R/22L': 0.2, '13L/31R': 0.2, '13R/31L': 0.32 }, def: '13R/31L',
-    cfg: { SW: { name: '22 / 31 flow', arr: ['22L', '31R'], dep: ['22R', '31L'] }, NE: { name: '4 / 13 flow', arr: ['4L', '13L'], dep: ['4R', '13R'] } },
-    geo: { '4L/22R': { a: [400, 610], b: [560, 160], n: ['4L', '22R'] }, '4R/22L': { a: [560, 570], b: [672, 255], n: ['4R', '22L'] }, '13L/31R': { a: [260, 230], b: [740, 320], n: ['13L', '31R'] }, '13R/31L': { a: [120, 330], b: [880, 470], n: ['13R', '31L'] } },
-    twys: [
-      { id: 'Taxiway B (north loop)', s: 'B', pts: [[470, 300], [560, 262], [650, 272], [712, 300]], wd: 0.35, wa: 0.1 },
-      { id: 'Taxiway K (south)', s: 'K', pts: [[300, 425], [500, 447], [700, 468], [830, 490]], wd: 0.5, wa: 0.2 },
-      { id: 'Taxiway A (west)', s: 'A', pts: [[372, 570], [440, 390], [490, 255]], wd: 0.3, wa: 0.15 },
-      { id: 'Taxiway Z (east)', s: 'Z', pts: [[690, 540], [706, 430], [696, 335]], wd: 0.25, wa: 0.2 },
-      { id: 'Runway 22R/4L crossing', s: 'X', pts: [[455, 330], [505, 352], [545, 345]], wd: 0.45, wa: 0.3 },
-      { id: 'Terminal 4 ramp', s: 'T4', pts: [[600, 392], [645, 400]], wd: 0.1, wa: 0.45 },
-      { id: 'Ramp / gates (central)', s: 'R', pts: [[512, 330], [560, 342], [625, 360]], wd: 0.15, wa: 0.5 },
-    ],
-    terms: [['T1', 514, 298], ['T2', 548, 294], ['T4', 588, 298], ['T5', 516, 342], ['T7', 556, 348], ['T8', 596, 346]],
-  },
-  LGA: {
-    fam: { '4/22': 'A', '13/31': 'B' },
-    rwy: { '4/22': 0.28, '13/31': 0.3 }, def: '13/31',
-    cfg: { SW: { name: '22 / 31 flow', arr: ['22'], dep: ['31'] }, NE: { name: '4 / 13 flow', arr: ['4'], dep: ['13'] } },
-    geo: { '4/22': { a: [320, 560], b: [640, 160], n: ['4', '22'] }, '13/31': { a: [230, 230], b: [760, 430], n: ['13', '31'] } },
-    twys: [
-      { id: 'Taxiway B (parallel, south)', s: 'B', pts: [[330, 500], [450, 440], [600, 470], [720, 440]], wd: 0.45, wa: 0.25 },
-      { id: 'Taxiway P (north)', s: 'P', pts: [[300, 260], [420, 290], [540, 250]], wd: 0.3, wa: 0.1 },
-      { id: 'Taxiway E (east)', s: 'E', pts: [[640, 230], [650, 330], [690, 410]], wd: 0.25, wa: 0.15 },
-      { id: 'Runway 13/31 crossing', s: 'X', pts: [[470, 320], [510, 340], [550, 365]], wd: 0.45, wa: 0.3 },
-      { id: 'Terminal B ramp', s: 'TB', pts: [[430, 392], [500, 400]], wd: 0.1, wa: 0.45 },
-      { id: 'Ramp / gates (central)', s: 'R', pts: [[440, 380], [520, 392], [590, 404]], wd: 0.15, wa: 0.5 },
-    ],
-    terms: [['A', 410, 372], ['B', 452, 380], ['C', 494, 386], ['D', 536, 392]],
-  },
-  EWR: {
-    fam: { '4L/22R': 'A', '4R/22L': 'A', '11/29': 'B' },
-    rwy: { '4L/22R': 0.3, '4R/22L': 0.28, '11/29': 0.15 }, def: '4L/22R',
-    cfg: { SW: { name: '22 / 29 flow', arr: ['22L'], dep: ['22R'] }, NE: { name: '4 flow', arr: ['4R'], dep: ['4L'] } },
-    geo: { '4L/22R': { a: [330, 610], b: [520, 150], n: ['4L', '22R'] }, '4R/22L': { a: [450, 610], b: [640, 160], n: ['4R', '22L'] }, '11/29': { a: [170, 300], b: [840, 430], n: ['11', '29'] } },
-    twys: [
-      { id: 'Taxiway P (west parallel)', s: 'P', pts: [[300, 560], [380, 400], [470, 230]], wd: 0.4, wa: 0.15 },
-      { id: 'Taxiway Z (east parallel)', s: 'Z', pts: [[620, 540], [640, 400], [650, 250]], wd: 0.3, wa: 0.2 },
-      { id: 'Taxiway B (north)', s: 'B', pts: [[470, 300], [560, 280], [650, 290]], wd: 0.35, wa: 0.1 },
-      { id: 'Runway 11/29 crossing', s: 'X', pts: [[430, 350], [520, 366], [600, 378]], wd: 0.45, wa: 0.3 },
-      { id: 'Terminal B ramp', s: 'TB', pts: [[540, 430], [600, 440]], wd: 0.1, wa: 0.45 },
-      { id: 'Ramp / gates (central)', s: 'R', pts: [[500, 412], [560, 424], [620, 436]], wd: 0.15, wa: 0.5 },
-    ],
-    terms: [['A', 470, 440], ['B', 510, 448], ['C', 550, 456]],
-  },
-};
+const AIRFIELD = Object.fromEntries(DETAILED_IDS.map(id => { const m = profileModel(id);
+  return [id, { fam: m.fam, rwy: m.rwyLoss, def: m.defRunway, cfg: m.flows, defaultFlow: m.defaultFlow, wxFlow: m.wxFlow, geo: m.geo, twys: m.twys, terms: m.terms, alternates: m.alternates, origin: m.origin, rule: m.rule || null }]; }));
 let FAM, RWY, RWY_LOSS, END2PHYS, CFG_RWY, RW_GEO, TWYS, TERMS;
 function applyAirfield(id) {
+  if (!AIRFIELD[id]) throw new Error(`No detailed airport profile for ${id}`);
   FOC = id; const f = AIRFIELD[id];
   FAM = f.fam; RWY = Object.keys(f.rwy); RWY_LOSS = f.rwy; CFG_RWY = f.cfg; RW_GEO = f.geo; TWYS = f.twys; TERMS = f.terms;
   END2PHYS = {}; for (const r of RWY) for (const e of r.split('/')) END2PHYS[e] = r;
 }
+/* Metro and region relationships of the focus airport (see METRO_GROUPS and REGION_RULE in profiles.js). */
+const metroOf = id => METRO_GROUPS[(AIRPORT_PROFILES[id] || {}).metro] || null;
+const metroMembers = id => (metroOf(id) || { members: [id] }).members;
+const focusTracon = () => AIRPORT_PROFILES[FOC].tracon, focusCtr = () => AP[FOC].ctr;
+function regionAirports(id) { // network airports within REGION_RULE.nm of id, nearest first, with their weather weight
+  return AIRPORTS.filter(a => a.id !== id).map(a => [a.id, distNm(AP[id], a)]).filter(([, d]) => d <= REGION_RULE.nm).sort((x, y) => x[1] - y[1]);
+}
+function focusFac(scope) {
+  const g = metroOf(FOC), local = [FOC + '_TWR', FOC + '_GND', focusTracon(), focusCtr()];
+  if (scope === 'metro') return g ? g.fac : local;
+  if (g) return g.facRegion;
+  const reg = regionAirports(FOC);
+  return [...new Set([...local, ...reg.map(([id]) => id + '_TWR'), ...reg.map(([id]) => AP[id].ctr)])];
+}
 applyAirfield('JFK');
 
+/* Scenario scopes follow the focus airport. "Metro area" and "Region" use its metro group (New York) or the
+   distance rule (elsewhere). "NY metro" and "Northeast", the names older links and records use, still resolve
+   to the New York groups; they are hidden from the option lists. */
 const FAC_GROUPS = {
-  get 'Airport facilities'() { return [FOC + '_TWR', FOC + '_GND', 'N90']; },
-  'NY metro': ['JFK_TWR', 'JFK_GND', 'LGA_TWR', 'LGA_GND', 'EWR_TWR', 'EWR_GND', 'N90', 'ZNY'],
-  'Northeast': ['JFK_TWR', 'JFK_GND', 'LGA_TWR', 'LGA_GND', 'EWR_TWR', 'EWR_GND', 'N90', 'ZNY', 'ZBW', 'ZDC', 'BOS_TWR', 'PHL_TWR', 'DCA_TWR', 'BWI_TWR', 'IAD_TWR'],
+  get 'Airport facilities'() { return [FOC + '_TWR', FOC + '_GND', focusTracon()]; },
+  get 'Metro area'() { return focusFac('metro'); },
+  get 'Region'() { return focusFac('region'); },
   'Nationwide': FACILITIES.map(f => f.id),
 };
 const WX_SCOPE = {
   get 'Airport only'() { return { [FOC]: 1 }; },
-  'NY metro': { JFK: 1, LGA: 0.95, EWR: 0.9, PHL: 0.5 },
-  'Northeast': { JFK: 1, LGA: 0.95, EWR: 0.9, PHL: 0.8, BOS: 0.8, BWI: 0.6, DCA: 0.6, IAD: 0.5, PIT: 0.3 },
+  // The focus airport always gets the full severity; its neighbours keep the group's weights.
+  get 'Metro area'() { const g = metroOf(FOC); return g ? { ...g.wx, [FOC]: 1 } : { [FOC]: 1 }; },
+  get 'Region'() { const g = metroOf(FOC); return g ? { ...g.wxRegion, [FOC]: 1 } : { [FOC]: 1, ...Object.fromEntries(regionAirports(FOC).map(([id, d]) => [id, REGION_RULE.wx(d)])) }; },
 };
+const SCOPE_ALIAS = { 'NY metro': 'Metro area', 'Northeast': 'Region' };
+Object.defineProperty(FAC_GROUPS, 'NY metro', { get: () => METRO_GROUPS.NY.fac, enumerable: false });
+Object.defineProperty(FAC_GROUPS, 'Northeast', { get: () => METRO_GROUPS.NY.facRegion, enumerable: false });
+Object.defineProperty(WX_SCOPE, 'NY metro', { get: () => METRO_GROUPS.NY.wx, enumerable: false });
+Object.defineProperty(WX_SCOPE, 'Northeast', { get: () => METRO_GROUPS.NY.wxRegion, enumerable: false });
 
 // US outline (simplified, lon/lat) — drawn as schematic base map
 const US_POLY = [[-124.7, 48.4], [-123.0, 48.3], [-122.8, 49.0], [-95.2, 49.0], [-94.6, 48.7], [-93.0, 48.6], [-91.5, 48.1], [-89.6, 48.0], [-92.0, 46.7], [-90.4, 46.6], [-88.0, 47.4], [-87.5, 46.5], [-84.4, 46.5], [-83.5, 45.3], [-83.9, 43.9], [-82.5, 43.0], [-83.1, 42.3], [-83.5, 41.7], [-82.7, 41.5], [-81.7, 41.5], [-80.5, 42.0], [-79.0, 42.7], [-79.0, 43.3], [-77.5, 43.3], [-76.2, 43.6], [-76.3, 44.1], [-75.0, 45.0], [-71.5, 45.0], [-71.0, 45.3], [-70.3, 46.0], [-70.0, 46.7], [-69.2, 47.45], [-68.2, 47.35], [-67.8, 47.05], [-67.8, 45.7], [-67.4, 45.2], [-67.0, 44.8], [-68.5, 44.3], [-70.2, 43.6], [-70.7, 43.0], [-70.8, 42.6], [-70.6, 41.8], [-70.0, 41.7], [-70.6, 41.5], [-71.4, 41.4], [-72.9, 41.25], [-73.7, 40.9], [-72.0, 41.1], [-71.9, 40.98], [-73.9, 40.55], [-74.0, 40.4], [-74.1, 39.7], [-74.9, 38.9], [-75.1, 38.4], [-75.2, 38.0], [-75.9, 37.1], [-76.0, 36.9], [-75.5, 35.3], [-76.5, 34.7], [-77.9, 33.9], [-79.2, 33.2], [-80.9, 32.0], [-81.4, 30.7], [-81.3, 29.8], [-80.5, 28.4], [-80.0, 26.8], [-80.1, 25.8], [-80.4, 25.2], [-81.1, 25.15], [-81.8, 26.1], [-82.7, 27.7], [-82.8, 29.0], [-83.7, 29.9], [-84.3, 30.0], [-85.3, 29.7], [-86.5, 30.4], [-88.0, 30.3], [-89.4, 30.2], [-89.2, 29.0], [-90.3, 29.1], [-91.8, 29.5], [-93.8, 29.7], [-94.8, 29.3], [-96.5, 28.3], [-97.2, 27.6], [-97.4, 26.0], [-99.1, 26.4], [-99.5, 27.5], [-100.6, 29.1], [-101.4, 29.8], [-102.4, 29.8], [-103.2, 29.0], [-104.5, 29.7], [-104.9, 30.6], [-106.5, 31.75], [-108.2, 31.78], [-108.2, 31.33], [-111.1, 31.33], [-114.8, 32.5], [-117.1, 32.5], [-117.3, 33.1], [-118.4, 33.75], [-119.2, 34.1], [-120.6, 34.5], [-121.9, 36.6], [-122.5, 37.5], [-123.0, 38.0], [-123.8, 39.4], [-124.4, 40.4], [-124.2, 41.8], [-124.5, 42.8], [-124.1, 44.0], [-124.0, 46.2]];
@@ -189,7 +169,7 @@ const SECTOR_CELLS = (() => {
    returns effect events:
      {k:'src',  fac, src, st:'degraded'|'lost', at?, len?}
      {k:'wx',   ap, sev(0..1), type}
-     {k:'rwy',  ap:'JFK', rwy:'4L/22R'}
+     {k:'rwy',  ap:FOC, rwy:'4L/22R'}
      {k:'cap',  ap, m}            capacity multiplier
      {k:'taxi', id}               surface bottleneck
    Users can also build scenarios in the UI (custom) and import/
@@ -210,7 +190,7 @@ reg({
 reg({
   id: 'comms_collapse', name: 'Regional / total comms collapse', cat: 'Communications', start: 30, dur: 90, restore: 30,
   blurb: 'Worst case: communications fail across a whole region up to the entire ATC network.',
-  params: [sel('extent', 'Extent', ['Airport facilities', 'NY metro', 'Northeast', 'Nationwide'], 'NY metro'), sel('layers', 'What fails', ['Voice + datalink', 'Voice + datalink + coordination links', 'All comms + surveillance + flight data (worst case)'])],
+  params: [sel('extent', 'Extent', ['Airport facilities', 'Metro area', 'Region', 'Nationwide'], 'Metro area'), sel('layers', 'What fails', ['Voice + datalink', 'Voice + datalink + coordination links', 'All comms + surveillance + flight data (worst case)'])],
   events: p => {
     const e = [], L = p.layers;
     for (const f of FAC_GROUPS[p.extent]) {
@@ -223,7 +203,7 @@ reg({
 reg({
   id: 'weather', name: 'Severe weather', cat: 'Weather', start: 30, dur: 120, restore: 0,
   blurb: 'Weather reduces runway/airspace capacity and may drive a runway configuration change.',
-  params: [sel('type', 'Type', Object.keys(WX_LOSS)), rng('sev', 'Severity', 0.2, 1, 0.05, 0.7), sel('scope', 'Area', Object.keys(WX_SCOPE), 'NY metro')],
+  params: [sel('type', 'Type', Object.keys(WX_LOSS)), rng('sev', 'Severity', 0.2, 1, 0.05, 0.7), sel('scope', 'Area', Object.keys(WX_SCOPE), 'Metro area')],
   events: p => Object.entries(WX_SCOPE[p.scope]).map(([ap, w]) => ({ k: 'wx', ap, sev: clamp(p.sev * w, 0, 1), type: p.type })),
 });
 reg({
@@ -235,7 +215,7 @@ reg({
 reg({
   id: 'feed', name: 'Data-feed outage', cat: 'Data', start: 30, dur: 75, restore: 15,
   blurb: 'A surveillance, flight-plan, weather or coordination data source goes stale or disappears.',
-  params: [sel('feed', 'Feed', ['ADS-B', 'Radar', 'Flight plan data', 'Weather data', 'Inter-facility link'], 'Inter-facility link'), sel('scope', 'Scope', ['Airport facilities', 'NY metro', 'Nationwide'], 'NY metro'), sel('sev', 'Severity', ['Total loss', 'Degraded (stale / partial)'])],
+  params: [sel('feed', 'Feed', ['ADS-B', 'Radar', 'Flight plan data', 'Weather data', 'Inter-facility link'], 'Inter-facility link'), sel('scope', 'Scope', ['Airport facilities', 'Metro area', 'Nationwide'], 'Metro area'), sel('sev', 'Severity', ['Total loss', 'Degraded (stale / partial)'])],
   events: p => { const src = { 'ADS-B': 'ADSB', 'Radar': 'RADAR', 'Flight plan data': 'FLIGHTDATA', 'Weather data': 'WX', 'Inter-facility link': 'NETWORK' }[p.feed]; const st = p.sev.startsWith('Deg') ? 'degraded' : 'lost'; return FAC_GROUPS[p.scope].map(f => ({ k: 'src', fac: f, src, st })); },
 });
 reg({
@@ -248,8 +228,9 @@ reg({
       { k: 'src', fac: FOC + '_TWR', src: 'VOICE', st: 'degraded', at: a(0.25) }, { k: 'src', fac: FOC + '_TWR', src: 'DATALINK', st: 'degraded', at: a(0.25) },
       { k: 'src', fac: FOC + '_TWR', src: 'POWER', st: 'lost', at: a(0.5) }, { k: 'src', fac: FOC + '_TWR', src: 'RADAR', st: 'lost', at: a(0.5) }, { k: 'src', fac: FOC + '_GND', src: 'POWER', st: 'lost', at: a(0.5) },
     ];
-    if (/TRACON/.test(p.depth)) e.push({ k: 'src', fac: 'N90', src: 'NETWORK', st: 'lost', at: a(0.3) }, { k: 'src', fac: 'N90', src: 'FLIGHTDATA', st: 'degraded', at: a(0.4) }, { k: 'src', fac: 'N90', src: 'RADAR', st: 'degraded', at: a(0.6) });
-    if (/Center/.test(p.depth)) e.push({ k: 'src', fac: 'ZNY', src: 'NETWORK', st: 'degraded', at: a(0.55) }, { k: 'src', fac: 'ZNY', src: 'FLIGHTDATA', st: 'degraded', at: a(0.6) }, { k: 'src', fac: 'ZNY', src: 'VOICE', st: 'degraded', at: a(0.7) });
+    const tr = focusTracon(), ctr = focusCtr(); // the focus airport's own TRACON and Center
+    if (/TRACON/.test(p.depth)) e.push({ k: 'src', fac: tr, src: 'NETWORK', st: 'lost', at: a(0.3) }, { k: 'src', fac: tr, src: 'FLIGHTDATA', st: 'degraded', at: a(0.4) }, { k: 'src', fac: tr, src: 'RADAR', st: 'degraded', at: a(0.6) });
+    if (/Center/.test(p.depth)) e.push({ k: 'src', fac: ctr, src: 'NETWORK', st: 'degraded', at: a(0.55) }, { k: 'src', fac: ctr, src: 'FLIGHTDATA', st: 'degraded', at: a(0.6) }, { k: 'src', fac: ctr, src: 'VOICE', st: 'degraded', at: a(0.7) });
     return e;
   },
 });
