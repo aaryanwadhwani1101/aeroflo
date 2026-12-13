@@ -117,11 +117,11 @@ test.describe("research workflow", () => {
     await page.getByRole("link", { name: "Run your first experiment" }).click();
     const card = mapFrame(page).locator("#alrAdv");
     await expect(card).toContainText("Your first experiment");
-    await expect(card).toContainText("Severe weather (08:30–10:30) at JFK");
     // The headline is the evaluation across separate seeds, with n and counts, before the selection-seed result.
     const headline = card.locator(".adv-headline");
     await expect(headline).toContainText(/Median [−+]\d+% disruption score across 16 evaluation seeds \(n = 16\): \d+ of 16 improved, \d+ worse, \d+ unchanged/, { timeout: 30_000 });
     await expect(headline).toContainText("Limited sample · preliminary");
+    await expect(card).toContainText("Severe weather (08:30–10:30) at JFK");
     await expect(card.locator(".adv-selection")).toContainText(/Selection-seed result: [−+]\d+% on seed 11\. That is the traffic day used to choose this response/);
     const order = await card.evaluate(el => { const t = el.textContent || ""; return [t.indexOf("evaluation seeds (n ="), t.indexOf("Selection-seed result")]; });
     expect(order[0]).toBeGreaterThan(-1);
