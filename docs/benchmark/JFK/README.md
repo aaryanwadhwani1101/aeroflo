@@ -1,6 +1,6 @@
 # AeroFlo benchmark: JFK
 
-> **Internal comparison inside a synthetic model, not real-world evidence and not for operational use.** Generated 2026-12-13 by `npm run benchmark -- --seeds 20 --focus JFK` with AeroFlo ZIP 2D network model 2.0.0, commit 31c8162 (uncommitted changes), code fingerprint `cf71350b81542f4c`.
+> **Internal comparison inside a synthetic model, not real-world evidence and not for operational use.** Generated 2026-12-13 by `npm run benchmark -- --seeds 20 --focus JFK` with AeroFlo ZIP 2D network model 2.0.0, commit 5843879, code fingerprint `cf71350b81542f4c`.
 
 ## At a glance
 

@@ -25,7 +25,7 @@
   },
   "focusAirport": "JFK",
   "generated": "2026-12-13",
-  "commit": "31c8162 (uncommitted changes)",
+  "commit": "5843879",
   "node": "v27.0.0-alpha.0.0.0",
   "runtimeSec": 20,
   "command": "npm run benchmark -- --seeds 20 --focus JFK",
