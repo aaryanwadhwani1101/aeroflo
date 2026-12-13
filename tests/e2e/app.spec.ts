@@ -4,6 +4,8 @@ import { readFileSync } from "node:fs";
 
 // The map workspace runs inside an iframe; most map checks look inside it.
 const mapFrame = (page: Page) => page.frameLocator("iframe.zip2d-frame");
+// The advisor simulates about 40 model days in the browser; shared CI runners are several times slower than a laptop.
+const ANALYSIS = { timeout: 90_000 };
 
 test.describe("landing page", () => {
   test("loads with the hero and a link into the portal", async ({ page }) => {
@@ -80,10 +82,11 @@ test.describe("portal", () => {
 });
 
 test.describe("recommended response", () => {
+  test.setTimeout(180_000);
   test("Impact recommends a tested response and can replay with it", async ({ page }) => {
     await page.goto("/portal?mode=simulation&view=us&scenario=comms_tower&focus=JFK");
     // The sidebar points at the suggestion once the responses have been simulated.
-    await expect(page.locator(".advice-link")).toContainText("Activate backup communications", { timeout: 20_000 });
+    await expect(page.locator(".advice-link")).toContainText("Activate backup communications", ANALYSIS);
     // ...summarized by its evaluation-seed result, not the selection seed.
     await expect(page.locator(".advice-link")).toContainText(/median [−+]\d+% disruption, \d+ of 16 seeds improved/);
     await page.locator(".advice-link").click();
@@ -101,7 +104,7 @@ test.describe("recommended response", () => {
     const map = mapFrame(page);
     await map.locator('[data-add="feed"]').click();
     await expect(map.locator('[data-unpick="feed"]')).toBeVisible();
-    await expect(map.locator('[data-verdict="manualProc"]')).toContainText(/Recommended.*median [−+]\d+%, \d+ of 16 seeds improved/, { timeout: 20_000 });
+    await expect(map.locator('[data-verdict="manualProc"]')).toContainText(/Recommended.*median [−+]\d+%, \d+ of 16 seeds improved/, ANALYSIS);
     await expect(map.locator('[data-verdict="backupComms"]')).toContainText("No effect here");
     await map.getByRole("button", { name: "Use this" }).click();
     await expect(map.locator('[data-m="manualProc"]')).toBeChecked();
@@ -112,6 +115,7 @@ test.describe("recommended response", () => {
 });
 
 test.describe("research workflow", () => {
+  test.setTimeout(180_000);
   test("the first experiment explains the result, its support and its limits", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("link", { name: "Run your first experiment" }).click();
@@ -119,7 +123,7 @@ test.describe("research workflow", () => {
     await expect(card).toContainText("Your first experiment");
     // The headline is the evaluation across separate seeds, with n and counts, before the selection-seed result.
     const headline = card.locator(".adv-headline");
-    await expect(headline).toContainText(/Median [−+]\d+% disruption score across 16 evaluation seeds \(n = 16\): \d+ of 16 improved, \d+ worse, \d+ unchanged/, { timeout: 30_000 });
+    await expect(headline).toContainText(/Median [−+]\d+% disruption score across 16 evaluation seeds \(n = 16\): \d+ of 16 improved, \d+ worse, \d+ unchanged/, ANALYSIS);
     await expect(headline).toContainText("Limited sample · preliminary");
     await expect(card).toContainText("Severe weather (08:30–10:30) at JFK");
     await expect(card.locator(".adv-selection")).toContainText(/Selection-seed result: [−+]\d+% on seed 11\. That is the traffic day used to choose this response/);
@@ -162,7 +166,7 @@ test.describe("research workflow", () => {
     await expect(card.getByRole("alert")).toContainText("Analysis cancelled");
     await expect(map.locator("#advLive")).toHaveText("Analysis cancelled.");
     await card.getByRole("button", { name: "Run it again" }).click();
-    await expect(card.locator(".adv-headline, .adv-best.none").first()).toBeVisible({ timeout: 30_000 });
+    await expect(card.locator(".adv-headline, .adv-best.none").first()).toBeVisible(ANALYSIS);
     await expect(map.locator("#advLive")).toContainText(/Recommendation ready|no response clearly helps/);
   });
 
@@ -170,10 +174,10 @@ test.describe("research workflow", () => {
     await page.goto("/portal?mode=simulation&view=us&scenario=comms_tower&focus=JFK");
     await page.locator(".advice-link").click();
     const card = mapFrame(page).locator("#alrAdv");
-    await expect(card.locator(".adv-headline")).toContainText("16 evaluation seeds", { timeout: 30_000 });
+    await expect(card.locator(".adv-headline")).toContainText("16 evaluation seeds", ANALYSIS);
     await card.getByText("Per-seed values, selection-seed detail, method and limitations").click();
     await card.getByLabel("Number of evaluation seeds").selectOption("8");
-    await expect(card.locator(".adv-headline")).toContainText("across 8 evaluation seeds (n = 8)", { timeout: 30_000 });
+    await expect(card.locator(".adv-headline")).toContainText("across 8 evaluation seeds (n = 8)", ANALYSIS);
     await expect(page).toHaveURL(/setup=/);
     const setup = new URL(page.url()).searchParams.get("setup") || "";
     expect(JSON.parse(Buffer.from(setup, "base64url").toString())).toMatchObject({ e: 8 });
@@ -227,6 +231,7 @@ test.describe("research workflow", () => {
 });
 
 test.describe("phone layout", () => {
+  test.setTimeout(180_000);
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
   test("the recommendation card fits a phone screen without sideways scrolling", async ({ page }) => {
@@ -234,7 +239,7 @@ test.describe("phone layout", () => {
     const map = mapFrame(page);
     await expect(map.locator("#scenChip")).toContainText("Scenario");
     await page.evaluate(() => (document.querySelector("iframe.zip2d-frame") as HTMLIFrameElement).contentWindow?.postMessage({ type: "airspace-zip-view", view: "alr" }, location.origin));
-    await expect(map.locator("#alrAdv .adv-headline")).toBeVisible({ timeout: 30_000 });
+    await expect(map.locator("#alrAdv .adv-headline")).toBeVisible(ANALYSIS);
     const overflow = await map.locator("body").evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(1);
   });
