@@ -1,0 +1,2974 @@
+{
+ "meta": {
+  "model": {
+   "name": "AeroFlo ZIP 2D network model",
+   "version": "2.0.0",
+   "date": "2026-12-08",
+   "aircraft": 720,
+   "focusShare": 0.15,
+   "assumptions": {
+    "capacityScale": 1,
+    "warmupMin": 240,
+    "lossScale": 1,
+    "focusCapScale": 1,
+    "rwyLossScale": 1,
+    "metroScale": 1,
+    "holdLimit": 55,
+    "divertHold": 20,
+    "backupComms": 0.5,
+    "manualProc": 0.55,
+    "rwycfgWx": 0.7,
+    "rwycfgRwy": 0.85,
+    "spacingCap": 0.92,
+    "gdpRate": 0.97,
+    "gdpMaxHold": 180
+   },
+   "warmupMin": 240
+  },
+  "profileVersion": "1.0.0",
+  "airports": [
+   "JFK",
+   "LGA",
+   "EWR",
+   "LAX",
+   "ORD",
+   "DFW",
+   "IAH",
+   "DTW"
+  ],
+  "samples": 24,
+  "seeds": 4,
+  "evaluationSeeds": [
+   2001,
+   2002,
+   2003,
+   2004
+  ],
+  "sampleSeed": 2026,
+  "selectionSeed": 11,
+  "command": "npm run sensitivity -- --samples 24 --seeds 4",
+  "generated": "2026-12-13",
+  "commit": "59ccbee (uncommitted changes)",
+  "wallSec": 553,
+  "tested": [
+   "capacityScale",
+   "warmupMin",
+   "lossScale",
+   "focusCapScale",
+   "rwyLossScale",
+   "metroScale",
+   "holdLimit",
+   "divertHold",
+   "backupComms",
+   "manualProc",
+   "rwycfgWx",
+   "rwycfgRwy",
+   "spacingCap",
+   "gdpRate",
+   "gdpMaxHold"
+  ],
+  "notTested": [
+   "Individual facility impact factors (IMPACT table) - only scaled together through lossScale",
+   "Weather capacity loss by weather type (WX_LOSS) - only scaled together through lossScale; runway-closure loss shares are scaled together (rwyLossScale), never one runway at a time",
+   "Traffic volume (720 aircraft), the focus airport's share of traffic (15%) and the airport list and weights",
+   "Turnaround times, flight leg times and schedule shape",
+   "The structure of the ground delay program (slot rules, when it starts and ends) - only its rate and maximum hold are varied",
+   "Risk index weights and the 'safer' threshold",
+   "Response start time options (0/10/30 min) and the pairs the advisor tries",
+   "Correlation between assumptions: each range is sampled independently",
+   "Airport profile structure: FAA runway layouts, the modeled flows and which runways they use, diversion alternates and metro groupings are fixed in every sample",
+   "Other network airports' rates individually - only scaled together through capacityScale"
+  ],
+  "scoreWeightGrid": {
+   "hold": [
+    1,
+    1.5,
+    2.5
+   ],
+   "diversion": [
+    60,
+    120,
+    240
+   ],
+   "missing": [
+    60,
+    120,
+    240
+   ]
+  }
+ },
+ "rows": [
+  {
+   "airport": "JFK",
+   "disruption": "weather",
+   "name": "Severe weather",
+   "defaultPick": "Runway configuration change",
+   "samePick": 0.5,
+   "improves": 0.667,
+   "beatsPlaybook": 1,
+   "alternatives": [
+    {
+     "label": "No response",
+     "n": 6
+    },
+    {
+     "label": "Divert long holds + Runway configuration change",
+     "n": 3
+    },
+    {
+     "label": "Divert long holds",
+     "n": 3
+    }
+   ],
+   "improve": {
+    "p10": 0,
+    "median": 0.278,
+    "p90": 0.539
+   },
+   "topDriver": {
+    "param": "lossScale",
+    "rho": 0.53
+   },
+   "pickDriver": {
+    "param": "holdLimit",
+    "rho": -0.446
+   },
+   "airportDepDelay": {
+    "p10": -17.539,
+    "median": -5.308,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -1.233,
+    "median": -0.438,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 12,
+    "worseShare": 0.25
+   }
+  },
+  {
+   "airport": "JFK",
+   "disruption": "runway",
+   "name": "Runway closure",
+   "defaultPick": "Runway configuration change",
+   "samePick": 0.167,
+   "improves": 0.292,
+   "beatsPlaybook": 0.708,
+   "alternatives": [
+    {
+     "label": "No response",
+     "n": 15
+    },
+    {
+     "label": "Divert long holds",
+     "n": 3
+    },
+    {
+     "label": "Divert long holds + Runway configuration change",
+     "n": 1
+    },
+    {
+     "label": "Ground stop (focus-airport-bound)",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0.216
+   },
+   "topDriver": {
+    "param": "lossScale",
+    "rho": 0.645
+   },
+   "pickDriver": {
+    "param": "rwyLossScale",
+    "rho": -0.452
+   },
+   "airportDepDelay": {
+    "p10": -12.68,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -0.576,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.042
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 8.5,
+    "worseShare": 0.167
+   }
+  },
+  {
+   "airport": "JFK",
+   "disruption": "comms_tower",
+   "name": "Tower communications loss",
+   "defaultPick": "Activate backup communications",
+   "samePick": 0.667,
+   "improves": 0.792,
+   "beatsPlaybook": 0.667,
+   "alternatives": [
+    {
+     "label": "No response",
+     "n": 5
+    },
+    {
+     "label": "Activate backup communications + Divert long holds",
+     "n": 3
+    }
+   ],
+   "improve": {
+    "p10": 0,
+    "median": 0.455,
+    "p90": 0.685
+   },
+   "topDriver": {
+    "param": "backupComms",
+    "rho": -0.493
+   },
+   "pickDriver": {
+    "param": "metroScale",
+    "rho": 0.396
+   },
+   "airportDepDelay": {
+    "p10": -20.388,
+    "median": -8.278,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -1.584,
+    "median": -0.682,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": -4.25,
+    "median": 0,
+    "p90": 1,
+    "worseShare": 0.125
+   }
+  },
+  {
+   "airport": "JFK",
+   "disruption": "comms_collapse",
+   "name": "Regional / total comms collapse",
+   "defaultPick": "Activate backup communications + Divert long holds",
+   "samePick": 0.292,
+   "improves": 0.958,
+   "beatsPlaybook": 0.75,
+   "alternatives": [
+    {
+     "label": "Activate backup communications",
+     "n": 12
+    },
+    {
+     "label": "Divert long holds",
+     "n": 4
+    },
+    {
+     "label": "No response",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": 0.063,
+    "median": 0.422,
+    "p90": 0.707
+   },
+   "topDriver": {
+    "param": "backupComms",
+    "rho": -0.573
+   },
+   "pickDriver": {
+    "param": "rwycfgRwy",
+    "rho": -0.483
+   },
+   "airportDepDelay": {
+    "p10": -29.015,
+    "median": -18.84,
+    "p90": -5.117,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -2.079,
+    "median": -0.842,
+    "p90": -0.039,
+    "worseShare": 0.042
+   },
+   "networkDiversions": {
+    "p10": -20.5,
+    "median": -7.75,
+    "p90": 14.25,
+    "worseShare": 0.333
+   }
+  },
+  {
+   "airport": "JFK",
+   "disruption": "feed",
+   "name": "Data-feed outage",
+   "defaultPick": "Manual coordination procedures",
+   "samePick": 0.667,
+   "improves": 0.875,
+   "beatsPlaybook": 0.583,
+   "alternatives": [
+    {
+     "label": "Divert long holds + Manual coordination procedures",
+     "n": 4
+    },
+    {
+     "label": "No response",
+     "n": 3
+    },
+    {
+     "label": "Divert long holds",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": 0,
+    "median": 0.437,
+    "p90": 0.627
+   },
+   "topDriver": {
+    "param": "manualProc",
+    "rho": -0.619
+   },
+   "pickDriver": {
+    "param": "divertHold",
+    "rho": -0.467
+   },
+   "airportDepDelay": {
+    "p10": -20.969,
+    "median": -10.647,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -1.792,
+    "median": -0.841,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": -4.75,
+    "median": 0,
+    "p90": 8.5,
+    "worseShare": 0.167
+   }
+  },
+  {
+   "airport": "JFK",
+   "disruption": "power",
+   "name": "Power failure cascade",
+   "defaultPick": "Divert long holds + Manual coordination procedures",
+   "samePick": 0.083,
+   "improves": 0.792,
+   "beatsPlaybook": 0.583,
+   "alternatives": [
+    {
+     "label": "Divert long holds",
+     "n": 12
+    },
+    {
+     "label": "Manual coordination procedures",
+     "n": 3
+    },
+    {
+     "label": "Activate backup communications + Divert long holds",
+     "n": 2
+    },
+    {
+     "label": "No response",
+     "n": 2
+    },
+    {
+     "label": "Divert long holds + Ground stop (focus-airport-bound)",
+     "n": 1
+    },
+    {
+     "label": "Ground stop (focus-airport-bound)",
+     "n": 1
+    },
+    {
+     "label": "Ground stop (focus-airport-bound) + Manual coordination procedures",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": -0.023,
+    "median": 0.156,
+    "p90": 0.367
+   },
+   "topDriver": {
+    "param": "focusCapScale",
+    "rho": -0.614
+   },
+   "pickDriver": {
+    "param": "manualProc",
+    "rho": -0.348
+   },
+   "airportDepDelay": {
+    "p10": -22.256,
+    "median": -13.351,
+    "p90": 0,
+    "worseShare": 0.083
+   },
+   "networkDepDelay": {
+    "p10": -0.172,
+    "median": -0.109,
+    "p90": 0.621,
+    "worseShare": 0.125
+   },
+   "networkDiversions": {
+    "p10": -0.75,
+    "median": 13,
+    "p90": 25.5,
+    "worseShare": 0.708
+   }
+  },
+  {
+   "airport": "JFK",
+   "disruption": "surface",
+   "name": "Surface incident / taxiway blockage",
+   "defaultPick": "No response",
+   "samePick": 0.833,
+   "improves": 0.125,
+   "beatsPlaybook": 0.958,
+   "alternatives": [
+    {
+     "label": "Divert long holds",
+     "n": 2
+    },
+    {
+     "label": "Divert long holds + Ground stop (focus-airport-bound)",
+     "n": 1
+    },
+    {
+     "label": "Ground stop (focus-airport-bound)",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0.11
+   },
+   "topDriver": {
+    "param": "focusCapScale",
+    "rho": -0.376
+   },
+   "pickDriver": {
+    "param": "focusCapScale",
+    "rho": -0.598
+   },
+   "airportDepDelay": {
+    "p10": -4.329,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.042
+   },
+   "networkDepDelay": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.083
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 7,
+    "worseShare": 0.125
+   }
+  },
+  {
+   "airport": "LGA",
+   "disruption": "weather",
+   "name": "Severe weather",
+   "defaultPick": "No response",
+   "samePick": 0.292,
+   "improves": 0.667,
+   "beatsPlaybook": 1,
+   "alternatives": [
+    {
+     "label": "Runway configuration change",
+     "n": 11
+    },
+    {
+     "label": "Divert long holds + Runway configuration change",
+     "n": 3
+    },
+    {
+     "label": "Divert long holds",
+     "n": 2
+    },
+    {
+     "label": "Ground stop (focus-airport-bound) + Runway configuration change",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": 0,
+    "median": 0.299,
+    "p90": 0.476
+   },
+   "topDriver": {
+    "param": "lossScale",
+    "rho": 0.652
+   },
+   "pickDriver": {
+    "param": "focusCapScale",
+    "rho": -0.55
+   },
+   "airportDepDelay": {
+    "p10": -16.931,
+    "median": -6.616,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -1.007,
+    "median": -0.431,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": -4.5,
+    "median": 0,
+    "p90": 14.25,
+    "worseShare": 0.208
+   }
+  },
+  {
+   "airport": "LGA",
+   "disruption": "runway",
+   "name": "Runway closure",
+   "defaultPick": "No response",
+   "samePick": 0.583,
+   "improves": 0.333,
+   "beatsPlaybook": 0.667,
+   "alternatives": [
+    {
+     "label": "Divert long holds + Runway configuration change",
+     "n": 4
+    },
+    {
+     "label": "Divert long holds",
+     "n": 3
+    },
+    {
+     "label": "Runway configuration change",
+     "n": 2
+    },
+    {
+     "label": "Increase spacing",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0.355
+   },
+   "topDriver": {
+    "param": "capacityScale",
+    "rho": -0.52
+   },
+   "pickDriver": {
+    "param": "focusCapScale",
+    "rho": -0.476
+   },
+   "airportDepDelay": {
+    "p10": -18.043,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.042
+   },
+   "networkDepDelay": {
+    "p10": -0.884,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.042
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 14.25,
+    "worseShare": 0.292
+   }
+  },
+  {
+   "airport": "LGA",
+   "disruption": "comms_tower",
+   "name": "Tower communications loss",
+   "defaultPick": "Activate backup communications",
+   "samePick": 0.667,
+   "improves": 0.75,
+   "beatsPlaybook": 0.583,
+   "alternatives": [
+    {
+     "label": "No response",
+     "n": 4
+    },
+    {
+     "label": "Increase spacing",
+     "n": 1
+    },
+    {
+     "label": "Divert long holds",
+     "n": 1
+    },
+    {
+     "label": "Ground stop (focus-airport-bound)",
+     "n": 1
+    },
+    {
+     "label": "Activate backup communications + Divert long holds",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": 0,
+    "median": 0.33,
+    "p90": 0.659
+   },
+   "topDriver": {
+    "param": "lossScale",
+    "rho": 0.488
+   },
+   "pickDriver": {
+    "param": "rwycfgRwy",
+    "rho": -0.383
+   },
+   "airportDepDelay": {
+    "p10": -21.471,
+    "median": -9.212,
+    "p90": 0,
+    "worseShare": 0.042
+   },
+   "networkDepDelay": {
+    "p10": -1.335,
+    "median": -0.524,
+    "p90": 0,
+    "worseShare": 0.042
+   },
+   "networkDiversions": {
+    "p10": -9.25,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.083
+   }
+  },
+  {
+   "airport": "LGA",
+   "disruption": "comms_collapse",
+   "name": "Regional / total comms collapse",
+   "defaultPick": "Activate backup communications",
+   "samePick": 0.458,
+   "improves": 1,
+   "beatsPlaybook": 0.833,
+   "alternatives": [
+    {
+     "label": "Activate backup communications + Divert long holds",
+     "n": 9
+    },
+    {
+     "label": "Divert long holds",
+     "n": 4
+    }
+   ],
+   "improve": {
+    "p10": 0.18,
+    "median": 0.429,
+    "p90": 0.629
+   },
+   "topDriver": {
+    "param": "backupComms",
+    "rho": -0.556
+   },
+   "pickDriver": {
+    "param": "focusCapScale",
+    "rho": -0.598
+   },
+   "airportDepDelay": {
+    "p10": -27.256,
+    "median": -21.185,
+    "p90": -4.159,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -2.361,
+    "median": -1.079,
+    "p90": -0.287,
+    "worseShare": 0.042
+   },
+   "networkDiversions": {
+    "p10": -24.75,
+    "median": -6,
+    "p90": 17.75,
+    "worseShare": 0.375
+   }
+  },
+  {
+   "airport": "LGA",
+   "disruption": "feed",
+   "name": "Data-feed outage",
+   "defaultPick": "Manual coordination procedures",
+   "samePick": 0.667,
+   "improves": 0.833,
+   "beatsPlaybook": 0.583,
+   "alternatives": [
+    {
+     "label": "Divert long holds + Manual coordination procedures",
+     "n": 3
+    },
+    {
+     "label": "No response",
+     "n": 2
+    },
+    {
+     "label": "Increase spacing",
+     "n": 1
+    },
+    {
+     "label": "Ground stop (focus-airport-bound) + Manual coordination procedures",
+     "n": 1
+    },
+    {
+     "label": "Divert long holds",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": 0,
+    "median": 0.318,
+    "p90": 0.66
+   },
+   "topDriver": {
+    "param": "manualProc",
+    "rho": -0.669
+   },
+   "pickDriver": {
+    "param": "holdLimit",
+    "rho": -0.415
+   },
+   "airportDepDelay": {
+    "p10": -23.262,
+    "median": -10.063,
+    "p90": 0,
+    "worseShare": 0.042
+   },
+   "networkDepDelay": {
+    "p10": -1.873,
+    "median": -0.628,
+    "p90": 0,
+    "worseShare": 0.083
+   },
+   "networkDiversions": {
+    "p10": -7.25,
+    "median": 0,
+    "p90": 2.25,
+    "worseShare": 0.125
+   }
+  },
+  {
+   "airport": "LGA",
+   "disruption": "power",
+   "name": "Power failure cascade",
+   "defaultPick": "Activate backup communications + Manual coordination procedures",
+   "samePick": 0,
+   "improves": 0.583,
+   "beatsPlaybook": 0.542,
+   "alternatives": [
+    {
+     "label": "Divert long holds",
+     "n": 11
+    },
+    {
+     "label": "No response",
+     "n": 4
+    },
+    {
+     "label": "Divert long holds + Manual coordination procedures",
+     "n": 3
+    },
+    {
+     "label": "Manual coordination procedures",
+     "n": 2
+    },
+    {
+     "label": "Ground stop (focus-airport-bound) + Manual coordination procedures",
+     "n": 1
+    },
+    {
+     "label": "Activate backup communications",
+     "n": 1
+    },
+    {
+     "label": "Activate backup communications + Divert long holds",
+     "n": 1
+    },
+    {
+     "label": "Ground stop (focus-airport-bound)",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": -0.098,
+    "median": 0.211,
+    "p90": 0.385
+   },
+   "topDriver": {
+    "param": "capacityScale",
+    "rho": -0.681
+   },
+   "pickDriver": {
+    "param": "capacityScale",
+    "rho": 0
+   },
+   "airportDepDelay": {
+    "p10": -24.682,
+    "median": -12.141,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -0.164,
+    "median": -0.109,
+    "p90": 0,
+    "worseShare": 0.083
+   },
+   "networkDiversions": {
+    "p10": -1,
+    "median": 14.5,
+    "p90": 23,
+    "worseShare": 0.625
+   }
+  },
+  {
+   "airport": "LGA",
+   "disruption": "surface",
+   "name": "Surface incident / taxiway blockage",
+   "defaultPick": "No response",
+   "samePick": 0.833,
+   "improves": 0.083,
+   "beatsPlaybook": 0.917,
+   "alternatives": [
+    {
+     "label": "Increase spacing",
+     "n": 2
+    },
+    {
+     "label": "Ground delay program",
+     "n": 1
+    },
+    {
+     "label": "Divert long holds",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0
+   },
+   "topDriver": {
+    "param": "metroScale",
+    "rho": 0.473
+   },
+   "pickDriver": {
+    "param": "capacityScale",
+    "rho": -0.501
+   },
+   "airportDepDelay": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.083
+   },
+   "networkDepDelay": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0.061,
+    "worseShare": 0.042
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.083
+   }
+  },
+  {
+   "airport": "EWR",
+   "disruption": "weather",
+   "name": "Severe weather",
+   "defaultPick": "Runway configuration change",
+   "samePick": 0.667,
+   "improves": 0.542,
+   "beatsPlaybook": 1,
+   "alternatives": [
+    {
+     "label": "No response",
+     "n": 6
+    },
+    {
+     "label": "Ground stop (focus-airport-bound)",
+     "n": 1
+    },
+    {
+     "label": "Divert long holds",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": -0.179,
+    "median": 0.073,
+    "p90": 0.507
+   },
+   "topDriver": {
+    "param": "rwycfgWx",
+    "rho": -0.397
+   },
+   "pickDriver": {
+    "param": "lossScale",
+    "rho": -0.485
+   },
+   "airportDepDelay": {
+    "p10": -10.926,
+    "median": -2.952,
+    "p90": 0,
+    "worseShare": 0.042
+   },
+   "networkDepDelay": {
+    "p10": -0.969,
+    "median": -0.356,
+    "p90": 0,
+    "worseShare": 0.042
+   },
+   "networkDiversions": {
+    "p10": -6.75,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.042
+   }
+  },
+  {
+   "airport": "EWR",
+   "disruption": "runway",
+   "name": "Runway closure",
+   "defaultPick": "No response",
+   "samePick": 0.708,
+   "improves": 0.208,
+   "beatsPlaybook": 0.792,
+   "alternatives": [
+    {
+     "label": "Runway configuration change",
+     "n": 5
+    },
+    {
+     "label": "Divert long holds + Runway configuration change",
+     "n": 1
+    },
+    {
+     "label": "Ground stop (focus-airport-bound)",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0.197
+   },
+   "topDriver": {
+    "param": "lossScale",
+    "rho": 0.482
+   },
+   "pickDriver": {
+    "param": "warmupMin",
+    "rho": 0.378
+   },
+   "airportDepDelay": {
+    "p10": -5.84,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.042
+   },
+   "networkDepDelay": {
+    "p10": -0.432,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.042
+   },
+   "networkDiversions": {
+    "p10": -0.25,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.042
+   }
+  },
+  {
+   "airport": "EWR",
+   "disruption": "comms_tower",
+   "name": "Tower communications loss",
+   "defaultPick": "Activate backup communications",
+   "samePick": 0.708,
+   "improves": 0.667,
+   "beatsPlaybook": 0.583,
+   "alternatives": [
+    {
+     "label": "No response",
+     "n": 5
+    },
+    {
+     "label": "Activate backup communications + Ground stop (focus-airport-bound)",
+     "n": 1
+    },
+    {
+     "label": "Divert long holds",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": -0.341,
+    "median": 0.376,
+    "p90": 0.626
+   },
+   "topDriver": {
+    "param": "lossScale",
+    "rho": 0.567
+   },
+   "pickDriver": {
+    "param": "lossScale",
+    "rho": -0.417
+   },
+   "airportDepDelay": {
+    "p10": -13.929,
+    "median": -6.255,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -1.14,
+    "median": -0.408,
+    "p90": 0,
+    "worseShare": 0.042
+   },
+   "networkDiversions": {
+    "p10": -8.25,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.042
+   }
+  },
+  {
+   "airport": "EWR",
+   "disruption": "comms_collapse",
+   "name": "Regional / total comms collapse",
+   "defaultPick": "Activate backup communications",
+   "samePick": 0.625,
+   "improves": 0.958,
+   "beatsPlaybook": 0.875,
+   "alternatives": [
+    {
+     "label": "Activate backup communications + Divert long holds",
+     "n": 7
+    },
+    {
+     "label": "No response",
+     "n": 1
+    },
+    {
+     "label": "Divert long holds",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": 0.201,
+    "median": 0.401,
+    "p90": 0.776
+   },
+   "topDriver": {
+    "param": "backupComms",
+    "rho": -0.605
+   },
+   "pickDriver": {
+    "param": "focusCapScale",
+    "rho": -0.553
+   },
+   "airportDepDelay": {
+    "p10": -25.523,
+    "median": -15.103,
+    "p90": -5.325,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -2.354,
+    "median": -1.139,
+    "p90": -0.114,
+    "worseShare": 0.042
+   },
+   "networkDiversions": {
+    "p10": -25,
+    "median": -11.5,
+    "p90": 2.25,
+    "worseShare": 0.167
+   }
+  },
+  {
+   "airport": "EWR",
+   "disruption": "feed",
+   "name": "Data-feed outage",
+   "defaultPick": "No response",
+   "samePick": 0.292,
+   "improves": 0.667,
+   "beatsPlaybook": 0.625,
+   "alternatives": [
+    {
+     "label": "Manual coordination procedures",
+     "n": 16
+    },
+    {
+     "label": "Divert long holds",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": 0,
+    "median": 0.295,
+    "p90": 0.583
+   },
+   "topDriver": {
+    "param": "lossScale",
+    "rho": 0.296
+   },
+   "pickDriver": {
+    "param": "capacityScale",
+    "rho": -0.417
+   },
+   "airportDepDelay": {
+    "p10": -17.628,
+    "median": -6.135,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -1.448,
+    "median": -0.454,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": -6.75,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.042
+   }
+  },
+  {
+   "airport": "EWR",
+   "disruption": "power",
+   "name": "Power failure cascade",
+   "defaultPick": "Divert long holds + Manual coordination procedures",
+   "samePick": 0.167,
+   "improves": 0.708,
+   "beatsPlaybook": 0.667,
+   "alternatives": [
+    {
+     "label": "Divert long holds",
+     "n": 6
+    },
+    {
+     "label": "Manual coordination procedures",
+     "n": 4
+    },
+    {
+     "label": "Activate backup communications + Manual coordination procedures",
+     "n": 4
+    },
+    {
+     "label": "No response",
+     "n": 3
+    },
+    {
+     "label": "Activate backup communications",
+     "n": 1
+    },
+    {
+     "label": "Activate backup communications + Divert long holds",
+     "n": 1
+    },
+    {
+     "label": "Divert long holds + Ground stop (focus-airport-bound)",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": -0.02,
+    "median": 0.148,
+    "p90": 0.365
+   },
+   "topDriver": {
+    "param": "focusCapScale",
+    "rho": -0.557
+   },
+   "pickDriver": {
+    "param": "capacityScale",
+    "rho": 0.436
+   },
+   "airportDepDelay": {
+    "p10": -20.446,
+    "median": -5.436,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -0.18,
+    "median": -0.088,
+    "p90": 0,
+    "worseShare": 0.042
+   },
+   "networkDiversions": {
+    "p10": -4.25,
+    "median": 8.5,
+    "p90": 18.75,
+    "worseShare": 0.5
+   }
+  },
+  {
+   "airport": "EWR",
+   "disruption": "surface",
+   "name": "Surface incident / taxiway blockage",
+   "defaultPick": "No response",
+   "samePick": 0.917,
+   "improves": 0.083,
+   "beatsPlaybook": 1,
+   "alternatives": [
+    {
+     "label": "Ground stop (focus-airport-bound)",
+     "n": 1
+    },
+    {
+     "label": "Divert long holds",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0
+   },
+   "topDriver": {
+    "param": "focusCapScale",
+    "rho": -0.438
+   },
+   "pickDriver": {
+    "param": "focusCapScale",
+    "rho": -0.436
+   },
+   "airportDepDelay": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.042
+   },
+   "networkDepDelay": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.042
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.042
+   }
+  },
+  {
+   "airport": "LAX",
+   "disruption": "weather",
+   "name": "Severe weather",
+   "defaultPick": "Runway configuration change",
+   "samePick": 0.542,
+   "improves": 0.375,
+   "beatsPlaybook": 1,
+   "alternatives": [
+    {
+     "label": "No response",
+     "n": 11
+    }
+   ],
+   "improve": {
+    "p10": -0.731,
+    "median": 0,
+    "p90": 0.445
+   },
+   "topDriver": {
+    "param": "lossScale",
+    "rho": 0.673
+   },
+   "pickDriver": {
+    "param": "lossScale",
+    "rho": -0.453
+   },
+   "airportDepDelay": {
+    "p10": -2.746,
+    "median": -0.167,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -0.611,
+    "median": -0.059,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "LAX",
+   "disruption": "runway",
+   "name": "Runway closure",
+   "defaultPick": "No response",
+   "samePick": 0.583,
+   "improves": 0.125,
+   "beatsPlaybook": 0.958,
+   "alternatives": [
+    {
+     "label": "Runway configuration change",
+     "n": 9
+    },
+    {
+     "label": "Increase spacing",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": -1.379,
+    "median": 0,
+    "p90": 0.042
+   },
+   "topDriver": {
+    "param": "metroScale",
+    "rho": -0.297
+   },
+   "pickDriver": {
+    "param": "rwycfgRwy",
+    "rho": -0.562
+   },
+   "airportDepDelay": {
+    "p10": -0.627,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -0.118,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "LAX",
+   "disruption": "comms_tower",
+   "name": "Tower communications loss",
+   "defaultPick": "No response",
+   "samePick": 0.417,
+   "improves": 0.5,
+   "beatsPlaybook": 0.708,
+   "alternatives": [
+    {
+     "label": "Activate backup communications",
+     "n": 14
+    }
+   ],
+   "improve": {
+    "p10": 0,
+    "median": 0.052,
+    "p90": 0.774
+   },
+   "topDriver": {
+    "param": "lossScale",
+    "rho": 0.667
+   },
+   "pickDriver": {
+    "param": "lossScale",
+    "rho": 0.562
+   },
+   "airportDepDelay": {
+    "p10": -9.638,
+    "median": -0.93,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -1.784,
+    "median": -0.163,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "LAX",
+   "disruption": "comms_collapse",
+   "name": "Regional / total comms collapse",
+   "defaultPick": "Activate backup communications",
+   "samePick": 0.917,
+   "improves": 1,
+   "beatsPlaybook": 0.875,
+   "alternatives": [
+    {
+     "label": "Activate backup communications + Divert long holds",
+     "n": 2
+    }
+   ],
+   "improve": {
+    "p10": 0.209,
+    "median": 0.592,
+    "p90": 0.931
+   },
+   "topDriver": {
+    "param": "backupComms",
+    "rho": -0.776
+   },
+   "pickDriver": {
+    "param": "focusCapScale",
+    "rho": -0.436
+   },
+   "airportDepDelay": {
+    "p10": -23.281,
+    "median": -12.587,
+    "p90": -4.932,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -2.19,
+    "median": -1.085,
+    "p90": 0.223,
+    "worseShare": 0.167
+   },
+   "networkDiversions": {
+    "p10": -24.5,
+    "median": -8.75,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "LAX",
+   "disruption": "feed",
+   "name": "Data-feed outage",
+   "defaultPick": "Manual coordination procedures",
+   "samePick": 0.708,
+   "improves": 0.542,
+   "beatsPlaybook": 0.667,
+   "alternatives": [
+    {
+     "label": "No response",
+     "n": 7
+    }
+   ],
+   "improve": {
+    "p10": -0.545,
+    "median": 0.152,
+    "p90": 0.744
+   },
+   "topDriver": {
+    "param": "lossScale",
+    "rho": 0.592
+   },
+   "pickDriver": {
+    "param": "focusCapScale",
+    "rho": 0.377
+   },
+   "airportDepDelay": {
+    "p10": -8.661,
+    "median": -2.467,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -1.657,
+    "median": -0.731,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "LAX",
+   "disruption": "power",
+   "name": "Power failure cascade",
+   "defaultPick": "Divert long holds + Manual coordination procedures",
+   "samePick": 0.125,
+   "improves": 0.417,
+   "beatsPlaybook": 0.208,
+   "alternatives": [
+    {
+     "label": "Manual coordination procedures",
+     "n": 6
+    },
+    {
+     "label": "No response",
+     "n": 5
+    },
+    {
+     "label": "Divert long holds",
+     "n": 4
+    },
+    {
+     "label": "Activate backup communications + Manual coordination procedures",
+     "n": 4
+    },
+    {
+     "label": "Ground stop (focus-airport-bound) + Manual coordination procedures",
+     "n": 1
+    },
+    {
+     "label": "Activate backup communications",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": -0.168,
+    "median": 0,
+    "p90": 0.183
+   },
+   "topDriver": {
+    "param": "holdLimit",
+    "rho": -0.377
+   },
+   "pickDriver": {
+    "param": "capacityScale",
+    "rho": 0.41
+   },
+   "airportDepDelay": {
+    "p10": -9.605,
+    "median": -1.954,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -0.246,
+    "median": -0.089,
+    "p90": 0,
+    "worseShare": 0.042
+   },
+   "networkDiversions": {
+    "p10": -4.5,
+    "median": 0,
+    "p90": 17.5,
+    "worseShare": 0.292
+   }
+  },
+  {
+   "airport": "LAX",
+   "disruption": "surface",
+   "name": "Surface incident / taxiway blockage",
+   "defaultPick": "No response",
+   "samePick": 1,
+   "improves": 0,
+   "beatsPlaybook": 1,
+   "alternatives": [],
+   "improve": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0
+   },
+   "topDriver": {
+    "param": "capacityScale",
+    "rho": 0
+   },
+   "pickDriver": null,
+   "airportDepDelay": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "ORD",
+   "disruption": "weather",
+   "name": "Severe weather",
+   "defaultPick": "No response",
+   "samePick": 0.75,
+   "improves": 0.083,
+   "beatsPlaybook": 1,
+   "alternatives": [
+    {
+     "label": "Runway configuration change",
+     "n": 6
+    }
+   ],
+   "improve": {
+    "p10": -0.21,
+    "median": 0,
+    "p90": 0
+   },
+   "topDriver": {
+    "param": "metroScale",
+    "rho": -0.482
+   },
+   "pickDriver": {
+    "param": "lossScale",
+    "rho": 0.431
+   },
+   "airportDepDelay": {
+    "p10": -1.3,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -0.424,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "ORD",
+   "disruption": "runway",
+   "name": "Runway closure",
+   "defaultPick": "No response",
+   "samePick": 0.958,
+   "improves": 0,
+   "beatsPlaybook": 0.917,
+   "alternatives": [
+    {
+     "label": "Increase spacing",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0
+   },
+   "topDriver": {
+    "param": "divertHold",
+    "rho": -0.347
+   },
+   "pickDriver": {
+    "param": "divertHold",
+    "rho": 0.347
+   },
+   "airportDepDelay": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "ORD",
+   "disruption": "comms_tower",
+   "name": "Tower communications loss",
+   "defaultPick": "No response",
+   "samePick": 0.25,
+   "improves": 0.5,
+   "beatsPlaybook": 0.625,
+   "alternatives": [
+    {
+     "label": "Activate backup communications",
+     "n": 18
+    }
+   ],
+   "improve": {
+    "p10": -2.119,
+    "median": 0.512,
+    "p90": 0.789
+   },
+   "topDriver": {
+    "param": "lossScale",
+    "rho": 0.666
+   },
+   "pickDriver": {
+    "param": "lossScale",
+    "rho": 0.417
+   },
+   "airportDepDelay": {
+    "p10": -10.331,
+    "median": -1.924,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -2.005,
+    "median": -0.569,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "ORD",
+   "disruption": "comms_collapse",
+   "name": "Regional / total comms collapse",
+   "defaultPick": "Activate backup communications",
+   "samePick": 1,
+   "improves": 1,
+   "beatsPlaybook": 0.875,
+   "alternatives": [],
+   "improve": {
+    "p10": 0.381,
+    "median": 0.71,
+    "p90": 0.948
+   },
+   "topDriver": {
+    "param": "backupComms",
+    "rho": -0.822
+   },
+   "pickDriver": null,
+   "airportDepDelay": {
+    "p10": -20.616,
+    "median": -12.464,
+    "p90": -5.817,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -3.432,
+    "median": -1.752,
+    "p90": 0.361,
+    "worseShare": 0.167
+   },
+   "networkDiversions": {
+    "p10": -27,
+    "median": -13,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "ORD",
+   "disruption": "feed",
+   "name": "Data-feed outage",
+   "defaultPick": "No response",
+   "samePick": 0.292,
+   "improves": 0.5,
+   "beatsPlaybook": 0.708,
+   "alternatives": [
+    {
+     "label": "Manual coordination procedures",
+     "n": 17
+    }
+   ],
+   "improve": {
+    "p10": -0.665,
+    "median": 0.139,
+    "p90": 0.649
+   },
+   "topDriver": {
+    "param": "lossScale",
+    "rho": 0.717
+   },
+   "pickDriver": {
+    "param": "focusCapScale",
+    "rho": -0.483
+   },
+   "airportDepDelay": {
+    "p10": -6.072,
+    "median": -2.621,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -1.858,
+    "median": -0.679,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "ORD",
+   "disruption": "power",
+   "name": "Power failure cascade",
+   "defaultPick": "Manual coordination procedures",
+   "samePick": 0.417,
+   "improves": 0.292,
+   "beatsPlaybook": 0.458,
+   "alternatives": [
+    {
+     "label": "No response",
+     "n": 8
+    },
+    {
+     "label": "Activate backup communications + Manual coordination procedures",
+     "n": 4
+    },
+    {
+     "label": "Activate backup communications",
+     "n": 2
+    }
+   ],
+   "improve": {
+    "p10": -0.237,
+    "median": 0,
+    "p90": 0.099
+   },
+   "topDriver": {
+    "param": "focusCapScale",
+    "rho": -0.472
+   },
+   "pickDriver": {
+    "param": "lossScale",
+    "rho": -0.391
+   },
+   "airportDepDelay": {
+    "p10": -3.432,
+    "median": -0.661,
+    "p90": 0,
+    "worseShare": 0.042
+   },
+   "networkDepDelay": {
+    "p10": -0.321,
+    "median": 0,
+    "p90": 0.031,
+    "worseShare": 0.042
+   },
+   "networkDiversions": {
+    "p10": -0.25,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "ORD",
+   "disruption": "surface",
+   "name": "Surface incident / taxiway blockage",
+   "defaultPick": "No response",
+   "samePick": 1,
+   "improves": 0,
+   "beatsPlaybook": 1,
+   "alternatives": [],
+   "improve": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0
+   },
+   "topDriver": {
+    "param": "capacityScale",
+    "rho": 0
+   },
+   "pickDriver": null,
+   "airportDepDelay": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "DFW",
+   "disruption": "weather",
+   "name": "Severe weather",
+   "defaultPick": "No response",
+   "samePick": 0.667,
+   "improves": 0.083,
+   "beatsPlaybook": 1,
+   "alternatives": [
+    {
+     "label": "Runway configuration change",
+     "n": 6
+    },
+    {
+     "label": "Increase spacing",
+     "n": 2
+    }
+   ],
+   "improve": {
+    "p10": -5.1,
+    "median": 0,
+    "p90": 0
+   },
+   "topDriver": {
+    "param": "holdLimit",
+    "rho": -0.404
+   },
+   "pickDriver": {
+    "param": "rwycfgRwy",
+    "rho": 0.396
+   },
+   "airportDepDelay": {
+    "p10": -1.641,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -0.571,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "DFW",
+   "disruption": "runway",
+   "name": "Runway closure",
+   "defaultPick": "No response",
+   "samePick": 0.958,
+   "improves": 0,
+   "beatsPlaybook": 0.833,
+   "alternatives": [
+    {
+     "label": "Runway configuration change",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0
+   },
+   "topDriver": {
+    "param": "spacingCap",
+    "rho": 0.316
+   },
+   "pickDriver": {
+    "param": "spacingCap",
+    "rho": -0.316
+   },
+   "airportDepDelay": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "DFW",
+   "disruption": "comms_tower",
+   "name": "Tower communications loss",
+   "defaultPick": "No response",
+   "samePick": 0.375,
+   "improves": 0.458,
+   "beatsPlaybook": 0.625,
+   "alternatives": [
+    {
+     "label": "Activate backup communications",
+     "n": 15
+    }
+   ],
+   "improve": {
+    "p10": -0.701,
+    "median": 0,
+    "p90": 0.69
+   },
+   "topDriver": {
+    "param": "focusCapScale",
+    "rho": -0.44
+   },
+   "pickDriver": {
+    "param": "lossScale",
+    "rho": 0.79
+   },
+   "airportDepDelay": {
+    "p10": -9.253,
+    "median": -1.865,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -3.245,
+    "median": -0.847,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "DFW",
+   "disruption": "comms_collapse",
+   "name": "Regional / total comms collapse",
+   "defaultPick": "Activate backup communications",
+   "samePick": 0.917,
+   "improves": 0.958,
+   "beatsPlaybook": 0.875,
+   "alternatives": [
+    {
+     "label": "Activate backup communications + Divert long holds",
+     "n": 1
+    },
+    {
+     "label": "No response",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": 0.265,
+    "median": 0.67,
+    "p90": 0.87
+   },
+   "topDriver": {
+    "param": "backupComms",
+    "rho": -0.803
+   },
+   "pickDriver": {
+    "param": "gdpRate",
+    "rho": 0.457
+   },
+   "airportDepDelay": {
+    "p10": -20.188,
+    "median": -13.351,
+    "p90": -5.74,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -3.159,
+    "median": -1.195,
+    "p90": 0.224,
+    "worseShare": 0.208
+   },
+   "networkDiversions": {
+    "p10": -21.5,
+    "median": -8.75,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "DFW",
+   "disruption": "feed",
+   "name": "Data-feed outage",
+   "defaultPick": "No response",
+   "samePick": 0.375,
+   "improves": 0.292,
+   "beatsPlaybook": 0.75,
+   "alternatives": [
+    {
+     "label": "Manual coordination procedures",
+     "n": 15
+    }
+   ],
+   "improve": {
+    "p10": -1.731,
+    "median": 0,
+    "p90": 0.677
+   },
+   "topDriver": {
+    "param": "lossScale",
+    "rho": 0.621
+   },
+   "pickDriver": {
+    "param": "capacityScale",
+    "rho": -0.417
+   },
+   "airportDepDelay": {
+    "p10": -9.42,
+    "median": -0.565,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -2.809,
+    "median": -0.245,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "DFW",
+   "disruption": "power",
+   "name": "Power failure cascade",
+   "defaultPick": "Manual coordination procedures",
+   "samePick": 0.333,
+   "improves": 0.375,
+   "beatsPlaybook": 0.417,
+   "alternatives": [
+    {
+     "label": "No response",
+     "n": 6
+    },
+    {
+     "label": "Activate backup communications",
+     "n": 5
+    },
+    {
+     "label": "Activate backup communications + Manual coordination procedures",
+     "n": 5
+    }
+   ],
+   "improve": {
+    "p10": -0.21,
+    "median": 0,
+    "p90": 0.218
+   },
+   "topDriver": {
+    "param": "divertHold",
+    "rho": 0.589
+   },
+   "pickDriver": {
+    "param": "backupComms",
+    "rho": -0.498
+   },
+   "airportDepDelay": {
+    "p10": -3.017,
+    "median": -1.091,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -0.317,
+    "median": -0.143,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": -2.25,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "DFW",
+   "disruption": "surface",
+   "name": "Surface incident / taxiway blockage",
+   "defaultPick": "No response",
+   "samePick": 1,
+   "improves": 0,
+   "beatsPlaybook": 1,
+   "alternatives": [],
+   "improve": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0
+   },
+   "topDriver": {
+    "param": "capacityScale",
+    "rho": 0
+   },
+   "pickDriver": null,
+   "airportDepDelay": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "IAH",
+   "disruption": "weather",
+   "name": "Severe weather",
+   "defaultPick": "No response",
+   "samePick": 0.5,
+   "improves": 0.292,
+   "beatsPlaybook": 1,
+   "alternatives": [
+    {
+     "label": "Runway configuration change",
+     "n": 12
+    }
+   ],
+   "improve": {
+    "p10": -0.135,
+    "median": 0,
+    "p90": 0.356
+   },
+   "topDriver": {
+    "param": "divertHold",
+    "rho": -0.412
+   },
+   "pickDriver": {
+    "param": "warmupMin",
+    "rho": -0.614
+   },
+   "airportDepDelay": {
+    "p10": -7.08,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -1.643,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "IAH",
+   "disruption": "runway",
+   "name": "Runway closure",
+   "defaultPick": "No response",
+   "samePick": 0.875,
+   "improves": 0.042,
+   "beatsPlaybook": 0.833,
+   "alternatives": [
+    {
+     "label": "Runway configuration change",
+     "n": 2
+    },
+    {
+     "label": "Divert long holds",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0
+   },
+   "topDriver": {
+    "param": "backupComms",
+    "rho": 0.352
+   },
+   "pickDriver": {
+    "param": "rwyLossScale",
+    "rho": 0.391
+   },
+   "airportDepDelay": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.042
+   }
+  },
+  {
+   "airport": "IAH",
+   "disruption": "comms_tower",
+   "name": "Tower communications loss",
+   "defaultPick": "Activate backup communications",
+   "samePick": 0.75,
+   "improves": 0.625,
+   "beatsPlaybook": 0.542,
+   "alternatives": [
+    {
+     "label": "No response",
+     "n": 6
+    }
+   ],
+   "improve": {
+    "p10": 0,
+    "median": 0.129,
+    "p90": 0.652
+   },
+   "topDriver": {
+    "param": "lossScale",
+    "rho": 0.747
+   },
+   "pickDriver": {
+    "param": "lossScale",
+    "rho": -0.514
+   },
+   "airportDepDelay": {
+    "p10": -16.037,
+    "median": -5.525,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -2.706,
+    "median": -1.128,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": -7,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "IAH",
+   "disruption": "comms_collapse",
+   "name": "Regional / total comms collapse",
+   "defaultPick": "Activate backup communications",
+   "samePick": 0.708,
+   "improves": 0.875,
+   "beatsPlaybook": 0.875,
+   "alternatives": [
+    {
+     "label": "Activate backup communications + Divert long holds",
+     "n": 4
+    },
+    {
+     "label": "No response",
+     "n": 2
+    },
+    {
+     "label": "Divert long holds",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": 0,
+    "median": 0.409,
+    "p90": 0.75
+   },
+   "topDriver": {
+    "param": "backupComms",
+    "rho": -0.548
+   },
+   "pickDriver": {
+    "param": "backupComms",
+    "rho": 0.391
+   },
+   "airportDepDelay": {
+    "p10": -25.576,
+    "median": -13.099,
+    "p90": -2.55,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -2.135,
+    "median": 0.403,
+    "p90": 1.602,
+    "worseShare": 0.542
+   },
+   "networkDiversions": {
+    "p10": -24.5,
+    "median": -8.25,
+    "p90": 0,
+    "worseShare": 0.083
+   }
+  },
+  {
+   "airport": "IAH",
+   "disruption": "feed",
+   "name": "Data-feed outage",
+   "defaultPick": "Manual coordination procedures",
+   "samePick": 0.792,
+   "improves": 0.667,
+   "beatsPlaybook": 0.75,
+   "alternatives": [
+    {
+     "label": "No response",
+     "n": 5
+    }
+   ],
+   "improve": {
+    "p10": -0.038,
+    "median": 0.311,
+    "p90": 0.56
+   },
+   "topDriver": {
+    "param": "lossScale",
+    "rho": 0.535
+   },
+   "pickDriver": {
+    "param": "warmupMin",
+    "rho": 0.452
+   },
+   "airportDepDelay": {
+    "p10": -14.823,
+    "median": -6.109,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -2.399,
+    "median": -1.131,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": -2.5,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "IAH",
+   "disruption": "power",
+   "name": "Power failure cascade",
+   "defaultPick": "Activate backup communications + Manual coordination procedures",
+   "samePick": 0.208,
+   "improves": 0.458,
+   "beatsPlaybook": 0.292,
+   "alternatives": [
+    {
+     "label": "No response",
+     "n": 10
+    },
+    {
+     "label": "Manual coordination procedures",
+     "n": 6
+    },
+    {
+     "label": "Activate backup communications",
+     "n": 2
+    },
+    {
+     "label": "Divert long holds + Manual coordination procedures",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": 0,
+    "median": 0.022,
+    "p90": 0.133
+   },
+   "topDriver": {
+    "param": "gdpRate",
+    "rho": 0.234
+   },
+   "pickDriver": {
+    "param": "holdLimit",
+    "rho": -0.297
+   },
+   "airportDepDelay": {
+    "p10": -4.203,
+    "median": -1.745,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -0.303,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.042
+   },
+   "networkDiversions": {
+    "p10": -1.5,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.042
+   }
+  },
+  {
+   "airport": "IAH",
+   "disruption": "surface",
+   "name": "Surface incident / taxiway blockage",
+   "defaultPick": "No response",
+   "samePick": 0.958,
+   "improves": 0,
+   "beatsPlaybook": 0.958,
+   "alternatives": [
+    {
+     "label": "Divert long holds",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0
+   },
+   "topDriver": {
+    "param": "spacingCap",
+    "rho": 0.316
+   },
+   "pickDriver": {
+    "param": "spacingCap",
+    "rho": -0.316
+   },
+   "airportDepDelay": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.042
+   }
+  },
+  {
+   "airport": "DTW",
+   "disruption": "weather",
+   "name": "Severe weather",
+   "defaultPick": "No response",
+   "samePick": 0.25,
+   "improves": 0.458,
+   "beatsPlaybook": 1,
+   "alternatives": [
+    {
+     "label": "Runway configuration change",
+     "n": 18
+    }
+   ],
+   "improve": {
+    "p10": -1.895,
+    "median": 0,
+    "p90": 0.514
+   },
+   "topDriver": {
+    "param": "lossScale",
+    "rho": 0.546
+   },
+   "pickDriver": {
+    "param": "warmupMin",
+    "rho": -0.417
+   },
+   "airportDepDelay": {
+    "p10": -5.607,
+    "median": -0.983,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -0.962,
+    "median": -0.281,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "DTW",
+   "disruption": "runway",
+   "name": "Runway closure",
+   "defaultPick": "No response",
+   "samePick": 0.75,
+   "improves": 0.042,
+   "beatsPlaybook": 0.875,
+   "alternatives": [
+    {
+     "label": "Runway configuration change",
+     "n": 6
+    }
+   ],
+   "improve": {
+    "p10": -0.378,
+    "median": 0,
+    "p90": 0
+   },
+   "topDriver": {
+    "param": "gdpRate",
+    "rho": 0.466
+   },
+   "pickDriver": {
+    "param": "lossScale",
+    "rho": 0.57
+   },
+   "airportDepDelay": {
+    "p10": -1.102,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -0.175,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "DTW",
+   "disruption": "comms_tower",
+   "name": "Tower communications loss",
+   "defaultPick": "Activate backup communications",
+   "samePick": 0.792,
+   "improves": 0.667,
+   "beatsPlaybook": 0.75,
+   "alternatives": [
+    {
+     "label": "No response",
+     "n": 4
+    },
+    {
+     "label": "Divert long holds",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": -0.03,
+    "median": 0.365,
+    "p90": 0.74
+   },
+   "topDriver": {
+    "param": "lossScale",
+    "rho": 0.757
+   },
+   "pickDriver": {
+    "param": "backupComms",
+    "rho": 0.422
+   },
+   "airportDepDelay": {
+    "p10": -10.637,
+    "median": -4.831,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -1.439,
+    "median": -0.781,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0.042
+   }
+  },
+  {
+   "airport": "DTW",
+   "disruption": "comms_collapse",
+   "name": "Regional / total comms collapse",
+   "defaultPick": "Activate backup communications + Divert long holds",
+   "samePick": 0.083,
+   "improves": 0.917,
+   "beatsPlaybook": 0.875,
+   "alternatives": [
+    {
+     "label": "Activate backup communications",
+     "n": 21
+    },
+    {
+     "label": "No response",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": 0.15,
+    "median": 0.511,
+    "p90": 0.808
+   },
+   "topDriver": {
+    "param": "backupComms",
+    "rho": -0.702
+   },
+   "pickDriver": {
+    "param": "manualProc",
+    "rho": 0.479
+   },
+   "airportDepDelay": {
+    "p10": -23.927,
+    "median": -12.155,
+    "p90": -2.486,
+    "worseShare": 0.042
+   },
+   "networkDepDelay": {
+    "p10": -2.432,
+    "median": -0.376,
+    "p90": 0.41,
+    "worseShare": 0.333
+   },
+   "networkDiversions": {
+    "p10": -27.25,
+    "median": -13,
+    "p90": 0,
+    "worseShare": 0.042
+   }
+  },
+  {
+   "airport": "DTW",
+   "disruption": "feed",
+   "name": "Data-feed outage",
+   "defaultPick": "Manual coordination procedures",
+   "samePick": 0.875,
+   "improves": 0.708,
+   "beatsPlaybook": 0.75,
+   "alternatives": [
+    {
+     "label": "No response",
+     "n": 3
+    }
+   ],
+   "improve": {
+    "p10": -0.215,
+    "median": 0.287,
+    "p90": 0.818
+   },
+   "topDriver": {
+    "param": "lossScale",
+    "rho": 0.798
+   },
+   "pickDriver": {
+    "param": "gdpMaxHold",
+    "rho": 0.446
+   },
+   "airportDepDelay": {
+    "p10": -12.957,
+    "median": -6.172,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -1.809,
+    "median": -0.932,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  },
+  {
+   "airport": "DTW",
+   "disruption": "power",
+   "name": "Power failure cascade",
+   "defaultPick": "Ground stop (focus-airport-bound)",
+   "samePick": 0.042,
+   "improves": 0.458,
+   "beatsPlaybook": 0.292,
+   "alternatives": [
+    {
+     "label": "Manual coordination procedures",
+     "n": 12
+    },
+    {
+     "label": "Divert long holds + Manual coordination procedures",
+     "n": 3
+    },
+    {
+     "label": "Activate backup communications + Manual coordination procedures",
+     "n": 2
+    },
+    {
+     "label": "No response",
+     "n": 2
+    },
+    {
+     "label": "Activate backup communications",
+     "n": 2
+    },
+    {
+     "label": "Divert long holds + Ground stop (focus-airport-bound)",
+     "n": 1
+    },
+    {
+     "label": "Divert long holds",
+     "n": 1
+    }
+   ],
+   "improve": {
+    "p10": -0.058,
+    "median": 0.023,
+    "p90": 0.186
+   },
+   "topDriver": {
+    "param": "warmupMin",
+    "rho": 0.544
+   },
+   "pickDriver": {
+    "param": "warmupMin",
+    "rho": 0.316
+   },
+   "airportDepDelay": {
+    "p10": -8.078,
+    "median": -1.478,
+    "p90": -0.049,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": -0.197,
+    "median": -0.022,
+    "p90": 0.103,
+    "worseShare": 0.125
+   },
+   "networkDiversions": {
+    "p10": -2.75,
+    "median": 0,
+    "p90": 12.25,
+    "worseShare": 0.208
+   }
+  },
+  {
+   "airport": "DTW",
+   "disruption": "surface",
+   "name": "Surface incident / taxiway blockage",
+   "defaultPick": "No response",
+   "samePick": 1,
+   "improves": 0,
+   "beatsPlaybook": 1,
+   "alternatives": [],
+   "improve": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0
+   },
+   "topDriver": {
+    "param": "capacityScale",
+    "rho": 0
+   },
+   "pickDriver": null,
+   "airportDepDelay": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDepDelay": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   },
+   "networkDiversions": {
+    "p10": 0,
+    "median": 0,
+    "p90": 0,
+    "worseShare": 0
+   }
+  }
+ ]
+}

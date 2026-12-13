@@ -1,0 +1,95 @@
+# AeroFlo assumption sensitivity across detailed airports
+
+> Synthetic model output with **placeholder assumption ranges** (not expert-reviewed). It shows where each airport's result depends on an assumption; it says nothing about real-world validity. Generated 2026-12-13 by `npm run sensitivity -- --samples 24 --seeds 4`, AeroFlo ZIP 2D network model 2.0.0, airport profiles 1.0.0, commit 59ccbee (uncommitted changes).
+
+## Design
+
+- **Varied** (15, independently, Latin hypercube, 24 sets, sample seed 2026): `capacityScale` 0.85–1.15; `warmupMin` 180–300; `lossScale` 0.6–1.4; `focusCapScale` 0.8–1.2; `rwyLossScale` 0.7–1.3; `metroScale` 0.5–1.5; `holdLimit` 40–70; `divertHold` 15–30; `backupComms` 0.3–0.7; `manualProc` 0.35–0.75; `rwycfgWx` 0.5–0.9; `rwycfgRwy` 0.7–1; `spacingCap` 0.88–0.96; `gdpRate` 0.9–1; `gdpMaxHold` 90–180. Ranges and meanings: [`research/assumptions.json`](../../research/assumptions.json).
+- **Profile-level**: `focusCapScale` (the focus airport's own synthetic rate) and `rwyLossScale` (its runway-loss shares) act through each airport's profile; `capacityScale` and `lossScale` act on every airport.
+- **Held fixed**: Individual facility impact factors (IMPACT table) - only scaled together through lossScale; Weather capacity loss by weather type (WX_LOSS) - only scaled together through lossScale; runway-closure loss shares are scaled together (rwyLossScale), never one runway at a time; Traffic volume (720 aircraft), the focus airport's share of traffic (15%) and the airport list and weights; Turnaround times, flight leg times and schedule shape; The structure of the ground delay program (slot rules, when it starts and ends) - only its rate and maximum hold are varied; Risk index weights and the 'safer' threshold; Response start time options (0/10/30 min) and the pairs the advisor tries; Correlation between assumptions: each range is sampled independently; Airport profile structure: FAA runway layouts, the modeled flows and which runways they use, diversion alternates and metro groupings are fixed in every sample; Other network airports' rates individually - only scaled together through capacityScale.
+- **Same at every airport**: the 24 assumption sets, the selection seed 11, the 4 evaluation seeds (2001, 2002, 2003, 2004), the disruption templates and the score-weight grid (hold ∈ {1, 1.5, 2.5}, diversion ∈ {60, 120, 240}, missing ∈ {60, 120, 240}). Airport profiles differ and are not held equal.
+- Seed variation, assumption variation and score-weight variation are reported separately in each airport's report and are not added together.
+
+## Results
+
+Shares are of the assumption sets. Pick's score change: worst 10% / median / best 10% across assumption sets (negative is better). Measure changes: pick minus no response, 10th pct / median / 90th pct; airport = the focus airport only, network = all airports.
+
+| Airport | Disruption | Default pick | Same pick | Improves | Beats playbook | Pick's score change | Alternatives preferred instead (sets) | Strongest driver (ρ) | Airport: avg dep delay (min) | Network: avg dep delay (min) | Network: diversions |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| JFK | Severe weather | Runway configuration change | 50% | 67% | 100% | 0% / −28% / −54% | No response (6); Divert long holds + Runway configuration change (3); Divert long holds (3) | `lossScale` (0.53) | -17.5 / -5.3 / 0.0 | -1.2 / -0.4 / 0.0 | 0.0 / 0.0 / 12.0 |
+| JFK | Runway closure | Runway configuration change | 17% | 29% | 71% | 0% / 0% / −22% | No response (15); Divert long holds (3); Divert long holds + Runway configuration change (1); Ground stop (focus-airport-bound) (1) | `lossScale` (0.645) | -12.7 / 0.0 / 0.0 | -0.6 / 0.0 / 0.0 | 0.0 / 0.0 / 8.5 |
+| JFK | Tower communications loss | Activate backup communications | 67% | 79% | 67% | 0% / −46% / −69% | No response (5); Activate backup communications + Divert long holds (3) | `backupComms` (-0.493) | -20.4 / -8.3 / 0.0 | -1.6 / -0.7 / 0.0 | -4.2 / 0.0 / 1.0 |
+| JFK | Regional / total comms collapse | Activate backup communications + Divert long holds | 29% | 96% | 75% | −6% / −42% / −71% | Activate backup communications (12); Divert long holds (4); No response (1) | `backupComms` (-0.573) | -29.0 / -18.8 / -5.1 | -2.1 / -0.8 / 0.0 | -20.5 / -7.7 / 14.3 |
+| JFK | Data-feed outage | Manual coordination procedures | 67% | 88% | 58% | 0% / −44% / −63% | Divert long holds + Manual coordination procedures (4); No response (3); Divert long holds (1) | `manualProc` (-0.619) | -21.0 / -10.6 / 0.0 | -1.8 / -0.8 / 0.0 | -4.7 / 0.0 / 8.5 |
+| JFK | Power failure cascade | Divert long holds + Manual coordination procedures | 8% | 79% | 58% | +2% / −16% / −37% | Divert long holds (12); Manual coordination procedures (3); Activate backup communications + Divert long holds (2); No response (2); Divert long holds + Ground stop (focus-airport-bound) (1); Ground stop (focus-airport-bound) (1); Ground stop (focus-airport-bound) + Manual coordination procedures (1) | `focusCapScale` (-0.614) | -22.3 / -13.4 / 0.0 | -0.2 / -0.1 / 0.6 | -0.7 / 13.0 / 25.5 |
+| JFK | Surface incident / taxiway blockage | No response | 83% | 13% | 96% | 0% / 0% / −11% | Divert long holds (2); Divert long holds + Ground stop (focus-airport-bound) (1); Ground stop (focus-airport-bound) (1) | `focusCapScale` (-0.376) | -4.3 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 | 0.0 / 0.0 / 7.0 |
+| LGA | Severe weather | No response | 29% | 67% | 100% | 0% / −30% / −48% | Runway configuration change (11); Divert long holds + Runway configuration change (3); Divert long holds (2); Ground stop (focus-airport-bound) + Runway configuration change (1) | `lossScale` (0.652) | -16.9 / -6.6 / 0.0 | -1.0 / -0.4 / 0.0 | -4.5 / 0.0 / 14.3 |
+| LGA | Runway closure | No response | 58% | 33% | 67% | 0% / 0% / −36% | Divert long holds + Runway configuration change (4); Divert long holds (3); Runway configuration change (2); Increase spacing (1) | `capacityScale` (-0.52) | -18.0 / 0.0 / 0.0 | -0.9 / 0.0 / 0.0 | 0.0 / 0.0 / 14.3 |
+| LGA | Tower communications loss | Activate backup communications | 67% | 75% | 58% | 0% / −33% / −66% | No response (4); Increase spacing (1); Divert long holds (1); Ground stop (focus-airport-bound) (1); Activate backup communications + Divert long holds (1) | `lossScale` (0.488) | -21.5 / -9.2 / 0.0 | -1.3 / -0.5 / 0.0 | -9.2 / 0.0 / 0.0 |
+| LGA | Regional / total comms collapse | Activate backup communications | 46% | 100% | 83% | −18% / −43% / −63% | Activate backup communications + Divert long holds (9); Divert long holds (4) | `backupComms` (-0.556) | -27.3 / -21.2 / -4.2 | -2.4 / -1.1 / -0.3 | -24.7 / -6.0 / 17.8 |
+| LGA | Data-feed outage | Manual coordination procedures | 67% | 83% | 58% | 0% / −32% / −66% | Divert long holds + Manual coordination procedures (3); No response (2); Increase spacing (1); Ground stop (focus-airport-bound) + Manual coordination procedures (1); Divert long holds (1) | `manualProc` (-0.669) | -23.3 / -10.1 / 0.0 | -1.9 / -0.6 / 0.0 | -7.2 / 0.0 / 2.3 |
+| LGA | Power failure cascade | Activate backup communications + Manual coordination procedures | 0% | 58% | 54% | +10% / −21% / −39% | Divert long holds (11); No response (4); Divert long holds + Manual coordination procedures (3); Manual coordination procedures (2); Ground stop (focus-airport-bound) + Manual coordination procedures (1); Activate backup communications (1); Activate backup communications + Divert long holds (1); Ground stop (focus-airport-bound) (1) | `capacityScale` (-0.681) | -24.7 / -12.1 / 0.0 | -0.2 / -0.1 / 0.0 | -1.0 / 14.5 / 23.0 |
+| LGA | Surface incident / taxiway blockage | No response | 83% | 8% | 92% | 0% / 0% / 0% | Increase spacing (2); Ground delay program (1); Divert long holds (1) | `metroScale` (0.473) | 0.0 / 0.0 / 0.0 | 0.0 / 0.0 / 0.1 | 0.0 / 0.0 / 0.0 |
+| EWR | Severe weather | Runway configuration change | 67% | 54% | 100% | +18% / −7% / −51% | No response (6); Ground stop (focus-airport-bound) (1); Divert long holds (1) | `rwycfgWx` (-0.397) | -10.9 / -3.0 / 0.0 | -1.0 / -0.4 / 0.0 | -6.7 / 0.0 / 0.0 |
+| EWR | Runway closure | No response | 71% | 21% | 79% | 0% / 0% / −20% | Runway configuration change (5); Divert long holds + Runway configuration change (1); Ground stop (focus-airport-bound) (1) | `lossScale` (0.482) | -5.8 / 0.0 / 0.0 | -0.4 / 0.0 / 0.0 | -0.2 / 0.0 / 0.0 |
+| EWR | Tower communications loss | Activate backup communications | 71% | 67% | 58% | +34% / −38% / −63% | No response (5); Activate backup communications + Ground stop (focus-airport-bound) (1); Divert long holds (1) | `lossScale` (0.567) | -13.9 / -6.3 / 0.0 | -1.1 / -0.4 / 0.0 | -8.2 / 0.0 / 0.0 |
+| EWR | Regional / total comms collapse | Activate backup communications | 63% | 96% | 88% | −20% / −40% / −78% | Activate backup communications + Divert long holds (7); No response (1); Divert long holds (1) | `backupComms` (-0.605) | -25.5 / -15.1 / -5.3 | -2.4 / -1.1 / -0.1 | -25.0 / -11.5 / 2.3 |
+| EWR | Data-feed outage | No response | 29% | 67% | 63% | 0% / −30% / −58% | Manual coordination procedures (16); Divert long holds (1) | `lossScale` (0.296) | -17.6 / -6.1 / 0.0 | -1.4 / -0.5 / 0.0 | -6.7 / 0.0 / 0.0 |
+| EWR | Power failure cascade | Divert long holds + Manual coordination procedures | 17% | 71% | 67% | +2% / −15% / −37% | Divert long holds (6); Manual coordination procedures (4); Activate backup communications + Manual coordination procedures (4); No response (3); Activate backup communications (1); Activate backup communications + Divert long holds (1); Divert long holds + Ground stop (focus-airport-bound) (1) | `focusCapScale` (-0.557) | -20.4 / -5.4 / 0.0 | -0.2 / -0.1 / 0.0 | -4.2 / 8.5 / 18.8 |
+| EWR | Surface incident / taxiway blockage | No response | 92% | 8% | 100% | 0% / 0% / 0% | Ground stop (focus-airport-bound) (1); Divert long holds (1) | `focusCapScale` (-0.438) | 0.0 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 |
+| LAX | Severe weather | Runway configuration change | 54% | 38% | 100% | +73% / 0% / −45% | No response (11) | `lossScale` (0.673) | -2.7 / -0.2 / 0.0 | -0.6 / -0.1 / 0.0 | 0.0 / 0.0 / 0.0 |
+| LAX | Runway closure | No response | 58% | 13% | 96% | +138% / 0% / −4% | Runway configuration change (9); Increase spacing (1) | `metroScale` (-0.297) | -0.6 / 0.0 / 0.0 | -0.1 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 |
+| LAX | Tower communications loss | No response | 42% | 50% | 71% | 0% / −5% / −77% | Activate backup communications (14) | `lossScale` (0.667) | -9.6 / -0.9 / 0.0 | -1.8 / -0.2 / 0.0 | 0.0 / 0.0 / 0.0 |
+| LAX | Regional / total comms collapse | Activate backup communications | 92% | 100% | 88% | −21% / −59% / −93% | Activate backup communications + Divert long holds (2) | `backupComms` (-0.776) | -23.3 / -12.6 / -4.9 | -2.2 / -1.1 / 0.2 | -24.5 / -8.7 / 0.0 |
+| LAX | Data-feed outage | Manual coordination procedures | 71% | 54% | 67% | +55% / −15% / −74% | No response (7) | `lossScale` (0.592) | -8.7 / -2.5 / 0.0 | -1.7 / -0.7 / 0.0 | 0.0 / 0.0 / 0.0 |
+| LAX | Power failure cascade | Divert long holds + Manual coordination procedures | 13% | 42% | 21% | +17% / 0% / −18% | Manual coordination procedures (6); No response (5); Divert long holds (4); Activate backup communications + Manual coordination procedures (4); Ground stop (focus-airport-bound) + Manual coordination procedures (1); Activate backup communications (1) | `holdLimit` (-0.377) | -9.6 / -2.0 / 0.0 | -0.2 / -0.1 / 0.0 | -4.5 / 0.0 / 17.5 |
+| LAX | Surface incident / taxiway blockage | No response | 100% | 0% | 100% | 0% / 0% / 0% | none | `capacityScale` (0) | 0.0 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 |
+| ORD | Severe weather | No response | 75% | 8% | 100% | +21% / 0% / 0% | Runway configuration change (6) | `metroScale` (-0.482) | -1.3 / 0.0 / 0.0 | -0.4 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 |
+| ORD | Runway closure | No response | 96% | 0% | 92% | 0% / 0% / 0% | Increase spacing (1) | `divertHold` (-0.347) | 0.0 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 |
+| ORD | Tower communications loss | No response | 25% | 50% | 63% | +212% / −51% / −79% | Activate backup communications (18) | `lossScale` (0.666) | -10.3 / -1.9 / 0.0 | -2.0 / -0.6 / 0.0 | 0.0 / 0.0 / 0.0 |
+| ORD | Regional / total comms collapse | Activate backup communications | 100% | 100% | 88% | −38% / −71% / −95% | none | `backupComms` (-0.822) | -20.6 / -12.5 / -5.8 | -3.4 / -1.8 / 0.4 | -27.0 / -13.0 / 0.0 |
+| ORD | Data-feed outage | No response | 29% | 50% | 71% | +66% / −14% / −65% | Manual coordination procedures (17) | `lossScale` (0.717) | -6.1 / -2.6 / 0.0 | -1.9 / -0.7 / 0.0 | 0.0 / 0.0 / 0.0 |
+| ORD | Power failure cascade | Manual coordination procedures | 42% | 29% | 46% | +24% / 0% / −10% | No response (8); Activate backup communications + Manual coordination procedures (4); Activate backup communications (2) | `focusCapScale` (-0.472) | -3.4 / -0.7 / 0.0 | -0.3 / 0.0 / 0.0 | -0.2 / 0.0 / 0.0 |
+| ORD | Surface incident / taxiway blockage | No response | 100% | 0% | 100% | 0% / 0% / 0% | none | `capacityScale` (0) | 0.0 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 |
+| DFW | Severe weather | No response | 67% | 8% | 100% | +510% / 0% / 0% | Runway configuration change (6); Increase spacing (2) | `holdLimit` (-0.404) | -1.6 / 0.0 / 0.0 | -0.6 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 |
+| DFW | Runway closure | No response | 96% | 0% | 83% | 0% / 0% / 0% | Runway configuration change (1) | `spacingCap` (0.316) | 0.0 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 |
+| DFW | Tower communications loss | No response | 38% | 46% | 63% | +70% / 0% / −69% | Activate backup communications (15) | `focusCapScale` (-0.44) | -9.3 / -1.9 / 0.0 | -3.2 / -0.8 / 0.0 | 0.0 / 0.0 / 0.0 |
+| DFW | Regional / total comms collapse | Activate backup communications | 92% | 96% | 88% | −27% / −67% / −87% | Activate backup communications + Divert long holds (1); No response (1) | `backupComms` (-0.803) | -20.2 / -13.4 / -5.7 | -3.2 / -1.2 / 0.2 | -21.5 / -8.7 / 0.0 |
+| DFW | Data-feed outage | No response | 38% | 29% | 75% | +173% / 0% / −68% | Manual coordination procedures (15) | `lossScale` (0.621) | -9.4 / -0.6 / 0.0 | -2.8 / -0.2 / 0.0 | 0.0 / 0.0 / 0.0 |
+| DFW | Power failure cascade | Manual coordination procedures | 33% | 38% | 42% | +21% / 0% / −22% | No response (6); Activate backup communications (5); Activate backup communications + Manual coordination procedures (5) | `divertHold` (0.589) | -3.0 / -1.1 / 0.0 | -0.3 / -0.1 / 0.0 | -2.2 / 0.0 / 0.0 |
+| DFW | Surface incident / taxiway blockage | No response | 100% | 0% | 100% | 0% / 0% / 0% | none | `capacityScale` (0) | 0.0 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 |
+| IAH | Severe weather | No response | 50% | 29% | 100% | +13% / 0% / −36% | Runway configuration change (12) | `divertHold` (-0.412) | -7.1 / 0.0 / 0.0 | -1.6 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 |
+| IAH | Runway closure | No response | 88% | 4% | 83% | 0% / 0% / 0% | Runway configuration change (2); Divert long holds (1) | `backupComms` (0.352) | 0.0 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 |
+| IAH | Tower communications loss | Activate backup communications | 75% | 63% | 54% | 0% / −13% / −65% | No response (6) | `lossScale` (0.747) | -16.0 / -5.5 / 0.0 | -2.7 / -1.1 / 0.0 | -7.0 / 0.0 / 0.0 |
+| IAH | Regional / total comms collapse | Activate backup communications | 71% | 88% | 88% | 0% / −41% / −75% | Activate backup communications + Divert long holds (4); No response (2); Divert long holds (1) | `backupComms` (-0.548) | -25.6 / -13.1 / -2.5 | -2.1 / 0.4 / 1.6 | -24.5 / -8.2 / 0.0 |
+| IAH | Data-feed outage | Manual coordination procedures | 79% | 67% | 75% | +4% / −31% / −56% | No response (5) | `lossScale` (0.535) | -14.8 / -6.1 / 0.0 | -2.4 / -1.1 / 0.0 | -2.5 / 0.0 / 0.0 |
+| IAH | Power failure cascade | Activate backup communications + Manual coordination procedures | 21% | 46% | 29% | 0% / −2% / −13% | No response (10); Manual coordination procedures (6); Activate backup communications (2); Divert long holds + Manual coordination procedures (1) | `gdpRate` (0.234) | -4.2 / -1.7 / 0.0 | -0.3 / 0.0 / 0.0 | -1.5 / 0.0 / 0.0 |
+| IAH | Surface incident / taxiway blockage | No response | 96% | 0% | 96% | 0% / 0% / 0% | Divert long holds (1) | `spacingCap` (0.316) | 0.0 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 |
+| DTW | Severe weather | No response | 25% | 46% | 100% | +189% / 0% / −51% | Runway configuration change (18) | `lossScale` (0.546) | -5.6 / -1.0 / 0.0 | -1.0 / -0.3 / 0.0 | 0.0 / 0.0 / 0.0 |
+| DTW | Runway closure | No response | 75% | 4% | 88% | +38% / 0% / 0% | Runway configuration change (6) | `gdpRate` (0.466) | -1.1 / 0.0 / 0.0 | -0.2 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 |
+| DTW | Tower communications loss | Activate backup communications | 79% | 67% | 75% | +3% / −37% / −74% | No response (4); Divert long holds (1) | `lossScale` (0.757) | -10.6 / -4.8 / 0.0 | -1.4 / -0.8 / 0.0 | 0.0 / 0.0 / 0.0 |
+| DTW | Regional / total comms collapse | Activate backup communications + Divert long holds | 8% | 92% | 88% | −15% / −51% / −81% | Activate backup communications (21); No response (1) | `backupComms` (-0.702) | -23.9 / -12.2 / -2.5 | -2.4 / -0.4 / 0.4 | -27.2 / -13.0 / 0.0 |
+| DTW | Data-feed outage | Manual coordination procedures | 88% | 71% | 75% | +21% / −29% / −82% | No response (3) | `lossScale` (0.798) | -13.0 / -6.2 / 0.0 | -1.8 / -0.9 / 0.0 | 0.0 / 0.0 / 0.0 |
+| DTW | Power failure cascade | Ground stop (focus-airport-bound) | 4% | 46% | 29% | +6% / −2% / −19% | Manual coordination procedures (12); Divert long holds + Manual coordination procedures (3); Activate backup communications + Manual coordination procedures (2); No response (2); Activate backup communications (2); Divert long holds + Ground stop (focus-airport-bound) (1); Divert long holds (1) | `warmupMin` (0.544) | -8.1 / -1.5 / 0.0 | -0.2 / 0.0 / 0.1 | -2.7 / 0.0 / 12.3 |
+| DTW | Surface incident / taxiway blockage | No response | 100% | 0% | 100% | 0% / 0% / 0% | none | `capacityScale` (0) | 0.0 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0 |
+
+With 24 samples, |ρ| below about 0.409 is indistinguishable from noise.
+
+## Per-airport reports
+
+- [JFK](JFK/README.md) ([CSV](JFK/sensitivity.csv), [JSON](JFK/sensitivity.json))
+- [LGA](LGA/README.md) ([CSV](LGA/sensitivity.csv), [JSON](LGA/sensitivity.json))
+- [EWR](EWR/README.md) ([CSV](EWR/sensitivity.csv), [JSON](EWR/sensitivity.json))
+- [LAX](LAX/README.md) ([CSV](LAX/sensitivity.csv), [JSON](LAX/sensitivity.json))
+- [ORD](ORD/README.md) ([CSV](ORD/sensitivity.csv), [JSON](ORD/sensitivity.json))
+- [DFW](DFW/README.md) ([CSV](DFW/sensitivity.csv), [JSON](DFW/sensitivity.json))
+- [IAH](IAH/README.md) ([CSV](IAH/sensitivity.csv), [JSON](IAH/sensitivity.json))
+- [DTW](DTW/README.md) ([CSV](DTW/sensitivity.csv), [JSON](DTW/sensitivity.json))
+
+## Reproduce
+
+```bash
+npm run sensitivity -- --samples 24 --seeds 4
+```
+
+Runs one process per airport (8 at a time; 553s wall time here). Deterministic. Hypotheses in `research/hypotheses.json` are checked in each airport's report; they were written for JFK.

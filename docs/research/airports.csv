@@ -1,0 +1,57 @@
+airport,disruption,default_pick,same_pick_share,improves_share,beats_playbook_share,improve_p10,improve_median,improve_p90,top_driver,top_driver_rho,alternatives,airport_dep_delay_change_median,network_dep_delay_change_median,network_diversions_change_median
+JFK,weather,"Runway configuration change",0.5,0.667,1,0,0.278,0.539,lossScale,0.53,"No response (6); Divert long holds + Runway configuration change (3); Divert long holds (3)",-5.308,-0.438,0
+JFK,runway,"Runway configuration change",0.167,0.292,0.708,0,0,0.216,lossScale,0.645,"No response (15); Divert long holds (3); Divert long holds + Runway configuration change (1); Ground stop (focus-airport-bound) (1)",0,0,0
+JFK,comms_tower,"Activate backup communications",0.667,0.792,0.667,0,0.455,0.685,backupComms,-0.493,"No response (5); Activate backup communications + Divert long holds (3)",-8.278,-0.682,0
+JFK,comms_collapse,"Activate backup communications + Divert long holds",0.292,0.958,0.75,0.063,0.422,0.707,backupComms,-0.573,"Activate backup communications (12); Divert long holds (4); No response (1)",-18.84,-0.842,-7.75
+JFK,feed,"Manual coordination procedures",0.667,0.875,0.583,0,0.437,0.627,manualProc,-0.619,"Divert long holds + Manual coordination procedures (4); No response (3); Divert long holds (1)",-10.647,-0.841,0
+JFK,power,"Divert long holds + Manual coordination procedures",0.083,0.792,0.583,-0.023,0.156,0.367,focusCapScale,-0.614,"Divert long holds (12); Manual coordination procedures (3); Activate backup communications + Divert long holds (2); No response (2); Divert long holds + Ground stop (focus-airport-bound) (1); Ground stop (focus-airport-bound) (1); Ground stop (focus-airport-bound) + Manual coordination procedures (1)",-13.351,-0.109,13
+JFK,surface,"No response",0.833,0.125,0.958,0,0,0.11,focusCapScale,-0.376,"Divert long holds (2); Divert long holds + Ground stop (focus-airport-bound) (1); Ground stop (focus-airport-bound) (1)",0,0,0
+LGA,weather,"No response",0.292,0.667,1,0,0.299,0.476,lossScale,0.652,"Runway configuration change (11); Divert long holds + Runway configuration change (3); Divert long holds (2); Ground stop (focus-airport-bound) + Runway configuration change (1)",-6.616,-0.431,0
+LGA,runway,"No response",0.583,0.333,0.667,0,0,0.355,capacityScale,-0.52,"Divert long holds + Runway configuration change (4); Divert long holds (3); Runway configuration change (2); Increase spacing (1)",0,0,0
+LGA,comms_tower,"Activate backup communications",0.667,0.75,0.583,0,0.33,0.659,lossScale,0.488,"No response (4); Increase spacing (1); Divert long holds (1); Ground stop (focus-airport-bound) (1); Activate backup communications + Divert long holds (1)",-9.212,-0.524,0
+LGA,comms_collapse,"Activate backup communications",0.458,1,0.833,0.18,0.429,0.629,backupComms,-0.556,"Activate backup communications + Divert long holds (9); Divert long holds (4)",-21.185,-1.079,-6
+LGA,feed,"Manual coordination procedures",0.667,0.833,0.583,0,0.318,0.66,manualProc,-0.669,"Divert long holds + Manual coordination procedures (3); No response (2); Increase spacing (1); Ground stop (focus-airport-bound) + Manual coordination procedures (1); Divert long holds (1)",-10.063,-0.628,0
+LGA,power,"Activate backup communications + Manual coordination procedures",0,0.583,0.542,-0.098,0.211,0.385,capacityScale,-0.681,"Divert long holds (11); No response (4); Divert long holds + Manual coordination procedures (3); Manual coordination procedures (2); Ground stop (focus-airport-bound) + Manual coordination procedures (1); Activate backup communications (1); Activate backup communications + Divert long holds (1); Ground stop (focus-airport-bound) (1)",-12.141,-0.109,14.5
+LGA,surface,"No response",0.833,0.083,0.917,0,0,0,metroScale,0.473,"Increase spacing (2); Ground delay program (1); Divert long holds (1)",0,0,0
+EWR,weather,"Runway configuration change",0.667,0.542,1,-0.179,0.073,0.507,rwycfgWx,-0.397,"No response (6); Ground stop (focus-airport-bound) (1); Divert long holds (1)",-2.952,-0.356,0
+EWR,runway,"No response",0.708,0.208,0.792,0,0,0.197,lossScale,0.482,"Runway configuration change (5); Divert long holds + Runway configuration change (1); Ground stop (focus-airport-bound) (1)",0,0,0
+EWR,comms_tower,"Activate backup communications",0.708,0.667,0.583,-0.341,0.376,0.626,lossScale,0.567,"No response (5); Activate backup communications + Ground stop (focus-airport-bound) (1); Divert long holds (1)",-6.255,-0.408,0
+EWR,comms_collapse,"Activate backup communications",0.625,0.958,0.875,0.201,0.401,0.776,backupComms,-0.605,"Activate backup communications + Divert long holds (7); No response (1); Divert long holds (1)",-15.103,-1.139,-11.5
+EWR,feed,"No response",0.292,0.667,0.625,0,0.295,0.583,lossScale,0.296,"Manual coordination procedures (16); Divert long holds (1)",-6.135,-0.454,0
+EWR,power,"Divert long holds + Manual coordination procedures",0.167,0.708,0.667,-0.02,0.148,0.365,focusCapScale,-0.557,"Divert long holds (6); Manual coordination procedures (4); Activate backup communications + Manual coordination procedures (4); No response (3); Activate backup communications (1); Activate backup communications + Divert long holds (1); Divert long holds + Ground stop (focus-airport-bound) (1)",-5.436,-0.088,8.5
+EWR,surface,"No response",0.917,0.083,1,0,0,0,focusCapScale,-0.438,"Ground stop (focus-airport-bound) (1); Divert long holds (1)",0,0,0
+LAX,weather,"Runway configuration change",0.542,0.375,1,-0.731,0,0.445,lossScale,0.673,"No response (11)",-0.167,-0.059,0
+LAX,runway,"No response",0.583,0.125,0.958,-1.379,0,0.042,metroScale,-0.297,"Runway configuration change (9); Increase spacing (1)",0,0,0
+LAX,comms_tower,"No response",0.417,0.5,0.708,0,0.052,0.774,lossScale,0.667,"Activate backup communications (14)",-0.93,-0.163,0
+LAX,comms_collapse,"Activate backup communications",0.917,1,0.875,0.209,0.592,0.931,backupComms,-0.776,"Activate backup communications + Divert long holds (2)",-12.587,-1.085,-8.75
+LAX,feed,"Manual coordination procedures",0.708,0.542,0.667,-0.545,0.152,0.744,lossScale,0.592,"No response (7)",-2.467,-0.731,0
+LAX,power,"Divert long holds + Manual coordination procedures",0.125,0.417,0.208,-0.168,0,0.183,holdLimit,-0.377,"Manual coordination procedures (6); No response (5); Divert long holds (4); Activate backup communications + Manual coordination procedures (4); Ground stop (focus-airport-bound) + Manual coordination procedures (1); Activate backup communications (1)",-1.954,-0.089,0
+LAX,surface,"No response",1,0,1,0,0,0,capacityScale,0,"",0,0,0
+ORD,weather,"No response",0.75,0.083,1,-0.21,0,0,metroScale,-0.482,"Runway configuration change (6)",0,0,0
+ORD,runway,"No response",0.958,0,0.917,0,0,0,divertHold,-0.347,"Increase spacing (1)",0,0,0
+ORD,comms_tower,"No response",0.25,0.5,0.625,-2.119,0.512,0.789,lossScale,0.666,"Activate backup communications (18)",-1.924,-0.569,0
+ORD,comms_collapse,"Activate backup communications",1,1,0.875,0.381,0.71,0.948,backupComms,-0.822,"",-12.464,-1.752,-13
+ORD,feed,"No response",0.292,0.5,0.708,-0.665,0.139,0.649,lossScale,0.717,"Manual coordination procedures (17)",-2.621,-0.679,0
+ORD,power,"Manual coordination procedures",0.417,0.292,0.458,-0.237,0,0.099,focusCapScale,-0.472,"No response (8); Activate backup communications + Manual coordination procedures (4); Activate backup communications (2)",-0.661,0,0
+ORD,surface,"No response",1,0,1,0,0,0,capacityScale,0,"",0,0,0
+DFW,weather,"No response",0.667,0.083,1,-5.1,0,0,holdLimit,-0.404,"Runway configuration change (6); Increase spacing (2)",0,0,0
+DFW,runway,"No response",0.958,0,0.833,0,0,0,spacingCap,0.316,"Runway configuration change (1)",0,0,0
+DFW,comms_tower,"No response",0.375,0.458,0.625,-0.701,0,0.69,focusCapScale,-0.44,"Activate backup communications (15)",-1.865,-0.847,0
+DFW,comms_collapse,"Activate backup communications",0.917,0.958,0.875,0.265,0.67,0.87,backupComms,-0.803,"Activate backup communications + Divert long holds (1); No response (1)",-13.351,-1.195,-8.75
+DFW,feed,"No response",0.375,0.292,0.75,-1.731,0,0.677,lossScale,0.621,"Manual coordination procedures (15)",-0.565,-0.245,0
+DFW,power,"Manual coordination procedures",0.333,0.375,0.417,-0.21,0,0.218,divertHold,0.589,"No response (6); Activate backup communications (5); Activate backup communications + Manual coordination procedures (5)",-1.091,-0.143,0
+DFW,surface,"No response",1,0,1,0,0,0,capacityScale,0,"",0,0,0
+IAH,weather,"No response",0.5,0.292,1,-0.135,0,0.356,divertHold,-0.412,"Runway configuration change (12)",0,0,0
+IAH,runway,"No response",0.875,0.042,0.833,0,0,0,backupComms,0.352,"Runway configuration change (2); Divert long holds (1)",0,0,0
+IAH,comms_tower,"Activate backup communications",0.75,0.625,0.542,0,0.129,0.652,lossScale,0.747,"No response (6)",-5.525,-1.128,0
+IAH,comms_collapse,"Activate backup communications",0.708,0.875,0.875,0,0.409,0.75,backupComms,-0.548,"Activate backup communications + Divert long holds (4); No response (2); Divert long holds (1)",-13.099,0.403,-8.25
+IAH,feed,"Manual coordination procedures",0.792,0.667,0.75,-0.038,0.311,0.56,lossScale,0.535,"No response (5)",-6.109,-1.131,0
+IAH,power,"Activate backup communications + Manual coordination procedures",0.208,0.458,0.292,0,0.022,0.133,gdpRate,0.234,"No response (10); Manual coordination procedures (6); Activate backup communications (2); Divert long holds + Manual coordination procedures (1)",-1.745,0,0
+IAH,surface,"No response",0.958,0,0.958,0,0,0,spacingCap,0.316,"Divert long holds (1)",0,0,0
+DTW,weather,"No response",0.25,0.458,1,-1.895,0,0.514,lossScale,0.546,"Runway configuration change (18)",-0.983,-0.281,0
+DTW,runway,"No response",0.75,0.042,0.875,-0.378,0,0,gdpRate,0.466,"Runway configuration change (6)",0,0,0
+DTW,comms_tower,"Activate backup communications",0.792,0.667,0.75,-0.03,0.365,0.74,lossScale,0.757,"No response (4); Divert long holds (1)",-4.831,-0.781,0
+DTW,comms_collapse,"Activate backup communications + Divert long holds",0.083,0.917,0.875,0.15,0.511,0.808,backupComms,-0.702,"Activate backup communications (21); No response (1)",-12.155,-0.376,-13
+DTW,feed,"Manual coordination procedures",0.875,0.708,0.75,-0.215,0.287,0.818,lossScale,0.798,"No response (3)",-6.172,-0.932,0
+DTW,power,"Ground stop (focus-airport-bound)",0.042,0.458,0.292,-0.058,0.023,0.186,warmupMin,0.544,"Manual coordination procedures (12); Divert long holds + Manual coordination procedures (3); Activate backup communications + Manual coordination procedures (2); No response (2); Activate backup communications (2); Divert long holds + Ground stop (focus-airport-bound) (1); Divert long holds (1)",-1.478,-0.022,0
+DTW,surface,"No response",1,0,1,0,0,0,capacityScale,0,"",0,0,0

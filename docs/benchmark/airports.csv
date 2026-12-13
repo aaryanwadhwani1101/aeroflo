@@ -1,0 +1,57 @@
+airport,disruption,aeroflo_pick,selection_pct,evaluation_median_pct,no_response_score_median,vs_no_response_better,vs_no_response_worse,vs_no_response_tied,vs_playbook_better,vs_playbook_worse,vs_playbook_tied,airport_dep_delay_median_change,network_dep_delay_median_change,network_diversions_median_change,other_airports_impacted_median_change
+JFK,weather,"Runway configuration change",71.63,48.01,4616.69,19,1,0,20,0,0,-5.97,-0.78,0,0
+JFK,runway,"Runway configuration change",65.69,6.59,2349.99,11,9,0,0,0,20,-1.66,-0.18,0,0
+JFK,comms_tower,"Activate backup communications",78.13,73.67,5170.53,20,0,0,15,4,1,-9.91,-1.22,0,0
+JFK,comms_collapse,"Divert long holds + Activate backup communications",56.41,55.65,15934.36,20,0,0,20,0,0,-22.71,-1.48,-2,-7.5
+JFK,feed,"Manual coordination procedures",68.51,62.52,5598.71,20,0,0,14,6,0,-9.83,-1.34,0,0
+JFK,power,"Manual coordination procedures + Divert long holds",38.81,28.21,13572.33,20,0,0,19,1,0,-17.79,-0.16,18,-2
+JFK,surface,"No response (advisor found none that helps)",,,748.66,0,0,20,0,0,20,0,0,0,0
+LGA,weather,"No response (advisor found none that helps)",,,6610.77,0,0,20,20,0,0,0,0,0,0
+LGA,runway,"No response (advisor found none that helps)",,,4416.14,0,0,20,6,14,0,0,0,0,0
+LGA,comms_tower,"Activate backup communications",64.97,49.1,7514.1,20,0,0,0,0,20,-10.95,-0.97,0,0
+LGA,comms_collapse,"Activate backup communications",53.45,19.77,15770.06,18,2,0,14,6,0,-7.1,-1.47,-21.5,-5.5
+LGA,feed,"Manual coordination procedures",83.26,51.69,9335.53,20,0,0,14,6,0,-12.7,-1.15,0,-1
+LGA,power,"Activate backup communications + Manual coordination procedures",30.94,4.21,14360.11,15,5,0,0,0,20,-0.93,-0.08,-5,-1
+LGA,surface,"No response (advisor found none that helps)",,,1645.6,0,0,20,0,0,20,0,0,0,0
+EWR,weather,"Runway configuration change",32.69,33.92,4439.14,17,3,0,20,0,0,-5.19,-0.6,0,0
+EWR,runway,"No response (advisor found none that helps)",,,2416.01,0,0,20,8,12,0,0,0,0,0
+EWR,comms_tower,"Activate backup communications",45.5,51.6,5289.05,19,1,0,6,14,0,-7.15,-0.67,0,0
+EWR,comms_collapse,"Activate backup communications",74.55,28.18,15253.98,19,1,0,14,6,0,-9.64,-1.59,-22,-6
+EWR,feed,"No response (advisor found none that helps)",,,6177.88,0,0,20,2,18,0,0,0,0,0
+EWR,power,"Manual coordination procedures + Divert long holds",46.43,23.88,13455.9,18,2,0,15,5,0,-17.55,-0.15,21,-2
+EWR,surface,"No response (advisor found none that helps)",,,824.41,0,0,20,0,0,20,0,0,0,0
+LAX,weather,"Runway configuration change",55.67,31.21,526.74,13,7,0,20,0,0,-0.45,-0.11,0,0
+LAX,runway,"No response (advisor found none that helps)",,,170.3,0,0,20,4,2,14,0,0,0,0
+LAX,comms_tower,"No response (advisor found none that helps)",,,1190.48,0,0,20,8,12,0,0,0,0,0
+LAX,comms_collapse,"Activate backup communications",67.6,69.09,12059.7,20,0,0,18,2,0,-17.54,-1.55,-17,-1
+LAX,feed,"Manual coordination procedures",84.76,68.97,1495.11,12,8,0,5,8,7,-2.23,-0.53,0,0
+LAX,power,"Manual coordination procedures + Divert long holds",19.2,-17.3,8518.24,3,17,0,1,19,0,-9.25,-0.15,20.5,0
+LAX,surface,"No response (advisor found none that helps)",,,186.01,0,0,20,0,0,20,0,0,0,0
+ORD,weather,"No response (advisor found none that helps)",,,210.97,0,0,20,20,0,0,0,0,0,0
+ORD,runway,"No response (advisor found none that helps)",,,138.99,0,0,20,9,2,9,0,0,0,0
+ORD,comms_tower,"No response (advisor found none that helps)",,,1158.22,0,0,20,7,13,0,0,0,0,0
+ORD,comms_collapse,"Activate backup communications",90.7,77.15,9830.13,20,0,0,19,1,0,-16.68,-1.66,-17,-5
+ORD,feed,"No response (advisor found none that helps)",,,1121.92,0,0,20,7,13,0,0,0,0,0
+ORD,power,"Manual coordination procedures",19.57,-17.44,4490.59,9,11,0,3,17,0,-1.56,-0.09,0,0
+ORD,surface,"No response (advisor found none that helps)",,,199.93,0,0,20,0,0,20,0,0,0,0
+DFW,weather,"No response (advisor found none that helps)",,,170.54,0,0,20,20,0,0,0,0,0,0
+DFW,runway,"No response (advisor found none that helps)",,,145.66,0,0,20,4,0,16,0,0,0,0
+DFW,comms_tower,"No response (advisor found none that helps)",,,521.87,0,0,20,7,13,0,0,0,0,0
+DFW,comms_collapse,"Activate backup communications",61.48,64.77,9558.47,20,0,0,1,19,0,-12.61,-0.8,-8.5,-3
+DFW,feed,"No response (advisor found none that helps)",,,675.54,0,0,20,6,14,0,0,0,0,0
+DFW,power,"Manual coordination procedures",16.13,17.78,4216.54,17,3,0,7,13,0,-1.48,-0.06,0,0
+DFW,surface,"No response (advisor found none that helps)",,,207.22,0,0,20,0,0,20,0,0,0,0
+IAH,weather,"No response (advisor found none that helps)",,,1048.7,0,0,20,20,0,0,0,0,0,0
+IAH,runway,"No response (advisor found none that helps)",,,699.93,0,0,20,14,5,1,0,0,0,0
+IAH,comms_tower,"Activate backup communications",54.17,55.71,2785.9,16,4,0,0,0,20,-5.25,-1.76,0,0
+IAH,comms_collapse,"Activate backup communications",66.09,57.19,12320.52,20,0,0,20,0,0,-16.73,0.41,-12.5,-3.5
+IAH,feed,"Manual coordination procedures",55.72,49.32,3390.96,15,5,0,0,0,20,-6.31,-1.75,0,0
+IAH,power,"Manual coordination procedures + Activate backup communications",25.66,21.22,6689.69,16,4,0,0,0,20,-3.97,-0.28,0,-1
+IAH,surface,"No response (advisor found none that helps)",,,1170.7,0,0,20,0,0,20,0,0,0,0
+DTW,weather,"No response (advisor found none that helps)",,,925.54,0,0,20,20,0,0,0,0,0,0
+DTW,runway,"No response (advisor found none that helps)",,,211.31,0,0,20,16,4,0,0,0,0,0
+DTW,comms_tower,"Activate backup communications",77.78,75.02,2423.59,16,4,0,0,0,20,-5.21,-0.96,0,0
+DTW,comms_collapse,"Activate backup communications + Divert long holds",57.35,55.78,10481.61,20,0,0,19,1,0,-14.3,-0.47,-8,-2
+DTW,feed,"Manual coordination procedures",67.32,53.11,2750.48,15,5,0,0,0,20,-5.94,-1.14,0,0
+DTW,power,"Ground stop (focus-airport-bound)",17.21,-3.57,7910.61,6,14,0,2,18,0,0.48,0.8,0,0.5
+DTW,surface,"No response (advisor found none that helps)",,,376.34,0,0,20,0,0,20,0,0,0,0

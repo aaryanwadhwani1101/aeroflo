@@ -1,0 +1,2623 @@
+{
+ "meta": {
+  "model": {
+   "name": "AeroFlo ZIP 2D network model",
+   "version": "2.0.0",
+   "date": "2026-12-08",
+   "aircraft": 720,
+   "focusShare": 0.15,
+   "assumptions": {
+    "capacityScale": 1,
+    "warmupMin": 240,
+    "lossScale": 1,
+    "focusCapScale": 1,
+    "rwyLossScale": 1,
+    "metroScale": 1,
+    "holdLimit": 55,
+    "divertHold": 20,
+    "backupComms": 0.5,
+    "manualProc": 0.55,
+    "rwycfgWx": 0.7,
+    "rwycfgRwy": 0.85,
+    "spacingCap": 0.92,
+    "gdpRate": 0.97,
+    "gdpMaxHold": 180
+   },
+   "warmupMin": 240
+  },
+  "profileVersion": "1.0.0",
+  "airports": [
+   "JFK",
+   "LGA",
+   "EWR",
+   "LAX",
+   "ORD",
+   "DFW",
+   "IAH",
+   "DTW"
+  ],
+  "generated": "2026-12-13",
+  "commit": "59ccbee (uncommitted changes)",
+  "command": "npm run benchmark -- --seeds 20",
+  "fingerprint": {
+   "files": [
+    "vendor/zip2d/profiles.js",
+    "vendor/zip2d/data.js",
+    "vendor/zip2d/engine.js",
+    "vendor/zip2d/advisor.js",
+    "scripts/study.mjs",
+    "scripts/benchmark.mjs"
+   ],
+   "hash": "15515004ee172e06"
+  },
+  "evaluationSeeds": [
+   1001,
+   1002,
+   1003,
+   1004,
+   1005,
+   1006,
+   1007,
+   1008,
+   1009,
+   1010,
+   1011,
+   1012,
+   1013,
+   1014,
+   1015,
+   1016,
+   1017,
+   1018,
+   1019,
+   1020
+  ],
+  "selectionSeed": 11,
+  "disruptions": [
+   "weather",
+   "runway",
+   "comms_tower",
+   "comms_collapse",
+   "feed",
+   "power",
+   "surface"
+  ],
+  "faaSource": {
+   "name": "FAA NASR airport data (NFDC airport display)",
+   "url": "https://nfdc.faa.gov/nfdcApps/services/ajv5/airportDisplay.jsp?airportId=",
+   "effective": "11/26/2026 - 12/24/2026",
+   "retrieved": "2026-12-13",
+   "file": "research/airport-sources/faa-nfdc-runways.json"
+  },
+  "design": "Each airport runs the same disruption templates (lab defaults resolved at that airport), the same three policies and the same evaluation seeds. Airport profiles are not held equal, so differences between airports reflect their synthetic profiles as much as the response."
+ },
+ "rows": [
+  {
+   "airport": "JFK",
+   "disruption": "weather",
+   "name": "Severe weather",
+   "pick": "Runway configuration change",
+   "selectionPct": 71.63,
+   "evaluationMedianPct": 48.01,
+   "baselineScoreMedian": 4616.69,
+   "vsNoResponse": {
+    "better": 19,
+    "worse": 1,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": -5.97,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -0.78,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 3,
+    "worse": 0,
+    "ties": 17
+   }
+  },
+  {
+   "airport": "JFK",
+   "disruption": "runway",
+   "name": "Runway closure",
+   "pick": "Runway configuration change",
+   "selectionPct": 65.69,
+   "evaluationMedianPct": 6.59,
+   "baselineScoreMedian": 2349.99,
+   "vsNoResponse": {
+    "better": 11,
+    "worse": 9,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "airportDepDelay": {
+    "median": -1.66,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -0.18,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 1,
+    "worse": 0,
+    "ties": 19
+   }
+  },
+  {
+   "airport": "JFK",
+   "disruption": "comms_tower",
+   "name": "Tower communications loss",
+   "pick": "Activate backup communications",
+   "selectionPct": 78.13,
+   "evaluationMedianPct": 73.67,
+   "baselineScoreMedian": 5170.53,
+   "vsNoResponse": {
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 15,
+    "worse": 4,
+    "ties": 1
+   },
+   "airportDepDelay": {
+    "median": -9.91,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -1.22,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 4,
+    "worse": 0,
+    "ties": 16
+   }
+  },
+  {
+   "airport": "JFK",
+   "disruption": "comms_collapse",
+   "name": "Regional / total comms collapse",
+   "pick": "Divert long holds + Activate backup communications",
+   "selectionPct": 56.41,
+   "evaluationMedianPct": 55.65,
+   "baselineScoreMedian": 15934.36,
+   "vsNoResponse": {
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": -22.71,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -1.48,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": -2,
+    "better": 13,
+    "worse": 6,
+    "ties": 1
+   },
+   "otherAirportsImpacted": {
+    "median": -7.5,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   }
+  },
+  {
+   "airport": "JFK",
+   "disruption": "feed",
+   "name": "Data-feed outage",
+   "pick": "Manual coordination procedures",
+   "selectionPct": 68.51,
+   "evaluationMedianPct": 62.52,
+   "baselineScoreMedian": 5598.71,
+   "vsNoResponse": {
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 14,
+    "worse": 6,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": -9.83,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -1.34,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 4,
+    "worse": 0,
+    "ties": 16
+   }
+  },
+  {
+   "airport": "JFK",
+   "disruption": "power",
+   "name": "Power failure cascade",
+   "pick": "Manual coordination procedures + Divert long holds",
+   "selectionPct": 38.81,
+   "evaluationMedianPct": 28.21,
+   "baselineScoreMedian": 13572.33,
+   "vsNoResponse": {
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 19,
+    "worse": 1,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": -17.79,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -0.16,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": 18,
+    "better": 0,
+    "worse": 20,
+    "ties": 0
+   },
+   "otherAirportsImpacted": {
+    "median": -2,
+    "better": 17,
+    "worse": 2,
+    "ties": 1
+   }
+  },
+  {
+   "airport": "JFK",
+   "disruption": "surface",
+   "name": "Surface incident / taxiway blockage",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 748.66,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "LGA",
+   "disruption": "weather",
+   "name": "Severe weather",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 6610.77,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "LGA",
+   "disruption": "runway",
+   "name": "Runway closure",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 4416.14,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 6,
+    "worse": 14,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "LGA",
+   "disruption": "comms_tower",
+   "name": "Tower communications loss",
+   "pick": "Activate backup communications",
+   "selectionPct": 64.97,
+   "evaluationMedianPct": 49.1,
+   "baselineScoreMedian": 7514.1,
+   "vsNoResponse": {
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "airportDepDelay": {
+    "median": -10.95,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -0.97,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 1,
+    "worse": 0,
+    "ties": 19
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 9,
+    "worse": 0,
+    "ties": 11
+   }
+  },
+  {
+   "airport": "LGA",
+   "disruption": "comms_collapse",
+   "name": "Regional / total comms collapse",
+   "pick": "Activate backup communications",
+   "selectionPct": 53.45,
+   "evaluationMedianPct": 19.77,
+   "baselineScoreMedian": 15770.06,
+   "vsNoResponse": {
+    "better": 18,
+    "worse": 2,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 14,
+    "worse": 6,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": -7.1,
+    "better": 19,
+    "worse": 1,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -1.47,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": -21.5,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "otherAirportsImpacted": {
+    "median": -5.5,
+    "better": 19,
+    "worse": 1,
+    "ties": 0
+   }
+  },
+  {
+   "airport": "LGA",
+   "disruption": "feed",
+   "name": "Data-feed outage",
+   "pick": "Manual coordination procedures",
+   "selectionPct": 83.26,
+   "evaluationMedianPct": 51.69,
+   "baselineScoreMedian": 9335.53,
+   "vsNoResponse": {
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 14,
+    "worse": 6,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": -12.7,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -1.15,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 4,
+    "worse": 0,
+    "ties": 16
+   },
+   "otherAirportsImpacted": {
+    "median": -1,
+    "better": 13,
+    "worse": 1,
+    "ties": 6
+   }
+  },
+  {
+   "airport": "LGA",
+   "disruption": "power",
+   "name": "Power failure cascade",
+   "pick": "Activate backup communications + Manual coordination procedures",
+   "selectionPct": 30.94,
+   "evaluationMedianPct": 4.21,
+   "baselineScoreMedian": 14360.11,
+   "vsNoResponse": {
+    "better": 15,
+    "worse": 5,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "airportDepDelay": {
+    "median": -0.93,
+    "better": 16,
+    "worse": 4,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -0.08,
+    "better": 18,
+    "worse": 2,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": -5,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "otherAirportsImpacted": {
+    "median": -1,
+    "better": 12,
+    "worse": 4,
+    "ties": 4
+   }
+  },
+  {
+   "airport": "LGA",
+   "disruption": "surface",
+   "name": "Surface incident / taxiway blockage",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 1645.6,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "EWR",
+   "disruption": "weather",
+   "name": "Severe weather",
+   "pick": "Runway configuration change",
+   "selectionPct": 32.69,
+   "evaluationMedianPct": 33.92,
+   "baselineScoreMedian": 4439.14,
+   "vsNoResponse": {
+    "better": 17,
+    "worse": 3,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": -5.19,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -0.6,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 2,
+    "worse": 1,
+    "ties": 17
+   }
+  },
+  {
+   "airport": "EWR",
+   "disruption": "runway",
+   "name": "Runway closure",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 2416.01,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 8,
+    "worse": 12,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "EWR",
+   "disruption": "comms_tower",
+   "name": "Tower communications loss",
+   "pick": "Activate backup communications",
+   "selectionPct": 45.5,
+   "evaluationMedianPct": 51.6,
+   "baselineScoreMedian": 5289.05,
+   "vsNoResponse": {
+    "better": 19,
+    "worse": 1,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 6,
+    "worse": 14,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": -7.15,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -0.67,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 6,
+    "worse": 0,
+    "ties": 14
+   }
+  },
+  {
+   "airport": "EWR",
+   "disruption": "comms_collapse",
+   "name": "Regional / total comms collapse",
+   "pick": "Activate backup communications",
+   "selectionPct": 74.55,
+   "evaluationMedianPct": 28.18,
+   "baselineScoreMedian": 15253.98,
+   "vsNoResponse": {
+    "better": 19,
+    "worse": 1,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 14,
+    "worse": 6,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": -9.64,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -1.59,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": -22,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "otherAirportsImpacted": {
+    "median": -6,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   }
+  },
+  {
+   "airport": "EWR",
+   "disruption": "feed",
+   "name": "Data-feed outage",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 6177.88,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 2,
+    "worse": 18,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "EWR",
+   "disruption": "power",
+   "name": "Power failure cascade",
+   "pick": "Manual coordination procedures + Divert long holds",
+   "selectionPct": 46.43,
+   "evaluationMedianPct": 23.88,
+   "baselineScoreMedian": 13455.9,
+   "vsNoResponse": {
+    "better": 18,
+    "worse": 2,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 15,
+    "worse": 5,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": -17.55,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -0.15,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": 21,
+    "better": 0,
+    "worse": 20,
+    "ties": 0
+   },
+   "otherAirportsImpacted": {
+    "median": -2,
+    "better": 16,
+    "worse": 1,
+    "ties": 3
+   }
+  },
+  {
+   "airport": "EWR",
+   "disruption": "surface",
+   "name": "Surface incident / taxiway blockage",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 824.41,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "LAX",
+   "disruption": "weather",
+   "name": "Severe weather",
+   "pick": "Runway configuration change",
+   "selectionPct": 55.67,
+   "evaluationMedianPct": 31.21,
+   "baselineScoreMedian": 526.74,
+   "vsNoResponse": {
+    "better": 13,
+    "worse": 7,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": -0.45,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -0.11,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "LAX",
+   "disruption": "runway",
+   "name": "Runway closure",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 170.3,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 4,
+    "worse": 2,
+    "ties": 14
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "LAX",
+   "disruption": "comms_tower",
+   "name": "Tower communications loss",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 1190.48,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 8,
+    "worse": 12,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "LAX",
+   "disruption": "comms_collapse",
+   "name": "Regional / total comms collapse",
+   "pick": "Activate backup communications",
+   "selectionPct": 67.6,
+   "evaluationMedianPct": 69.09,
+   "baselineScoreMedian": 12059.7,
+   "vsNoResponse": {
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 18,
+    "worse": 2,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": -17.54,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -1.55,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": -17,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "otherAirportsImpacted": {
+    "median": -1,
+    "better": 13,
+    "worse": 0,
+    "ties": 7
+   }
+  },
+  {
+   "airport": "LAX",
+   "disruption": "feed",
+   "name": "Data-feed outage",
+   "pick": "Manual coordination procedures",
+   "selectionPct": 84.76,
+   "evaluationMedianPct": 68.97,
+   "baselineScoreMedian": 1495.11,
+   "vsNoResponse": {
+    "better": 12,
+    "worse": 8,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 5,
+    "worse": 8,
+    "ties": 7
+   },
+   "airportDepDelay": {
+    "median": -2.23,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -0.53,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "LAX",
+   "disruption": "power",
+   "name": "Power failure cascade",
+   "pick": "Manual coordination procedures + Divert long holds",
+   "selectionPct": 19.2,
+   "evaluationMedianPct": -17.3,
+   "baselineScoreMedian": 8518.24,
+   "vsNoResponse": {
+    "better": 3,
+    "worse": 17,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 1,
+    "worse": 19,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": -9.25,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -0.15,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": 20.5,
+    "better": 0,
+    "worse": 20,
+    "ties": 0
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 8,
+    "worse": 1,
+    "ties": 11
+   }
+  },
+  {
+   "airport": "LAX",
+   "disruption": "surface",
+   "name": "Surface incident / taxiway blockage",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 186.01,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "ORD",
+   "disruption": "weather",
+   "name": "Severe weather",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 210.97,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "ORD",
+   "disruption": "runway",
+   "name": "Runway closure",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 138.99,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 9,
+    "worse": 2,
+    "ties": 9
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "ORD",
+   "disruption": "comms_tower",
+   "name": "Tower communications loss",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 1158.22,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 7,
+    "worse": 13,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "ORD",
+   "disruption": "comms_collapse",
+   "name": "Regional / total comms collapse",
+   "pick": "Activate backup communications",
+   "selectionPct": 90.7,
+   "evaluationMedianPct": 77.15,
+   "baselineScoreMedian": 9830.13,
+   "vsNoResponse": {
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 19,
+    "worse": 1,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": -16.68,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -1.66,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": -17,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "otherAirportsImpacted": {
+    "median": -5,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   }
+  },
+  {
+   "airport": "ORD",
+   "disruption": "feed",
+   "name": "Data-feed outage",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 1121.92,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 7,
+    "worse": 13,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "ORD",
+   "disruption": "power",
+   "name": "Power failure cascade",
+   "pick": "Manual coordination procedures",
+   "selectionPct": 19.57,
+   "evaluationMedianPct": -17.44,
+   "baselineScoreMedian": 4490.59,
+   "vsNoResponse": {
+    "better": 9,
+    "worse": 11,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 3,
+    "worse": 17,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": -1.56,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -0.09,
+    "better": 17,
+    "worse": 3,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 5,
+    "worse": 6,
+    "ties": 9
+   }
+  },
+  {
+   "airport": "ORD",
+   "disruption": "surface",
+   "name": "Surface incident / taxiway blockage",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 199.93,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "DFW",
+   "disruption": "weather",
+   "name": "Severe weather",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 170.54,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "DFW",
+   "disruption": "runway",
+   "name": "Runway closure",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 145.66,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 4,
+    "worse": 0,
+    "ties": 16
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "DFW",
+   "disruption": "comms_tower",
+   "name": "Tower communications loss",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 521.87,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 7,
+    "worse": 13,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "DFW",
+   "disruption": "comms_collapse",
+   "name": "Regional / total comms collapse",
+   "pick": "Activate backup communications",
+   "selectionPct": 61.48,
+   "evaluationMedianPct": 64.77,
+   "baselineScoreMedian": 9558.47,
+   "vsNoResponse": {
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 1,
+    "worse": 19,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": -12.61,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -0.8,
+    "better": 18,
+    "worse": 2,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": -8.5,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "otherAirportsImpacted": {
+    "median": -3,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   }
+  },
+  {
+   "airport": "DFW",
+   "disruption": "feed",
+   "name": "Data-feed outage",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 675.54,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 6,
+    "worse": 14,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "DFW",
+   "disruption": "power",
+   "name": "Power failure cascade",
+   "pick": "Manual coordination procedures",
+   "selectionPct": 16.13,
+   "evaluationMedianPct": 17.78,
+   "baselineScoreMedian": 4216.54,
+   "vsNoResponse": {
+    "better": 17,
+    "worse": 3,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 7,
+    "worse": 13,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": -1.48,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -0.06,
+    "better": 15,
+    "worse": 5,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 6,
+    "worse": 1,
+    "ties": 13
+   }
+  },
+  {
+   "airport": "DFW",
+   "disruption": "surface",
+   "name": "Surface incident / taxiway blockage",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 207.22,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "IAH",
+   "disruption": "weather",
+   "name": "Severe weather",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 1048.7,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "IAH",
+   "disruption": "runway",
+   "name": "Runway closure",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 699.93,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 14,
+    "worse": 5,
+    "ties": 1
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "IAH",
+   "disruption": "comms_tower",
+   "name": "Tower communications loss",
+   "pick": "Activate backup communications",
+   "selectionPct": 54.17,
+   "evaluationMedianPct": 55.71,
+   "baselineScoreMedian": 2785.9,
+   "vsNoResponse": {
+    "better": 16,
+    "worse": 4,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "airportDepDelay": {
+    "median": -5.25,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -1.76,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 1,
+    "worse": 0,
+    "ties": 19
+   }
+  },
+  {
+   "airport": "IAH",
+   "disruption": "comms_collapse",
+   "name": "Regional / total comms collapse",
+   "pick": "Activate backup communications",
+   "selectionPct": 66.09,
+   "evaluationMedianPct": 57.19,
+   "baselineScoreMedian": 12320.52,
+   "vsNoResponse": {
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": -16.73,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": 0.41,
+    "better": 8,
+    "worse": 12,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": -12.5,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "otherAirportsImpacted": {
+    "median": -3.5,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   }
+  },
+  {
+   "airport": "IAH",
+   "disruption": "feed",
+   "name": "Data-feed outage",
+   "pick": "Manual coordination procedures",
+   "selectionPct": 55.72,
+   "evaluationMedianPct": 49.32,
+   "baselineScoreMedian": 3390.96,
+   "vsNoResponse": {
+    "better": 15,
+    "worse": 5,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "airportDepDelay": {
+    "median": -6.31,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -1.75,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 8,
+    "worse": 0,
+    "ties": 12
+   }
+  },
+  {
+   "airport": "IAH",
+   "disruption": "power",
+   "name": "Power failure cascade",
+   "pick": "Manual coordination procedures + Activate backup communications",
+   "selectionPct": 25.66,
+   "evaluationMedianPct": 21.22,
+   "baselineScoreMedian": 6689.69,
+   "vsNoResponse": {
+    "better": 16,
+    "worse": 4,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "airportDepDelay": {
+    "median": -3.97,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -0.28,
+    "better": 19,
+    "worse": 1,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 5,
+    "worse": 0,
+    "ties": 15
+   },
+   "otherAirportsImpacted": {
+    "median": -1,
+    "better": 12,
+    "worse": 0,
+    "ties": 8
+   }
+  },
+  {
+   "airport": "IAH",
+   "disruption": "surface",
+   "name": "Surface incident / taxiway blockage",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 1170.7,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "DTW",
+   "disruption": "weather",
+   "name": "Severe weather",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 925.54,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "DTW",
+   "disruption": "runway",
+   "name": "Runway closure",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 211.31,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 16,
+    "worse": 4,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  },
+  {
+   "airport": "DTW",
+   "disruption": "comms_tower",
+   "name": "Tower communications loss",
+   "pick": "Activate backup communications",
+   "selectionPct": 77.78,
+   "evaluationMedianPct": 75.02,
+   "baselineScoreMedian": 2423.59,
+   "vsNoResponse": {
+    "better": 16,
+    "worse": 4,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "airportDepDelay": {
+    "median": -5.21,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -0.96,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 2,
+    "worse": 0,
+    "ties": 18
+   }
+  },
+  {
+   "airport": "DTW",
+   "disruption": "comms_collapse",
+   "name": "Regional / total comms collapse",
+   "pick": "Activate backup communications + Divert long holds",
+   "selectionPct": 57.35,
+   "evaluationMedianPct": 55.78,
+   "baselineScoreMedian": 10481.61,
+   "vsNoResponse": {
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 19,
+    "worse": 1,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": -14.3,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -0.47,
+    "better": 18,
+    "worse": 2,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": -8,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "otherAirportsImpacted": {
+    "median": -2,
+    "better": 19,
+    "worse": 0,
+    "ties": 1
+   }
+  },
+  {
+   "airport": "DTW",
+   "disruption": "feed",
+   "name": "Data-feed outage",
+   "pick": "Manual coordination procedures",
+   "selectionPct": 67.32,
+   "evaluationMedianPct": 53.11,
+   "baselineScoreMedian": 2750.48,
+   "vsNoResponse": {
+    "better": 15,
+    "worse": 5,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "airportDepDelay": {
+    "median": -5.94,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": -1.14,
+    "better": 20,
+    "worse": 0,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 7,
+    "worse": 0,
+    "ties": 13
+   }
+  },
+  {
+   "airport": "DTW",
+   "disruption": "power",
+   "name": "Power failure cascade",
+   "pick": "Ground stop (focus-airport-bound)",
+   "selectionPct": 17.21,
+   "evaluationMedianPct": -3.57,
+   "baselineScoreMedian": 7910.61,
+   "vsNoResponse": {
+    "better": 6,
+    "worse": 14,
+    "ties": 0
+   },
+   "vsPlaybook": {
+    "better": 2,
+    "worse": 18,
+    "ties": 0
+   },
+   "airportDepDelay": {
+    "median": 0.48,
+    "better": 6,
+    "worse": 14,
+    "ties": 0
+   },
+   "networkDepDelay": {
+    "median": 0.8,
+    "better": 0,
+    "worse": 20,
+    "ties": 0
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 3,
+    "worse": 0,
+    "ties": 17
+   },
+   "otherAirportsImpacted": {
+    "median": 0.5,
+    "better": 5,
+    "worse": 10,
+    "ties": 5
+   }
+  },
+  {
+   "airport": "DTW",
+   "disruption": "surface",
+   "name": "Surface incident / taxiway blockage",
+   "pick": "No response (advisor found none that helps)",
+   "selectionPct": null,
+   "evaluationMedianPct": null,
+   "baselineScoreMedian": 376.34,
+   "vsNoResponse": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "vsPlaybook": {
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "airportDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDepDelay": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "networkDiversions": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   },
+   "otherAirportsImpacted": {
+    "median": 0,
+    "better": 0,
+    "worse": 0,
+    "ties": 20
+   }
+  }
+ ],
+ "flags": {
+  "JFK": [
+   "Severe weather: AeroFlo's pick is better on average but worse than no response on 1 of 20 seeds.",
+   "Severe weather: the playbook (Ground delay program) makes the score worse than doing nothing in this model (worse in 20 of 20 seeds). Check whether the modeled response is realistic before reading this as a finding.",
+   "Runway closure: AeroFlo's pick (Runway configuration change) looked good on its selection seed (−66%) but its improvement on new seeds is not distinguishable from zero (better in 11 of 20, worse in 9).",
+   "Runway closure: the evaluation median (−7%) is less than half the selection-seed result (−66%).",
+   "Runway closure: AeroFlo picked exactly the playbook's response, so the two cannot differ here.",
+   "Tower communications loss: AeroFlo and the playbook are not distinguishable (15 better, 4 worse, 1 tied).",
+   "Regional / total comms collapse: AeroFlo's pick worsens arrivals diverted away (airport) on 13 of 20 seeds (higher than no response).",
+   "Data-feed outage: AeroFlo and the playbook are not distinguishable (14 better, 6 worse, 0 tied).",
+   "Power failure cascade: AeroFlo's pick worsens flights operated (airport) on 20 of 20 seeds (lower than no response).",
+   "Power failure cascade: AeroFlo's pick worsens arrivals diverted away (airport) on 20 of 20 seeds (higher than no response).",
+   "Power failure cascade: AeroFlo's pick worsens diversions, all airports (network) on 20 of 20 seeds (higher than no response).",
+   "Surface incident / taxiway blockage: the advisor found no response that helps; nothing to evaluate."
+  ],
+  "LGA": [
+   "Severe weather: the advisor found no response that helps; nothing to evaluate.",
+   "Severe weather: the playbook (Ground delay program) makes the score worse than doing nothing in this model (worse in 20 of 20 seeds). Check whether the modeled response is realistic before reading this as a finding.",
+   "Runway closure: the advisor found no response that helps; nothing to evaluate.",
+   "Tower communications loss: AeroFlo picked exactly the playbook's response, so the two cannot differ here.",
+   "Regional / total comms collapse: AeroFlo's pick is better on average but worse than no response on 2 of 20 seeds.",
+   "Regional / total comms collapse: the evaluation median (−20%) is less than half the selection-seed result (−53%).",
+   "Regional / total comms collapse: AeroFlo and the playbook are not distinguishable (14 better, 6 worse, 0 tied).",
+   "Regional / total comms collapse: AeroFlo's pick worsens departures 15+ min late (airport) on 14 of 20 seeds (higher than no response).",
+   "Power failure cascade: AeroFlo's pick is better on average but worse than no response on 5 of 20 seeds.",
+   "Power failure cascade: the evaluation median (−4%) is less than half the selection-seed result (−31%).",
+   "Power failure cascade: AeroFlo picked exactly the playbook's response, so the two cannot differ here.",
+   "Power failure cascade: AeroFlo's pick worsens departures 15+ min late, all airports (network) on 12 of 20 seeds (higher than no response).",
+   "Surface incident / taxiway blockage: the advisor found no response that helps; nothing to evaluate."
+  ],
+  "EWR": [
+   "Severe weather: AeroFlo's pick is better on average but worse than no response on 3 of 20 seeds.",
+   "Severe weather: the playbook (Ground delay program) makes the score worse than doing nothing in this model (worse in 20 of 20 seeds). Check whether the modeled response is realistic before reading this as a finding.",
+   "Runway closure: the advisor found no response that helps; nothing to evaluate.",
+   "Tower communications loss: AeroFlo's pick is better on average but worse than no response on 1 of 20 seeds.",
+   "Tower communications loss: AeroFlo's pick worsens flights operated (airport) on 12 of 20 seeds (lower than no response).",
+   "Regional / total comms collapse: AeroFlo's pick is better on average but worse than no response on 1 of 20 seeds.",
+   "Regional / total comms collapse: the evaluation median (−28%) is less than half the selection-seed result (−75%).",
+   "Data-feed outage: the advisor found no response that helps; nothing to evaluate.",
+   "Power failure cascade: AeroFlo's pick is better on average but worse than no response on 2 of 20 seeds.",
+   "Power failure cascade: AeroFlo's pick worsens flights operated (airport) on 19 of 20 seeds (lower than no response).",
+   "Power failure cascade: AeroFlo's pick worsens arrivals diverted away (airport) on 20 of 20 seeds (higher than no response).",
+   "Power failure cascade: AeroFlo's pick worsens diversions, all airports (network) on 20 of 20 seeds (higher than no response).",
+   "Surface incident / taxiway blockage: the advisor found no response that helps; nothing to evaluate."
+  ],
+  "LAX": [
+   "Severe weather: AeroFlo's pick (Runway configuration change) looked good on its selection seed (−56%) but its improvement on new seeds is not distinguishable from zero (better in 13 of 20, worse in 7).",
+   "Severe weather: the playbook (Ground delay program) makes the score worse than doing nothing in this model (worse in 20 of 20 seeds). Check whether the modeled response is realistic before reading this as a finding.",
+   "Runway closure: the advisor found no response that helps; nothing to evaluate.",
+   "Tower communications loss: the advisor found no response that helps; nothing to evaluate.",
+   "Data-feed outage: AeroFlo's pick (Manual coordination procedures) looked good on its selection seed (−85%) but its improvement on new seeds is not distinguishable from zero (better in 12 of 20, worse in 8).",
+   "Data-feed outage: AeroFlo and the playbook are not distinguishable (5 better, 8 worse, 7 tied).",
+   "Data-feed outage: AeroFlo's pick worsens flights operated (airport) on 11 of 20 seeds (lower than no response).",
+   "Power failure cascade: AeroFlo's pick (Manual coordination procedures + Divert long holds) looked good on its selection seed (−19%) but its improvement on new seeds is not distinguishable from zero (better in 3 of 20, worse in 17).",
+   "Power failure cascade: the evaluation median (+17%) is less than half the selection-seed result (−19%).",
+   "Power failure cascade: AeroFlo's pick worsens flights operated (airport) on 20 of 20 seeds (lower than no response).",
+   "Power failure cascade: AeroFlo's pick worsens arrivals diverted away (airport) on 20 of 20 seeds (higher than no response).",
+   "Power failure cascade: AeroFlo's pick worsens diversions, all airports (network) on 20 of 20 seeds (higher than no response).",
+   "Surface incident / taxiway blockage: the advisor found no response that helps; nothing to evaluate."
+  ],
+  "ORD": [
+   "Severe weather: the advisor found no response that helps; nothing to evaluate.",
+   "Severe weather: the playbook (Ground delay program) makes the score worse than doing nothing in this model (worse in 20 of 20 seeds). Check whether the modeled response is realistic before reading this as a finding.",
+   "Runway closure: the advisor found no response that helps; nothing to evaluate.",
+   "Runway closure: the playbook (Runway configuration change) makes the score worse than doing nothing in this model (worse in 9 of 20 seeds). Check whether the modeled response is realistic before reading this as a finding.",
+   "Tower communications loss: the advisor found no response that helps; nothing to evaluate.",
+   "Data-feed outage: the advisor found no response that helps; nothing to evaluate.",
+   "Power failure cascade: AeroFlo's pick (Manual coordination procedures) looked good on its selection seed (−20%) but its improvement on new seeds is not distinguishable from zero (better in 9 of 20, worse in 11).",
+   "Power failure cascade: the evaluation median (+17%) is less than half the selection-seed result (−20%).",
+   "Power failure cascade: AeroFlo's pick worsens flights operated (airport) on 12 of 20 seeds (lower than no response).",
+   "Surface incident / taxiway blockage: the advisor found no response that helps; nothing to evaluate."
+  ],
+  "DFW": [
+   "Severe weather: the advisor found no response that helps; nothing to evaluate.",
+   "Severe weather: the playbook (Ground delay program) makes the score worse than doing nothing in this model (worse in 20 of 20 seeds). Check whether the modeled response is realistic before reading this as a finding.",
+   "Runway closure: the advisor found no response that helps; nothing to evaluate.",
+   "Tower communications loss: the advisor found no response that helps; nothing to evaluate.",
+   "Data-feed outage: the advisor found no response that helps; nothing to evaluate.",
+   "Power failure cascade: AeroFlo's pick (Manual coordination procedures) looked good on its selection seed (−16%) but its improvement on new seeds is not distinguishable from zero (better in 17 of 20, worse in 3).",
+   "Power failure cascade: AeroFlo and the playbook are not distinguishable (7 better, 13 worse, 0 tied).",
+   "Surface incident / taxiway blockage: the advisor found no response that helps; nothing to evaluate."
+  ],
+  "IAH": [
+   "Severe weather: the advisor found no response that helps; nothing to evaluate.",
+   "Severe weather: the playbook (Ground delay program) makes the score worse than doing nothing in this model (worse in 20 of 20 seeds). Check whether the modeled response is realistic before reading this as a finding.",
+   "Runway closure: the advisor found no response that helps; nothing to evaluate.",
+   "Runway closure: the playbook (Runway configuration change) makes the score worse than doing nothing in this model (worse in 14 of 20 seeds). Check whether the modeled response is realistic before reading this as a finding.",
+   "Tower communications loss: AeroFlo's pick is better on average but worse than no response on 4 of 20 seeds.",
+   "Tower communications loss: AeroFlo picked exactly the playbook's response, so the two cannot differ here.",
+   "Regional / total comms collapse: AeroFlo's pick worsens avg departure delay, all airports (network) on 12 of 20 seeds (higher than no response).",
+   "Regional / total comms collapse: AeroFlo's pick worsens departures 15+ min late, all airports (network) on 11 of 20 seeds (higher than no response).",
+   "Data-feed outage: AeroFlo's pick is better on average but worse than no response on 5 of 20 seeds.",
+   "Data-feed outage: AeroFlo picked exactly the playbook's response, so the two cannot differ here.",
+   "Data-feed outage: AeroFlo's pick worsens flights operated (airport) on 11 of 20 seeds (lower than no response).",
+   "Power failure cascade: AeroFlo's pick is better on average but worse than no response on 4 of 20 seeds.",
+   "Power failure cascade: AeroFlo and the playbook are not distinguishable (0 better, 0 worse, 20 tied).",
+   "Surface incident / taxiway blockage: the advisor found no response that helps; nothing to evaluate."
+  ],
+  "DTW": [
+   "Severe weather: the advisor found no response that helps; nothing to evaluate.",
+   "Severe weather: the playbook (Ground delay program) makes the score worse than doing nothing in this model (worse in 20 of 20 seeds). Check whether the modeled response is realistic before reading this as a finding.",
+   "Runway closure: the advisor found no response that helps; nothing to evaluate.",
+   "Runway closure: the playbook (Runway configuration change) makes the score worse than doing nothing in this model (worse in 16 of 20 seeds). Check whether the modeled response is realistic before reading this as a finding.",
+   "Tower communications loss: AeroFlo's pick is better on average but worse than no response on 4 of 20 seeds.",
+   "Tower communications loss: AeroFlo picked exactly the playbook's response, so the two cannot differ here.",
+   "Data-feed outage: AeroFlo's pick (Manual coordination procedures) looked good on its selection seed (−67%) but its improvement on new seeds is not distinguishable from zero (better in 15 of 20, worse in 5).",
+   "Data-feed outage: AeroFlo picked exactly the playbook's response, so the two cannot differ here.",
+   "Data-feed outage: AeroFlo's pick worsens flights operated (airport) on 11 of 20 seeds (lower than no response).",
+   "Power failure cascade: AeroFlo's pick (Ground stop (focus-airport-bound)) looked good on its selection seed (−17%) but its improvement on new seeds is not distinguishable from zero (better in 6 of 20, worse in 14).",
+   "Power failure cascade: the evaluation median (+4%) is less than half the selection-seed result (−17%).",
+   "Power failure cascade: AeroFlo's pick worsens avg departure delay (airport) on 14 of 20 seeds (higher than no response).",
+   "Power failure cascade: AeroFlo's pick worsens 95th-pct departure delay (airport) on 11 of 20 seeds (higher than no response).",
+   "Power failure cascade: AeroFlo's pick worsens departures 15+ min late (airport) on 11 of 20 seeds (higher than no response).",
+   "Power failure cascade: AeroFlo's pick worsens flights operated (airport) on 11 of 20 seeds (lower than no response).",
+   "Power failure cascade: AeroFlo's pick worsens avg departure delay, all airports (network) on 20 of 20 seeds (higher than no response).",
+   "Power failure cascade: AeroFlo's pick worsens departures 15+ min late, all airports (network) on 16 of 20 seeds (higher than no response).",
+   "Surface incident / taxiway blockage: the advisor found no response that helps; nothing to evaluate."
+  ]
+ }
+}
