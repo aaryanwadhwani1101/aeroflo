@@ -4,7 +4,10 @@
    when it is custom or AI-proposed), every response with its timing, the scoring objective and the
    baseline it was compared with. `reproducible` is false, with reasons, whenever something is missing. */
 
-const RECORD_SCHEMA = 'aeroflo.run-record/2'; // 2: airport profile, and metrics split into airport and network scopes
+/* 2: airport profile, and metrics split into airport and network scopes.
+   3: changes next to every baseline value, the same setup without responses, metric definitions, percentage status,
+      and the advisor's selection, validation and evaluation results. */
+const RECORD_SCHEMA = 'aeroflo.run-record/3';
 const OBJECTIVE = {
   name: 'Disruption score (weighted flight-minutes at the focus airport; lower is better)',
   formula: 'departure delay minutes + origin-airport ground-delay minutes + hold × airborne holding minutes + diversion × diversions + missing × flights not operated',
@@ -45,6 +48,13 @@ function recMetrics(r) {
   const v = k => typeof r[k] === 'number' && isFinite(r[k]) ? Math.round(r[k] * 100) / 100 : null;
   return Object.fromEntries(Object.entries(REC_SCOPES).map(([sc, keys]) => [sc, Object.fromEntries(keys.map(k => [k, v(k)]))]));
 }
+/* Score and metric changes against a comparison run on the same seed. A change that cannot be calculated is null. */
+function recChanges(r, base) {
+  const a = recMetrics(r), b = recMetrics(base), p = advPairRow({ seed: null, base, r });
+  return { score: { baseline: r2(p.baseScore), run: r2(p.withScore), change: r2(p.delta), unit: SCORE_UNIT, pctChange: p.pctChange == null ? null : Math.round(p.pctChange * 10000) / 100, pctStatus: p.pctStatus, pctNote: ADV_PCT_WHY[p.pctStatus] || null, outcome: p.outcome },
+    metrics: Object.fromEntries(Object.entries(a).map(([sc, ms]) => [sc, Object.fromEntries(Object.entries(ms).map(([k, v]) => [k, { baseline: b[sc][k], run: v, change: v == null || b[sc][k] == null ? null : r2(v - b[sc][k]) }]))])) };
+}
+const recDefs = () => Object.fromEntries(Object.entries(REC_SCOPES).flatMap(([sc, keys]) => keys.map(k => { const d = METRIC_DEFS[k], e = EVAL_METRICS.find(x => x[0] === k); return [k, { label: d[0], unit: d[1], scope: sc, definition: d[2], betterWhen: e ? (e[3] === 'lo' ? 'lower' : 'higher') : null }]; })));
 /* The full record for a saved run. `base` is the normal-day run it is compared with. */
 function runRecord(run, base) {
   const cfg = run.cfg, missing = [];
@@ -74,8 +84,10 @@ function runRecord(run, base) {
     objective: { ...OBJECTIVE, weights: { hold: ADV_W.hold, diversion: ADV_W.diversion, missing: ADV_W.missing }, comparedWith: 'normal-day baseline (no scenario, same seed)' },
     baseline: { name: base.name, seed: base.seed ?? null, metrics: recMetrics(base.result), score: parts(base.result) },
     metrics: recMetrics(run.result), score: parts(run.result),
-    evaluationDesign: { selectionSeed: ADV_SELECT_SEED, evaluationSeeds: advEvalSeeds(ADV.nEval), limitedSampleBelow: ADV_LIMITED_N,
-      method: 'The response is chosen on the selection seed and evaluated against no response on the separate evaluation seeds; reported as the median change and counts of seeds improved, worse and unchanged.' },
+    changes: { note: `change = this run minus the comparison, on seed ${run.seed ?? 'unknown'} only. One seed is not evidence of a typical effect; see recommendation.evaluation.`, vsNormalDay: recChanges(run.result, base.result),
+      vsSameScenarioWithoutResponses: run.noResponse ? recChanges(run.result, run.noResponse) : null },
+    metricDefinitions: recDefs(),
+    evaluationDesign: { ...advDesign(ADV.nEval), process: 'Options are screened on the selection seed, one (or no response) is chosen on the validation seeds, and the choice is then evaluated against no response on the evaluation seeds, which play no part in choosing.', percentages: PCT_NOTE },
     recommendation: recRecommendation(cfg),
     config: cloneCfg(cfg),
   };
@@ -86,25 +98,31 @@ function recRecommendation(cfg) {
   if (!cfg.stack.length) return null;
   const a = ADV.cache.get(advKey(cfg.stack));
   if (!a || a.status !== 'done') return { status: 'not computed', note: 'Open Impact or the lab with this setup to compute it, then export again.' };
-  if (!a.best) return { status: 'done', response: null, note: 'No tested response cut the disruption score by 3% or more on the selection seed.' };
-  const e = a.evaluation;
-  return { status: 'done', response: a.best.label, startsMinAfterProblem: a.best.on.map(([k, at]) => ({ key: k, at })),
-    evaluation: { seeds: e.seeds, n: e.n, limitedSample: e.limited, medianScoreChange: -e.score.median, improved: e.score.improved, worsened: e.score.worsened, unchanged: e.score.unchanged,
-      metrics: e.metrics.map(m => m.unavailable ? { key: m.key, scope: m.scope, unavailable: m.unavailable } : { key: m.key, scope: m.scope, unit: m.unit, betterWhen: m.dir === 'lo' ? 'lower' : 'higher', medianChange: m.median, improved: m.improved, worsened: m.worsened, unchanged: m.unchanged, n: m.n }) },
-    selectionSeedResult: { seed: a.seed, scoreChange: -a.best.pct, note: 'The seed used to choose the response; optimistic.' },
-    scoreWeights: `first in ${a.sensitivity.same} of the ${a.sensitivity.total} tested score-weight combinations` };
+  if (!a.candidate) return { status: 'done', decision: a.decision, response: null };
+  const e = a.evaluation, c = a.candidate, sc = x => ({ n: x.n, missing: x.missing, medianNoResponseScore: r2(x.medianBase), medianWithResponseScore: r2(x.medianWith), medianChange: r2(x.change.median), spread: { q1: r2(x.change.q1), q3: r2(x.change.q3), min: r2(x.change.min), max: r2(x.change.max) }, ci95ForMedian: x.change.ci95 && x.change.ci95.map(r2), medianPctChange: x.medianPctChange == null ? null : Math.round(x.medianPctChange * 10000) / 100, pctStatus: x.pctStatus, improved: x.improved, worsened: x.worsened, unchanged: x.unchanged });
+  return { status: 'done', decision: a.decision, response: { label: c.label, on: onOut(c.on), exploratory: c.exploratory },
+    selection: { seed: a.seed, optionsTested: a.tested, noResponseScore: r2(c.screening.base), change: r2(c.screening.delta), passedThreshold: c.passedScreening, note: 'One seed, used to screen options; optimistic.' },
+    validation: { seeds: c.validation.seeds, ...sc(c.validation.score), passed: c.validation.passed, note: 'Used to choose the response.' },
+    evaluation: { seeds: e.seeds, limitedSample: e.limited, verdict: e.classification.label, verdictReason: e.classification.why, ...sc(e.score),
+      tradeoffs: e.tradeoffs.map(t => t.key), perSeed: e.perSeed.map(x => ({ ...x, baseScore: r2(x.baseScore), withScore: r2(x.withScore), delta: r2(x.delta), pctChange: x.pctChange == null ? null : Math.round(x.pctChange * 10000) / 100 })),
+      metrics: e.metrics.map(m => m.unavailable ? { key: m.key, scope: m.scope, unavailable: m.unavailable } : { key: m.key, scope: m.scope, unit: m.unit, betterWhen: m.dir === 'lo' ? 'lower' : 'higher', medianNoResponse: r2(m.medianBase), medianWithResponse: r2(m.medianWith), medianChange: r2(m.median), q1: r2(m.q1), q3: r2(m.q3), improved: m.improved, worsened: m.worsened, unchanged: m.unchanged, n: m.n, missing: m.missing }) },
+    scoreWeights: { sameChoice: a.sensitivity.same, tested: a.sensitivity.total, grid: a.sensitivity.grid, alternatives: a.sensitivity.alternatives } };
 }
 
 /* CSV in long format: one row per run and metric, with the setup columns repeated so each row stands alone. */
 const csvCell = v => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 function recordsCSV(recs) {
-  const head = ['run_id', 'run_name', 'model_version', 'profile_version', 'seed', 'focus_airport', 'reproducible', 'scenarios', 'responses', 'scope', 'metric', 'value', 'baseline_value', 'unit', 'definition'];
+  const head = ['run_id', 'run_name', 'model_version', 'profile_version', 'seed', 'focus_airport', 'reproducible', 'scenarios', 'responses', 'scope', 'metric', 'value', 'normal_day_value', 'change_vs_normal_day', 'no_response_value', 'change_vs_no_response', 'pct_change_vs_no_response', 'pct_status', 'unit', 'definition'];
   const units = { avgJfkDep: 'min', p95JfkDep: 'min', avgJfkHold: 'min', p95JfkHold: 'min', thr: 'ops/hr', groundMin: 'min', recovery: 'min', avgNet: 'min', peakRisk: 'index 0-100', impacted: 'airports' };
   const rows = [head.join(',')];
   for (const r of recs) {
     const sc = r.scenarios.map(s => `${s.name} ${s.startClock}+${s.durationMin}m`).join(' + ') || 'none';
     const rs = r.responses.filter(x => x.on).map(x => `${x.name} @+${x.startsMinAfterProblem}m`).join(' + ') || 'none';
-    for (const sc2 of Object.keys(r.metrics)) for (const [k, v] of Object.entries(r.metrics[sc2])) rows.push([r.run.id, r.run.name, r.model && r.model.version, r.airportProfile && r.airportProfile.profileVersion, r.seed, r.focusAirport, r.reproducible, sc, rs, sc2, k, v ?? 'unavailable', r.baseline.metrics[sc2][k] ?? 'unavailable', units[k] || 'count', (METRIC_DEFS[k] || [])[2] || ''].map(csvCell).join(','));
+    const lead = [r.run.id, r.run.name, r.model && r.model.version, r.airportProfile && r.airportProfile.profileVersion, r.seed, r.focusAirport, r.reproducible, sc, rs], u = v => v ?? 'unavailable';
+    const day = r.changes.vsNormalDay, none = r.changes.vsSameScenarioWithoutResponses, na = r.responses.some(x => x.on) ? 'unavailable' : 'not applicable (no response)';
+    rows.push([...lead, 'score', 'disruption_score', u(day.score.run), u(day.score.baseline), u(day.score.change), none ? u(none.score.baseline) : na, none ? u(none.score.change) : na, none ? u(none.score.pctChange) : na, none ? u(none.score.pctStatus) : '', SCORE_UNIT, OBJECTIVE.name].map(csvCell).join(','));
+    for (const sc2 of Object.keys(r.metrics)) for (const [k, v] of Object.entries(r.metrics[sc2])) { const n = none && none.metrics[sc2][k];
+      rows.push([...lead, sc2, k, u(v), u(r.baseline.metrics[sc2][k]), u(day.metrics[sc2][k].change), n ? u(n.baseline) : na, n ? u(n.change) : na, '', '', units[k] || 'count', (METRIC_DEFS[k] || [])[2] || ''].map(csvCell).join(',')); }
   }
   return rows.join('\n') + '\n';
 }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AeroFlo — ATC Operations &amp; Resilience Support (JFK · LGA · EWR)</title>
+<title>AeroFlo — synthetic air traffic what-if simulator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>/*CSS*/</style>
@@ -62,16 +62,17 @@
   </section>
 </main>
 
-<div id="zoomc" class="zoomc"><button data-z="in" title="Zoom in (+ or double-click)">+</button><button data-z="out" title="Zoom out (− or shift + double-click)">−</button><button data-z="fit" title="Fit US (0)">⤢</button></div>
+<div id="zoomc" class="zoomc"><button data-z="in" aria-label="Zoom in" title="Zoom in (+ or double-click)">+</button><button data-z="out" aria-label="Zoom out" title="Zoom out (− or shift + double-click)">−</button><button data-z="fit" aria-label="Fit the U.S. map" title="Fit US (0)">⤢</button></div>
 
 <footer id="tl" class="panel">
   <div class="tlc">
-    <button id="bPlay" class="ic" title="Play / pause">❚❚</button>
-    <button id="bRestart" class="ic" title="Restart">↺</button>
-    <div class="spd" id="spd" title="Multiples of real time"><button data-s="1">Real time</button><button data-s="10" class="on">10×</button><button data-s="60">60×</button><button data-s="300">300×</button></div>
+    <button id="bPlay" class="ic" aria-label="Pause" title="Play / pause">❚❚</button>
+    <button id="bRestart" class="ic" aria-label="Restart from 08:00" title="Restart">↺</button>
+    <div class="spd" id="spd" role="group" aria-label="Playback speed" title="Multiples of real time"><button data-s="1" aria-pressed="false">Real time</button><button data-s="10" class="on" aria-pressed="true">10×</button><button data-s="60" aria-pressed="false">60×</button><button data-s="300" aria-pressed="false">300×</button></div>
     <div id="clock" class="mono"></div>
   </div>
   <div class="tlm"><canvas id="tlc" role="img" aria-label="Timeline of network average delay over the model day, with the baseline and the scenario window. Exact values are in the What-if lab comparison table."></canvas></div>
+  <input id="tScrub" class="tls" type="range" min="0" max="359" step="1" value="0" aria-label="Model time">
   <div class="tlr" id="tlLegend"></div>
 </footer>
 <div id="modal" class="modal"></div>

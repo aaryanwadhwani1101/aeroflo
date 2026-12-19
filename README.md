@@ -3,7 +3,7 @@
 [![CI](https://github.com/aaryanwadhwani1101/aeroflo/actions/workflows/ci.yml/badge.svg)](https://github.com/aaryanwadhwani1101/aeroflo/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
-**What happens to U.S. air traffic when an airport breaks?** AeroFlo is an air traffic "what-if" simulator. Start a storm, a runway closure, a radar outage or a power failure at New York's airports, then watch the delays ripple across 30 U.S. airports. An AI assistant turns plain-English questions ("what if LaGuardia lost a runway at 5pm?") into scenarios you can run.
+**What happens to U.S. air traffic when an airport breaks?** AeroFlo is an air traffic "what-if" simulator. Start a storm, a runway closure, a radar outage or a power failure at one of eight detailed airports, then watch the delays ripple across 30 U.S. airports. An AI assistant turns plain-English questions ("what if LaGuardia lost a runway at 5pm?") into scenarios you can run.
 
 **Live site: [aeroflo.vercel.app](https://aeroflo.vercel.app)** · Try a shared scenario: [severe weather + runway closure at JFK](https://aeroflo.vercel.app/portal?mode=simulation&view=us&scenario=weather,runway&focus=JFK)
 
@@ -27,14 +27,15 @@ The original hackathon code is at [Jeetski2980/EMUHackathon](https://github.com/
 [@aaryanwadhwani1101](https://github.com/aaryanwadhwani1101) has kept developing it on their own:
 
 - **Redeployed** the site on new infrastructure after the original deployment went down. It now has automatic deploys from `main`.
-- **Recommended response.** AeroFlo now tells you what to do, not just what's happening. For the running scenario it silently simulates every advisory response (and the best pairs and start times) with the same traffic on one selection seed, then ranks them by a transparent disruption score. The chosen response is then evaluated on separate traffic seeds, and that evaluation is the headline. You see the best option, its trade-offs (for example, diversions), what makes things worse, and a one-click replay. The AI assistant answers "what should I do?" from the same ranking.
-- **Clearer What-if lab.** The lab is now four numbered steps: choose what goes wrong, set it up, choose a response (each one labeled Recommended, Helps, Makes it worse or No effect), and run it, with results shown in plain language against a normal day.
+- **Recommended response.** AeroFlo now tells you what to do, not just what's happening. For the running scenario it silently simulates every advisory response (and the best pairs and start times) with the same traffic on one selection seed, then compares the best few on validation seeds and chooses one, or no response. The choice is then evaluated on untouched traffic seeds, and that evaluation is the headline. You see the result, its trade-offs (for example, diversions), what makes things worse, and a one-click replay. The AI assistant answers "what should I do?" from the same ranking.
+- **Clearer What-if lab.** The lab is now four numbered steps: choose what goes wrong, set it up, choose a response (each one labeled with its simulated result), and run it, with results shown in plain language against a normal day.
 - **Model fix.** The ground delay program now ends when the capacity problem ends. Before, it stayed on all day.
-- **Eight detailed airports.** JFK, LGA, EWR, LAX, ORD, DFW, IAH and DTW can each be the focus airport. Their airport-specific values live in one profile file ([`profiles.js`](vendor/zip2d/profiles.js)): runway layouts from FAA airport data, plus clearly labelled synthetic flows, runway-loss shares and surface items. The other 22 network airports stay network-only. Impact can run the same scenario and response across airports on the same seeds, with airport and network results kept apart.
+- **Eight detailed airports.** JFK, LGA, EWR, LAX, ORD, DFW, IAH and DTW can each be the focus airport. Their airport-specific values live in one profile file ([`profiles.js`](vendor/zip2d/profiles.js)): runway layouts from FAA airport data, plus clearly labelled synthetic flows, runway-loss shares and surface items. The other 22 network airports stay network-only. Impact can compare airports in two ways, on the same seeds: the same response everywhere, or the response selected at each airport. Airport and network results are kept apart.
 - **Shareable scenario links.** The URL tracks the running scenarios and the focus airport, so `?scenario=weather,runway&focus=LGA` reopens the same simulation for anyone. Ids are allow-listed on both sides of the iframe boundary.
 - **API rate limiting.** A sliding-window limiter applies per-visitor and global caps to the AI and voice endpoints and returns `429` with `Retry-After`. Repeated voice alerts are served from an LRU audio cache, which cuts ElevenLabs spend.
 - **Decluttered map and navigation.** The network map is now full-width, and layers, scenarios and airport details open as on-demand popovers. The views are grouped into Explore and Simulate, and the separate alert and degraded-ops pages are merged into one Impact view.
-- **Phone layout.** The map, surface view and lab work on a 390 px screen.
+- **Research results page.** [`/research`](https://aeroflo.vercel.app/research) shows the benchmark and the assumption-sensitivity study for all eight airports, including weak and negative results, with CSV and JSON downloads.
+- **Phone layout.** The portal works from 320 px wide, with a compact airport picker, a menu, and tables that become cards.
 - **Accessibility.** The site passes automated WCAG 2 A/AA checks (axe-core), after contrast fixes and ARIA roles on tabs and toggles.
 - **Engineering.** Playwright browser tests, GitHub Actions CI, link-preview metadata and image, and Vercel Web Analytics.
 
@@ -44,7 +45,7 @@ The original hackathon code is at [Jeetski2980/EMUHackathon](https://github.com/
 | --- | --- |
 | **Network map.** Synthetic flights move between 30 U.S. airports on a six-hour timeline, with weather cells, en-route sectors and airport congestion. | **What-if lab.** Four guided steps: stack scenarios such as severe weather, runway closure, comms loss, data-feed outage and power-failure cascade. Then test advisory responses (ground delay program, ground stop, diverting long holds) and compare runs. |
 | ![Network map](docs/screenshots/network-map.png) | ![What-if lab](docs/screenshots/what-if-lab.png) |
-| **Impact.** A recommended response, tested against the running scenario, sits at the top. Below it, alerts and consistency checks show how instructions diverge from observed activity as comms, radar and data degrade, and each alert explains its uncertainty. | **Surface.** Runway configuration, crosswind, departure queue, arrival flow and taxiway congestion for JFK, LGA and EWR. |
+| **Impact.** The tested response for the running scenario, or a clear "no response preferred", sits at the top. Below it, alerts and consistency checks show how instructions diverge from observed activity as comms, radar and data degrade, and each alert explains its uncertainty. | **Surface.** Runway configuration, crosswind, departure queue, arrival flow and taxiway congestion for the chosen detailed airport. |
 | ![Impact view](docs/screenshots/impact.png) | ![Surface view](docs/screenshots/surface.png) |
 
 It also includes:
@@ -64,15 +65,15 @@ AeroFlo is a synthetic model, and its results are conditional model outputs, not
   - Step 4 of the lab exports runs as JSON or CSV ([`records.js`](vendor/zip2d/records.js)).
   - Records say `reproducible: false`, with reasons, when something is missing.
   - Scenario links carry the exact setup (`?setup=`) and model version (`?model=`).
-- **Selection kept apart from evaluation.** Each recommendation shows, in this order:
-  - the median change in the disruption score across 16 evaluation seeds (101–116, configurable to 8 or 32) and how many improved, got worse or were unchanged, with n and a "limited sample" label below 30;
-  - the same summary for each individual measure, in two separate groups: at the focus airport (delays, late departures, holding, operations per hour, flights operated, arrivals diverted away, peak risk) and network-wide (delay and late departures at all airports, diversions anywhere, other airports affected), each in its own direction, with unavailable measures marked rather than zeroed;
-  - the selection-seed result (seed 11), labelled as such because it was used to choose the response;
-  - "First in X of the 27 tested score-weight combinations";
-  - per-seed values, score parts and limits, with CSV/JSON export of the evaluation.
-  The seed design, its rationale and the score are on the Methods page, whose figures are checked against the code by `npm test`.
-- **Benchmark.** `npm run benchmark` runs at all 8 detailed airports and compares no response, a fixed rule-based playbook, and AeroFlo's pick on 20 held-out seeds (1001–1020) across seven disruptions, with identical scenario templates, policies and seeds everywhere. It reports mean ± SD and median [min–max] per measure (airport and network measures labelled), paired same-seed comparisons, and automatically flags weak, mixed or surprising results at the top. Airport profiles are not held equal, so it is not a like-for-like airport ranking, and it is not validation against real airport performance. Per-airport reports are in `docs/benchmark/<airport>/`, and [`docs/benchmark/README.md`](docs/benchmark/README.md) compares airports. `npm test` fails if any report is stale.
-- **Assumption sensitivity.** `npm run sensitivity` varies the model's own uncertain assumptions (network and focus-airport capacity, severity, runway-loss shares, spill-over, warm-up, holding limits, response effects, ground delay program settings) by Latin hypercube sampling at each of the 8 detailed airports. It reports how stable each recommendation is, what is preferred instead, how airport and network measures change, which assumptions drive it, and whether the hypotheses written beforehand hold. Seed, assumption and score-weight variation are shown side by side, not added. The ranges are placeholders, not expert-reviewed. [`docs/research/README.md`](docs/research/README.md) compares airports.
+- **Selection kept apart from evaluation.** Three separate groups of traffic seeds:
+  - *Selection* (seed 11) screens every response, a few pairs and start times.
+  - *Validation* (seeds 51–58) compares the best three with no response and chooses one, or no response.
+  - *Evaluation* (seeds 101–116 by default; 8, 16 or 32) tests the choice. It is the headline, and it never changes which response was chosen.
+  Each result gets one of five verdicts from fixed rules: consistently improved, mixed, insufficient evidence, no meaningful improvement, or worsened. When no response is preferred, the closest candidate is still evaluated and labelled exploratory.
+- **Changes before percentages.** Results lead with the median paired change in weighted flight-minutes, with n, counts and an interval. A percentage is left out when the no-response score is too small, and marked undefined when it is zero. Each individual measure is reported in its own direction, at the focus airport and network-wide, and unavailable measures are marked, not zeroed. Everything exports per seed as CSV or JSON.
+- **Benchmark.** `npm run benchmark` runs at all 8 detailed airports and compares no response, a fixed rule-based playbook, and the advisor's choice on 20 held-out seeds (1001–1020) across seven disruptions. When the advisor prefers no response, its closest candidate is run too, so that decision is tested. Reports flag weak, mixed and surprising results automatically. Airport profiles are not held equal, so it is not a ranking of airports, and it is not validation against real airport performance. Reports: [`docs/benchmark/README.md`](docs/benchmark/README.md).
+- **Assumption sensitivity.** `npm run sensitivity` varies 15 of the model's uncertain assumptions by Latin hypercube sampling at each airport. It reports how stable each choice is, what is chosen instead, how measures change, which assumptions drive it, and whether the hypotheses written beforehand hold. The ranges are illustrative, not expert-reviewed. Reports: [`docs/research/README.md`](docs/research/README.md).
+- **Both studies are on the website** at [aeroflo.vercel.app/research](https://aeroflo.vercel.app/research). `npm test` fails if either is stale.
 - **First experiment.** [`/portal?mode=simulation&experiment=first`](https://aeroflo.vercel.app/portal?mode=simulation&view=us&experiment=first) walks through one disruption and its recommended response.
 
 ## Tech stack
@@ -100,6 +101,7 @@ flowchart LR
 
 - The simulation runs entirely in the browser and is deterministic, with no flight-data feed. The iframe publishes a bounded, synthetic-only snapshot about once a second. The portal uses it for alerts, the flight list and the AI assistant's context.
 - Messages crossing the iframe boundary are origin-checked and validated, including scenario ids, airports and AI proposals.
+- `scripts/build-research.mjs` copies the checked-in study outputs to `public/research-data/` for the results page's downloads. The copies are not committed.
 - `scripts/build-zip2d.mjs` bundles `vendor/zip2d/` into `public/zip2d/airspace.html` on every `dev` and `build` run. The generated file is not committed.
 
 ## Run it locally
@@ -130,7 +132,7 @@ Keep keys in `.env.local`, which Git ignores. On Vercel, add them as project env
 | `npm run dev` | Vite and the local API server |
 | `npm test` | API, data, advisor and model-version unit tests (`node --test`) |
 | `npm run sensitivity` | Assumption-sensitivity sweep at all 8 detailed airports in parallel; writes `docs/research/<airport>/` and `docs/research/README.md` (several minutes). Options: `--samples 64 --seeds 6 --focus EWR` |
-| `npm run benchmark` | Multi-seed benchmark at all 8 detailed airports; writes `docs/benchmark/<airport>/` and `docs/benchmark/README.md` (a few minutes). Options: `--seeds 40 --focus LGA` |
+| `npm run benchmark` | Multi-seed benchmark at all 8 detailed airports; writes `docs/benchmark/<airport>/` and `docs/benchmark/README.md` (well under a minute on a 10-core laptop). Options: `--seeds 40 --focus LGA` |
 | `npm run test:e2e` | Playwright browser tests: navigation, map popovers, share and setup links, the first experiment, run export, phone layout and accessibility. The first time, run `npx playwright install chromium`. |
 | `npm run typecheck` | `tsc -b` |
 | `npm run build` | Production build into `dist/` |

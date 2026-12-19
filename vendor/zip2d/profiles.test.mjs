@@ -119,18 +119,36 @@ test("profile-level assumptions only change results when given", () => {
   assert.ok(M.runHeadless(cfg(), 360, 1001, { focusCapScale: 0.8 }).result.avgJfkDep > base.avgJfkDep);
 });
 
-test("the cross-airport comparison uses the same seeds and response and reports template changes", () => {
-  const stack = [M.inst("runway")], on = [["rwycfg", 10]], seeds = M.advEvalSeeds(4), out = [];
+test("same-response comparison keeps one response and the same seeds, and reports template changes", () => {
+  const stack = [M.inst("runway")], on = [["rwycfg", 10]], seeds = M.advEvalSeeds(8), out = [];
   for (const id of ["JFK", "ORD"]) {
     M.applyAirfield(id);
-    const t = M.advTemplateFor(stack, id);
-    out.push(M.advCompareSummary(id, seeds.map(seed => ({ seed, base: M.runHeadless(M.advCfg(t.stack, []), 360, seed).result, r: M.runHeadless(M.advCfg(t.stack, on), 360, seed).result })), on, t.changes, t.stack));
+    const t = M.advTemplateFor(stack, id), run = M.runner(t.stack);
+    out.push(M.advCompareSummary(id, { pairs: seeds.map(seed => ({ seed, base: run([], seed), r: run(on, seed) })), on, changes: t.changes, stack: t.stack }));
   }
   M.applyAirfield("JFK");
+  for (const r of out) { assert.equal(r.mode, "same"); eq(r.response.on, on); eq(r.evaluation.on, on); assert.ok(!r.decision, "nothing is chosen in this mode"); }
   eq(out[0].evaluation.seeds, out[1].evaluation.seeds);
-  assert.ok(!out[0].evaluation.seeds.includes(M.ADV_SELECT_SEED));
   eq(out[0].templateChanges, []);
   assert.match(out[1].templateChanges[0], /13R\/31L is not at ORD/);
   assert.equal(out[1].profile.closure.runway, M.AIRFIELD.ORD.def);
   for (const r of out) for (const m of r.evaluation.metrics) assert.ok(m.scope === "airport" || m.scope === "network");
+});
+
+test("independent comparison chooses separately at each airport, on the same seeds", () => {
+  const out = [];
+  for (const id of ["JFK", "ORD"]) {
+    M.applyAirfield(id);
+    const t = M.advTemplateFor([M.inst("weather")], id), plan = M.plan(t.stack, { n: 8 });
+    out.push(M.advCompareSummary(id, { plan, changes: t.changes, stack: t.stack }));
+    eq(out.at(-1).response.on, plan.candidate.on, `${id} shows its own candidate`);
+    eq(out.at(-1).evaluation.on, plan.candidate.on);
+    assert.equal(out.at(-1).selection.seed, M.ADV_SELECT_SEED);
+    eq(out.at(-1).validation.seeds, M.advValidationSeeds());
+  }
+  M.applyAirfield("JFK");
+  assert.ok(out.every(r => r.mode === "own"));
+  eq(out[0].evaluation.seeds, out[1].evaluation.seeds);
+  // JFK gets a response for the default storm and ORD gets none, so this is a real difference, not one shared answer
+  assert.ok(out[0].decision.recommend !== out[1].decision.recommend, out.map(r => r.decision.recommend).join(" / "));
 });

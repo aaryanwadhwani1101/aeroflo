@@ -172,9 +172,9 @@ test("the assistant receives the simulated response ranking, sanitized, for 'wha
       context: {
         mode: "simulation", view: "us", aircraft: [],
         responseRanking: [
-          { response: "Activate backup communications", selectionSeedChangePct: -74, verdict: "helps", recommended: true, tradeoffs: [], benefits: ["the modeled risk index falls 29 points"],
-            evaluation: { seeds: 16, medianChangePct: -52, improved: 15, worsened: 1, unchanged: 0, limitedSample: true, scoreWeights: "first in 27 of the 27 tested score-weight combinations" } },
-          { response: "x".repeat(500), selectionSeedChangePct: 99999, verdict: "<script>", recommended: "yes", tradeoffs: "not-an-array", evaluation: { seeds: -3, improved: 1.5, medianChangePct: "big" } },
+          { response: "Activate backup communications", selectionSeedChange: -740, selectionSeedChangePct: -74, verdict: "helps", recommended: true, tradeoffs: [], benefits: ["the modeled risk index falls 29 points"],
+            evaluation: { seeds: 16, verdict: "Consistently improved in the tested simulations", decision: "Recommended in the model", exploratory: false, noResponseScore: 1000, medianChange: -520, medianChangePct: -52, improved: 15, worsened: 1, unchanged: 0, limitedSample: true, scoreWeights: "first in 27 of the 27 tested score-weight combinations" } },
+          { response: "x".repeat(500), selectionSeedChangePct: 99999, verdict: "<script>", recommended: "yes", tradeoffs: "not-an-array", evaluation: { seeds: -3, improved: 1.5, medianChangePct: "big", medianChange: 1e12, verdict: "v".repeat(500) } },
         ],
       },
     });
@@ -183,12 +183,14 @@ test("the assistant receives the simulated response ranking, sanitized, for 'wha
     assert.match(prompt, /responseRanking/);
     const input = JSON.parse(sent.messages.at(-1).content);
     const [best, junk] = input.currentMapContext.responseRanking;
-    assert.deepEqual(best, { response: "Activate backup communications", selectionSeedChangePct: -74, verdict: "helps", recommended: true, tradeoffs: [], benefits: ["the modeled risk index falls 29 points"],
-      evaluation: { seeds: 16, medianChangePct: -52, improved: 15, worsened: 1, unchanged: 0, limitedSample: true, scoreWeights: "first in 27 of the 27 tested score-weight combinations" } });
+    assert.deepEqual(best, { response: "Activate backup communications", selectionSeedChange: -740, selectionSeedChangePct: -74, verdict: "helps", recommended: true, tradeoffs: [], benefits: ["the modeled risk index falls 29 points"],
+      evaluation: { seeds: 16, verdict: "Consistently improved in the tested simulations", decision: "Recommended in the model", exploratory: false, noResponseScore: 1000, medianChange: -520, medianChangePct: -52, improved: 15, worsened: 1, unchanged: 0, limitedSample: true, scoreWeights: "first in 27 of the 27 tested score-weight combinations" } });
     assert.match(prompt, /selection seed|selectionSeedChangePct/);
     assert.equal(junk.response.length, 120);
     assert.equal(junk.selectionSeedChangePct, 1000);
-    assert.deepEqual(junk.evaluation, { seeds: null, medianChangePct: null, improved: null, worsened: null, unchanged: null, limitedSample: false, scoreWeights: "" });
+    assert.equal(junk.selectionSeedChange, null);
+    assert.match(prompt, /no response is recommended/);
+    assert.deepEqual(junk.evaluation, { seeds: null, verdict: "v".repeat(80), decision: "", exploratory: false, noResponseScore: null, medianChange: 1e7, medianChangePct: null, improved: null, worsened: null, unchanged: null, limitedSample: false, scoreWeights: "" });
     assert.equal(junk.verdict, "none");
     assert.equal(junk.recommended, false);
     assert.deepEqual(junk.tradeoffs, []);

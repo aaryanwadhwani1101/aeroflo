@@ -1,421 +1,461 @@
-airport,disruption,policy,response,seed,score,avgJfkDep,p95JfkDep,jfkLate,avgJfkHold,p95JfkHold,thr,ops,focusDiverted,peakRisk,avgNet,late,diverted,impacted,groundMin,normalOps
-JFK,weather,baseline,No response,1001,744.81,2.89,10.84,0,1.04,6,57.53,335,0,20.2,1.03,0,0,0,0,334
-JFK,weather,playbook,Ground delay program,1001,8838.56,9.53,52.44,21,1.14,8,52.02,327,0,22,3.71,56,0,2,6059,334
-JFK,weather,aeroflo,Runway configuration change,1001,744.27,1.07,2.75,0,0.36,2,57.38,331,0,13.88,0.61,0,0,0,0,334
-JFK,weather,baseline,No response,1002,7064.13,14.74,30.33,110,13.07,32,62.43,412,0,37.35,2.53,141,0,0,0,383
-JFK,weather,playbook,Ground delay program,1002,13336.56,14.72,55.76,83,6.33,27,62.39,387,0,37.35,4.54,141,0,2,5650,383
-JFK,weather,aeroflo,Runway configuration change,1002,4376.06,4.61,13.57,5,3.64,16,69.01,392,0,34.22,1.45,6,0,0,0,383
-JFK,weather,baseline,No response,1003,4739.13,10.8,26.12,65,9.01,28,59.31,389,0,35.48,1.78,76,0,0,0,384
-JFK,weather,playbook,Ground delay program,1003,15918.13,16.81,85.73,60,4.75,23,58.33,362,0,35.48,5.53,120,0,9,8405,384
-JFK,weather,aeroflo,Runway configuration change,1003,2556.42,4.82,16.53,14,5.45,18,64.65,392,0,32.98,0.89,14,0,0,0,384
-JFK,weather,baseline,No response,1004,3963.71,8.07,25.36,44,8.26,29,59.52,389,0,34.85,1.45,51,0,0,0,400
-JFK,weather,playbook,Ground delay program,1004,13761.81,15.08,74,55,6.85,22,58.59,386,0,34.22,4.69,108,0,4,8503,400
-JFK,weather,aeroflo,Runway configuration change,1004,1577.46,2.92,9.69,1,3.38,13,65.07,397,0,31.27,0.8,1,0,0,0,400
-JFK,weather,baseline,No response,1005,6424.55,14.01,34.75,83,13.54,36,59.44,375,0,36.1,2.26,110,0,0,0,372
-JFK,weather,playbook,Ground delay program,1005,12621.42,18.09,74.05,81,7.37,30,58.36,376,0,35.48,5.11,141,0,9,7163,372
-JFK,weather,aeroflo,Runway configuration change,1005,3294.41,6.56,21.73,37,7.11,25,64.78,382,0,34.22,1.49,44,0,0,0,372
-JFK,weather,baseline,No response,1006,1739.91,5.25,14.06,3,3.07,15,58.03,353,0,34.22,1.49,3,0,0,0,382
-JFK,weather,playbook,Ground delay program,1006,10866.58,13.82,68.69,30,2.04,7,54.67,354,0,23.23,4.45,75,0,3,7910,382
-JFK,weather,aeroflo,Runway configuration change,1006,515.43,1.34,5.52,0,0.15,1,59.26,351,0,12.55,0.7,0,0,0,0,382
-JFK,weather,baseline,No response,1007,2926.19,7.97,20.64,54,4.72,20,63.35,389,0,36.72,2.1,63,0,0,0,409
-JFK,weather,playbook,Ground delay program,1007,12289.87,14.24,63.87,60,4.47,15,61.39,398,0,31.46,5.24,114,0,5,8129,409
-JFK,weather,aeroflo,Runway configuration change,1007,966.57,2.02,6.48,0,1.96,9,68.3,392,0,23.02,0.84,0,0,0,0,409
-JFK,weather,baseline,No response,1008,3482.43,8.32,25.59,43,6.82,29,59.13,376,0,34.85,1.9,53,0,2,0,368
-JFK,weather,playbook,Ground delay program,1008,14584.77,18.62,85.36,61,5.58,20,56.72,386,0,35.02,5.92,116,0,6,9396,368
-JFK,weather,aeroflo,Runway configuration change,1008,1692.67,3.2,11.28,4,2.64,14,61.64,373,0,31.73,1.08,4,0,0,0,368
-JFK,weather,baseline,No response,1009,7514.91,13.76,29.48,105,15.33,31,57.47,408,0,32.35,1.6,121,0,0,0,408
-JFK,weather,playbook,Ground delay program,1009,17330.97,18.17,84.23,75,7.31,24,57.1,401,0,32.98,5.81,138,0,8,10668,408
-JFK,weather,aeroflo,Runway configuration change,1009,3525.52,5.92,16.13,18,7.46,19,62.58,412,0,31.73,1.26,19,0,0,0,408
-JFK,weather,baseline,No response,1010,4647.03,9,28.31,51,10.45,33,56.82,377,0,33.6,1.17,63,0,0,0,391
-JFK,weather,playbook,Ground delay program,1010,12816.77,15.87,75.83,60,6.67,29,55.73,381,0,32.98,4.5,109,0,3,7880,391
-JFK,weather,aeroflo,Runway configuration change,1010,2791.08,5.29,21.25,27,5.83,22,60.69,395,0,32.98,1,29,0,0,0,391
-JFK,weather,baseline,No response,1011,8001,14.39,33.22,92,16.27,35,60.15,414,0,33.6,1.3,111,0,1,0,446
-JFK,weather,playbook,Ground delay program,1011,14718.51,15.46,72.1,74,10.06,23,60.23,432,0,33.6,4.79,128,0,4,8123,446
-JFK,weather,aeroflo,Runway configuration change,1011,3324.2,5.56,15.38,11,6.69,18,64.33,413,0,32.35,0.97,11,0,0,0,446
-JFK,weather,baseline,No response,1012,3272.19,7.58,27.46,34,6.41,31,61.75,381,0,35.48,1.69,43,0,0,0,396
-JFK,weather,playbook,Ground delay program,1012,14822.27,13.48,66.55,40,3.32,20,57.97,340,0,34.85,5.06,81,0,5,6740,396
-JFK,weather,aeroflo,Runway configuration change,1012,3173.12,2.67,12.25,7,2.81,18,64.98,365,0,31.73,0.91,7,0,0,0,396
-JFK,weather,baseline,No response,1013,4586.36,9.29,22.99,47,8.92,25,59.31,405,0,34.85,1.72,55,0,0,0,383
-JFK,weather,playbook,Ground delay program,1013,14894.64,17.08,90.24,52,5.48,17,57.93,407,0,32.65,5.74,104,0,8,9795,383
-JFK,weather,aeroflo,Runway configuration change,1013,1058.57,1.94,6.33,0,2.12,7,64.84,411,0,21.98,0.77,0,0,0,0,383
-JFK,weather,baseline,No response,1014,6563.61,15.15,36.61,91,11.73,34,63.87,401,0,39.23,3.11,131,0,1,0,414
-JFK,weather,playbook,Ground delay program,1014,17464.38,24.19,85.37,108,9.08,29,62.65,392,0,39.23,6.82,195,0,6,8994,414
-JFK,weather,aeroflo,Runway configuration change,1014,3560.91,8.11,22.15,58,6.1,21,70.54,413,0,36.72,2.24,71,0,0,0,414
-JFK,weather,baseline,No response,1015,3002.66,5.53,20.83,27,6.64,24,53.1,385,0,32.98,0.91,28,0,0,0,407
-JFK,weather,playbook,Ground delay program,1015,14998.53,16.54,81.79,50,7.79,20,51.72,375,0,32.35,4.43,99,0,11,8542,407
-JFK,weather,aeroflo,Runway configuration change,1015,1508.68,2.97,11.89,4,3.12,17,56.73,391,0,31.27,0.76,4,0,0,0,407
-JFK,weather,baseline,No response,1016,8805.78,18.66,39.36,113,17.44,42,61.49,394,0,36.72,2.42,144,0,0,0,401
-JFK,weather,playbook,Ground delay program,1016,14541.1,20.97,68.02,105,10.93,39,61.45,408,0,36.72,5.2,165,0,2,6919,401
-JFK,weather,aeroflo,Runway configuration change,1016,5627.03,10.47,26.7,68,11.92,30,67.08,398,0,33.6,1.46,81,0,0,0,401
-JFK,weather,baseline,No response,1017,7613.52,13.2,32.94,78,14.55,36,61.3,435,0,34.85,1.66,90,0,0,0,393
-JFK,weather,playbook,Ground delay program,1017,16547.74,15.04,64.28,65,6.97,24,59.74,399,0,34.85,4.89,114,0,4,7154,393
-JFK,weather,aeroflo,Runway configuration change,1017,7922.32,3.82,16.94,13,4.5,21,66.91,386,0,32.35,1.04,15,0,0,0,393
-JFK,weather,baseline,No response,1018,4119.49,10.31,24.25,78,6.96,26,61.97,397,0,37.98,2.4,102,0,0,0,380
-JFK,weather,playbook,Ground delay program,1018,16721.41,18.61,60.79,106,5.82,22,60.17,388,0,37.35,5.76,176,0,3,10338,380
-JFK,weather,aeroflo,Runway configuration change,1018,2171.12,4.8,13.93,7,3.71,16,67.8,396,0,32.35,1.38,8,0,0,0,380
-JFK,weather,baseline,No response,1019,3636.53,6.9,22.56,31,8.07,26,56.65,379,0,32.98,1.27,35,0,0,0,388
-JFK,weather,playbook,Ground delay program,1019,15611.36,17.38,73.12,58,7.29,23,55.33,375,0,32.98,5.34,122,0,6,9833,388
-JFK,weather,aeroflo,Runway configuration change,1019,2514.57,4.43,14.75,8,5.7,18,61.62,388,0,32.35,0.95,8,0,0,0,388
-JFK,weather,baseline,No response,1020,6789.1,12.53,29.43,93,14.51,33,59.38,398,0,32.98,1.48,106,0,0,0,433
-JFK,weather,playbook,Ground delay program,1020,15271.68,16.12,69.34,80,8.83,24,59.37,412,0,33.6,4.86,142,0,6,9213,433
-JFK,weather,aeroflo,Runway configuration change,1020,2466.23,4.18,13.58,6,5.32,19,64.15,409,0,28.12,0.97,6,0,0,0,433
-JFK,runway,baseline,No response,1001,349.68,1.23,3.71,0,0.49,3,55.9,355,0,8.8,0.63,0,0,0,0,334
-JFK,runway,playbook,Runway configuration change,1001,3126.15,1.06,3.12,0,0.29,2,57.02,331,0,8.8,0.58,0,0,0,0,334
-JFK,runway,aeroflo,Runway configuration change,1001,3126.15,1.06,3.12,0,0.29,2,57.02,331,0,8.8,0.58,0,0,0,0,334
-JFK,runway,baseline,No response,1002,2667.97,5.91,16.51,16,5.24,20,66.88,388,0,25.75,1.52,17,0,0,0,383
-JFK,runway,playbook,Runway configuration change,1002,2907.17,3.36,11.29,1,2.96,13,68.88,376,0,22.3,1.12,1,0,0,0,383
-JFK,runway,aeroflo,Runway configuration change,1002,2907.17,3.36,11.29,1,2.96,13,68.88,376,0,22.3,1.12,1,0,0,0,383
-JFK,runway,baseline,No response,1003,2380.62,4.55,17.63,15,4.97,20,62.66,396,0,24.5,0.93,17,0,0,0,384
-JFK,runway,playbook,Runway configuration change,1003,2596.76,2.13,8.53,1,2.18,11,63.63,383,0,19.8,0.67,1,0,0,0,384
-JFK,runway,aeroflo,Runway configuration change,1003,2596.76,2.13,8.53,1,2.18,11,63.63,383,0,19.8,0.67,1,0,0,0,384
-JFK,runway,baseline,No response,1004,1493.78,2.96,12.91,4,3.16,16,63.27,387,0,23.25,0.82,4,0,0,0,400
-JFK,runway,playbook,Runway configuration change,1004,1011.23,2,6.95,0,2.06,10,65.03,398,0,18.23,0.68,0,0,0,0,400
-JFK,runway,aeroflo,Runway configuration change,1004,1011.23,2,6.95,0,2.06,10,65.03,398,0,18.23,0.68,0,0,0,0,400
-JFK,runway,baseline,No response,1005,3563.34,7.24,23.85,37,7.35,26,63.04,390,0,24.5,1.41,42,0,0,0,372
-JFK,runway,playbook,Runway configuration change,1005,3624.02,5.41,18.51,20,5.71,21,64.79,382,0,24.5,1.22,24,0,0,0,372
-JFK,runway,aeroflo,Runway configuration change,1005,3624.02,5.41,18.51,20,5.71,21,64.79,382,0,24.5,1.22,24,0,0,0,372
-JFK,runway,baseline,No response,1006,470.15,1.93,6.73,0,0.44,3,59.59,367,0,8.8,0.75,0,0,0,0,382
-JFK,runway,playbook,Runway configuration change,1006,264.58,1.19,4.31,0,0.16,1,59.88,371,0,6.6,0.65,0,0,0,0,382
-JFK,runway,aeroflo,Runway configuration change,1006,264.58,1.19,4.31,0,0.16,1,59.88,371,0,6.6,0.65,0,0,0,0,382
-JFK,runway,baseline,No response,1007,1655.89,4.58,12.4,3,2.7,12,67.23,383,0,26.38,1.54,3,0,0,0,409
-JFK,runway,playbook,Runway configuration change,1007,916.52,2.55,8.3,1,1.35,6,66.96,400,0,12.25,1.02,1,0,0,0,409
-JFK,runway,aeroflo,Runway configuration change,1007,916.52,2.55,8.3,1,1.35,6,66.96,400,0,12.25,1.02,1,0,0,0,409
-JFK,runway,baseline,No response,1008,1929.02,4.51,16.83,12,3.84,20,61.3,376,0,24.5,1.27,16,0,1,0,368
-JFK,runway,playbook,Runway configuration change,1008,1946.87,4.12,15.26,10,4.06,18,63,381,0,24.5,1.13,13,0,0,0,368
-JFK,runway,aeroflo,Runway configuration change,1008,1946.87,4.12,15.26,10,4.06,18,63,381,0,24.5,1.13,13,0,0,0,368
-JFK,runway,baseline,No response,1009,5430.98,9.06,24.08,55,11.33,27,60.93,418,0,23.25,1.31,60,0,0,0,408
-JFK,runway,playbook,Runway configuration change,1009,4201.3,6.69,16.96,22,8.59,19,62.76,429,0,23.88,1.23,23,0,0,0,408
-JFK,runway,aeroflo,Runway configuration change,1009,4201.3,6.69,16.96,22,8.59,19,62.76,429,0,23.88,1.23,23,0,0,0,408
-JFK,runway,baseline,No response,1010,2695.06,5.41,22.69,27,5.64,25,59.74,388,0,24.5,0.98,36,0,0,0,391
-JFK,runway,playbook,Runway configuration change,1010,3091.97,5.15,19.59,26,5.64,23,61.28,384,0,24.5,0.93,29,0,0,0,391
-JFK,runway,aeroflo,Runway configuration change,1010,3091.97,5.15,19.59,26,5.64,23,61.28,384,0,24.5,0.93,29,0,0,0,391
-JFK,runway,baseline,No response,1011,3815.03,6.73,17.6,28,7.96,20,62.85,410,0,23.88,0.93,28,0,0,0,446
-JFK,runway,playbook,Runway configuration change,1011,1873.35,3.21,10.77,1,3.92,14,64.18,413,0,23.25,0.77,1,0,0,0,446
-JFK,runway,aeroflo,Runway configuration change,1011,1873.35,3.21,10.77,1,3.92,14,64.18,413,0,23.25,0.77,1,0,0,0,446
-JFK,runway,baseline,No response,1012,1576.38,3.94,15.53,12,3.13,19,64.57,366,0,23.88,1.14,14,0,0,0,396
-JFK,runway,playbook,Runway configuration change,1012,1192.91,2.77,12.58,6,2.47,17,64.69,369,0,22.63,0.91,6,0,0,0,396
-JFK,runway,aeroflo,Runway configuration change,1012,1192.91,2.77,12.58,6,2.47,17,64.69,369,0,22.63,0.91,6,0,0,0,396
-JFK,runway,baseline,No response,1013,2071.96,3.51,11.48,0,4.37,13,63.56,411,0,23.88,0.87,0,0,0,0,383
-JFK,runway,playbook,Runway configuration change,1013,1560.45,3.18,13.16,7,2.81,12,64.24,422,0,23.25,0.67,7,0,0,0,383
-JFK,runway,aeroflo,Runway configuration change,1013,1560.45,3.18,13.16,7,2.81,12,64.24,422,0,23.25,0.67,7,0,0,0,383
-JFK,runway,baseline,No response,1014,4286.12,8.57,25.16,59,8.12,24,67.41,414,0,26.38,2.14,71,0,0,0,414
-JFK,runway,playbook,Runway configuration change,1014,3866.07,6.5,19.8,34,5.95,19,69.79,408,0,25.75,1.79,38,0,0,0,414
-JFK,runway,aeroflo,Runway configuration change,1014,3866.07,6.5,19.8,34,5.95,19,69.79,408,0,25.75,1.79,38,0,0,0,414
-JFK,runway,baseline,No response,1015,2319.35,4.36,17.42,18,4.98,21,55.1,390,0,23.25,0.73,18,0,0,0,407
-JFK,runway,playbook,Runway configuration change,1015,3165.43,2.99,13.94,4,3.62,18,56.15,377,0,23.25,0.68,4,0,0,0,407
-JFK,runway,aeroflo,Runway configuration change,1015,3165.43,2.99,13.94,4,3.62,18,56.15,377,0,23.25,0.68,4,0,0,0,407
-JFK,runway,baseline,No response,1016,7348.95,14.07,35.8,91,14.5,38,65.27,411,0,24.5,1.59,110,0,0,0,401
-JFK,runway,playbook,Runway configuration change,1016,4817.05,8.55,26.03,55,9.69,30,67.3,417,0,24.5,1.18,67,0,0,0,401
-JFK,runway,aeroflo,Runway configuration change,1016,4817.05,8.55,26.03,55,9.69,30,67.3,417,0,24.5,1.18,67,0,0,0,401
-JFK,runway,baseline,No response,1017,2136.2,4.54,16.77,14,4.29,21,65.48,390,0,24.5,1.2,15,0,0,0,393
-JFK,runway,playbook,Runway configuration change,1017,1624.21,3.05,13.42,5,3.35,18,67.35,404,0,23.25,0.9,5,0,0,0,393
-JFK,runway,aeroflo,Runway configuration change,1017,1624.21,3.05,13.42,5,3.35,18,67.35,404,0,23.25,0.9,5,0,0,0,393
-JFK,runway,baseline,No response,1018,2672.88,6.01,14.71,10,4.4,18,66.51,424,0,26.38,1.51,10,0,0,0,380
-JFK,runway,playbook,Runway configuration change,1018,5017.8,3.11,9.63,0,2.33,11,67.46,393,0,20.43,1.07,0,0,0,0,380
-JFK,runway,aeroflo,Runway configuration change,1018,5017.8,3.11,9.63,0,2.33,11,67.46,393,0,20.43,1.07,0,0,0,0,380
-JFK,runway,baseline,No response,1019,1862.77,4.02,16.15,11,4.49,18,59.9,347,0,23.88,0.97,11,0,0,0,388
-JFK,runway,playbook,Runway configuration change,1019,1799.88,2.92,12.86,4,4.11,16,61.53,396,0,22.63,0.8,4,0,0,0,388
-JFK,runway,aeroflo,Runway configuration change,1019,1799.88,2.92,12.86,4,4.11,16,61.53,396,0,22.63,0.8,4,0,0,0,388
-JFK,runway,baseline,No response,1020,3610.16,6.04,18.1,21,7.33,22,62.61,427,0,23.88,1.03,21,0,0,0,433
-JFK,runway,playbook,Runway configuration change,1020,5132.64,4.12,13.48,4,4.73,18,63.88,403,0,23.25,0.9,5,0,0,0,433
-JFK,runway,aeroflo,Runway configuration change,1020,5132.64,4.12,13.48,4,4.73,18,63.88,403,0,23.25,0.9,5,0,0,0,433
-JFK,comms_tower,baseline,No response,1001,2208.54,7.39,29.27,35,3.63,17,50.5,344,0,53.3,2.09,61,0,0,0,334
-JFK,comms_tower,playbook,Activate backup communications,1001,434.92,1.8,6.75,0,0.3,2,57.5,386,0,31.65,0.91,0,0,0,0,334
-JFK,comms_tower,aeroflo,Activate backup communications,1001,296.95,1.29,3.57,0,0.23,2,57.43,364,0,14.24,0.66,0,0,0,0,334
-JFK,comms_tower,baseline,No response,1002,6505.6,15.01,31.26,102,12.36,30,53.63,388,0,57.38,2.38,146,0,0,0,383
-JFK,comms_tower,playbook,Activate backup communications,1002,1371.56,3.35,10.17,0,2.45,10,66.83,390,0,28.2,1.21,0,0,0,0,383
-JFK,comms_tower,aeroflo,Activate backup communications,1002,1170.32,2.7,8.2,0,2.19,9,68.11,391,0,24.41,1.02,0,0,0,0,383
-JFK,comms_tower,baseline,No response,1003,4348.97,10.64,25.13,72,8.45,23,50.15,372,0,56.13,1.84,96,0,0,0,384
-JFK,comms_tower,playbook,Activate backup communications,1003,512.25,1.55,4.91,0,0.7,3,62.03,396,0,26,0.72,0,0,0,0,384
-JFK,comms_tower,aeroflo,Activate backup communications,1003,502.25,1.55,4.91,0,0.7,4,62.09,389,0,17.64,0.72,0,0,0,0,384
-JFK,comms_tower,baseline,No response,1004,5502.48,12.02,26.84,94,10.39,27,49.89,399,0,54.87,2.11,120,0,0,0,400
-JFK,comms_tower,playbook,Activate backup communications,1004,1259.76,2.29,7.77,0,2.56,9,62.37,411,0,26.63,0.81,0,0,0,0,400
-JFK,comms_tower,aeroflo,Activate backup communications,1004,3600.62,1.2,3.98,0,0.92,5,62.65,373,0,19.62,0.65,0,0,0,0,400
-JFK,comms_tower,baseline,No response,1005,7091.07,15.89,34.29,105,13.92,36,49.16,385,0,55.5,2.17,151,0,0,0,372
-JFK,comms_tower,playbook,Activate backup communications,1005,2464.12,5,16.21,14,5.07,19,62.04,392,0,30.65,0.99,16,0,0,0,372
-JFK,comms_tower,aeroflo,Activate backup communications,1005,1923.7,3.69,12.2,1,3.89,16,62.75,405,0,30.08,0.9,1,0,0,0,372
-JFK,comms_tower,baseline,No response,1006,1999.39,6.15,28.31,34,2.77,16,51.51,388,0,56.13,2.01,48,0,0,0,382
-JFK,comms_tower,playbook,Activate backup communications,1006,1368.85,2.22,8.24,0,0.79,6,58.15,382,0,26.63,0.82,0,0,0,0,382
-JFK,comms_tower,aeroflo,Activate backup communications,1006,1368.85,2.22,8.24,0,0.79,6,58.15,382,0,15.93,0.82,0,0,0,0,382
-JFK,comms_tower,baseline,No response,1007,4838.59,12.12,35.76,73,7.97,25,54.12,402,0,59.25,2.72,113,0,1,0,409
-JFK,comms_tower,playbook,Activate backup communications,1007,1904.05,3.3,13.76,8,0.58,3,65.97,393,0,34.48,1.56,9,0,0,0,409
-JFK,comms_tower,aeroflo,Activate backup communications,1007,691.69,2.41,8.8,1,0.65,3,66.73,407,0,18.47,1.13,1,0,0,0,409
-JFK,comms_tower,baseline,No response,1008,6705.23,15.36,32.04,104,13.09,29,48.54,384,0,57.38,2.42,143,0,1,0,368
-JFK,comms_tower,playbook,Activate backup communications,1008,2448.34,3.33,12.05,1,1.81,8,60.27,373,0,30.7,1.27,1,0,0,0,368
-JFK,comms_tower,aeroflo,Activate backup communications,1008,1116.73,2.77,9.09,0,1.98,10,60.76,389,0,26.69,0.98,0,0,0,0,368
-JFK,comms_tower,baseline,No response,1009,8194.84,15.91,29.91,123,15.76,30,49.28,414,0,53.63,1.79,146,0,0,0,408
-JFK,comms_tower,playbook,Activate backup communications,1009,2239.13,3.87,14.45,9,4.57,15,59.25,416,0,29.45,0.86,10,0,0,0,408
-JFK,comms_tower,aeroflo,Activate backup communications,1009,5157.74,2.75,11.28,2,3.56,14,59.26,384,0,22.32,0.85,3,0,0,0,408
-JFK,comms_tower,baseline,No response,1010,4211.79,8.9,24.54,56,8.91,26,48.48,378,0,53,1.24,72,0,0,0,391
-JFK,comms_tower,playbook,Activate backup communications,1010,1935.21,3.17,12.25,5,4.32,15,57.1,402,0,28.2,0.59,5,0,0,0,391
-JFK,comms_tower,aeroflo,Activate backup communications,1010,1852.45,2.98,9.24,0,4.06,13,57.06,407,0,20.93,0.59,0,0,0,0,391
-JFK,comms_tower,baseline,No response,1011,7113.59,12.72,24.85,103,13.73,27,50.83,430,0,54.87,1.83,127,0,0,0,446
-JFK,comms_tower,playbook,Activate backup communications,1011,3201.5,2.89,9.27,1,4.1,11,62.1,419,0,33.85,0.78,1,0,0,0,446
-JFK,comms_tower,aeroflo,Activate backup communications,1011,2767.62,2.61,7.67,0,3.63,9,62.16,421,0,22.73,0.67,0,0,0,0,446
-JFK,comms_tower,baseline,No response,1012,3913.56,10.31,32.09,68,6.97,22,53.07,377,0,56.75,2.28,97,0,0,0,396
-JFK,comms_tower,playbook,Activate backup communications,1012,1622.86,2.75,9.74,0,0.97,4,64.01,370,0,27.88,1.08,0,0,0,0,396
-JFK,comms_tower,aeroflo,Activate backup communications,1012,2485.02,2.05,6.4,0,1.15,5,64.4,362,0,17.91,0.75,0,0,0,0,396
-JFK,comms_tower,baseline,No response,1013,6432.65,13.07,27.23,92,12.38,28,49.09,406,0,54.87,1.82,123,0,0,0,383
-JFK,comms_tower,playbook,Activate backup communications,1013,2464.33,1.59,5.89,0,1.6,7,61.18,392,0,30.4,0.68,0,0,0,0,383
-JFK,comms_tower,aeroflo,Activate backup communications,1013,2087.38,1.65,5.72,0,1.09,6,62.33,394,0,17.64,0.65,0,0,0,0,383
-JFK,comms_tower,baseline,No response,1014,7530.38,16.65,38.63,97,13.82,40,54.13,403,0,58.63,2.58,150,0,1,0,414
-JFK,comms_tower,playbook,Activate backup communications,1014,2978.32,5.77,18.8,29,5.46,19,67.79,427,0,43.6,1.68,33,0,0,0,414
-JFK,comms_tower,aeroflo,Activate backup communications,1014,2883.45,5.3,15.8,16,5.06,16,69.71,446,0,36.56,1.59,17,0,0,0,414
-JFK,comms_tower,baseline,No response,1015,4528.74,9.53,23.99,53,9.58,27,41.79,375,0,50.5,1.05,59,0,0,0,407
-JFK,comms_tower,playbook,Activate backup communications,1015,986.1,2.42,6.75,0,1.75,7,50.36,390,0,28.2,0.58,0,0,0,0,407
-JFK,comms_tower,aeroflo,Activate backup communications,1015,674.07,1.79,6.58,0,1.18,6,50.36,379,0,15.66,0.57,0,0,0,0,407
-JFK,comms_tower,baseline,No response,1016,10819.59,21.97,40.68,146,20.85,43,51.21,407,0,56.75,2.51,206,0,1,0,401
-JFK,comms_tower,playbook,Activate backup communications,1016,4132.27,7.4,20.21,35,8.61,23,64.44,407,0,31.65,1.16,37,0,0,0,401
-JFK,comms_tower,aeroflo,Activate backup communications,1016,3375.55,5.92,16.35,14,6.88,19,65.76,417,0,24.86,1.04,15,0,0,0,401
-JFK,comms_tower,baseline,No response,1017,3928.14,9.77,28.76,71,7.14,23,53.92,384,0,56.13,2.15,94,0,0,0,393
-JFK,comms_tower,playbook,Activate backup communications,1017,1515.3,1.97,6.8,0,1.5,6,65.22,378,0,28.5,0.87,0,0,0,0,393
-JFK,comms_tower,aeroflo,Activate backup communications,1017,904.07,1.78,5.51,0,1.85,7,65.35,398,0,20.74,0.74,0,0,0,0,393
-JFK,comms_tower,baseline,No response,1018,4804.94,12.41,36.42,76,7.99,24,53.87,394,0,58,2.45,113,0,0,0,380
-JFK,comms_tower,playbook,Activate backup communications,1018,1313.41,3.55,13.82,6,1.98,6,66.68,404,0,26,1.37,7,0,0,0,380
-JFK,comms_tower,aeroflo,Activate backup communications,1018,1226.35,2.99,11.6,2,1.96,7,66.88,414,0,18.47,1.22,2,0,0,0,380
-JFK,comms_tower,baseline,No response,1019,4526.58,10.75,23.9,63,9.84,24,47.85,355,0,53.63,1.95,78,0,0,0,388
-JFK,comms_tower,playbook,Activate backup communications,1019,742.55,1.89,8.46,0,1.37,7,57.4,377,0,27.88,0.9,0,0,0,0,388
-JFK,comms_tower,aeroflo,Activate backup communications,1019,677.9,1.6,5.69,0,1.39,7,57.55,368,0,18.36,0.73,0,0,0,0,388
-JFK,comms_tower,baseline,No response,1020,7573.86,14.65,27.91,115,15.19,30,49.31,407,0,53.63,1.89,146,0,0,0,433
-JFK,comms_tower,playbook,Activate backup communications,1020,1405.67,2.87,9.58,0,2.65,10,61.5,412,0,32.9,0.86,0,0,0,0,433
-JFK,comms_tower,aeroflo,Activate backup communications,1020,1671.46,2.44,7.44,1,2.32,11,61.59,403,0,26.12,0.7,1,0,0,0,433
-JFK,comms_collapse,baseline,No response,1001,11269.76,31.47,94.42,98,15.61,47,26.93,333,11,65.1,4.72,199,18,9,0,334
-JFK,comms_collapse,playbook,Activate backup communications,1001,6429.11,19.93,56.75,87,10.41,30,43.04,328,0,43.45,3.57,134,0,0,0,334
-JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1001,4988.76,15.87,56.27,60,5.18,19,43.04,331,7,43.45,3.43,96,7,0,0,334
-JFK,comms_collapse,baseline,No response,1002,15006.41,36.44,93.83,121,19.89,54,29.3,363,22,65.72,4.34,228,25,10,0,383
-JFK,comms_collapse,playbook,Activate backup communications,1002,11867.96,28.74,61.2,129,19.99,52,45.4,396,2,44.01,3.58,189,2,4,0,383
-JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1002,9943.79,16.53,58.52,61,5.55,20,45.32,337,22,44.01,3.35,110,22,1,0,383
-JFK,comms_collapse,baseline,No response,1003,14480.74,37.27,89.13,114,23.91,54,27.25,347,15,63.85,4.29,214,15,6,0,384
-JFK,comms_collapse,playbook,Activate backup communications,1003,9620.28,24.3,50.88,118,18.08,43,43.36,374,0,41.76,2.92,171,0,1,0,384
-JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1003,5756.32,12.69,49.42,57,5.17,19,43.36,353,18,42.32,2.74,93,18,2,0,384
-JFK,comms_collapse,baseline,No response,1004,15184.85,35.4,94.06,116,23.91,54,27.09,342,20,63.85,3.74,208,25,9,0,400
-JFK,comms_collapse,playbook,Activate backup communications,1004,13072.38,30.28,51.81,143,25.13,51,43.18,385,0,42.32,3.33,194,0,3,0,400
-JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1004,7317.43,14.63,50.97,68,6.91,20,43.2,354,24,42.32,3.12,103,24,1,0,400
-JFK,comms_collapse,baseline,No response,1005,16006.26,36.14,93.18,129,24.04,55,26.93,337,23,63.22,4.82,233,32,9,0,372
-JFK,comms_collapse,playbook,Activate backup communications,1005,16041.58,35.33,53.71,163,29.62,54,43.05,390,4,42.32,3.58,230,4,5,0,372
-JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1005,7022.77,13.61,49,59,5.16,20,42.95,356,27,41.76,3.29,111,27,1,0,372
-JFK,comms_collapse,baseline,No response,1006,12863.83,31.64,91.31,100,17.99,52,28.07,357,12,64.48,4.09,197,20,9,0,382
-JFK,comms_collapse,playbook,Activate backup communications,1006,7510.98,19.23,51.52,98,13.13,32,44.18,386,0,42.32,3.18,148,0,1,0,382
-JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1006,5716.58,14.38,51.52,68,7.53,20,44.18,360,9,42.32,3.08,99,9,1,0,382
-JFK,comms_collapse,baseline,No response,1007,20064.7,46.47,99.47,159,30.81,54,29.48,376,16,67.6,4.88,257,22,7,0,409
-JFK,comms_collapse,playbook,Activate backup communications,1007,9566.32,26.99,64.61,115,15.26,42,45.59,383,0,45.13,4.11,169,0,5,0,409
-JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1007,6983.04,17.02,64.61,74,5.36,19,45.58,374,17,45.13,3.97,126,17,4,0,409
-JFK,comms_collapse,baseline,No response,1008,12218.05,35.17,100.19,87,17.21,54,25.6,302,21,65.1,5.16,200,25,9,0,368
-JFK,comms_collapse,playbook,Activate backup communications,1008,10826.71,29.14,58.36,123,21.27,51,41.72,355,0,43.45,3.74,177,0,2,0,368
-JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1008,6749.68,15.47,58.77,58,6.13,19,41.72,353,20,43.45,3.53,93,20,2,0,368
-JFK,comms_collapse,baseline,No response,1009,16786.86,39.18,87.18,126,29.33,54,26.77,343,21,62.6,4.67,234,21,7,0,408
-JFK,comms_collapse,playbook,Activate backup communications,1009,17872.05,36.07,49.76,180,34.96,50,42.8,402,0,40.64,3.04,224,0,1,0,408
-JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1009,8146.71,13.47,42.59,65,8.58,20,42.86,391,25,40.64,2.87,87,25,0,0,408
-JFK,comms_collapse,baseline,No response,1010,20164.51,41.34,80.23,156,36.81,55,26.61,357,22,60.1,4.26,265,24,8,0,391
-JFK,comms_collapse,playbook,Activate backup communications,1010,12760.72,26.84,50.31,146,25.98,53,42.64,381,2,38.95,2.38,190,2,0,0,391
-JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1010,7984.76,9.5,38.66,42,5.63,20,42.64,342,26,38.95,2.16,61,26,1,0,391
-JFK,comms_collapse,baseline,No response,1011,23091.21,47.02,92.69,161,39.92,55,28.2,369,23,63.22,4.53,248,28,4,0,446
-JFK,comms_collapse,playbook,Activate backup communications,1011,13729.74,29.94,52.2,137,27.17,51,44.26,387,1,41.76,3.23,187,1,2,0,446
-JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1011,7852.41,12.76,50.29,57,6.25,20,44.24,361,24,41.2,3.03,91,24,0,0,446
-JFK,comms_collapse,baseline,No response,1012,14892.18,37.88,97.06,124,22.66,55,28.97,344,19,66.35,4.9,212,21,6,0,396
-JFK,comms_collapse,playbook,Activate backup communications,1012,11983.59,30.51,59,140,21.55,53,45.07,378,1,44.57,3.6,190,1,3,0,396
-JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1012,7864.46,16.3,59,64,4.33,20,44.52,337,26,44.57,3.44,98,26,1,0,396
-JFK,comms_collapse,baseline,No response,1013,17842.95,39.65,88.28,154,27.91,53,26.63,358,23,62.6,4.66,256,27,6,0,383
-JFK,comms_collapse,playbook,Activate backup communications,1013,15793.8,33.3,50.55,175,29.78,50,42.71,404,0,41.2,3.24,221,0,0,0,383
-JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1013,6959.81,13.6,46.81,56,8.38,19,42.74,367,18,41.2,2.92,82,18,0,0,383
-JFK,comms_collapse,baseline,No response,1014,14424.75,33.22,96.56,105,19.31,55,29.87,352,28,65.72,3.85,218,29,10,0,414
-JFK,comms_collapse,playbook,Activate backup communications,1014,13580.49,31,67.75,141,22.64,53,45.99,396,6,50.72,3.56,184,6,4,0,414
-JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1014,7650.18,16.09,61.2,59,6.58,20,45.99,357,25,50.72,3.15,86,25,1,0,414
-JFK,comms_collapse,baseline,No response,1015,18827.4,42.42,77.62,154,36.23,55,21.74,342,17,58.23,4.1,281,18,7,0,407
-JFK,comms_collapse,playbook,Activate backup communications,1015,9630.56,20.82,40.21,106,19.87,43,37.62,378,0,37.26,2.04,147,0,1,0,407
-JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1015,5449.27,9.04,26.25,39,6.08,20,37.7,349,19,37.82,1.82,54,19,0,0,407
-JFK,comms_collapse,baseline,No response,1016,15575.96,34.58,92.51,104,21.73,55,27.87,353,30,64.48,4.75,221,31,9,0,401
-JFK,comms_collapse,playbook,Activate backup communications,1016,14804.11,34.08,56.84,143,28.43,54,44,368,6,42.32,4,201,6,3,0,401
-JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1016,7866,13.74,54.07,60,5.94,20,43.99,377,30,42.32,3.75,104,30,0,0,401
-JFK,comms_collapse,baseline,No response,1017,16536.17,39.76,92.39,155,27.05,55,29.53,361,14,65.72,5.22,260,17,9,0,393
-JFK,comms_collapse,playbook,Activate backup communications,1017,10457.14,26.08,55.21,136,18.29,41,45.64,391,0,44.01,3.59,183,0,2,0,393
-JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1017,6774.23,14.85,54.61,62,5.11,20,45.64,355,17,44.01,3.47,93,17,1,0,393
-JFK,comms_collapse,baseline,No response,1018,15862.45,40.49,100.69,131,23.22,54,29.26,364,16,67.6,4.17,232,18,8,0,380
-JFK,comms_collapse,playbook,Activate backup communications,1018,11866.22,31.87,63.31,142,18.92,45,45.36,394,0,45.13,3.54,196,0,6,0,380
-JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1018,7628.27,18.77,63.31,75,6.06,20,45.36,384,19,45.13,3.43,111,19,4,0,380
-JFK,comms_collapse,baseline,No response,1019,17238.95,40.94,97.54,141,29.68,55,25.64,339,15,62.6,4.99,255,23,9,0,388
-JFK,comms_collapse,playbook,Activate backup communications,1019,10837.73,27.96,46.9,130,21.92,46,41.76,356,0,41.76,3.33,177,0,1,0,388
-JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1019,6551.57,13.39,45.14,55,7.3,19,41.78,341,20,41.76,3.2,80,20,0,0,388
-JFK,comms_collapse,baseline,No response,1020,17118.55,36.24,91.3,149,28.17,54,26.89,360,21,61.98,4.24,249,25,8,0,433
-JFK,comms_collapse,playbook,Activate backup communications,1020,18223.49,36.35,52.34,180,35.4,53,42.91,405,1,41.2,3.14,226,1,3,0,433
-JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1020,8094.11,13.35,44.66,64,9.61,20,42.93,376,24,41.2,2.88,90,24,0,0,433
-JFK,feed,baseline,No response,1001,2436.79,8.9,38.66,43,3.04,15,50.32,362,0,29.18,2.6,66,0,0,0,334
-JFK,feed,playbook,Manual coordination procedures,1001,1219.13,3.36,14.71,8,0.53,3,56.22,358,0,10.98,1.39,9,0,0,0,334
-JFK,feed,aeroflo,Manual coordination procedures,1001,2402.82,2.51,11.34,1,0.2,1,54.96,346,0,8.8,1.09,1,0,0,0,334
-JFK,feed,baseline,No response,1002,7131.51,17.35,41.03,105,12.83,35,53.07,390,0,33.25,2.9,153,0,0,0,383
-JFK,feed,playbook,Manual coordination procedures,1002,3950.48,6.99,21.04,35,4.2,18,64.17,378,0,28.25,1.91,42,0,0,0,383
-JFK,feed,aeroflo,Manual coordination procedures,1002,2324.29,5.89,18.54,25,3.63,16,65.01,389,0,28.88,1.72,30,0,0,0,383
-JFK,feed,baseline,No response,1003,5897.99,14.91,32.76,103,11.18,28,50.39,372,0,31.37,2.27,149,0,0,0,384
-JFK,feed,playbook,Manual coordination procedures,1003,1340.7,3.59,11.76,0,2.18,10,61.07,391,0,19.48,1.18,0,0,0,0,384
-JFK,feed,aeroflo,Manual coordination procedures,1003,1245.32,3.45,11.76,0,2.03,9,61.24,384,0,19.48,1.17,0,0,0,0,384
-JFK,feed,baseline,No response,1004,5428.5,13.52,33.77,90,9.94,29,50.02,382,0,30.75,2.6,136,0,0,0,400
-JFK,feed,playbook,Manual coordination procedures,1004,1550.24,3.63,10.36,1,2.71,9,60.73,403,0,20.1,1.33,1,0,0,0,400
-JFK,feed,aeroflo,Manual coordination procedures,1004,1076.88,2.7,8.81,0,1.91,9,61.55,387,0,21.68,1.03,0,0,0,0,400
-JFK,feed,baseline,No response,1005,7140.78,18.22,40.67,97,13.83,41,49.45,366,0,30.75,2.78,150,0,0,0,372
-JFK,feed,playbook,Manual coordination procedures,1005,3275.01,7.51,19.9,37,6.41,23,60.48,383,0,26.38,1.61,42,0,0,0,372
-JFK,feed,aeroflo,Manual coordination procedures,1005,3727.8,8,20.34,47,7.19,22,61.11,397,0,26.38,1.5,48,0,0,0,372
-JFK,feed,baseline,No response,1006,3457.5,10.52,34.74,54,5.14,17,51.02,379,0,31.37,2.44,80,0,0,0,382
-JFK,feed,playbook,Manual coordination procedures,1006,3058.29,2.73,12.31,0,0.18,1,57.44,358,0,8.15,1.24,0,0,0,0,382
-JFK,feed,aeroflo,Manual coordination procedures,1006,2104.54,3.01,11.7,0,1.26,6,59.05,369,0,13.83,1.21,0,0,0,0,382
-JFK,feed,baseline,No response,1007,4926.65,14.56,45.72,83,7.06,25,53.51,391,0,34.5,3.37,127,0,2,0,409
-JFK,feed,playbook,Manual coordination procedures,1007,2905.29,6.1,23.14,32,1.48,7,64.38,380,0,20.08,2.24,47,0,0,0,409
-JFK,feed,aeroflo,Manual coordination procedures,1007,1277.8,4.85,19.3,18,1.03,6,64.64,397,0,21.65,1.89,22,0,0,0,409
-JFK,feed,baseline,No response,1008,5001.23,13.5,39.78,76,8.36,30,48.74,384,0,32.63,2.96,121,0,0,0,368
-JFK,feed,playbook,Manual coordination procedures,1008,2068.08,5.8,18.35,25,3.17,15,59.38,392,0,27,1.85,28,0,0,0,368
-JFK,feed,aeroflo,Manual coordination procedures,1008,3402.8,6.1,16.93,20,4.2,17,60,375,0,25.75,1.55,22,0,0,0,368
-JFK,feed,baseline,No response,1009,5501.98,13.35,28.62,87,10.64,28,49.7,375,0,29.5,2.23,113,0,0,0,408
-JFK,feed,playbook,Manual coordination procedures,1009,2557.71,3.87,15.33,11,4.5,17,58.96,370,0,23.25,1.03,12,0,0,0,408
-JFK,feed,aeroflo,Manual coordination procedures,1009,2064.28,3.69,14.07,9,4.27,18,59.04,407,0,22.63,0.96,11,0,0,0,408
-JFK,feed,baseline,No response,1010,5472.55,11.3,28.21,77,10,30,49.03,416,0,28.25,1.62,106,0,0,0,391
-JFK,feed,playbook,Manual coordination procedures,1010,5731.39,5.01,17.26,15,6.39,20,57.18,392,0,23.25,0.67,15,0,0,0,391
-JFK,feed,aeroflo,Manual coordination procedures,1010,3749.93,4.31,14.81,8,5.09,16,57.24,405,0,23.25,0.66,8,0,0,0,391
-JFK,feed,baseline,No response,1011,6542.36,13.99,32.69,98,11.81,26,50.91,413,0,30.13,2.33,127,0,1,0,446
-JFK,feed,playbook,Manual coordination procedures,1011,3395.98,5.79,14.76,9,6.59,17,61.43,434,0,23.25,1.1,9,0,0,0,446
-JFK,feed,aeroflo,Manual coordination procedures,1011,3115.88,4.88,13.37,5,6.29,17,61.73,436,0,23.25,0.85,5,0,0,0,446
-JFK,feed,baseline,No response,1012,4055.87,12.88,40.39,78,6.19,24,52.6,365,0,33.25,2.82,116,0,0,0,396
-JFK,feed,playbook,Manual coordination procedures,1012,1627.64,5.15,16,16,2.38,12,63.45,372,0,27,1.68,19,0,0,0,396
-JFK,feed,aeroflo,Manual coordination procedures,1012,1903.01,3.63,12.79,2,1.5,9,63.46,358,0,19.15,1.36,2,0,0,0,396
-JFK,feed,baseline,No response,1013,6858.64,15.86,32.47,108,12.72,30,49.52,392,0,30.13,2.32,146,0,0,0,383
-JFK,feed,playbook,Manual coordination procedures,1013,1502.44,3.3,9.89,2,2.74,10,60.49,405,0,21.68,1.14,2,0,0,0,383
-JFK,feed,aeroflo,Manual coordination procedures,1013,1394.82,3.32,11.18,0,2.51,13,61.61,394,0,25.12,1.08,0,0,0,0,383
-JFK,feed,baseline,No response,1014,10546.66,22.77,46.98,137,18.03,43,53.84,423,0,33.25,3.07,183,0,1,0,414
-JFK,feed,playbook,Manual coordination procedures,1014,4064.85,8.74,28.2,66,6.4,23,64.88,443,0,28.88,2.37,94,0,0,0,414
-JFK,feed,aeroflo,Manual coordination procedures,1014,3895.15,8.81,26.07,61,6.37,20,66.17,424,0,29.5,2.21,88,0,0,0,414
-JFK,feed,baseline,No response,1015,5695.44,12.01,28.82,78,11.43,32,43.24,388,0,27,1.39,97,0,0,0,407
-JFK,feed,playbook,Manual coordination procedures,1015,4127.57,2.49,9.18,0,2.86,11,52.55,364,0,20.43,0.6,0,0,0,0,407
-JFK,feed,aeroflo,Manual coordination procedures,1015,1615.95,2.44,8.02,0,2.29,10,52.39,384,0,18.23,0.6,0,0,0,0,407
-JFK,feed,baseline,No response,1016,12576.69,26.3,46.78,153,22.63,47,51.32,418,0,31.37,3.28,212,0,0,0,401
-JFK,feed,playbook,Manual coordination procedures,1016,10687.31,11.33,26.68,66,10.21,29,62.32,370,0,27,1.91,78,0,0,0,401
-JFK,feed,aeroflo,Manual coordination procedures,1016,6044.86,9.32,21.78,51,8.2,23,63.51,404,0,27,1.78,60,0,0,0,401
-JFK,feed,baseline,No response,1017,4374.68,12.18,37.21,79,7.3,24,53.27,378,0,32.63,2.7,109,0,0,0,393
-JFK,feed,playbook,Manual coordination procedures,1017,1617.76,4.37,13.76,4,2.65,12,63.18,387,0,23.88,1.47,4,0,0,0,393
-JFK,feed,aeroflo,Manual coordination procedures,1017,1637.94,3.77,11.15,0,3.21,13,63.79,382,0,23.88,1.16,0,0,0,0,393
-JFK,feed,baseline,No response,1018,8820.81,21.99,44.31,145,14.74,33,53.2,400,0,34.5,2.92,211,0,1,0,380
-JFK,feed,playbook,Manual coordination procedures,1018,2782.17,7.21,21.2,38,3.34,14,63.9,397,0,28.25,2,43,0,0,0,380
-JFK,feed,aeroflo,Manual coordination procedures,1018,2929.65,5.48,19.21,25,2.65,9,64.21,391,0,20.4,1.79,31,0,0,0,380
-JFK,feed,baseline,No response,1019,4813.9,12.24,28.06,74,9.56,24,48.24,362,0,29.5,2.42,103,0,0,0,388
-JFK,feed,playbook,Manual coordination procedures,1019,1098.43,2.55,11.58,3,2.06,9,57.35,389,0,18.23,1.05,3,0,0,0,388
-JFK,feed,aeroflo,Manual coordination procedures,1019,1074.5,2.29,8.93,1,2.12,10,57.57,393,0,22,0.86,1,0,0,0,388
-JFK,feed,baseline,No response,1020,9046.11,17.43,31.9,124,17.23,34,49.9,420,0,30.13,2.37,178,0,0,0,433
-JFK,feed,playbook,Manual coordination procedures,1020,3677.82,4.2,12.62,3,4.56,15,60.63,408,0,23.25,1.14,3,0,0,0,433
-JFK,feed,aeroflo,Manual coordination procedures,1020,3552.77,3.35,10.77,2,3.93,13,61.38,406,0,23.25,0.88,2,0,0,0,433
-JFK,power,baseline,No response,1001,9011.54,24.97,60.75,110,16.82,44,39.99,359,0,61.22,2.26,148,0,1,0,334
-JFK,power,playbook,Activate backup communications + Manual coordination procedures,1001,5542.7,16.1,52.34,79,9.74,33,44.05,361,0,46.2,2.08,107,0,1,0,334
-JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1001,7560.24,13.03,56.34,44,5.14,19,42.3,336,11,55.35,2.15,62,11,2,0,334
-JFK,power,baseline,No response,1002,12650.92,27.85,65.9,116,21.34,55,43.32,387,9,63.09,2.44,147,9,2,0,383
-JFK,power,playbook,Activate backup communications + Manual coordination procedures,1002,11847.16,26.62,58.47,123,20.64,53,47.21,399,3,47.88,2.28,168,3,2,0,383
-JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1002,10617.83,12.92,62.07,45,4.24,19,45.52,353,26,57.23,2.28,70,26,0,0,383
-JFK,power,baseline,No response,1003,12093.15,31.16,60.97,109,22.82,53,38.85,344,7,61.22,2.3,152,7,3,0,384
-JFK,power,playbook,Activate backup communications + Manual coordination procedures,1003,12284.04,28.39,53.42,134,22.48,49,42.66,395,0,46.2,2.13,168,0,3,0,384
-JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1003,6428.48,13.5,56.86,45,5.43,20,41.13,342,21,55.98,2.13,64,21,1,0,384
-JFK,power,baseline,No response,1004,12150.2,27.65,54.56,123,22.91,53,40.14,376,4,59.97,2.11,160,4,2,0,400
-JFK,power,playbook,Activate backup communications + Manual coordination procedures,1004,12743.29,27.62,49.77,135,24.25,51,44.01,398,0,45.07,1.92,169,0,2,0,400
-JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1004,9806.47,10.56,50.22,39,4.5,19,42.28,343,24,54.1,1.93,61,24,1,0,400
-JFK,power,baseline,No response,1005,11682.85,27.5,59.78,101,20.32,55,39.73,353,12,60.59,2.37,130,12,2,0,372
-JFK,power,playbook,Activate backup communications + Manual coordination procedures,1005,11957.43,25.6,53.2,108,21.46,55,43.25,381,8,45.07,2.23,153,8,2,0,372
-JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1005,8800.07,12.22,54.78,43,4.46,19,41.82,335,29,55.35,2.19,62,29,0,0,372
-JFK,power,baseline,No response,1006,8955.35,24.08,61.17,99,16.84,52,39.91,363,0,61.22,2.28,140,0,5,0,382
-JFK,power,playbook,Activate backup communications + Manual coordination procedures,1006,6882.47,17.46,51.37,83,12.85,40,43.48,375,0,45.63,2.09,113,0,1,0,382
-JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1006,6757.57,11.83,56.7,40,3.84,19,42.01,346,14,55.35,2.12,63,14,2,0,382
-JFK,power,baseline,No response,1007,13614.63,30.3,66.61,132,24.08,53,44.07,396,4,63.09,2.58,167,4,5,0,409
-JFK,power,playbook,Activate backup communications + Manual coordination procedures,1007,11407.06,26.28,57.99,111,20.67,51,47.61,399,0,47.32,2.44,155,0,4,0,409
-JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1007,11061.35,14.35,63.14,46,5.66,19,46.2,360,22,57.23,2.42,68,22,1,0,409
-JFK,power,baseline,No response,1008,13073.41,29.43,60.77,128,23.86,53,39.94,386,4,61.22,2.39,169,4,4,0,368
-JFK,power,playbook,Activate backup communications + Manual coordination procedures,1008,12218.66,27.91,52.08,144,22.81,51,43.46,393,0,45.63,2.16,182,0,2,0,368
-JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1008,10192.27,11.5,55.77,38,3.75,18,42.17,348,22,55.98,2.23,54,22,0,0,368
-JFK,power,baseline,No response,1009,14245.9,31.11,54.31,129,27.45,55,38.6,364,9,58.09,2.21,160,9,1,0,408
-JFK,power,playbook,Activate backup communications + Manual coordination procedures,1009,16196.7,33.06,51.87,160,31.01,55,41.83,388,6,43.38,2.15,200,6,1,0,408
-JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1009,9402.09,10.52,47.74,41,6.13,20,40.67,345,31,52.23,2.06,54,31,1,0,408
-JFK,power,baseline,No response,1010,11470.13,24.95,52.78,109,21.9,54,39.76,380,4,58.09,1.82,139,4,2,0,391
-JFK,power,playbook,Activate backup communications + Manual coordination procedures,1010,12280.44,26.07,48.03,131,25.55,51,42.19,379,0,42.26,1.69,167,0,1,0,391
-JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1010,9455.88,8.94,45.07,31,5.76,19,41.59,352,25,51.6,1.67,51,25,1,0,391
-JFK,power,baseline,No response,1011,17162.51,33.96,55.03,160,32.8,54,41.44,398,5,59.34,2.1,195,5,1,0,446
-JFK,power,playbook,Activate backup communications + Manual coordination procedures,1011,15967.37,31.67,51.41,159,30.92,52,44.73,409,0,44.51,2,193,0,3,0,446
-JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1011,7601.35,10.82,50.87,44,6.81,20,43.64,392,23,54.1,1.94,62,23,0,0,446
-JFK,power,baseline,No response,1012,11286.82,26.96,59.82,114,21.94,54,42.61,362,4,61.22,2.47,154,4,0,0,396
-JFK,power,playbook,Activate backup communications + Manual coordination procedures,1012,11066.38,24.87,52.34,131,21.67,50,46.35,387,0,45.63,2.27,174,0,0,0,396
-JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1012,10382.17,10.82,55.77,35,2.77,19,44.27,323,27,54.73,2.3,59,27,2,0,396
-JFK,power,baseline,No response,1013,16759.85,34.49,56.78,162,31.78,52,39.52,389,6,60.59,2.27,200,6,3,0,383
-JFK,power,playbook,Activate backup communications + Manual coordination procedures,1013,11889.62,27.33,50.33,133,22.45,50,43.43,389,0,45.63,2.07,165,0,1,0,383
-JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1013,10230.25,11.68,53.19,36,5.85,19,41.66,355,21,54.73,2.06,58,21,1,0,383
-JFK,power,baseline,No response,1014,16577.39,35.89,74.1,154,27.44,54,43.97,396,11,63.72,2.51,192,11,3,0,414
-JFK,power,playbook,Activate backup communications + Manual coordination procedures,1014,12937.67,28.54,66.54,131,20.9,51,47.86,408,6,48.45,2.47,176,6,5,0,414
-JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1014,10267.53,14.11,70.23,42,4.3,19,46.16,371,29,57.85,2.4,64,29,2,0,414
-JFK,power,baseline,No response,1015,16964.65,35.12,51.86,155,33.53,54,32.25,368,9,56.84,1.68,185,9,2,0,407
-JFK,power,playbook,Activate backup communications + Manual coordination procedures,1015,12019.57,27.37,47.86,128,23.65,50,35.41,380,0,43.38,1.73,161,0,2,0,407
-JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1015,9074.31,9.09,41.85,35,4.65,19,34.24,340,25,51.6,1.59,48,25,0,0,407
-JFK,power,baseline,No response,1016,13530.03,29.9,61.51,119,22.51,54,41.88,365,16,62.46,2.51,159,16,4,0,401
-JFK,power,playbook,Activate backup communications + Manual coordination procedures,1016,12689.69,28.09,56.61,114,21.55,54,45.23,392,7,46.76,2.35,145,7,3,0,401
-JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1016,10132.07,14.1,57.85,54,5.93,20,43.94,348,34,56.6,2.37,77,34,2,0,401
-JFK,power,baseline,No response,1017,14223.17,30.9,58.1,136,27.64,54,42.16,378,5,60.59,2.29,176,5,4,0,393
-JFK,power,playbook,Activate backup communications + Manual coordination procedures,1017,13247.78,28.37,51.76,145,25.96,51,45.81,395,0,45.63,2.2,187,0,3,0,393
-JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1017,8411.65,10.48,52.49,42,4.19,20,44.32,359,26,54.73,2.11,63,26,2,0,393
-JFK,power,baseline,No response,1018,13932.67,31.68,68.6,122,25.22,54,41.83,374,8,63.09,2.54,160,8,5,0,380
-JFK,power,playbook,Activate backup communications + Manual coordination procedures,1018,12625.64,29.46,60.08,132,23.34,50,45.77,392,0,47.88,2.44,177,0,2,0,380
-JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1018,8302.52,13.51,64.95,46,4.71,19,44.07,363,27,57.23,2.42,65,27,0,0,380
-JFK,power,baseline,No response,1019,14960.41,30.68,51.79,142,29.12,54,37.74,378,7,56.21,1.85,175,7,1,0,388
-JFK,power,playbook,Activate backup communications + Manual coordination procedures,1019,12958.17,25.18,49.69,114,23.01,52,41.41,361,1,42.26,1.64,147,1,0,0,388
-JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1019,10276.56,9.14,40.23,30,6.32,19,39.97,343,24,50.98,1.67,42,24,0,0,388
-JFK,power,baseline,No response,1020,16895.26,31.94,52.92,150,32.04,55,40.87,393,10,58.72,1.88,186,10,1,0,433
-JFK,power,playbook,Activate backup communications + Manual coordination procedures,1020,15128.2,30.84,50.41,156,29.51,53,43.88,403,0,45.07,1.92,195,0,1,0,433
-JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1020,10073.54,10.59,45.66,46,6.87,19,42.93,367,26,52.85,1.75,60,26,0,0,433
-JFK,surface,baseline,No response,1001,353.9,1.94,7.42,0,0.11,1,56.3,338,0,4.4,0.94,0,0,0,0,334
-JFK,surface,playbook,Runway configuration change,1001,353.9,1.94,7.42,0,0.11,1,56.3,338,0,4.4,0.94,0,0,0,0,334
-JFK,surface,aeroflo,No response (advisor found none that helps),1001,353.9,1.94,7.42,0,0.11,1,56.3,338,0,4.4,0.94,0,0,0,0,334
-JFK,surface,baseline,No response,1002,870.96,2.92,11.83,0,1.01,5,67.89,394,0,12.25,1.33,0,0,0,0,383
-JFK,surface,playbook,Runway configuration change,1002,870.96,2.92,11.83,0,1.01,5,67.89,394,0,12.25,1.33,0,0,0,0,383
-JFK,surface,aeroflo,No response (advisor found none that helps),1002,870.96,2.92,11.83,0,1.01,5,67.89,394,0,12.25,1.33,0,0,0,0,383
-JFK,surface,baseline,No response,1003,684.41,2.16,7.91,1,0.98,5,59.84,376,0,8.8,0.9,1,0,0,0,384
-JFK,surface,playbook,Runway configuration change,1003,684.41,2.16,7.91,1,0.98,5,59.84,376,0,8.8,0.9,1,0,0,0,384
-JFK,surface,aeroflo,No response (advisor found none that helps),1003,684.41,2.16,7.91,1,0.98,5,59.84,376,0,8.8,0.9,1,0,0,0,384
-JFK,surface,baseline,No response,1004,676.72,2.1,8.07,0,0.83,4,61.07,405,0,14.45,0.97,0,0,0,0,400
-JFK,surface,playbook,Runway configuration change,1004,676.72,2.1,8.07,0,0.83,4,61.07,405,0,14.45,0.97,0,0,0,0,400
-JFK,surface,aeroflo,No response (advisor found none that helps),1004,676.72,2.1,8.07,0,0.83,4,61.07,405,0,14.45,0.97,0,0,0,0,400
-JFK,surface,baseline,No response,1005,1055,3.33,10.85,5,1.73,8,62.43,356,0,16.02,1.11,5,0,0,0,372
-JFK,surface,playbook,Runway configuration change,1005,1055,3.33,10.85,5,1.73,8,62.43,356,0,16.02,1.11,5,0,0,0,372
-JFK,surface,aeroflo,No response (advisor found none that helps),1005,1055,3.33,10.85,5,1.73,8,62.43,356,0,16.02,1.11,5,0,0,0,372
-JFK,surface,baseline,No response,1006,490.55,2.23,10.73,1,0.24,2,57.5,381,0,7.23,1.08,1,0,0,0,382
-JFK,surface,playbook,Runway configuration change,1006,490.55,2.23,10.73,1,0.24,2,57.5,381,0,7.23,1.08,1,0,0,0,382
-JFK,surface,aeroflo,No response (advisor found none that helps),1006,490.55,2.23,10.73,1,0.24,2,57.5,381,0,7.23,1.08,1,0,0,0,382
-JFK,surface,baseline,No response,1007,801.46,3.4,15.79,16,0.46,3,65.91,389,0,9.4,1.64,19,0,0,0,409
-JFK,surface,playbook,Runway configuration change,1007,801.46,3.4,15.79,16,0.46,3,65.91,389,0,9.4,1.64,19,0,0,0,409
-JFK,surface,aeroflo,No response (advisor found none that helps),1007,801.46,3.4,15.79,16,0.46,3,65.91,389,0,9.4,1.64,19,0,0,0,409
-JFK,surface,baseline,No response,1008,699.39,2.76,13.05,7,0.54,3,60.13,389,0,8.8,1.27,8,0,0,0,368
-JFK,surface,playbook,Runway configuration change,1008,699.39,2.76,13.05,7,0.54,3,60.13,389,0,8.8,1.27,8,0,0,0,368
-JFK,surface,aeroflo,No response (advisor found none that helps),1008,699.39,2.76,13.05,7,0.54,3,60.13,389,0,8.8,1.27,8,0,0,0,368
-JFK,surface,baseline,No response,1009,616.23,2.1,6.66,1,0.78,4,59.16,379,0,8.8,1.02,2,0,0,0,408
-JFK,surface,playbook,Runway configuration change,1009,616.23,2.1,6.66,1,0.78,4,59.16,379,0,8.8,1.02,2,0,0,0,408
-JFK,surface,aeroflo,No response (advisor found none that helps),1009,616.23,2.1,6.66,1,0.78,4,59.16,379,0,8.8,1.02,2,0,0,0,408
-JFK,surface,baseline,No response,1010,595.69,1.69,5.98,0,0.95,5,56.1,383,0,11.63,0.61,0,0,0,0,391
-JFK,surface,playbook,Runway configuration change,1010,595.69,1.69,5.98,0,0.95,5,56.1,383,0,11.63,0.61,0,0,0,0,391
-JFK,surface,aeroflo,No response (advisor found none that helps),1010,595.69,1.69,5.98,0,0.95,5,56.1,383,0,11.63,0.61,0,0,0,0,391
-JFK,surface,baseline,No response,1011,2588.99,5.08,15.4,12,4.53,14,60.42,436,0,24.5,0.99,12,0,0,0,446
-JFK,surface,playbook,Runway configuration change,1011,2588.99,5.08,15.4,12,4.53,14,60.42,436,0,24.5,0.99,12,0,0,0,446
-JFK,surface,aeroflo,No response (advisor found none that helps),1011,2588.99,5.08,15.4,12,4.53,14,60.42,436,0,24.5,0.99,12,0,0,0,446
-JFK,surface,baseline,No response,1012,691.88,3.17,14.4,7,0.31,2,63.58,372,0,10.03,1.34,8,0,0,0,396
-JFK,surface,playbook,Runway configuration change,1012,691.88,3.17,14.4,7,0.31,2,63.58,372,0,10.03,1.34,8,0,0,0,396
-JFK,surface,aeroflo,No response (advisor found none that helps),1012,691.88,3.17,14.4,7,0.31,2,63.58,372,0,10.03,1.34,8,0,0,0,396
-JFK,surface,baseline,No response,1013,629.55,2.01,6.23,0,0.7,4,60.63,411,0,11.63,0.85,0,0,0,0,383
-JFK,surface,playbook,Runway configuration change,1013,629.55,2.01,6.23,0,0.7,4,60.63,411,0,11.63,0.85,0,0,0,0,383
-JFK,surface,aeroflo,No response (advisor found none that helps),1013,629.55,2.01,6.23,0,0.7,4,60.63,411,0,11.63,0.85,0,0,0,0,383
-JFK,surface,baseline,No response,1014,1789.77,4.23,15.11,11,3.06,14,70.03,406,0,26.38,1.44,13,0,0,0,414
-JFK,surface,playbook,Runway configuration change,1014,1789.77,4.23,15.11,11,3.06,14,70.03,406,0,26.38,1.44,13,0,0,0,414
-JFK,surface,aeroflo,No response (advisor found none that helps),1014,1789.77,4.23,15.11,11,3.06,14,70.03,406,0,26.38,1.44,13,0,0,0,414
-JFK,surface,baseline,No response,1015,968.66,2.48,9.6,0,1.77,9,46.31,377,0,16.02,0.63,0,0,0,0,407
-JFK,surface,playbook,Runway configuration change,1015,968.66,2.48,9.6,0,1.77,9,46.31,377,0,16.02,0.63,0,0,0,0,407
-JFK,surface,aeroflo,No response (advisor found none that helps),1015,968.66,2.48,9.6,0,1.77,9,46.31,377,0,16.02,0.63,0,0,0,0,407
-JFK,surface,baseline,No response,1016,1575.29,4.47,13.28,6,2.42,11,65.6,389,0,22.63,1.36,6,0,0,0,401
-JFK,surface,playbook,Runway configuration change,1016,1575.29,4.47,13.28,6,2.42,11,65.6,389,0,22.63,1.36,6,0,0,0,401
-JFK,surface,aeroflo,No response (advisor found none that helps),1016,1575.29,4.47,13.28,6,2.42,11,65.6,389,0,22.63,1.36,6,0,0,0,401
-JFK,surface,baseline,No response,1017,871.43,2.89,10.23,0,0.83,4,64.77,420,0,13.18,1.17,0,0,0,0,393
-JFK,surface,playbook,Runway configuration change,1017,871.43,2.89,10.23,0,0.83,4,64.77,420,0,13.18,1.17,0,0,0,0,393
-JFK,surface,aeroflo,No response (advisor found none that helps),1017,871.43,2.89,10.23,0,0.83,4,64.77,420,0,13.18,1.17,0,0,0,0,393
-JFK,surface,baseline,No response,1018,1228.38,3.54,15.15,12,1.59,6,65.26,416,0,13.2,1.39,14,0,0,0,380
-JFK,surface,playbook,Runway configuration change,1018,1228.38,3.54,15.15,12,1.59,6,65.26,416,0,13.2,1.39,14,0,0,0,380
-JFK,surface,aeroflo,No response (advisor found none that helps),1018,1228.38,3.54,15.15,12,1.59,6,65.26,416,0,13.2,1.39,14,0,0,0,380
-JFK,surface,baseline,No response,1019,455.05,2.03,8.23,1,0.26,2,55.84,377,0,6.9,1.06,1,0,0,0,388
-JFK,surface,playbook,Runway configuration change,1019,455.05,2.03,8.23,1,0.26,2,55.84,377,0,6.9,1.06,1,0,0,0,388
-JFK,surface,aeroflo,No response (advisor found none that helps),1019,455.05,2.03,8.23,1,0.26,2,55.84,377,0,6.9,1.06,1,0,0,0,388
-JFK,surface,baseline,No response,1020,797.94,2.51,8.89,0,1.01,6,60.18,394,0,13.2,1.01,0,0,0,0,433
-JFK,surface,playbook,Runway configuration change,1020,797.94,2.51,8.89,0,1.01,6,60.18,394,0,13.2,1.01,0,0,0,0,433
-JFK,surface,aeroflo,No response (advisor found none that helps),1020,797.94,2.51,8.89,0,1.01,6,60.18,394,0,13.2,1.01,0,0,0,0,433
+airport,disruption,policy,response,seed,score,scoreChange,scorePctChange,scorePctStatus,scoreOutcome,avgJfkDep,p95JfkDep,jfkLate,avgJfkHold,p95JfkHold,thr,ops,focusDiverted,peakRisk,groundMin,avgNet,late,diverted,impacted
+JFK,weather,baseline,No response,1001,744.815,0,0,ok,unchanged,2.889,10.84,0,1.036,6,57.53,335,0,20.195,0,1.026,0,0,0
+JFK,weather,playbook,Ground delay program,1001,8838.563,8093.748,1086.679,ok,worse,9.531,52.442,21,1.145,8,52.022,327,0,22,6059,3.707,56,0,2
+JFK,weather,aeroflo,Runway configuration change,1001,744.27,-0.545,-0.073,ok,unchanged,1.065,2.754,0,0.355,2,57.376,331,0,13.88,0,0.605,0,0,0
+JFK,weather,baseline,No response,1002,7064.133,0,0,ok,unchanged,14.736,30.332,110,13.069,32,62.425,412,0,37.35,0,2.53,141,0,0
+JFK,weather,playbook,Ground delay program,1002,13336.557,6272.424,88.793,ok,worse,14.717,55.762,83,6.326,27,62.392,387,0,37.35,5650,4.535,141,0,2
+JFK,weather,aeroflo,Runway configuration change,1002,4376.06,-2688.073,-38.052,ok,improved,4.611,13.569,5,3.641,16,69.011,392,0,34.225,0,1.445,6,0,0
+JFK,weather,baseline,No response,1003,4739.133,0,0,ok,unchanged,10.802,26.125,65,9.01,28,59.309,389,0,35.475,0,1.781,76,0,0
+JFK,weather,playbook,Ground delay program,1003,15918.135,11179.002,235.887,ok,worse,16.806,85.731,60,4.749,23,58.326,362,0,35.475,8405,5.529,120,0,9
+JFK,weather,aeroflo,Runway configuration change,1003,2556.424,-2182.709,-46.057,ok,improved,4.821,16.532,14,5.447,18,64.652,392,0,32.975,0,0.891,14,0,0
+JFK,weather,baseline,No response,1004,3963.713,0,0,ok,unchanged,8.072,25.36,44,8.257,29,59.519,389,0,34.85,0,1.45,51,0,0
+JFK,weather,playbook,Ground delay program,1004,13761.813,9798.101,247.195,ok,worse,15.084,74.001,55,6.849,22,58.591,386,0,34.225,8503,4.688,108,0,4
+JFK,weather,aeroflo,Runway configuration change,1004,1577.456,-2386.257,-60.203,ok,improved,2.916,9.694,1,3.379,13,65.072,397,0,31.27,0,0.801,1,0,0
+JFK,weather,baseline,No response,1005,6424.554,0,0,ok,unchanged,14.008,34.749,83,13.538,36,59.442,375,0,36.1,0,2.262,110,0,0
+JFK,weather,playbook,Ground delay program,1005,12621.42,6196.866,96.456,ok,worse,18.089,74.049,81,7.372,30,58.359,376,0,35.475,7163,5.106,141,0,9
+JFK,weather,aeroflo,Runway configuration change,1005,3294.409,-3130.144,-48.722,ok,improved,6.563,21.735,37,7.109,25,64.779,382,0,34.225,0,1.494,44,0,0
+JFK,weather,baseline,No response,1006,1739.907,0,0,ok,unchanged,5.254,14.062,3,3.068,15,58.033,353,0,34.225,0,1.494,3,0,0
+JFK,weather,playbook,Ground delay program,1006,10866.58,9126.673,524.549,ok,worse,13.819,68.693,30,2.044,7,54.674,354,0,23.225,7910,4.449,75,0,3
+JFK,weather,aeroflo,Runway configuration change,1006,515.434,-1224.473,-70.376,ok,improved,1.343,5.519,0,0.149,1,59.26,351,0,12.55,0,0.695,0,0,0
+JFK,weather,baseline,No response,1007,2926.193,0,0,ok,unchanged,7.968,20.644,54,4.716,20,63.348,389,0,36.725,0,2.098,63,0,0
+JFK,weather,playbook,Ground delay program,1007,12289.871,9363.677,319.995,ok,worse,14.242,63.865,60,4.47,15,61.387,398,0,31.455,8129,5.243,114,0,5
+JFK,weather,aeroflo,Runway configuration change,1007,966.566,-1959.627,-66.968,ok,improved,2.015,6.479,0,1.963,9,68.298,392,0,23.02,0,0.837,0,0,0
+JFK,weather,baseline,No response,1008,3482.432,0,0,ok,unchanged,8.318,25.588,43,6.817,29,59.127,376,0,34.85,0,1.901,53,0,2
+JFK,weather,playbook,Ground delay program,1008,14584.773,11102.341,318.81,ok,worse,18.622,85.361,61,5.579,20,56.724,386,0,35.02,9396,5.923,116,0,6
+JFK,weather,aeroflo,Runway configuration change,1008,1692.67,-1789.762,-51.394,ok,improved,3.195,11.283,4,2.638,14,61.641,373,0,31.725,0,1.084,4,0,0
+JFK,weather,baseline,No response,1009,7514.915,0,0,ok,unchanged,13.759,29.476,105,15.325,31,57.47,408,0,32.35,0,1.595,121,0,0
+JFK,weather,playbook,Ground delay program,1009,17330.972,9816.058,130.621,ok,worse,18.174,84.23,75,7.305,24,57.105,401,0,32.975,10668,5.812,138,0,8
+JFK,weather,aeroflo,Runway configuration change,1009,3525.519,-3989.396,-53.086,ok,improved,5.922,16.131,18,7.461,19,62.58,412,0,31.725,0,1.258,19,0,0
+JFK,weather,baseline,No response,1010,4647.028,0,0,ok,unchanged,9,28.311,51,10.447,33,56.818,377,0,33.6,0,1.168,63,0,0
+JFK,weather,playbook,Ground delay program,1010,12816.766,8169.738,175.806,ok,worse,15.869,75.832,60,6.667,29,55.729,381,0,32.975,7880,4.5,109,0,3
+JFK,weather,aeroflo,Runway configuration change,1010,2791.082,-1855.946,-39.938,ok,improved,5.295,21.25,27,5.828,22,60.685,395,0,32.975,0,1.005,29,0,0
+JFK,weather,baseline,No response,1011,8001.004,0,0,ok,unchanged,14.386,33.22,92,16.275,35,60.155,414,0,33.6,0,1.298,111,0,1
+JFK,weather,playbook,Ground delay program,1011,14718.507,6717.503,83.958,ok,worse,15.456,72.103,74,10.055,23,60.232,432,0,33.6,8123,4.786,128,0,4
+JFK,weather,aeroflo,Runway configuration change,1011,3324.199,-4676.805,-58.453,ok,improved,5.558,15.384,11,6.69,18,64.331,413,0,32.35,0,0.968,11,0,0
+JFK,weather,baseline,No response,1012,3272.186,0,0,ok,unchanged,7.581,27.46,34,6.415,31,61.751,381,0,35.475,0,1.689,43,0,0
+JFK,weather,playbook,Ground delay program,1012,14822.27,11550.084,352.978,ok,worse,13.476,66.554,40,3.317,20,57.967,340,0,34.85,6740,5.058,81,0,5
+JFK,weather,aeroflo,Runway configuration change,1012,3173.115,-99.071,-3.028,ok,improved,2.671,12.251,7,2.811,18,64.978,365,0,31.725,0,0.907,7,0,0
+JFK,weather,baseline,No response,1013,4586.356,0,0,ok,unchanged,9.285,22.992,47,8.916,25,59.315,405,0,34.85,0,1.715,55,0,0
+JFK,weather,playbook,Ground delay program,1013,14894.637,10308.282,224.76,ok,worse,17.082,90.236,52,5.478,17,57.934,407,0,32.65,9795,5.736,104,0,8
+JFK,weather,aeroflo,Runway configuration change,1013,1058.571,-3527.784,-76.919,ok,improved,1.935,6.332,0,2.118,7,64.84,411,0,21.975,0,0.774,0,0,0
+JFK,weather,baseline,No response,1014,6563.611,0,0,ok,unchanged,15.154,36.61,91,11.734,34,63.867,401,0,39.225,0,3.11,131,0,1
+JFK,weather,playbook,Ground delay program,1014,17464.381,10900.77,166.079,ok,worse,24.193,85.372,108,9.081,29,62.646,392,0,39.225,8994,6.822,195,0,6
+JFK,weather,aeroflo,Runway configuration change,1014,3560.914,-3002.696,-45.748,ok,improved,8.11,22.154,58,6.098,21,70.536,413,0,36.725,0,2.243,71,0,0
+JFK,weather,baseline,No response,1015,3002.665,0,0,ok,unchanged,5.527,20.826,27,6.645,24,53.105,385,0,32.975,0,0.905,28,0,0
+JFK,weather,playbook,Ground delay program,1015,14998.527,11995.862,399.507,ok,worse,16.545,81.787,50,7.79,20,51.718,375,0,32.35,8542,4.432,99,0,11
+JFK,weather,aeroflo,Runway configuration change,1015,1508.682,-1493.982,-49.755,ok,improved,2.975,11.895,4,3.124,17,56.729,391,0,31.27,0,0.755,4,0,0
+JFK,weather,baseline,No response,1016,8805.776,0,0,ok,unchanged,18.656,39.364,113,17.438,42,61.486,394,0,36.725,0,2.423,144,0,0
+JFK,weather,playbook,Ground delay program,1016,14541.097,5735.322,65.131,ok,worse,20.966,68.016,105,10.931,39,61.448,408,0,36.725,6919,5.198,165,0,2
+JFK,weather,aeroflo,Runway configuration change,1016,5627.027,-3178.748,-36.098,ok,improved,10.465,26.697,68,11.924,30,67.077,398,0,33.6,0,1.461,81,0,0
+JFK,weather,baseline,No response,1017,7613.516,0,0,ok,unchanged,13.195,32.944,78,14.553,36,61.298,435,0,34.85,0,1.663,90,0,0
+JFK,weather,playbook,Ground delay program,1017,16547.743,8934.226,117.347,ok,worse,15.042,64.283,65,6.965,24,59.74,399,0,34.85,7154,4.888,114,0,4
+JFK,weather,aeroflo,Runway configuration change,1017,7922.319,308.803,4.056,ok,worse,3.817,16.944,13,4.5,21,66.906,386,0,32.35,0,1.04,15,0,0
+JFK,weather,baseline,No response,1018,4119.489,0,0,ok,unchanged,10.312,24.25,78,6.96,26,61.967,397,0,37.975,0,2.398,102,0,0
+JFK,weather,playbook,Ground delay program,1018,16721.407,12601.919,305.91,ok,worse,18.608,60.795,106,5.82,22,60.166,388,0,37.35,10338,5.757,176,0,3
+JFK,weather,aeroflo,Runway configuration change,1018,2171.116,-1948.373,-47.296,ok,improved,4.797,13.927,7,3.711,16,67.801,396,0,32.35,0,1.382,8,0,0
+JFK,weather,baseline,No response,1019,3636.531,0,0,ok,unchanged,6.905,22.563,31,8.071,26,56.646,379,0,32.975,0,1.273,35,0,0
+JFK,weather,playbook,Ground delay program,1019,15611.364,11974.834,329.293,ok,worse,17.381,73.123,58,7.286,23,55.331,375,0,32.975,9833,5.337,122,0,6
+JFK,weather,aeroflo,Runway configuration change,1019,2514.571,-1121.959,-30.852,ok,improved,4.426,14.753,8,5.705,18,61.624,388,0,32.35,0,0.947,8,0,0
+JFK,weather,baseline,No response,1020,6789.096,0,0,ok,unchanged,12.532,29.427,93,14.513,33,59.381,398,0,32.975,0,1.476,106,0,0
+JFK,weather,playbook,Ground delay program,1020,15271.68,8482.584,124.944,ok,worse,16.115,69.337,80,8.827,24,59.37,412,0,33.6,9213,4.856,142,0,6
+JFK,weather,aeroflo,Runway configuration change,1020,2466.228,-4322.868,-63.674,ok,improved,4.18,13.581,6,5.322,19,64.149,409,0,28.12,0,0.97,6,0,0
+JFK,runway,baseline,No response,1001,349.679,0,0,small,unchanged,1.23,3.705,0,0.494,3,55.901,355,0,8.8,0,0.626,0,0,0
+JFK,runway,playbook,Runway configuration change,1001,3126.154,2776.475,794.007,small,worse,1.055,3.125,0,0.289,2,57.017,331,0,8.8,0,0.577,0,0,0
+JFK,runway,aeroflo,No response,1001,349.679,0,0,small,unchanged,1.23,3.705,0,0.494,3,55.901,355,0,8.8,0,0.626,0,0,0
+JFK,runway,exploratory,Runway configuration change,1001,3126.154,2776.475,794.007,small,worse,1.055,3.125,0,0.289,2,57.017,331,0,8.8,0,0.577,0,0,0
+JFK,runway,baseline,No response,1002,2667.972,0,0,ok,unchanged,5.905,16.508,16,5.245,20,66.878,388,0,25.75,0,1.524,17,0,0
+JFK,runway,playbook,Runway configuration change,1002,2907.173,239.201,8.966,ok,worse,3.36,11.29,1,2.963,13,68.878,376,0,22.3,0,1.121,1,0,0
+JFK,runway,aeroflo,No response,1002,2667.972,0,0,ok,unchanged,5.905,16.508,16,5.245,20,66.878,388,0,25.75,0,1.524,17,0,0
+JFK,runway,exploratory,Runway configuration change,1002,2907.173,239.201,8.966,ok,worse,3.36,11.29,1,2.963,13,68.878,376,0,22.3,0,1.121,1,0,0
+JFK,runway,baseline,No response,1003,2380.619,0,0,ok,unchanged,4.547,17.633,15,4.965,20,62.663,396,0,24.5,0,0.932,17,0,0
+JFK,runway,playbook,Runway configuration change,1003,2596.758,216.139,9.079,ok,worse,2.133,8.532,1,2.181,11,63.63,383,0,19.8,0,0.668,1,0,0
+JFK,runway,aeroflo,No response,1003,2380.619,0,0,ok,unchanged,4.547,17.633,15,4.965,20,62.663,396,0,24.5,0,0.932,17,0,0
+JFK,runway,exploratory,Runway configuration change,1003,2596.758,216.139,9.079,ok,worse,2.133,8.532,1,2.181,11,63.63,383,0,19.8,0,0.668,1,0,0
+JFK,runway,baseline,No response,1004,1493.778,0,0,ok,unchanged,2.96,12.909,4,3.164,16,63.265,387,0,23.25,0,0.821,4,0,0
+JFK,runway,playbook,Runway configuration change,1004,1011.226,-482.552,-32.304,ok,improved,2.004,6.954,0,2.056,10,65.033,398,0,18.225,0,0.684,0,0,0
+JFK,runway,aeroflo,No response,1004,1493.778,0,0,ok,unchanged,2.96,12.909,4,3.164,16,63.265,387,0,23.25,0,0.821,4,0,0
+JFK,runway,exploratory,Runway configuration change,1004,1011.226,-482.552,-32.304,ok,improved,2.004,6.954,0,2.056,10,65.033,398,0,18.225,0,0.684,0,0,0
+JFK,runway,baseline,No response,1005,3563.342,0,0,ok,unchanged,7.243,23.854,37,7.354,26,63.039,390,0,24.5,0,1.407,42,0,0
+JFK,runway,playbook,Runway configuration change,1005,3624.019,60.676,1.703,ok,unchanged,5.409,18.506,20,5.714,21,64.79,382,0,24.5,0,1.217,24,0,0
+JFK,runway,aeroflo,No response,1005,3563.342,0,0,ok,unchanged,7.243,23.854,37,7.354,26,63.039,390,0,24.5,0,1.407,42,0,0
+JFK,runway,exploratory,Runway configuration change,1005,3624.019,60.676,1.703,ok,unchanged,5.409,18.506,20,5.714,21,64.79,382,0,24.5,0,1.217,24,0,0
+JFK,runway,baseline,No response,1006,470.152,0,0,small,unchanged,1.926,6.731,0,0.435,3,59.591,367,0,8.8,0,0.747,0,0,0
+JFK,runway,playbook,Runway configuration change,1006,264.579,-205.574,-43.725,small,improved,1.189,4.312,0,0.157,1,59.884,371,0,6.6,0,0.649,0,0,0
+JFK,runway,aeroflo,No response,1006,470.152,0,0,small,unchanged,1.926,6.731,0,0.435,3,59.591,367,0,8.8,0,0.747,0,0,0
+JFK,runway,exploratory,Runway configuration change,1006,264.579,-205.574,-43.725,small,improved,1.189,4.312,0,0.157,1,59.884,371,0,6.6,0,0.649,0,0,0
+JFK,runway,baseline,No response,1007,1655.892,0,0,ok,unchanged,4.583,12.401,3,2.699,12,67.232,383,0,26.375,0,1.535,3,0,0
+JFK,runway,playbook,Runway configuration change,1007,916.518,-739.374,-44.651,ok,improved,2.547,8.303,1,1.354,6,66.956,400,0,12.25,0,1.017,1,0,0
+JFK,runway,aeroflo,No response,1007,1655.892,0,0,ok,unchanged,4.583,12.401,3,2.699,12,67.232,383,0,26.375,0,1.535,3,0,0
+JFK,runway,exploratory,Runway configuration change,1007,916.518,-739.374,-44.651,ok,improved,2.547,8.303,1,1.354,6,66.956,400,0,12.25,0,1.017,1,0,0
+JFK,runway,baseline,No response,1008,1929.024,0,0,ok,unchanged,4.508,16.826,12,3.84,20,61.298,376,0,24.5,0,1.269,16,0,1
+JFK,runway,playbook,Runway configuration change,1008,1946.872,17.847,0.925,ok,unchanged,4.12,15.263,10,4.063,18,63,381,0,24.5,0,1.131,13,0,0
+JFK,runway,aeroflo,No response,1008,1929.024,0,0,ok,unchanged,4.508,16.826,12,3.84,20,61.298,376,0,24.5,0,1.269,16,0,1
+JFK,runway,exploratory,Runway configuration change,1008,1946.872,17.847,0.925,ok,unchanged,4.12,15.263,10,4.063,18,63,381,0,24.5,0,1.131,13,0,0
+JFK,runway,baseline,No response,1009,5430.982,0,0,ok,unchanged,9.062,24.079,55,11.333,27,60.928,418,0,23.25,0,1.31,60,0,0
+JFK,runway,playbook,Runway configuration change,1009,4201.296,-1229.686,-22.642,ok,improved,6.686,16.958,22,8.591,19,62.762,429,0,23.875,0,1.229,23,0,0
+JFK,runway,aeroflo,No response,1009,5430.982,0,0,ok,unchanged,9.062,24.079,55,11.333,27,60.928,418,0,23.25,0,1.31,60,0,0
+JFK,runway,exploratory,Runway configuration change,1009,4201.296,-1229.686,-22.642,ok,improved,6.686,16.958,22,8.591,19,62.762,429,0,23.875,0,1.229,23,0,0
+JFK,runway,baseline,No response,1010,2695.059,0,0,ok,unchanged,5.415,22.686,27,5.641,25,59.74,388,0,24.5,0,0.978,36,0,0
+JFK,runway,playbook,Runway configuration change,1010,3091.966,396.907,14.727,ok,worse,5.151,19.592,26,5.635,23,61.276,384,0,24.5,0,0.93,29,0,0
+JFK,runway,aeroflo,No response,1010,2695.059,0,0,ok,unchanged,5.415,22.686,27,5.641,25,59.74,388,0,24.5,0,0.978,36,0,0
+JFK,runway,exploratory,Runway configuration change,1010,3091.966,396.907,14.727,ok,worse,5.151,19.592,26,5.635,23,61.276,384,0,24.5,0,0.93,29,0,0
+JFK,runway,baseline,No response,1011,3815.026,0,0,ok,unchanged,6.727,17.602,28,7.956,20,62.851,410,0,23.875,0,0.927,28,0,0
+JFK,runway,playbook,Runway configuration change,1011,1873.353,-1941.672,-50.895,ok,improved,3.208,10.774,1,3.922,14,64.177,413,0,23.25,0,0.769,1,0,0
+JFK,runway,aeroflo,No response,1011,3815.026,0,0,ok,unchanged,6.727,17.602,28,7.956,20,62.851,410,0,23.875,0,0.927,28,0,0
+JFK,runway,exploratory,Runway configuration change,1011,1873.353,-1941.672,-50.895,ok,improved,3.208,10.774,1,3.922,14,64.177,413,0,23.25,0,0.769,1,0,0
+JFK,runway,baseline,No response,1012,1576.385,0,0,ok,unchanged,3.938,15.528,12,3.128,19,64.575,366,0,23.875,0,1.144,14,0,0
+JFK,runway,playbook,Runway configuration change,1012,1192.913,-383.472,-24.326,ok,improved,2.77,12.581,6,2.473,17,64.685,369,0,22.625,0,0.906,6,0,0
+JFK,runway,aeroflo,No response,1012,1576.385,0,0,ok,unchanged,3.938,15.528,12,3.128,19,64.575,366,0,23.875,0,1.144,14,0,0
+JFK,runway,exploratory,Runway configuration change,1012,1192.913,-383.472,-24.326,ok,improved,2.77,12.581,6,2.473,17,64.685,369,0,22.625,0,0.906,6,0,0
+JFK,runway,baseline,No response,1013,2071.957,0,0,ok,unchanged,3.514,11.476,0,4.374,13,63.564,411,0,23.875,0,0.873,0,0,0
+JFK,runway,playbook,Runway configuration change,1013,1560.445,-511.511,-24.687,ok,improved,3.181,13.163,7,2.807,12,64.243,422,0,23.25,0,0.668,7,0,0
+JFK,runway,aeroflo,No response,1013,2071.957,0,0,ok,unchanged,3.514,11.476,0,4.374,13,63.564,411,0,23.875,0,0.873,0,0,0
+JFK,runway,exploratory,Runway configuration change,1013,1560.445,-511.511,-24.687,ok,improved,3.181,13.163,7,2.807,12,64.243,422,0,23.25,0,0.668,7,0,0
+JFK,runway,baseline,No response,1014,4286.116,0,0,ok,unchanged,8.565,25.16,59,8.117,24,67.414,414,0,26.375,0,2.137,71,0,0
+JFK,runway,playbook,Runway configuration change,1014,3866.066,-420.051,-9.8,ok,improved,6.503,19.804,34,5.946,19,69.79,408,0,25.75,0,1.785,38,0,0
+JFK,runway,aeroflo,No response,1014,4286.116,0,0,ok,unchanged,8.565,25.16,59,8.117,24,67.414,414,0,26.375,0,2.137,71,0,0
+JFK,runway,exploratory,Runway configuration change,1014,3866.066,-420.051,-9.8,ok,improved,6.503,19.804,34,5.946,19,69.79,408,0,25.75,0,1.785,38,0,0
+JFK,runway,baseline,No response,1015,2319.355,0,0,ok,unchanged,4.36,17.424,18,4.98,21,55.105,390,0,23.25,0,0.727,18,0,0
+JFK,runway,playbook,Runway configuration change,1015,3165.435,846.08,36.479,ok,worse,2.986,13.936,4,3.622,18,56.155,377,0,23.25,0,0.684,4,0,0
+JFK,runway,aeroflo,No response,1015,2319.355,0,0,ok,unchanged,4.36,17.424,18,4.98,21,55.105,390,0,23.25,0,0.727,18,0,0
+JFK,runway,exploratory,Runway configuration change,1015,3165.435,846.08,36.479,ok,worse,2.986,13.936,4,3.622,18,56.155,377,0,23.25,0,0.684,4,0,0
+JFK,runway,baseline,No response,1016,7348.948,0,0,ok,unchanged,14.067,35.796,91,14.5,38,65.265,411,0,24.5,0,1.591,110,0,0
+JFK,runway,playbook,Runway configuration change,1016,4817.055,-2531.893,-34.452,ok,improved,8.548,26.026,55,9.694,30,67.298,417,0,24.5,0,1.183,67,0,0
+JFK,runway,aeroflo,No response,1016,7348.948,0,0,ok,unchanged,14.067,35.796,91,14.5,38,65.265,411,0,24.5,0,1.591,110,0,0
+JFK,runway,exploratory,Runway configuration change,1016,4817.055,-2531.893,-34.452,ok,improved,8.548,26.026,55,9.694,30,67.298,417,0,24.5,0,1.183,67,0,0
+JFK,runway,baseline,No response,1017,2136.204,0,0,ok,unchanged,4.539,16.765,14,4.29,21,65.475,390,0,24.5,0,1.201,15,0,0
+JFK,runway,playbook,Runway configuration change,1017,1624.207,-511.997,-23.968,ok,improved,3.05,13.42,5,3.347,18,67.348,404,0,23.25,0,0.899,5,0,0
+JFK,runway,aeroflo,No response,1017,2136.204,0,0,ok,unchanged,4.539,16.765,14,4.29,21,65.475,390,0,24.5,0,1.201,15,0,0
+JFK,runway,exploratory,Runway configuration change,1017,1624.207,-511.997,-23.968,ok,improved,3.05,13.42,5,3.347,18,67.348,404,0,23.25,0,0.899,5,0,0
+JFK,runway,baseline,No response,1018,2672.876,0,0,ok,unchanged,6.007,14.711,10,4.399,18,66.508,424,0,26.375,0,1.51,10,0,0
+JFK,runway,playbook,Runway configuration change,1018,5017.797,2344.921,87.73,ok,worse,3.11,9.634,0,2.327,11,67.459,393,0,20.425,0,1.071,0,0,0
+JFK,runway,aeroflo,No response,1018,2672.876,0,0,ok,unchanged,6.007,14.711,10,4.399,18,66.508,424,0,26.375,0,1.51,10,0,0
+JFK,runway,exploratory,Runway configuration change,1018,5017.797,2344.921,87.73,ok,worse,3.11,9.634,0,2.327,11,67.459,393,0,20.425,0,1.071,0,0,0
+JFK,runway,baseline,No response,1019,1862.769,0,0,ok,unchanged,4.019,16.15,11,4.494,18,59.901,347,0,23.875,0,0.967,11,0,0
+JFK,runway,playbook,Runway configuration change,1019,1799.882,-62.887,-3.376,ok,improved,2.924,12.861,4,4.111,16,61.53,396,0,22.625,0,0.803,4,0,0
+JFK,runway,aeroflo,No response,1019,1862.769,0,0,ok,unchanged,4.019,16.15,11,4.494,18,59.901,347,0,23.875,0,0.967,11,0,0
+JFK,runway,exploratory,Runway configuration change,1019,1799.882,-62.887,-3.376,ok,improved,2.924,12.861,4,4.111,16,61.53,396,0,22.625,0,0.803,4,0,0
+JFK,runway,baseline,No response,1020,3610.158,0,0,ok,unchanged,6.04,18.103,21,7.332,22,62.608,427,0,23.875,0,1.027,21,0,0
+JFK,runway,playbook,Runway configuration change,1020,5132.641,1522.483,42.172,ok,worse,4.116,13.482,4,4.734,18,63.878,403,0,23.25,0,0.895,5,0,0
+JFK,runway,aeroflo,No response,1020,3610.158,0,0,ok,unchanged,6.04,18.103,21,7.332,22,62.608,427,0,23.875,0,1.027,21,0,0
+JFK,runway,exploratory,Runway configuration change,1020,5132.641,1522.483,42.172,ok,worse,4.116,13.482,4,4.734,18,63.878,403,0,23.25,0,0.895,5,0,0
+JFK,comms_tower,baseline,No response,1001,2208.545,0,0,ok,unchanged,7.39,29.272,35,3.634,17,50.496,344,0,53.3,0,2.086,61,0,0
+JFK,comms_tower,playbook,Activate backup communications,1001,434.916,-1773.629,-80.308,ok,improved,1.803,6.749,0,0.301,2,57.496,386,0,31.65,0,0.908,0,0,0
+JFK,comms_tower,aeroflo,Activate backup communications,1001,296.947,-1911.597,-86.555,ok,improved,1.294,3.571,0,0.225,2,57.43,364,0,14.242,0,0.661,0,0,0
+JFK,comms_tower,baseline,No response,1002,6505.6,0,0,ok,unchanged,15.008,31.259,102,12.363,30,53.628,388,0,57.375,0,2.378,146,0,0
+JFK,comms_tower,playbook,Activate backup communications,1002,1371.563,-5134.037,-78.917,ok,improved,3.353,10.172,0,2.452,10,66.826,390,0,28.2,0,1.207,0,0,0
+JFK,comms_tower,aeroflo,Activate backup communications,1002,1170.321,-5335.279,-82.011,ok,improved,2.703,8.202,0,2.19,9,68.107,391,0,24.413,0,1.025,0,0,0
+JFK,comms_tower,baseline,No response,1003,4348.97,0,0,ok,unchanged,10.636,25.13,72,8.453,23,50.149,372,0,56.125,0,1.836,96,0,0
+JFK,comms_tower,playbook,Activate backup communications,1003,512.254,-3836.715,-88.221,ok,improved,1.55,4.91,0,0.697,3,62.033,396,0,26,0,0.722,0,0,0
+JFK,comms_tower,aeroflo,Activate backup communications,1003,502.253,-3846.717,-88.451,ok,improved,1.546,4.91,0,0.697,4,62.091,389,0,17.64,0,0.722,0,0,0
+JFK,comms_tower,baseline,No response,1004,5502.481,0,0,ok,unchanged,12.025,26.837,94,10.389,27,49.893,399,0,54.875,0,2.112,120,0,0
+JFK,comms_tower,playbook,Activate backup communications,1004,1259.763,-4242.719,-77.106,ok,improved,2.289,7.774,0,2.558,9,62.372,411,0,26.625,0,0.815,0,0,0
+JFK,comms_tower,aeroflo,Activate backup communications,1004,3600.618,-1901.864,-34.564,ok,improved,1.202,3.978,0,0.918,5,62.653,373,0,19.62,0,0.65,0,0,0
+JFK,comms_tower,baseline,No response,1005,7091.066,0,0,ok,unchanged,15.887,34.285,105,13.923,36,49.157,385,0,55.5,0,2.167,151,0,0
+JFK,comms_tower,playbook,Activate backup communications,1005,2464.122,-4626.944,-65.25,ok,improved,5.003,16.209,14,5.073,19,62.041,392,0,30.645,0,0.986,16,0,0
+JFK,comms_tower,aeroflo,Activate backup communications,1005,1923.702,-5167.364,-72.871,ok,improved,3.687,12.199,1,3.886,16,62.752,405,0,30.083,0,0.903,1,0,0
+JFK,comms_tower,baseline,No response,1006,1999.392,0,0,ok,unchanged,6.154,28.312,34,2.768,16,51.512,388,0,56.125,0,2.01,48,0,0
+JFK,comms_tower,playbook,Activate backup communications,1006,1368.847,-630.545,-31.537,ok,improved,2.219,8.242,0,0.785,6,58.149,382,0,26.625,0,0.824,0,0,0
+JFK,comms_tower,aeroflo,Activate backup communications,1006,1368.847,-630.545,-31.537,ok,improved,2.219,8.242,0,0.785,6,58.149,382,0,15.93,0,0.824,0,0,0
+JFK,comms_tower,baseline,No response,1007,4838.587,0,0,ok,unchanged,12.119,35.763,73,7.97,25,54.116,402,0,59.25,0,2.718,113,0,1
+JFK,comms_tower,playbook,Activate backup communications,1007,1904.055,-2934.532,-60.649,ok,improved,3.297,13.763,8,0.577,3,65.967,393,0,34.475,0,1.561,9,0,0
+JFK,comms_tower,aeroflo,Activate backup communications,1007,691.693,-4146.894,-85.705,ok,improved,2.407,8.795,1,0.645,3,66.727,407,0,18.473,0,1.13,1,0,0
+JFK,comms_tower,baseline,No response,1008,6705.234,0,0,ok,unchanged,15.355,32.043,104,13.09,29,48.537,384,0,57.375,0,2.421,143,0,1
+JFK,comms_tower,playbook,Activate backup communications,1008,2448.338,-4256.896,-63.486,ok,improved,3.331,12.051,1,1.812,8,60.273,373,0,30.7,0,1.268,1,0,0
+JFK,comms_tower,aeroflo,Activate backup communications,1008,1116.725,-5588.509,-83.345,ok,improved,2.769,9.087,0,1.984,10,60.76,389,0,26.685,0,0.976,0,0,0
+JFK,comms_tower,baseline,No response,1009,8194.835,0,0,ok,unchanged,15.912,29.912,123,15.76,30,49.281,414,0,53.625,0,1.79,146,0,0
+JFK,comms_tower,playbook,Activate backup communications,1009,2239.126,-5955.709,-72.676,ok,improved,3.869,14.451,9,4.569,15,59.248,416,0,29.45,0,0.856,10,0,0
+JFK,comms_tower,aeroflo,Activate backup communications,1009,5157.738,-3037.097,-37.061,ok,improved,2.753,11.282,2,3.565,14,59.256,384,0,22.32,0,0.851,3,0,0
+JFK,comms_tower,baseline,No response,1010,4211.794,0,0,ok,unchanged,8.903,24.538,56,8.905,26,48.479,378,0,53,0,1.235,72,0,0
+JFK,comms_tower,playbook,Activate backup communications,1010,1935.209,-2276.586,-54.053,ok,improved,3.172,12.247,5,4.315,15,57.099,402,0,28.2,0,0.586,5,0,0
+JFK,comms_tower,aeroflo,Activate backup communications,1010,1852.45,-2359.345,-56.018,ok,improved,2.977,9.243,0,4.058,13,57.058,407,0,20.925,0,0.59,0,0,0
+JFK,comms_tower,baseline,No response,1011,7113.592,0,0,ok,unchanged,12.715,24.85,103,13.727,27,50.826,430,0,54.875,0,1.831,127,0,0
+JFK,comms_tower,playbook,Activate backup communications,1011,3201.505,-3912.087,-54.995,ok,improved,2.89,9.269,1,4.097,11,62.099,419,0,33.85,0,0.78,1,0,0
+JFK,comms_tower,aeroflo,Activate backup communications,1011,2767.616,-4345.976,-61.094,ok,improved,2.606,7.667,0,3.63,9,62.157,421,0,22.725,0,0.666,0,0,0
+JFK,comms_tower,baseline,No response,1012,3913.565,0,0,ok,unchanged,10.314,32.092,68,6.967,22,53.074,377,0,56.75,0,2.279,97,0,0
+JFK,comms_tower,playbook,Activate backup communications,1012,1622.863,-2290.702,-58.532,ok,improved,2.752,9.745,0,0.973,4,64.008,370,0,27.875,0,1.084,0,0,0
+JFK,comms_tower,aeroflo,Activate backup communications,1012,2485.016,-1428.549,-36.502,ok,improved,2.049,6.396,0,1.153,5,64.405,362,0,17.91,0,0.749,0,0,0
+JFK,comms_tower,baseline,No response,1013,6432.647,0,0,ok,unchanged,13.07,27.229,92,12.376,28,49.091,406,0,54.875,0,1.817,123,0,0
+JFK,comms_tower,playbook,Activate backup communications,1013,2464.326,-3968.321,-61.69,ok,improved,1.592,5.886,0,1.601,7,61.182,392,0,30.4,0,0.681,0,0,0
+JFK,comms_tower,aeroflo,Activate backup communications,1013,2087.381,-4345.266,-67.55,ok,improved,1.648,5.723,0,1.092,6,62.331,394,0,17.64,0,0.654,0,0,0
+JFK,comms_tower,baseline,No response,1014,7530.38,0,0,ok,unchanged,16.65,38.629,97,13.821,40,54.132,403,0,58.625,0,2.579,150,0,1
+JFK,comms_tower,playbook,Activate backup communications,1014,2978.324,-4552.055,-60.449,ok,improved,5.766,18.804,29,5.46,19,67.785,427,0,43.6,0,1.675,33,0,0
+JFK,comms_tower,aeroflo,Activate backup communications,1014,2883.453,-4646.927,-61.709,ok,improved,5.303,15.804,16,5.057,16,69.711,446,0,36.563,0,1.586,17,0,0
+JFK,comms_tower,baseline,No response,1015,4528.74,0,0,ok,unchanged,9.532,23.986,53,9.584,27,41.785,375,0,50.5,0,1.049,59,0,0
+JFK,comms_tower,playbook,Activate backup communications,1015,986.101,-3542.639,-78.226,ok,improved,2.421,6.749,0,1.752,7,50.355,390,0,28.2,0,0.576,0,0,0
+JFK,comms_tower,aeroflo,Activate backup communications,1015,674.07,-3854.67,-85.116,ok,improved,1.787,6.58,0,1.18,6,50.355,379,0,15.66,0,0.574,0,0,0
+JFK,comms_tower,baseline,No response,1016,10819.593,0,0,ok,unchanged,21.966,40.685,146,20.847,43,51.215,407,0,56.75,0,2.509,206,0,1
+JFK,comms_tower,playbook,Activate backup communications,1016,4132.269,-6687.324,-61.808,ok,improved,7.403,20.209,35,8.611,23,64.438,407,0,31.65,0,1.158,37,0,0
+JFK,comms_tower,aeroflo,Activate backup communications,1016,3375.551,-7444.042,-68.801,ok,improved,5.917,16.352,14,6.883,19,65.76,417,0,24.863,0,1.041,15,0,0
+JFK,comms_tower,baseline,No response,1017,3928.14,0,0,ok,unchanged,9.775,28.756,71,7.139,23,53.917,384,0,56.125,0,2.155,94,0,0
+JFK,comms_tower,playbook,Activate backup communications,1017,1515.302,-2412.837,-61.424,ok,improved,1.968,6.797,0,1.497,6,65.223,378,0,28.5,0,0.872,0,0,0
+JFK,comms_tower,aeroflo,Activate backup communications,1017,904.068,-3024.072,-76.985,ok,improved,1.781,5.507,0,1.848,7,65.347,398,0,20.745,0,0.738,0,0,0
+JFK,comms_tower,baseline,No response,1018,4804.94,0,0,ok,unchanged,12.412,36.417,76,7.99,24,53.868,394,0,58,0,2.446,113,0,0
+JFK,comms_tower,playbook,Activate backup communications,1018,1313.407,-3491.534,-72.665,ok,improved,3.553,13.815,6,1.976,6,66.678,404,0,26,0,1.366,7,0,0
+JFK,comms_tower,aeroflo,Activate backup communications,1018,1226.352,-3578.588,-74.477,ok,improved,2.989,11.603,2,1.957,7,66.884,414,0,18.473,0,1.222,2,0,0
+JFK,comms_tower,baseline,No response,1019,4526.583,0,0,ok,unchanged,10.75,23.901,63,9.842,24,47.851,355,0,53.625,0,1.946,78,0,0
+JFK,comms_tower,playbook,Activate backup communications,1019,742.555,-3784.028,-83.596,ok,improved,1.891,8.455,0,1.365,7,57.397,377,0,27.875,0,0.895,0,0,0
+JFK,comms_tower,aeroflo,Activate backup communications,1019,677.9,-3848.683,-85.024,ok,improved,1.604,5.695,0,1.39,7,57.554,368,0,18.36,0,0.73,0,0,0
+JFK,comms_tower,baseline,No response,1020,7573.859,0,0,ok,unchanged,14.65,27.911,115,15.192,30,49.306,407,0,53.625,0,1.89,146,0,0
+JFK,comms_tower,playbook,Activate backup communications,1020,1405.665,-6168.194,-81.441,ok,improved,2.865,9.584,0,2.653,10,61.504,412,0,32.9,0,0.864,0,0,0
+JFK,comms_tower,aeroflo,Activate backup communications,1020,1671.458,-5902.4,-77.931,ok,improved,2.443,7.44,1,2.322,11,61.587,403,0,26.123,0,0.701,1,0,0
+JFK,comms_collapse,baseline,No response,1001,11269.76,0,0,ok,unchanged,31.474,94.416,98,15.606,47,26.934,333,11,65.1,0,4.716,199,18,9
+JFK,comms_collapse,playbook,Activate backup communications,1001,6429.115,-4840.645,-42.953,ok,improved,19.931,56.749,87,10.409,30,43.04,328,0,43.448,0,3.567,134,0,0
+JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1001,4988.759,-6281.001,-55.733,ok,improved,15.871,56.272,60,5.181,19,43.04,331,7,43.448,0,3.427,96,7,0
+JFK,comms_collapse,baseline,No response,1002,15006.405,0,0,ok,unchanged,36.44,93.83,121,19.892,54,29.298,363,22,65.725,0,4.345,228,25,10
+JFK,comms_collapse,playbook,Activate backup communications,1002,11867.964,-3138.441,-20.914,ok,improved,28.741,61.202,129,19.995,52,45.397,396,2,44.01,0,3.582,189,2,4
+JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1002,9943.787,-5062.618,-33.736,ok,improved,16.528,58.525,61,5.55,20,45.325,337,22,44.01,0,3.35,110,22,1
+JFK,comms_collapse,baseline,No response,1003,14480.736,0,0,ok,unchanged,37.266,89.13,114,23.911,54,27.245,347,15,63.85,0,4.289,214,15,6
+JFK,comms_collapse,playbook,Activate backup communications,1003,9620.276,-4860.46,-33.565,ok,improved,24.296,50.884,118,18.079,43,43.358,374,0,41.76,0,2.917,171,0,1
+JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1003,5756.325,-8724.411,-60.248,ok,improved,12.686,49.415,57,5.173,19,43.358,353,18,42.322,0,2.735,93,18,2
+JFK,comms_collapse,baseline,No response,1004,15184.851,0,0,ok,unchanged,35.395,94.063,116,23.911,54,27.086,342,20,63.85,0,3.742,208,25,9
+JFK,comms_collapse,playbook,Activate backup communications,1004,13072.38,-2112.471,-13.912,ok,improved,30.278,51.81,143,25.126,51,43.179,385,0,42.322,0,3.327,194,0,3
+JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1004,7317.433,-7867.418,-51.811,ok,improved,14.627,50.975,68,6.914,20,43.199,354,24,42.322,0,3.122,103,24,1
+JFK,comms_collapse,baseline,No response,1005,16006.259,0,0,ok,unchanged,36.14,93.179,129,24.042,55,26.934,337,23,63.225,0,4.818,233,32,9
+JFK,comms_collapse,playbook,Activate backup communications,1005,16041.576,35.317,0.221,ok,unchanged,35.33,53.709,163,29.617,54,43.046,390,4,42.322,0,3.581,230,4,5
+JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1005,7022.774,-8983.485,-56.125,ok,improved,13.61,49,59,5.16,20,42.954,356,27,41.76,0,3.287,111,27,1
+JFK,comms_collapse,baseline,No response,1006,12863.828,0,0,ok,unchanged,31.642,91.312,100,17.994,52,28.066,357,12,64.475,0,4.087,197,20,9
+JFK,comms_collapse,playbook,Activate backup communications,1006,7510.984,-5352.844,-41.612,ok,improved,19.235,51.519,98,13.126,32,44.179,386,0,42.322,0,3.178,148,0,1
+JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1006,5716.575,-7147.253,-55.561,ok,improved,14.376,51.519,68,7.531,20,44.179,360,9,42.322,0,3.079,99,9,1
+JFK,comms_collapse,baseline,No response,1007,20064.699,0,0,ok,unchanged,46.472,99.471,159,30.811,54,29.483,376,16,67.6,0,4.875,257,22,7
+JFK,comms_collapse,playbook,Activate backup communications,1007,9566.321,-10498.378,-52.323,ok,improved,26.989,64.614,115,15.261,42,45.589,383,0,45.135,0,4.11,169,0,5
+JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1007,6983.043,-13081.656,-65.197,ok,improved,17.019,64.614,74,5.357,19,45.583,374,17,45.135,0,3.965,126,17,4
+JFK,comms_collapse,baseline,No response,1008,12218.049,0,0,ok,unchanged,35.175,100.194,87,17.207,54,25.603,302,21,65.1,0,5.156,200,25,9
+JFK,comms_collapse,playbook,Activate backup communications,1008,10826.713,-1391.336,-11.388,ok,improved,29.145,58.359,123,21.27,51,41.715,355,0,43.448,0,3.742,177,0,2
+JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1008,6749.675,-5468.374,-44.757,ok,improved,15.467,58.774,58,6.13,19,41.715,353,20,43.448,0,3.532,93,20,2
+JFK,comms_collapse,baseline,No response,1009,16786.863,0,0,ok,unchanged,39.178,87.183,126,29.331,54,26.768,343,21,62.6,0,4.671,234,21,7
+JFK,comms_collapse,playbook,Activate backup communications,1009,17872.053,1085.19,6.465,ok,worse,36.067,49.758,180,34.961,50,42.801,402,0,40.635,0,3.038,224,0,1
+JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1009,8146.714,-8640.15,-51.47,ok,improved,13.47,42.59,65,8.58,20,42.861,391,25,40.635,0,2.873,87,25,0
+JFK,comms_collapse,baseline,No response,1010,20164.508,0,0,ok,unchanged,41.34,80.231,156,36.813,55,26.609,357,22,60.1,0,4.262,265,24,8
+JFK,comms_collapse,playbook,Activate backup communications,1010,12760.719,-7403.789,-36.717,ok,improved,26.845,50.31,146,25.984,53,42.642,381,2,38.948,0,2.377,190,2,0
+JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1010,7984.76,-12179.748,-60.402,ok,improved,9.496,38.658,42,5.634,20,42.642,342,26,38.948,0,2.158,61,26,1
+JFK,comms_collapse,baseline,No response,1011,23091.205,0,0,ok,unchanged,47.023,92.685,161,39.924,55,28.199,369,23,63.225,0,4.525,248,28,4
+JFK,comms_collapse,playbook,Activate backup communications,1011,13729.735,-9361.47,-40.541,ok,improved,29.941,52.203,137,27.171,51,44.265,387,1,41.76,0,3.226,187,1,2
+JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1011,7852.406,-15238.799,-65.994,ok,improved,12.758,50.285,57,6.246,20,44.238,361,24,41.198,0,3.033,91,24,0
+JFK,comms_collapse,baseline,No response,1012,14892.178,0,0,ok,unchanged,37.878,97.058,124,22.657,55,28.967,344,19,66.35,0,4.902,212,21,6
+JFK,comms_collapse,playbook,Activate backup communications,1012,11983.593,-2908.585,-19.531,ok,improved,30.513,58.998,140,21.549,53,45.073,378,1,44.573,0,3.604,190,1,3
+JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1012,7864.458,-7027.719,-47.191,ok,improved,16.303,58.998,64,4.327,20,44.517,337,26,44.573,0,3.443,98,26,1
+JFK,comms_collapse,baseline,No response,1013,17842.947,0,0,ok,unchanged,39.649,88.277,154,27.913,53,26.629,358,23,62.6,0,4.656,256,27,6
+JFK,comms_collapse,playbook,Activate backup communications,1013,15793.799,-2049.148,-11.484,ok,improved,33.297,50.553,175,29.777,50,42.709,404,0,41.198,0,3.241,221,0,0
+JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1013,6959.805,-10883.142,-60.994,ok,improved,13.598,46.81,56,8.378,19,42.742,367,18,41.198,0,2.924,82,18,0
+JFK,comms_collapse,baseline,No response,1014,14424.754,0,0,ok,unchanged,33.217,96.563,105,19.313,55,29.868,352,28,65.725,0,3.85,218,29,10
+JFK,comms_collapse,playbook,Activate backup communications,1014,13580.491,-844.263,-5.853,ok,improved,31,67.748,141,22.645,53,45.993,396,6,50.725,0,3.557,184,6,4
+JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1014,7650.182,-6774.572,-46.965,ok,improved,16.095,61.201,59,6.58,20,45.993,357,25,50.725,0,3.152,86,25,1
+JFK,comms_collapse,baseline,No response,1015,18827.404,0,0,ok,unchanged,42.425,77.619,154,36.232,55,21.735,342,17,58.225,0,4.101,281,18,7
+JFK,comms_collapse,playbook,Activate backup communications,1015,9630.556,-9196.848,-48.848,ok,improved,20.822,40.21,106,19.867,43,37.623,378,0,37.26,0,2.042,147,0,1
+JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1015,5449.269,-13378.135,-71.057,ok,improved,9.044,26.247,39,6.077,20,37.695,349,19,37.823,0,1.818,54,19,0
+JFK,comms_collapse,baseline,No response,1016,15575.963,0,0,ok,unchanged,34.576,92.51,104,21.734,55,27.874,353,30,64.475,0,4.749,221,31,9
+JFK,comms_collapse,playbook,Activate backup communications,1016,14804.113,-771.85,-4.955,ok,improved,34.08,56.84,143,28.433,54,44,368,6,42.322,0,3.995,201,6,3
+JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1016,7866.002,-7709.961,-49.499,ok,improved,13.739,54.071,60,5.937,20,43.993,377,30,42.322,0,3.75,104,30,0
+JFK,comms_collapse,baseline,No response,1017,16536.168,0,0,ok,unchanged,39.759,92.389,155,27.045,55,29.53,361,14,65.725,0,5.215,260,17,9
+JFK,comms_collapse,playbook,Activate backup communications,1017,10457.144,-6079.024,-36.762,ok,improved,26.076,55.213,136,18.292,41,45.636,391,0,44.01,0,3.587,183,0,2
+JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1017,6774.231,-9761.936,-59.034,ok,improved,14.851,54.608,62,5.109,20,45.636,355,17,44.01,0,3.466,93,17,1
+JFK,comms_collapse,baseline,No response,1018,15862.452,0,0,ok,unchanged,40.491,100.687,131,23.219,54,29.258,364,16,67.6,0,4.172,232,18,8
+JFK,comms_collapse,playbook,Activate backup communications,1018,11866.217,-3996.235,-25.193,ok,improved,31.874,63.307,142,18.919,45,45.358,394,0,45.135,0,3.538,196,0,6
+JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1018,7628.274,-8234.179,-51.91,ok,improved,18.77,63.307,75,6.057,20,45.358,384,19,45.135,0,3.435,111,19,4
+JFK,comms_collapse,baseline,No response,1019,17238.954,0,0,ok,unchanged,40.935,97.538,141,29.679,55,25.642,339,15,62.6,0,4.993,255,23,9
+JFK,comms_collapse,playbook,Activate backup communications,1019,10837.733,-6401.221,-37.132,ok,improved,27.956,46.901,130,21.917,46,41.762,356,0,41.76,0,3.332,177,0,1
+JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1019,6551.568,-10687.385,-61.996,ok,improved,13.392,45.138,55,7.3,19,41.781,341,20,41.76,0,3.197,80,20,0
+JFK,comms_collapse,baseline,No response,1020,17118.551,0,0,ok,unchanged,36.242,91.301,149,28.174,54,26.887,360,21,61.975,0,4.239,249,25,8
+JFK,comms_collapse,playbook,Activate backup communications,1020,18223.486,1104.935,6.455,ok,worse,36.347,52.343,180,35.396,53,42.907,405,1,41.198,0,3.138,226,1,3
+JFK,comms_collapse,aeroflo,Divert long holds + Activate backup communications,1020,8094.114,-9024.437,-52.717,ok,improved,13.345,44.657,64,9.612,20,42.927,376,24,41.198,0,2.883,90,24,0
+JFK,feed,baseline,No response,1001,2436.786,0,0,ok,unchanged,8.897,38.664,43,3.044,15,50.324,362,0,29.175,0,2.604,66,0,0
+JFK,feed,playbook,Manual coordination procedures,1001,1219.129,-1217.657,-49.97,ok,improved,3.362,14.706,8,0.53,3,56.221,358,0,10.975,0,1.385,9,0,0
+JFK,feed,aeroflo,Manual coordination procedures,1001,2402.822,-33.964,-1.394,ok,unchanged,2.511,11.341,1,0.195,1,54.963,346,0,8.8,0,1.086,1,0,0
+JFK,feed,baseline,No response,1002,7131.508,0,0,ok,unchanged,17.348,41.028,105,12.829,35,53.074,390,0,33.25,0,2.904,153,0,0
+JFK,feed,playbook,Manual coordination procedures,1002,3950.475,-3181.032,-44.605,ok,improved,6.987,21.037,35,4.2,18,64.169,378,0,28.25,0,1.915,42,0,0
+JFK,feed,aeroflo,Manual coordination procedures,1002,2324.288,-4807.22,-67.408,ok,improved,5.889,18.535,25,3.629,16,65.015,389,0,28.875,0,1.716,30,0,0
+JFK,feed,baseline,No response,1003,5897.986,0,0,ok,unchanged,14.91,32.755,103,11.18,28,50.39,372,0,31.375,0,2.266,149,0,0
+JFK,feed,playbook,Manual coordination procedures,1003,1340.696,-4557.29,-77.269,ok,improved,3.592,11.755,0,2.181,10,61.074,391,0,19.475,0,1.176,0,0,0
+JFK,feed,aeroflo,Manual coordination procedures,1003,1245.324,-4652.662,-78.886,ok,improved,3.454,11.755,0,2.026,9,61.235,384,0,19.475,0,1.172,0,0,0
+JFK,feed,baseline,No response,1004,5428.505,0,0,ok,unchanged,13.523,33.77,90,9.942,29,50.022,382,0,30.75,0,2.601,136,0,0
+JFK,feed,playbook,Manual coordination procedures,1004,1550.245,-3878.26,-71.443,ok,improved,3.632,10.36,1,2.71,9,60.728,403,0,20.1,0,1.329,1,0,0
+JFK,feed,aeroflo,Manual coordination procedures,1004,1076.878,-4351.627,-80.163,ok,improved,2.701,8.811,0,1.908,9,61.551,387,0,21.675,0,1.034,0,0,0
+JFK,feed,baseline,No response,1005,7140.777,0,0,ok,unchanged,18.222,40.667,97,13.829,41,49.449,366,0,30.75,0,2.778,150,0,0
+JFK,feed,playbook,Manual coordination procedures,1005,3275.01,-3865.767,-54.137,ok,improved,7.51,19.897,37,6.405,23,60.478,383,0,26.375,0,1.609,42,0,0
+JFK,feed,aeroflo,Manual coordination procedures,1005,3727.804,-3412.972,-47.796,ok,improved,7.999,20.337,47,7.192,22,61.11,397,0,26.375,0,1.499,48,0,0
+JFK,feed,baseline,No response,1006,3457.495,0,0,ok,unchanged,10.516,34.744,54,5.138,17,51.022,379,0,31.375,0,2.439,80,0,0
+JFK,feed,playbook,Manual coordination procedures,1006,3058.295,-399.201,-11.546,ok,improved,2.731,12.311,0,0.184,1,57.441,358,0,8.15,0,1.236,0,0,0
+JFK,feed,aeroflo,Manual coordination procedures,1006,2104.542,-1352.953,-39.131,ok,improved,3.008,11.703,0,1.265,6,59.051,369,0,13.825,0,1.211,0,0,0
+JFK,feed,baseline,No response,1007,4926.654,0,0,ok,unchanged,14.564,45.721,83,7.057,25,53.507,391,0,34.5,0,3.369,127,0,2
+JFK,feed,playbook,Manual coordination procedures,1007,2905.29,-2021.365,-41.029,ok,improved,6.101,23.145,32,1.481,7,64.375,380,0,20.075,0,2.241,47,0,0
+JFK,feed,aeroflo,Manual coordination procedures,1007,1277.801,-3648.854,-74.064,ok,improved,4.85,19.303,18,1.031,6,64.64,397,0,21.65,0,1.894,22,0,0
+JFK,feed,baseline,No response,1008,5001.234,0,0,ok,unchanged,13.501,39.781,76,8.361,30,48.735,384,0,32.625,0,2.958,121,0,0
+JFK,feed,playbook,Manual coordination procedures,1008,2068.077,-2933.158,-58.649,ok,improved,5.799,18.348,25,3.168,15,59.382,392,0,27,0,1.85,28,0,0
+JFK,feed,aeroflo,Manual coordination procedures,1008,3402.805,-1598.43,-31.961,ok,improved,6.098,16.933,20,4.197,17,60,375,0,25.75,0,1.552,22,0,0
+JFK,feed,baseline,No response,1009,5501.981,0,0,ok,unchanged,13.354,28.617,87,10.637,28,49.699,375,0,29.5,0,2.228,113,0,0
+JFK,feed,playbook,Manual coordination procedures,1009,2557.713,-2944.267,-53.513,ok,improved,3.867,15.327,11,4.497,17,58.963,370,0,23.25,0,1.032,12,0,0
+JFK,feed,aeroflo,Manual coordination procedures,1009,2064.278,-3437.702,-62.481,ok,improved,3.691,14.075,9,4.271,18,59.037,407,0,22.625,0,0.962,11,0,0
+JFK,feed,baseline,No response,1010,5472.552,0,0,ok,unchanged,11.3,28.208,77,9.995,30,49.029,416,0,28.25,0,1.616,106,0,0
+JFK,feed,playbook,Manual coordination procedures,1010,5731.39,258.838,4.73,ok,worse,5.015,17.256,15,6.387,20,57.184,392,0,23.25,0,0.672,15,0,0
+JFK,feed,aeroflo,Manual coordination procedures,1010,3749.93,-1722.621,-31.477,ok,improved,4.311,14.808,8,5.087,16,57.243,405,0,23.25,0,0.658,8,0,0
+JFK,feed,baseline,No response,1011,6542.364,0,0,ok,unchanged,13.995,32.685,98,11.81,26,50.912,413,0,30.125,0,2.332,127,0,1
+JFK,feed,playbook,Manual coordination procedures,1011,3395.98,-3146.385,-48.092,ok,improved,5.787,14.763,9,6.588,17,61.426,434,0,23.25,0,1.105,9,0,0
+JFK,feed,aeroflo,Manual coordination procedures,1011,3115.881,-3426.484,-52.374,ok,improved,4.878,13.368,5,6.29,17,61.728,436,0,23.25,0,0.852,5,0,0
+JFK,feed,baseline,No response,1012,4055.875,0,0,ok,unchanged,12.883,40.392,78,6.194,24,52.596,365,0,33.25,0,2.82,116,0,0
+JFK,feed,playbook,Manual coordination procedures,1012,1627.643,-2428.232,-59.87,ok,improved,5.148,15.998,16,2.379,12,63.449,372,0,27,0,1.68,19,0,0
+JFK,feed,aeroflo,Manual coordination procedures,1012,1903.005,-2152.87,-53.08,ok,improved,3.634,12.788,2,1.5,9,63.463,358,0,19.15,0,1.359,2,0,0
+JFK,feed,baseline,No response,1013,6858.643,0,0,ok,unchanged,15.858,32.473,108,12.724,30,49.522,392,0,30.125,0,2.319,146,0,0
+JFK,feed,playbook,Manual coordination procedures,1013,1502.439,-5356.203,-78.094,ok,improved,3.305,9.886,2,2.737,10,60.493,405,0,21.675,0,1.14,2,0,0
+JFK,feed,aeroflo,Manual coordination procedures,1013,1394.82,-5463.822,-79.663,ok,improved,3.323,11.177,0,2.508,13,61.61,394,0,25.125,0,1.076,0,0,0
+JFK,feed,baseline,No response,1014,10546.657,0,0,ok,unchanged,22.766,46.976,137,18.033,43,53.838,423,0,33.25,0,3.065,183,0,1
+JFK,feed,playbook,Manual coordination procedures,1014,4064.847,-6481.81,-61.458,ok,improved,8.739,28.198,66,6.402,23,64.882,443,0,28.875,0,2.369,94,0,0
+JFK,feed,aeroflo,Manual coordination procedures,1014,3895.152,-6651.505,-63.067,ok,improved,8.814,26.073,61,6.371,20,66.169,424,0,29.5,0,2.215,88,0,0
+JFK,feed,baseline,No response,1015,5695.44,0,0,ok,unchanged,12.008,28.82,78,11.426,32,43.243,388,0,27,0,1.391,97,0,0
+JFK,feed,playbook,Manual coordination procedures,1015,4127.57,-1567.87,-27.529,ok,improved,2.492,9.179,0,2.862,11,52.551,364,0,20.425,0,0.602,0,0,0
+JFK,feed,aeroflo,Manual coordination procedures,1015,1615.954,-4079.486,-71.627,ok,improved,2.44,8.018,0,2.29,10,52.39,384,0,18.225,0,0.598,0,0,0
+JFK,feed,baseline,No response,1016,12576.694,0,0,ok,unchanged,26.299,46.782,153,22.633,47,51.324,418,0,31.375,0,3.278,212,0,0
+JFK,feed,playbook,Manual coordination procedures,1016,10687.306,-1889.388,-15.023,ok,improved,11.326,26.685,66,10.205,29,62.316,370,0,27,0,1.913,78,0,0
+JFK,feed,aeroflo,Manual coordination procedures,1016,6044.859,-6531.836,-51.936,ok,improved,9.324,21.779,51,8.199,23,63.507,404,0,27,0,1.778,60,0,0
+JFK,feed,baseline,No response,1017,4374.683,0,0,ok,unchanged,12.184,37.213,79,7.299,24,53.272,378,0,32.625,0,2.704,109,0,0
+JFK,feed,playbook,Manual coordination procedures,1017,1617.762,-2756.921,-63.02,ok,improved,4.374,13.756,4,2.653,12,63.184,387,0,23.875,0,1.468,4,0,0
+JFK,feed,aeroflo,Manual coordination procedures,1017,1637.937,-2736.745,-62.559,ok,improved,3.765,11.151,0,3.211,13,63.794,382,0,23.875,0,1.158,0,0,0
+JFK,feed,baseline,No response,1018,8820.811,0,0,ok,unchanged,21.989,44.307,145,14.745,33,53.199,400,0,34.5,0,2.924,211,0,1
+JFK,feed,playbook,Manual coordination procedures,1018,2782.168,-6038.643,-68.459,ok,improved,7.209,21.196,38,3.34,14,63.897,397,0,28.25,0,1.997,43,0,0
+JFK,feed,aeroflo,Manual coordination procedures,1018,2929.653,-5891.159,-66.787,ok,improved,5.475,19.21,25,2.649,9,64.213,391,0,20.4,0,1.787,31,0,0
+JFK,feed,baseline,No response,1019,4813.902,0,0,ok,unchanged,12.237,28.059,74,9.557,24,48.235,362,0,29.5,0,2.415,103,0,0
+JFK,feed,playbook,Manual coordination procedures,1019,1098.426,-3715.476,-77.182,ok,improved,2.554,11.575,3,2.062,9,57.346,389,0,18.225,0,1.047,3,0,0
+JFK,feed,aeroflo,Manual coordination procedures,1019,1074.495,-3739.407,-77.679,ok,improved,2.291,8.931,1,2.117,10,57.566,393,0,22,0,0.861,1,0,0
+JFK,feed,baseline,No response,1020,9046.112,0,0,ok,unchanged,17.426,31.896,124,17.234,34,49.897,420,0,30.125,0,2.366,178,0,0
+JFK,feed,playbook,Manual coordination procedures,1020,3677.817,-5368.295,-59.344,ok,improved,4.198,12.62,3,4.558,15,60.632,408,0,23.25,0,1.137,3,0,0
+JFK,feed,aeroflo,Manual coordination procedures,1020,3552.77,-5493.342,-60.726,ok,improved,3.355,10.772,2,3.93,13,61.375,406,0,23.25,0,0.878,2,0,0
+JFK,power,baseline,No response,1001,9011.545,0,0,ok,unchanged,24.966,60.749,110,16.821,44,39.994,359,0,61.215,0,2.261,148,0,1
+JFK,power,playbook,Activate backup communications + Manual coordination procedures,1001,5542.703,-3468.842,-38.493,ok,improved,16.095,52.341,79,9.739,33,44.05,361,0,46.196,0,2.077,107,0,1
+JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1001,7560.245,-1451.3,-16.105,ok,improved,13.034,56.341,44,5.142,19,42.304,336,11,55.354,0,2.154,62,11,2
+JFK,power,baseline,No response,1002,12650.922,0,0,ok,unchanged,27.849,65.903,116,21.335,55,43.317,387,9,63.09,0,2.44,147,9,2
+JFK,power,playbook,Activate backup communications + Manual coordination procedures,1002,11847.164,-803.758,-6.353,ok,improved,26.616,58.474,123,20.635,53,47.211,399,3,47.883,0,2.282,168,3,2
+JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1002,10617.826,-2033.095,-16.071,ok,improved,12.918,62.07,45,4.236,19,45.516,353,26,57.229,0,2.28,70,26,0
+JFK,power,baseline,No response,1003,12093.154,0,0,ok,unchanged,31.157,60.973,109,22.822,53,38.851,344,7,61.215,0,2.297,152,7,3
+JFK,power,playbook,Activate backup communications + Manual coordination procedures,1003,12284.044,190.89,1.578,ok,unchanged,28.387,53.415,134,22.478,49,42.658,395,0,46.196,0,2.133,168,0,3
+JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1003,6428.484,-5664.67,-46.842,ok,improved,13.497,56.856,45,5.429,20,41.13,342,21,55.979,0,2.134,64,21,1
+JFK,power,baseline,No response,1004,12150.197,0,0,ok,unchanged,27.646,54.559,123,22.905,53,40.137,376,4,59.965,0,2.105,160,4,2
+JFK,power,playbook,Activate backup communications + Manual coordination procedures,1004,12743.287,593.09,4.881,ok,worse,27.618,49.765,135,24.25,51,44.012,398,0,45.071,0,1.92,169,0,2
+JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1004,9806.467,-2343.73,-19.29,ok,improved,10.558,50.218,39,4.5,19,42.28,343,24,54.104,0,1.93,61,24,1
+JFK,power,baseline,No response,1005,11682.845,0,0,ok,unchanged,27.499,59.784,101,20.317,55,39.727,353,12,60.59,0,2.37,130,12,2
+JFK,power,playbook,Activate backup communications + Manual coordination procedures,1005,11957.427,274.582,2.35,ok,unchanged,25.599,53.198,108,21.455,55,43.248,381,8,45.071,0,2.229,153,8,2
+JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1005,8800.066,-2882.779,-24.675,ok,improved,12.223,54.784,43,4.462,19,41.82,335,29,55.354,0,2.187,62,29,0
+JFK,power,baseline,No response,1006,8955.347,0,0,ok,unchanged,24.077,61.169,99,16.841,52,39.907,363,0,61.215,0,2.279,140,0,5
+JFK,power,playbook,Activate backup communications + Manual coordination procedures,1006,6882.47,-2072.877,-23.147,ok,improved,17.461,51.366,83,12.853,40,43.484,375,0,45.633,0,2.091,113,0,1
+JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1006,6757.57,-2197.776,-24.541,ok,improved,11.835,56.703,40,3.839,19,42.006,346,14,55.354,0,2.122,63,14,2
+JFK,power,baseline,No response,1007,13614.633,0,0,ok,unchanged,30.302,66.614,132,24.082,53,44.068,396,4,63.09,0,2.578,167,4,5
+JFK,power,playbook,Activate backup communications + Manual coordination procedures,1007,11407.062,-2207.57,-16.215,ok,improved,26.277,57.987,111,20.672,51,47.615,399,0,47.321,0,2.436,155,0,4
+JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1007,11061.354,-2553.278,-18.754,ok,improved,14.353,63.145,46,5.665,19,46.205,360,22,57.229,0,2.425,68,22,1
+JFK,power,baseline,No response,1008,13073.408,0,0,ok,unchanged,29.434,60.774,128,23.856,53,39.938,386,4,61.215,0,2.388,169,4,4
+JFK,power,playbook,Activate backup communications + Manual coordination procedures,1008,12218.664,-854.744,-6.538,ok,improved,27.914,52.076,144,22.813,51,43.46,393,0,45.633,0,2.16,182,0,2
+JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1008,10192.266,-2881.142,-22.038,ok,improved,11.504,55.774,38,3.75,18,42.174,348,22,55.979,0,2.23,54,22,0
+JFK,power,baseline,No response,1009,14245.898,0,0,ok,unchanged,31.113,54.306,129,27.448,55,38.602,364,9,58.09,0,2.214,160,9,1
+JFK,power,playbook,Activate backup communications + Manual coordination procedures,1009,16196.696,1950.799,13.694,ok,worse,33.061,51.872,160,31.005,55,41.826,388,6,43.383,0,2.149,200,6,1
+JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1009,9402.091,-4843.807,-34.001,ok,improved,10.518,47.743,41,6.129,20,40.671,345,31,52.229,0,2.057,54,31,1
+JFK,power,baseline,No response,1010,11470.134,0,0,ok,unchanged,24.95,52.78,109,21.901,54,39.764,380,4,58.09,0,1.821,139,4,2
+JFK,power,playbook,Activate backup communications + Manual coordination procedures,1010,12280.436,810.302,7.064,ok,worse,26.075,48.031,131,25.548,51,42.186,379,0,42.258,0,1.69,167,0,1
+JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1010,9455.879,-2014.255,-17.561,ok,improved,8.941,45.068,31,5.763,19,41.59,352,25,51.604,0,1.67,51,25,1
+JFK,power,baseline,No response,1011,17162.508,0,0,ok,unchanged,33.96,55.032,160,32.795,54,41.441,398,5,59.34,0,2.104,195,5,1
+JFK,power,playbook,Activate backup communications + Manual coordination procedures,1011,15967.372,-1195.136,-6.964,ok,improved,31.668,51.412,159,30.917,52,44.727,409,0,44.508,0,1.998,193,0,3
+JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1011,7601.351,-9561.158,-55.71,ok,improved,10.817,50.871,44,6.805,20,43.64,392,23,54.104,0,1.943,62,23,0
+JFK,power,baseline,No response,1012,11286.816,0,0,ok,unchanged,26.964,59.822,114,21.938,54,42.609,362,4,61.215,0,2.474,154,4,0
+JFK,power,playbook,Activate backup communications + Manual coordination procedures,1012,11066.382,-220.434,-1.953,ok,unchanged,24.868,52.34,131,21.667,50,46.354,387,0,45.633,0,2.273,174,0,0
+JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1012,10382.167,-904.649,-8.015,ok,improved,10.816,55.767,35,2.774,19,44.273,323,27,54.729,0,2.3,59,27,2
+JFK,power,baseline,No response,1013,16759.853,0,0,ok,unchanged,34.486,56.776,162,31.784,52,39.516,389,6,60.59,0,2.265,200,6,3
+JFK,power,playbook,Activate backup communications + Manual coordination procedures,1013,11889.619,-4870.234,-29.059,ok,improved,27.333,50.325,133,22.455,50,43.435,389,0,45.633,0,2.066,165,0,1
+JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1013,10230.254,-6529.598,-38.96,ok,improved,11.679,53.188,36,5.854,19,41.665,355,21,54.729,0,2.058,58,21,1
+JFK,power,baseline,No response,1014,16577.393,0,0,ok,unchanged,35.891,74.101,154,27.444,54,43.969,396,11,63.715,0,2.51,192,11,3
+JFK,power,playbook,Activate backup communications + Manual coordination procedures,1014,12937.665,-3639.728,-21.956,ok,improved,28.538,66.538,131,20.902,51,47.863,408,6,48.446,0,2.474,176,6,5
+JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1014,10267.532,-6309.861,-38.063,ok,improved,14.11,70.229,42,4.302,19,46.161,371,29,57.854,0,2.397,64,29,2
+JFK,power,baseline,No response,1015,16964.649,0,0,ok,unchanged,35.122,51.86,155,33.533,54,32.248,368,9,56.84,0,1.684,185,9,2
+JFK,power,playbook,Activate backup communications + Manual coordination procedures,1015,12019.57,-4945.079,-29.149,ok,improved,27.367,47.864,128,23.645,50,35.41,380,0,43.383,0,1.729,161,0,2
+JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1015,9074.315,-7890.335,-46.51,ok,improved,9.088,41.853,35,4.652,19,34.236,340,25,51.604,0,1.586,48,25,0
+JFK,power,baseline,No response,1016,13530.026,0,0,ok,unchanged,29.903,61.51,119,22.511,54,41.876,365,16,62.465,0,2.51,159,16,4
+JFK,power,playbook,Activate backup communications + Manual coordination procedures,1016,12689.694,-840.332,-6.211,ok,improved,28.089,56.606,114,21.551,54,45.23,392,7,46.758,0,2.354,145,7,3
+JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1016,10132.066,-3397.96,-25.114,ok,improved,14.103,57.845,54,5.93,20,43.944,348,34,56.604,0,2.371,77,34,2
+JFK,power,baseline,No response,1017,14223.172,0,0,ok,unchanged,30.898,58.101,136,27.641,54,42.155,378,5,60.59,0,2.29,176,5,4
+JFK,power,playbook,Activate backup communications + Manual coordination procedures,1017,13247.777,-975.395,-6.858,ok,improved,28.373,51.756,145,25.964,51,45.807,395,0,45.633,0,2.202,187,0,3
+JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1017,8411.646,-5811.526,-40.86,ok,improved,10.481,52.492,42,4.19,20,44.317,359,26,54.729,0,2.11,63,26,2
+JFK,power,baseline,No response,1018,13932.666,0,0,ok,unchanged,31.676,68.603,122,25.219,54,41.832,374,8,63.09,0,2.536,160,8,5
+JFK,power,playbook,Activate backup communications + Manual coordination procedures,1018,12625.644,-1307.023,-9.381,ok,improved,29.463,60.084,132,23.34,50,45.77,392,0,47.883,0,2.435,177,0,2
+JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1018,8302.525,-5630.141,-40.41,ok,improved,13.508,64.946,46,4.706,19,44.068,363,27,57.229,0,2.42,65,27,0
+JFK,power,baseline,No response,1019,14960.415,0,0,ok,unchanged,30.682,51.789,142,29.124,54,37.739,378,7,56.215,0,1.851,175,7,1
+JFK,power,playbook,Activate backup communications + Manual coordination procedures,1019,12958.171,-2002.244,-13.384,ok,improved,25.178,49.695,114,23.011,52,41.41,361,1,42.258,0,1.637,147,1,0
+JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1019,10276.563,-4683.852,-31.308,ok,improved,9.144,40.232,30,6.324,19,39.969,343,24,50.979,0,1.666,42,24,0
+JFK,power,baseline,No response,1020,16895.258,0,0,ok,unchanged,31.943,52.918,150,32.036,55,40.87,393,10,58.715,0,1.88,186,10,1
+JFK,power,playbook,Activate backup communications + Manual coordination procedures,1020,15128.196,-1767.062,-10.459,ok,improved,30.843,50.409,156,29.512,53,43.876,403,0,45.071,0,1.918,195,0,1
+JFK,power,aeroflo,Manual coordination procedures + Divert long holds,1020,10073.537,-6821.72,-40.377,ok,improved,10.586,45.657,46,6.867,19,42.932,367,26,52.854,0,1.755,60,26,0
+JFK,surface,baseline,No response,1001,353.901,0,0,small,unchanged,1.937,7.416,0,0.112,1,56.302,338,0,4.4,0,0.938,0,0,0
+JFK,surface,playbook,Runway configuration change,1001,353.901,0,0,small,unchanged,1.937,7.416,0,0.112,1,56.302,338,0,4.4,0,0.938,0,0,0
+JFK,surface,aeroflo,No response,1001,353.901,0,0,small,unchanged,1.937,7.416,0,0.112,1,56.302,338,0,4.4,0,0.938,0,0,0
+JFK,surface,exploratory,Ground stop (focus-airport-bound),1001,817.451,463.551,130.983,small,worse,3.816,17.84,12,0.478,4,55.434,362,0,8.8,0,2.038,29,0,1
+JFK,surface,baseline,No response,1002,870.963,0,0,ok,unchanged,2.921,11.83,0,1.005,5,67.887,394,0,12.25,0,1.331,0,0,0
+JFK,surface,playbook,Runway configuration change,1002,870.963,0,0,ok,unchanged,2.921,11.83,0,1.005,5,67.887,394,0,12.25,0,1.331,0,0,0
+JFK,surface,aeroflo,No response,1002,870.963,0,0,ok,unchanged,2.921,11.83,0,1.005,5,67.887,394,0,12.25,0,1.331,0,0,0
+JFK,surface,exploratory,Ground stop (focus-airport-bound),1002,2818.442,1947.479,223.601,ok,worse,4.523,14.802,9,0.957,5,67.123,380,0,12.225,0,2.362,23,0,1
+JFK,surface,baseline,No response,1003,684.414,0,0,ok,unchanged,2.157,7.91,1,0.984,5,59.84,376,0,8.8,0,0.9,1,0,0
+JFK,surface,playbook,Runway configuration change,1003,684.414,0,0,ok,unchanged,2.157,7.91,1,0.984,5,59.84,376,0,8.8,0,0.9,1,0,0
+JFK,surface,aeroflo,No response,1003,684.414,0,0,ok,unchanged,2.157,7.91,1,0.984,5,59.84,376,0,8.8,0,0.9,1,0,0
+JFK,surface,exploratory,Ground stop (focus-airport-bound),1003,1100.499,416.085,60.794,ok,worse,4.207,23.12,14,0.958,4,59.274,388,0,11,0,2.401,37,0,0
+JFK,surface,baseline,No response,1004,676.719,0,0,ok,unchanged,2.101,8.068,0,0.834,4,61.066,405,0,14.45,0,0.975,0,0,0
+JFK,surface,playbook,Runway configuration change,1004,676.719,0,0,ok,unchanged,2.101,8.068,0,0.834,4,61.066,405,0,14.45,0,0.975,0,0,0
+JFK,surface,aeroflo,No response,1004,676.719,0,0,ok,unchanged,2.101,8.068,0,0.834,4,61.066,405,0,14.45,0,0.975,0,0,0
+JFK,surface,exploratory,Ground stop (focus-airport-bound),1004,1097.953,421.234,62.246,ok,worse,3.362,14.086,9,0.618,4,61.066,403,0,9.1,0,2.166,28,0,1
+JFK,surface,baseline,No response,1005,1054.996,0,0,ok,unchanged,3.328,10.851,5,1.727,8,62.434,356,0,16.025,0,1.115,5,0,0
+JFK,surface,playbook,Runway configuration change,1005,1054.996,0,0,ok,unchanged,3.328,10.851,5,1.727,8,62.434,356,0,16.025,0,1.115,5,0,0
+JFK,surface,aeroflo,No response,1005,1054.996,0,0,ok,unchanged,3.328,10.851,5,1.727,8,62.434,356,0,16.025,0,1.115,5,0,0
+JFK,surface,exploratory,Ground stop (focus-airport-bound),1005,999.404,-55.592,-5.269,ok,unchanged,3.65,16.689,13,1.208,6,62.443,366,0,13.825,0,1.839,26,0,0
+JFK,surface,baseline,No response,1006,490.549,0,0,small,unchanged,2.23,10.727,1,0.24,2,57.5,381,0,7.225,0,1.081,1,0,0
+JFK,surface,playbook,Runway configuration change,1006,490.549,0,0,small,unchanged,2.23,10.727,1,0.24,2,57.5,381,0,7.225,0,1.081,1,0,0
+JFK,surface,aeroflo,No response,1006,490.549,0,0,small,unchanged,2.23,10.727,1,0.24,2,57.5,381,0,7.225,0,1.081,1,0,0
+JFK,surface,exploratory,Ground stop (focus-airport-bound),1006,3233.762,2743.213,559.213,small,worse,2.846,12.694,5,0.33,2,57.557,359,0,8.8,0,1.584,11,0,0
+JFK,surface,baseline,No response,1007,801.46,0,0,ok,unchanged,3.398,15.791,16,0.458,3,65.906,389,0,9.4,0,1.635,19,0,0
+JFK,surface,playbook,Runway configuration change,1007,801.46,0,0,ok,unchanged,3.398,15.791,16,0.458,3,65.906,389,0,9.4,0,1.635,19,0,0
+JFK,surface,aeroflo,No response,1007,801.46,0,0,ok,unchanged,3.398,15.791,16,0.458,3,65.906,389,0,9.4,0,1.635,19,0,0
+JFK,surface,exploratory,Ground stop (focus-airport-bound),1007,2231.29,1429.83,178.403,ok,worse,5.484,20.118,27,1.134,6,64.877,382,0,12.25,0,2.607,46,0,1
+JFK,surface,baseline,No response,1008,699.392,0,0,ok,unchanged,2.758,13.051,7,0.542,3,60.132,389,0,8.8,0,1.271,8,0,0
+JFK,surface,playbook,Runway configuration change,1008,699.392,0,0,ok,unchanged,2.758,13.051,7,0.542,3,60.132,389,0,8.8,0,1.271,8,0,0
+JFK,surface,aeroflo,No response,1008,699.392,0,0,ok,unchanged,2.758,13.051,7,0.542,3,60.132,389,0,8.8,0,1.271,8,0,0
+JFK,surface,exploratory,Ground stop (focus-airport-bound),1008,2679.675,1980.283,283.143,ok,worse,3.514,16.335,14,0.357,2,59.066,373,0,7.225,0,1.918,25,0,0
+JFK,surface,baseline,No response,1009,616.228,0,0,ok,unchanged,2.103,6.662,1,0.777,4,59.16,379,0,8.8,0,1.015,2,0,0
+JFK,surface,playbook,Runway configuration change,1009,616.228,0,0,ok,unchanged,2.103,6.662,1,0.777,4,59.16,379,0,8.8,0,1.015,2,0,0
+JFK,surface,aeroflo,No response,1009,616.228,0,0,ok,unchanged,2.103,6.662,1,0.777,4,59.16,379,0,8.8,0,1.015,2,0,0
+JFK,surface,exploratory,Ground stop (focus-airport-bound),1009,1140.371,524.143,85.057,ok,worse,3.806,16.172,12,1.075,6,59.142,423,0,18.225,0,2.223,30,0,0
+JFK,surface,baseline,No response,1010,595.687,0,0,small,unchanged,1.686,5.983,0,0.947,5,56.104,383,0,11.625,0,0.609,0,0,0
+JFK,surface,playbook,Runway configuration change,1010,595.687,0,0,small,unchanged,1.686,5.983,0,0.947,5,56.104,383,0,11.625,0,0.609,0,0,0
+JFK,surface,aeroflo,No response,1010,595.687,0,0,small,unchanged,1.686,5.983,0,0.947,5,56.104,383,0,11.625,0,0.609,0,0,0
+JFK,surface,exploratory,Ground stop (focus-airport-bound),1010,1241.206,645.519,108.365,small,worse,3.579,21.007,11,1.74,8,56.16,402,0,21.05,0,1.668,26,0,0
+JFK,surface,baseline,No response,1011,2588.988,0,0,ok,unchanged,5.078,15.403,12,4.532,14,60.415,436,0,24.5,0,0.988,12,0,0
+JFK,surface,playbook,Runway configuration change,1011,2588.988,0,0,ok,unchanged,5.078,15.403,12,4.532,14,60.415,436,0,24.5,0,0.988,12,0,0
+JFK,surface,aeroflo,No response,1011,2588.988,0,0,ok,unchanged,5.078,15.403,12,4.532,14,60.415,436,0,24.5,0,0.988,12,0,0
+JFK,surface,exploratory,Ground stop (focus-airport-bound),1011,5331.42,2742.431,105.927,ok,worse,3.348,13.556,5,1.117,6,60.113,400,0,13.2,0,1.531,14,0,0
+JFK,surface,baseline,No response,1012,691.882,0,0,ok,unchanged,3.174,14.396,7,0.306,2,63.585,372,0,10.025,0,1.337,8,0,0
+JFK,surface,playbook,Runway configuration change,1012,691.882,0,0,ok,unchanged,3.174,14.396,7,0.306,2,63.585,372,0,10.025,0,1.337,8,0,0
+JFK,surface,aeroflo,No response,1012,691.882,0,0,ok,unchanged,3.174,14.396,7,0.306,2,63.585,372,0,10.025,0,1.337,8,0,0
+JFK,surface,exploratory,Ground stop (focus-airport-bound),1012,1211.281,519.399,75.07,ok,worse,5.31,24.831,23,0.536,3,63.406,391,0,13.2,0,2.519,43,0,0
+JFK,surface,baseline,No response,1013,629.547,0,0,ok,unchanged,2.01,6.229,0,0.704,4,60.632,411,0,11.625,0,0.847,0,0,0
+JFK,surface,playbook,Runway configuration change,1013,629.547,0,0,ok,unchanged,2.01,6.229,0,0.704,4,60.632,411,0,11.625,0,0.847,0,0,0
+JFK,surface,aeroflo,No response,1013,629.547,0,0,ok,unchanged,2.01,6.229,0,0.704,4,60.632,411,0,11.625,0,0.847,0,0,0
+JFK,surface,exploratory,Ground stop (focus-airport-bound),1013,3674.876,3045.329,483.734,ok,worse,2.808,12.473,7,0.437,3,59.594,386,0,8.475,0,1.639,18,0,0
+JFK,surface,baseline,No response,1014,1789.765,0,0,ok,unchanged,4.227,15.109,11,3.059,14,70.028,406,0,26.375,0,1.441,13,0,0
+JFK,surface,playbook,Runway configuration change,1014,1789.765,0,0,ok,unchanged,4.227,15.109,11,3.059,14,70.028,406,0,26.375,0,1.441,13,0,0
+JFK,surface,aeroflo,No response,1014,1789.765,0,0,ok,unchanged,4.227,15.109,11,3.059,14,70.028,406,0,26.375,0,1.441,13,0,0
+JFK,surface,exploratory,Ground stop (focus-airport-bound),1014,2845.425,1055.659,58.983,ok,worse,7.03,29.059,24,4.386,14,70.179,418,0,26.375,0,2.677,41,0,0
+JFK,surface,baseline,No response,1015,968.662,0,0,ok,unchanged,2.479,9.603,0,1.771,9,46.311,377,0,16.025,0,0.634,0,0,0
+JFK,surface,playbook,Runway configuration change,1015,968.662,0,0,ok,unchanged,2.479,9.603,0,1.771,9,46.311,377,0,16.025,0,0.634,0,0,0
+JFK,surface,aeroflo,No response,1015,968.662,0,0,ok,unchanged,2.479,9.603,0,1.771,9,46.311,377,0,16.025,0,0.634,0,0,0
+JFK,surface,exploratory,Ground stop (focus-airport-bound),1015,2650.933,1682.272,173.67,ok,worse,4.358,17.936,12,2.384,12,46.066,367,0,22.625,0,1.502,22,0,0
+JFK,surface,baseline,No response,1016,1575.288,0,0,ok,unchanged,4.47,13.277,6,2.423,11,65.604,389,0,22.625,0,1.362,6,0,0
+JFK,surface,playbook,Runway configuration change,1016,1575.288,0,0,ok,unchanged,4.47,13.277,6,2.423,11,65.604,389,0,22.625,0,1.362,6,0,0
+JFK,surface,aeroflo,No response,1016,1575.288,0,0,ok,unchanged,4.47,13.277,6,2.423,11,65.604,389,0,22.625,0,1.362,6,0,0
+JFK,surface,exploratory,Ground stop (focus-airport-bound),1016,2731.294,1156.006,73.384,ok,worse,6.56,19.511,26,4.097,13,64.67,430,0,23.25,0,2.614,42,0,1
+JFK,surface,baseline,No response,1017,871.433,0,0,ok,unchanged,2.893,10.23,0,0.833,4,64.774,420,0,13.175,0,1.173,0,0,0
+JFK,surface,playbook,Runway configuration change,1017,871.433,0,0,ok,unchanged,2.893,10.23,0,0.833,4,64.774,420,0,13.175,0,1.173,0,0,0
+JFK,surface,aeroflo,No response,1017,871.433,0,0,ok,unchanged,2.893,10.23,0,0.833,4,64.774,420,0,13.175,0,1.173,0,0,0
+JFK,surface,exploratory,Ground stop (focus-airport-bound),1017,7890.284,7018.85,805.438,ok,worse,4.629,22.471,14,0.686,5,64.113,363,0,13.175,0,2.464,33,0,1
+JFK,surface,baseline,No response,1018,1228.384,0,0,ok,unchanged,3.544,15.146,12,1.59,6,65.264,416,0,13.2,0,1.395,14,0,0
+JFK,surface,playbook,Runway configuration change,1018,1228.384,0,0,ok,unchanged,3.544,15.146,12,1.59,6,65.264,416,0,13.2,0,1.395,14,0,0
+JFK,surface,aeroflo,No response,1018,1228.384,0,0,ok,unchanged,3.544,15.146,12,1.59,6,65.264,416,0,13.2,0,1.395,14,0,0
+JFK,surface,exploratory,Ground stop (focus-airport-bound),1018,3606.475,2378.091,193.595,ok,worse,4.434,19.29,20,1.116,5,64.047,396,0,11.625,0,2.459,35,0,0
+JFK,surface,baseline,No response,1019,455.047,0,0,small,unchanged,2.027,8.232,1,0.255,2,55.84,377,0,6.9,0,1.056,1,0,0
+JFK,surface,playbook,Runway configuration change,1019,455.047,0,0,small,unchanged,2.027,8.232,1,0.255,2,55.84,377,0,6.9,0,1.056,1,0,0
+JFK,surface,aeroflo,No response,1019,455.047,0,0,small,unchanged,2.027,8.232,1,0.255,2,55.84,377,0,6.9,0,1.056,1,0,0
+JFK,surface,exploratory,Ground stop (focus-airport-bound),1019,931.328,476.281,104.666,small,worse,3.784,15.051,10,0.709,4,54.689,382,0,8.8,0,2.127,24,0,1
+JFK,surface,baseline,No response,1020,797.938,0,0,ok,unchanged,2.515,8.885,0,1.01,6,60.179,394,0,13.2,0,1.013,0,0,0
+JFK,surface,playbook,Runway configuration change,1020,797.938,0,0,ok,unchanged,2.515,8.885,0,1.01,6,60.179,394,0,13.2,0,1.013,0,0,0
+JFK,surface,aeroflo,No response,1020,797.938,0,0,ok,unchanged,2.515,8.885,0,1.01,6,60.179,394,0,13.2,0,1.013,0,0,0
+JFK,surface,exploratory,Ground stop (focus-airport-bound),1020,959.33,161.393,20.226,ok,worse,3.555,14.096,9,0.745,3,59.858,407,0,11.625,0,1.965,22,0,0

@@ -65,7 +65,7 @@ function onMinute() {
       raise('src:' + k + ':' + s.st + (s.restoring ? 'r' : ''), { sev: s.st === 'lost' && ['VOICE', 'RADAR', 'POWER'].includes(src) ? 'critical' : s.st === 'lost' ? 'warning' : 'watch', cat: ['VOICE', 'DATALINK', 'POWER'].includes(src) ? 'Infrastructure' : 'Data feed', cls: 'SIMULATED', title: `${FAC[fac].name}: ${SRC_LABEL[src]} ${s.restoring ? 'restoring (degraded)' : s.st}`, trigger: `Source monitor reports ${SRC_LABEL[src]} ${s.st} since ${clock(s.onset)} (simulated). Modeled capacity effect at this facility: ×${IMPACT[src][s.st].toFixed(2)}.`, sources: [SRC_LABEL[src] + ' monitor', 'Status feed age'], unc: SRC_UNC[src], recs: SRC_RECS[src] });
     } else { const g = src + '|' + s.st; (others[g] = others[g] || []).push(fac); }
   }
-  for (const g in others) { const [src, st] = g.split('|'), L = others[g]; raise('agg:' + g, { sev: st === 'lost' ? 'warning' : 'watch', cat: 'Data feed', cls: 'SIMULATED', title: `${L.length} other facilities: ${SRC_LABEL[src]} ${st}`, trigger: `Source monitors report ${SRC_LABEL[src]} ${st} at ${L.length} facilities outside the NY metro (e.g., ${L.slice(0, 4).map(f => FAC[f].name.replace(' Tower', '')).join(', ')}).`, sources: [SRC_LABEL[src] + ' monitors'], unc: SRC_UNC[src] + ' Impact elsewhere in the network is modeled, not confirmed.', recs: ['Expect reduced acceptance rates at affected facilities and plan traffic management accordingly'] }); }
+  for (const g in others) { const [src, st] = g.split('|'), L = others[g]; raise('agg:' + g, { sev: st === 'lost' ? 'warning' : 'watch', cat: 'Data feed', cls: 'SIMULATED', title: `${L.length} other facilities: ${SRC_LABEL[src]} ${st}`, trigger: `Source monitors report ${SRC_LABEL[src]} ${st} at ${L.length} facilities outside the ${FOC} metro area (e.g., ${L.slice(0, 4).map(f => FAC[f].name.replace(' Tower', '')).join(', ')}).`, sources: [SRC_LABEL[src] + ' monitors'], unc: SRC_UNC[src] + ' Impact elsewhere in the network is modeled, not confirmed.', recs: ['Expect reduced acceptance rates at affected facilities and plan traffic management accordingly'] }); }
   // weather
   const w = fx.wx[FOC]; if (w && w.f > 0.3) raise('wx-jfk', { sev: w.sev * w.f > 0.7 ? 'critical' : w.sev * w.f > 0.45 ? 'warning' : 'watch', cat: 'Weather', cls: 'SIMULATED', title: `${w.type} affecting ${FOC} (severity ${f0(w.sev * 100)}%)`, trigger: `Simulated weather severity ${w.sev.toFixed(2)} at ${FOC}; modeled capacity ×${sim.A[FOC].base.toFixed(2)}.`, sources: ['Weather data (simulated)'], unc: 'Timing and movement of weather are uncertain; capacity effect is an estimate.', recs: ['Review runway configuration for the current wind / visibility', 'Consider a ground delay program if the reduced rate is expected to persist', 'Brief downstream facilities on the expected acceptance rate'] });
   // runways
@@ -102,7 +102,7 @@ function evalTasks(sim) {
   }
   S.act = act; S.seenSrc = S.seenSrc || {};
   for (const src in act) { const g = act[src], lbl = facLabel(g.facs); (TASK_T[src] || []).slice(0, g.st === 'lost' ? 9 : 1).forEach((tx, i) => mk(src + '|' + g.st + '|' + i, tx, lbl, src, g.st === 'lost' ? 'High' : 'Medium')); S.seenSrc[src] = g.facs; }
-  if (other) mk('others|' + Math.floor(other / 20), `Coordinate with other affected facilities outside the NY metro (${other} source(s) affected): agree acceptance rates and manual handoffs`, null, 'NETWORK', 'High');
+  if (other) mk('others|' + Math.floor(other / 20), `Coordinate with other affected facilities outside the ${FOC} metro area (${other} source(s) affected): agree acceptance rates and manual handoffs`, null, 'NETWORK', 'High');
   for (const src in S.seenSrc) if (!act[src]) { const facs = S.seenSrc[src]; delete S.seenSrc[src]; const key = src + '|verify|' + t; mk(key, `Verify ${SRC_LABEL[src]} at ${facLabel(facs)} is restored and reliable before resuming normal operations`, facLabel(facs), src, 'High'); S.restored[src + t] = { t, src, facs, key }; }
 }
 
@@ -110,8 +110,8 @@ function evalTasks(sim) {
 const scenQuick = () => Object.values(SCEN).map(s => `<button data-q="${s.id}">${esc(s.name)}</button>`).join('') + `<button data-q="__clear" style="border-style:dashed">✕ Clear scenario</button>`;
 const popHead = (title, key) => `<div class="pop-head"><h3>${title}</h3><button type="button" class="pop-x" data-close="${key}" aria-label="Close ${title}">✕</button></div>`;
 $('#netL').innerHTML = `${popHead('Layers &amp; legend', 'netL')}
-  <div class="sec"><h3>Layers</h3><div class="tog" id="nlLayers">${['jfk:JFK · LGA · EWR flights only', 'sectors:ARTCC sectors', 'wx:Rain & snow', 'cloud:Clouds', 'wind:Winds aloft', 'storm:Storm cells', 'xw:Airport weather', 'routes:All routes', 'aircraft:Aircraft', 'rings:Ripple', 'labels:Labels'].map(x => { const [k, l] = x.split(':'); return `<button data-l="${k}" class="${S.layers[k] ? 'on' : ''}">${l}</button>`; }).join('')}</div><label class="row" style="margin-top:8px;gap:8px;font-size:11.5px;color:var(--mut)">Weather strength<input id="wxAmt" type="range" min="0" max="1" step="0.05" value="${S.wxAmt}" style="flex:1"></label><div class="wxkey2"><div><i class="hz"></i><span><b>Rain &amp; snow</b>: <b style="color:#46c86e">green</b> light, <b style="color:#ebd746">yellow</b> moderate, <b style="color:#ff8c32">orange</b> and <b style="color:#f03c46">red</b> heavy.</span></div><div><i class="cl"></i><span><b>Clouds</b>: grey-white. Thicker means more cover.</span></div><div><i class="wd"></i><span><b>Winds aloft</b>: moving streaks at cruise altitude. Longer and warmer is faster; speeds in kt appear when zoomed in.</span></div><div><i class="st"></i><span><b>Storm cells</b>: ring with a bolt marks a severe thunderstorm.</span></div><div><i class="xa"></i><span><b>Airport weather</b> (standard station plot): circle fill = cloud cover, ring color = flight category, barb points to where the wind comes from (flag 50 kt, line 10, half 5), number = °F, symbol = rain, snow, fog or T-storm. <b style="color:#ff4d5e">XW</b> = crosswind.</span></div><div><i class="fr"></i><span><b>Blue line with triangles</b>: cold front, moving east.</span></div></div></div>
-  <div class="sec"><h3>View</h3><div class="row"><button class="btn sm" data-v="us">Fit US</button><button class="btn sm" data-v="ny">NY metro</button><button class="btn sm" data-v="sel">Selected</button></div><div class="muted" style="font-size:10.5px;margin-top:6px">Zoom: scroll, double-click, + / − buttons or keys.</div></div>
+  <div class="sec"><h3>Layers</h3><div class="tog" id="nlLayers">${['jfk:Focus-area flights only', 'sectors:ARTCC sectors', 'wx:Rain & snow', 'cloud:Clouds', 'wind:Winds aloft', 'storm:Storm cells', 'xw:Airport weather', 'routes:All routes', 'aircraft:Aircraft', 'rings:Ripple', 'labels:Labels'].map(x => { const [k, l] = x.split(':'); return `<button data-l="${k}" class="${S.layers[k] ? 'on' : ''}">${l}</button>`; }).join('')}</div><label class="row" style="margin-top:8px;gap:8px;font-size:11.5px;color:var(--mut)">Weather strength<input id="wxAmt" type="range" min="0" max="1" step="0.05" value="${S.wxAmt}" style="flex:1"></label><div class="wxkey2"><div><i class="hz"></i><span><b>Rain &amp; snow</b>: <b style="color:#46c86e">green</b> light, <b style="color:#ebd746">yellow</b> moderate, <b style="color:#ff8c32">orange</b> and <b style="color:#f03c46">red</b> heavy.</span></div><div><i class="cl"></i><span><b>Clouds</b>: grey-white. Thicker means more cover.</span></div><div><i class="wd"></i><span><b>Winds aloft</b>: moving streaks at cruise altitude. Longer and warmer is faster; speeds in kt appear when zoomed in.</span></div><div><i class="st"></i><span><b>Storm cells</b>: ring with a bolt marks a severe thunderstorm.</span></div><div><i class="xa"></i><span><b>Airport weather</b> (standard station plot): circle fill = cloud cover, ring color = flight category, barb points to where the wind comes from (flag 50 kt, line 10, half 5), number = °F, symbol = rain, snow, fog or T-storm. <b style="color:#ff4d5e">XW</b> = crosswind.</span></div><div><i class="fr"></i><span><b>Blue line with triangles</b>: cold front, moving east.</span></div></div></div>
+  <div class="sec"><h3>View</h3><div class="row"><button class="btn sm" data-v="us">Fit US</button><button class="btn sm" data-v="focus">Focus airport</button><button class="btn sm" data-v="sel">Selected</button></div><div class="muted" style="font-size:10.5px;margin-top:6px">Zoom: scroll, double-click, + / − buttons or keys.</div></div>
   <div class="sec"><h3>Data classes</h3><div class="list" style="gap:5px;font-size:11.5px;color:var(--mut)">
     <div>${tag('PUBLIC')} airport locations, runway names, facilities</div><div>${tag('SYNTHETIC')} generated flights &amp; rotations</div>
     <div>${tag('ESTIMATED')} queues, ETAs, capacity, ripple</div><div>${tag('SIMULATED')} scenario failures &amp; weather</div></div></div>
@@ -123,7 +123,7 @@ $('#sfcL').innerHTML = `<div id="slA"></div><div id="slW"></div><div id="slB"></
 $('#sfcR').innerHTML = `<div id="srA"></div><div id="srB"></div><div class="note">Schematic, not to scale. Queue positions, runway assignments and taxi flows are synthetic or estimated. Nothing here is a clearance or instruction.</div>`;
 $('#netL').addEventListener('click', e => {
   const l = e.target.closest('[data-l]'); if (l) { S.layers[l.dataset.l] ^= 1; l.classList.toggle('on', !!S.layers[l.dataset.l]); }
-  const v = e.target.closest('[data-v]'); if (v) { v.dataset.v === 'us' ? fitUS() : v.dataset.v === 'ny' ? focusNY() : focusAp(S.sel); }
+  const v = e.target.closest('[data-v]'); if (v) { v.dataset.v === 'us' ? fitUS() : v.dataset.v === 'focus' ? focusMetro() : focusAp(S.sel); }
 });
 $('#wxAmt').oninput = e => { S.wxAmt = +e.target.value; };
 $('#nrQuick').onclick = e => { const b = e.target.closest('[data-q]'); if (!b) return; if (b.dataset.q === '__clear') { const c0 = newCfg(); S.cfg = c0; newSim(c0); toast('Scenario cleared. Back to normal operations.'); return; } const c = newCfg(); c.stack = [mkInst(b.dataset.q)]; S.cfg = c; newSim(c); toast('Loaded: ' + SCEN[b.dataset.q].name); };
@@ -299,10 +299,10 @@ function paramField(inst, q) {
   return `<div class="field"><label>${q.label}</label><div class="rv"><input type="range" min="${q.min}" max="${q.max}" step="${q.step}" value="${v}" data-uid="${inst.uid}" data-p="${q.key}" data-num="1" ${al}><span class="mono" style="width:38px">${(+v).toFixed(2)}</span></div></div>`;
 }
 const METRICS = [
-  ['avgJfkDep', 'Avg departure delay (focus airport)', v => f1(v) + ' min', 'lo'], ['avgJfkHold', 'Avg airborne hold (focus airport)', v => f1(v) + ' min', 'lo'], ['avgNet', 'Network avg departure delay', v => f1(v) + ' min', 'lo'],
+  ['avgJfkDep', 'Avg departure delay (focus airport)', v => f1(v) + ' min', 'lo'], ['avgJfkHold', 'Avg airborne hold (focus airport)', v => f1(v) + ' min', 'lo'], ['avgNet', 'Avg departure delay, all airports', v => f1(v) + ' min', 'lo'],
   ['peakQ', 'Peak departure queue (focus airport)', v => f0(v), 'lo'], ['peakH', 'Peak holding (focus airport)', v => f0(v), 'lo'], ['thr', 'Focus-airport throughput in window', v => f0(v) + '/hr', 'hi'],
-  ['late', 'Departures >15 min late', v => f0(v), 'lo'], ['longHolds', 'Arrivals held >10 min', v => f0(v), 'lo'], ['diverted', 'Diversions', v => f0(v), 'lo'], ['impacted', 'Other airports >15 min avg', v => f0(v), 'lo'],
-  ['groundMin', 'Ground delay assigned (flight-hrs)', v => f0(v / 60), null], ['recovery', 'Time to recover after scenario', v => v == null ? '—' : f0(v) + ' min', 'lo'], ['peakRisk', 'Peak risk index (0–100)', v => f0(v), 'lo'],
+  ['late', 'Departures >15 min late, all airports', v => f0(v), 'lo'], ['longHolds', 'Arrivals held >10 min, all airports', v => f0(v), 'lo'], ['diverted', 'Diversions, all airports', v => f0(v), 'lo'], ['impacted', 'Other airports >15 min avg', v => f0(v), 'lo'],
+  ['groundMin', 'Ground delay at origin airports (flight-hrs)', v => f1(v / 60), 'lo'], ['recovery', 'Time to recover after scenario', v => v == null ? '—' : f0(v) + ' min', 'lo'], ['peakRisk', 'Peak risk index (0–100)', v => f0(v), 'lo'],
 ];
 const stepHead = (n, title, sub, extra = '') => `<div class="step-h"><span class="step-n">${n}</span><div class="grow"><h3>${title}</h3><div class="step-sub">${sub}</div></div>${extra}</div>`;
 const winTxt = inst => `${clock(inst.start)}–${clock(inst.start + inst.dur)}${inst.restore ? `, back to normal by ${clock(inst.start + inst.dur + inst.restore)}` : ''}`;
@@ -319,7 +319,7 @@ function renderLab() {
   <div class="list" id="labStack">${has ? cfg.stack.map(inst => { const s = SCEN[inst.sid]; return `<div class="card"><div class="row sb"><h4>${esc(s.name)}</h4><span class="when mono" data-when="${inst.uid}">${winTxt(inst)}</span><button class="btn sm dng" data-rm="${inst.uid}" aria-label="Remove ${esc(s.name)}">Remove</button></div>
     <div class="row setup">${(s.params || []).map(q => paramField(inst, q)).join('')}
     <div class="field"><label>Starts (min after 08:00)</label><input type="number" min="0" max="340" value="${inst.start}" data-uid="${inst.uid}" data-n="start" aria-label="${esc(s.name)}: starts, minutes after 08:00"></div><div class="field"><label>Lasts (min)</label><input type="number" min="5" max="300" value="${inst.dur}" data-uid="${inst.uid}" data-n="dur" aria-label="${esc(s.name)}: lasts, minutes"></div><div class="field"><label>Recovery (min)</label><input type="number" min="0" max="120" value="${inst.restore}" data-uid="${inst.uid}" data-n="restore" aria-label="${esc(s.name)}: recovery, minutes"></div></div></div>`; }).join('') : '<div class="empty">Nothing picked yet. Choose a problem in step 1, for example <b>Severe weather</b>.</div>'}</div></section>
-  <section class="step">${stepHead(3, 'Choose a response', 'AeroFlo screens every response on one synthetic traffic day (the selection seed), then checks the best one on separate days. Tick the ones you want to try.')}
+  <section class="step">${stepHead(3, 'Choose a response', 'AeroFlo screens every response on one synthetic traffic day, chooses between the best few (or none) on eight more, then tests that choice on days it has never used. Tick the ones you want to try.')}
   <div id="labAdv" class="adv-box"></div>
   <div class="list resp" style="gap:6px">${MITS.map(m => { const c = cfg.mit[m.key]; return `<div class="card resp-row${c.on ? ' on' : ''}" data-row="${m.key}"><label class="resp-main"><input type="checkbox" data-m="${m.key}" ${c.on ? 'checked' : ''}><span class="grow"><span class="row" style="gap:8px;flex-wrap:wrap"><b>${m.name}</b><span class="verdict" data-verdict="${m.key}"></span></span><span class="muted resp-desc">${m.desc}</span></span></label>
     <div class="resp-time"><span>starts</span><input type="number" min="0" max="300" value="${c.at}" data-ma="${m.key}" aria-label="${m.name}: minutes after the problem starts"><span>min after the problem</span>${m.extra ? `<span>for</span><input type="number" min="5" max="240" value="${c.dur}" data-md="${m.key}" aria-label="${m.name}: duration in minutes"><span>min</span>` : ''}</div></div>`; }).join('')}</div></section>
@@ -339,25 +339,31 @@ function renderLabAdv() {
   const byKey = {}; if (a.status === 'done') for (const o of a.singles) byKey[o.on[0][0]] = o;
   for (const m of MITS) {
     const el = document.querySelector(`[data-verdict="${m.key}"]`); if (!el) continue;
-    const o = byKey[m.key], best = a.status === 'done' && a.best && a.best.on.some(([k]) => k === m.key);
-    // The recommended response shows its evaluation-seed result; the others show selection-seed screening only.
+    const o = byKey[m.key], best = a.status === 'done' && a.candidate && a.candidate.on.some(([k]) => k === m.key);
+    // The evaluated response shows its evaluation-seed result; the others show selection-seed screening only.
     const ev = a.status === 'done' && a.evaluation, sel = o ? `${pctTxt(o)} on seed ${a.seed}` : '';
     const html = a.status === 'none' ? '' : a.status === 'running' ? '<span class="vd none">testing…</span>'
-      : a.status !== 'done' || !o ? '' : best && ev ? `<span class="vd best">★ Recommended${a.best.on.length > 1 ? ' (combined)' : ''} · median ${pctOf(ev.score.median)}, ${ev.score.improved} of ${ev.n} seeds improved</span>`
-      : o.verdict === 'helps' ? `<span class="vd good">Helps · ${sel}</span>` : o.verdict === 'worse' ? `<span class="vd bad">Makes it worse · ${sel}</span>`
-      : o.verdict === 'safer' ? `<span class="vd warn">Safer, but ${sel}</span>` : '<span class="vd none">No effect here</span>';
+      : a.status !== 'done' || !o ? '' : best && ev ? `<span class="vd ${a.decision.recommend === 'response' ? 'best' : VD_CLASS[ev.classification.key]}">${a.decision.recommend === 'response' ? '★ Recommended in the model' : a.decision.recommend === 'unclear' ? 'Candidate, not a clear recommendation' : 'Closest candidate, not preferred'}${a.candidate.on.length > 1 ? ' (combined)' : ''} · median ${signedN(ev.score.change.median)}, ${ev.score.improved} of ${ev.score.n} evaluation seeds improved</span>`
+      : o.verdict === 'helps' ? `<span class="vd good">Screening only: lowered it ${sel}</span>` : o.verdict === 'worse' ? `<span class="vd bad">Screening only: raised it ${sel}</span>`
+      : o.verdict === 'safer' ? `<span class="vd warn">Screening only: lower risk index, but ${sel}</span>` : `<span class="vd none">Screening only: no meaningful effect on seed ${a.seed}</span>`;
     setHTML(el, html);
   }
 }
-const LAB_TILES = [['avgJfkDep', 'Avg departure delay', v => f1(v) + ' min'], ['avgJfkHold', 'Avg airborne holding', v => f1(v) + ' min'], ['late', 'Flights 15+ min late', v => f0(v)], ['diverted', 'Diversions', v => f0(v)], ['recovery', 'Back to normal', v => v == null ? 'not by 14:00' : f0(v) + ' min after it ends']];
+const LAB_TILES = [['avgJfkDep', 'Avg departure delay', v => f1(v) + ' min'], ['avgJfkHold', 'Avg airborne holding', v => f1(v) + ' min'], ['late', 'Flights 15+ min late, all airports', v => f0(v)], ['diverted', 'Diversions, all airports', v => f0(v)], ['recovery', 'Back to normal', v => v == null ? 'not by 14:00' : f0(v) + ' min after it ends']];
 function renderCompare() {
   const runs = S.runs, b = runs[0], last = runs.length > 1 ? runs[runs.length - 1] : null, sum = $('#labSummary');
   if (sum) sum.innerHTML = last ? `<div class="sum-h"><i class="sev" style="background:${last.color}"></i><b>${esc(last.name)}</b><span class="muted">compared with a normal day at ${FOC}</span></div><div class="tiles">${LAB_TILES.map(([k, l, fmt]) => { const v = last.result[k], bv = b.result[k]; let d = ''; if (v != null && bv != null && k !== 'recovery') { const df = v - bv; d = Math.abs(df) < 0.05 * Math.max(1, Math.abs(bv)) ? '<small class="muted">about normal</small>' : `<small class="${df > 0 ? 'up' : 'down'}">${df > 0 ? '▲' : '▼'} ${k.startsWith('avg') ? f1(Math.abs(df)) + ' min' : f0(Math.abs(df))} vs normal</small>`; } return `<div class="tile"><label>${l}</label><b class="mono">${fmt(v)}</b>${d}</div>`; }).join('')}</div>`
-    : '<div class="empty">Save a run to see how your setup compares with a normal day.</div>';
+    + labResponseHTML(last) : '<div class="empty">Save a run to see how your setup compares with a normal day.</div>';
   const head = runs.map((r, i) => `<th style="min-width:104px"><div class="row" style="gap:5px"><i class="sev" style="background:${r.color}"></i><span style="text-transform:none;letter-spacing:0;color:var(--text);white-space:normal">${esc(r.name)}</span></div>${i ? `<div class="row" style="margin-top:4px"><button class="btn sm" data-load="${r.id}">Play on map</button><button class="btn sm" data-run-export="${r.id}" aria-label="Export run record for ${esc(r.name)} as JSON">Export</button><button class="btn sm dng" data-run-del="${r.id}" aria-label="Delete run ${esc(r.name)}">✕</button></div>` : '<div class="muted" style="text-transform:none;letter-spacing:0;font-weight:400">normal day</div>'}</th>`).join('');
   const rows = METRICS.map(([k, l, fmt, dir]) => `<tr><td style="white-space:nowrap">${l}</td>${runs.map((r, i) => { const v = r.result[k]; let d = ''; if (i && dir && v != null && b.result[k] != null) { const df = v - b.result[k]; if (Math.abs(df) > 0.05 * Math.max(1, Math.abs(b.result[k]))) { const bad = dir === 'lo' ? df > 0 : df < 0; d = ` <span class="${bad ? 'up' : 'down'}" style="font-size:10.5px">${df > 0 ? '▲' : '▼'}${Math.abs(k === 'thr' || k.startsWith('avg') ? +df.toFixed(1) : f0(df))}</span>`; } } return `<td class="mono">${fmt(v)}${d}</td>`; }).join('')}</tr>`).join('');
   $('#labTable').innerHTML = `<table><tr><th>Metric</th>${head}</tr>${rows}</table><div class="note">${tag('SIMULATED')} ${tag('ESTIMATED')} Same synthetic traffic and random seed for every run, so differences come from the scenario and responses only. ▲/▼ = change vs a normal day (red = worse). Risk index is a modeled composite, not an operational safety rating.</div>`;
   drawLabChart();
+}
+/* What the ticked responses changed: the same scenario and seed, with and without them. One seed, so it is labelled. */
+function labResponseHTML(run) {
+  if (!run.noResponse) return run.cfg.stack.length ? '<p class="note">No response was ticked in this run. Tick one in step 3 and save again to see what it changes.</p>' : '';
+  const p = advPairRow({ seed: run.seed, base: run.noResponse, r: run.result });
+  return `<p class="note lab-resp"><b>What the responses changed:</b> disruption score ${nf(p.baseScore)} without them, ${nf(p.withScore)} with them: <b>${signedN(p.delta)} ${SCORE_UNIT}</b> (${pctChange(p.pctChange, p.pctStatus)}; negative is better). This is one traffic seed (${run.seed}), so it is an illustration. The evaluation in step 3 uses separate seeds.</p>`;
 }
 function drawLabChart() {
   const c = $('#labChart'); if (!c) return; const r = c.getBoundingClientRect(); c.width = r.width * DPR; c.height = r.height * DPR; const g = c.getContext('2d'); g.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -371,7 +377,9 @@ function drawLabChart() {
 function addRun(name, cfg) {
   const c = cloneCfg(cfg), r = runHeadless(c, HORIZON, SEED), id = ++S.runSeq, meta = runMeta();
   const auto = c.stack.length ? c.stack.map(s => SCEN[s.sid].name).join(' + ') : 'No scenario';
-  S.runs.push({ id, name: name || `Run ${id} · ${auto}${Object.values(c.mit).some(m => m.on) ? ' + responses' : ''}`, color: RUN_COLORS[S.runs.length % RUN_COLORS.length], cfg: c, result: r.result, series: r.series, ...meta });
+  // With responses on, also run the same scenario without them, so the run can show what the responses changed.
+  const on = Object.values(c.mit).some(m => m.on), noResponse = on && c.stack.length ? runHeadless({ ...cloneCfg(c), mit: {} }, HORIZON, SEED).result : null;
+  S.runs.push({ id, noResponse, name: name || `Run ${id} · ${auto}${on ? ' + responses' : ''}`, color: RUN_COLORS[S.runs.length % RUN_COLORS.length], cfg: c, result: r.result, series: r.series, ...meta });
 }
 /* What a run record needs besides the setup: seed, model version, airport and time saved. */
 const runMeta = () => ({ seed: SEED, model: { ...MODEL }, focus: FOC, profileVersion: PROFILE_VERSION, savedAt: new Date().toISOString() });
@@ -381,7 +389,7 @@ function labClick(e) {
   if ((b = t.closest('[data-c]'))) { labCat = b.dataset.c; renderLab(); }
   else if ((b = t.closest('[data-add]'))) { S.cfg.stack.push(mkInst(b.dataset.add)); renderLab(); }
   else if ((b = t.closest('[data-unpick]'))) { S.cfg.stack = S.cfg.stack.filter(s => s.sid !== b.dataset.unpick); renderLab(); }
-  else if (t.closest('[data-adv-use]')) { const a = advise(S.cfg.stack); if (a.status === 'done' && a.best) { const c = advCfg(S.cfg.stack, a.best.on); S.cfg.mit = c.mit; renderLab(); toast('Ticked: ' + a.best.label); } }
+  else if (t.closest('[data-adv-use]')) { const a = advise(S.cfg.stack); if (a.status === 'done' && a.candidate) { const c = advCfg(S.cfg.stack, a.candidate.on); S.cfg.mit = c.mit; renderLab(); toast('Ticked: ' + a.candidate.label); } }
   else if ((b = t.closest('[data-quick]'))) { const c = newCfg(); c.mit = defMit(); c.stack = [mkInst(b.dataset.quick)]; addRun('', c); renderLab(); }
   else if ((b = t.closest('[data-del]'))) { delete SCEN[b.dataset.del]; saveCustom(); renderLab(); }
   else if ((b = t.closest('[data-rm]'))) { S.cfg.stack = S.cfg.stack.filter(s => s.uid !== +b.dataset.rm); renderLab(); }
@@ -411,6 +419,29 @@ function evCacheClear(inst) { evCache.delete(inst); }
 $('#labLib').addEventListener('click', labClick); $('#labMain').addEventListener('click', labClick);
 $('#labMain').addEventListener('input', labInput); $('#labMain').addEventListener('change', labInput);
 
+/* ---------- dialogs ----------
+   One modal for the guide, the scenario builder and import/export: focus moves in, Tab stays inside, Escape or the
+   backdrop closes it, and focus returns to whatever opened it (in the portal, its own How it works button). */
+let modalFrom = null;
+function openModal(label, html) {
+  const m = $('#modal'), open = m.classList.contains('on'); if (!open) modalFrom = document.activeElement;
+  m.classList.add('on'); m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', label); m.innerHTML = html;
+  $('[data-close]', m).focus();
+}
+function closeModal() {
+  const m = $('#modal'); if (!m.classList.contains('on')) return;
+  m.classList.remove('on'); m.innerHTML = ''; for (const a of ['role', 'aria-modal', 'aria-label']) m.removeAttribute(a);
+  if (modalFrom && modalFrom !== document.body && modalFrom.isConnected && modalFrom.offsetParent) modalFrom.focus(); else tellParent({ type: 'airspace-zip-dialog-closed' });
+  modalFrom = null;
+}
+addEventListener('keydown', e => {
+  const m = $('#modal'); if (!m.classList.contains('on')) return;
+  if (e.key === 'Escape') { e.stopPropagation(); closeModal(); return; }
+  if (e.key !== 'Tab') return;
+  const f = $$('button, a[href], input, select, textarea', m).filter(x => !x.disabled && x.offsetParent), i = f.indexOf(document.activeElement);
+  if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+}, true);
+
 /* ---------- custom scenarios (builder + import/export) ---------- */
 function saveCustom() { try { localStorage.setItem('airspace.custom', JSON.stringify(Object.values(SCEN).filter(s => s.custom).map(({ id, name, cat, blurb, start, dur, restore, staticEvents, ai }) => ({ id, name, cat, blurb, start, dur, restore, staticEvents, ai })))); } catch (e) { } }
 function regCustom(d) { const id = d.id && !SCEN[d.id] ? d.id : 'custom_' + (S.uid++); return reg({ id, name: d.name || 'Custom scenario', cat: 'Custom', blurb: d.blurb || 'User-defined scenario.', start: d.start ?? 30, dur: d.dur ?? 60, restore: d.restore ?? 20, params: [], staticEvents: d.staticEvents || [], custom: true, ...(d.ai && typeof d.ai === 'object' ? { ai: d.ai, cat: 'AI proposal' } : {}) }); }
@@ -427,20 +458,19 @@ function effRow(type, v = {}) {
   return `<div class="effrow" data-type="${type}"><span style="font-size:11.5px">${EFF_TYPES[type]}</span>${a || '<span></span>'}${b || '<span></span>'}<input type="number" data-e="at" min="0" placeholder="at" title="Offset (min) from scenario start" value="${v.at ?? 0}" style="width:70px"><input type="number" data-e="len" min="1" placeholder="len" title="Length (min); blank = until scenario ends" value="${v.len ?? ''}" style="width:70px"><button class="btn sm dng" data-x="1">✕</button>${c ? `<div style="grid-column:2/7">${c}</div>` : ''}</div>`;
 }
 function openBuilder() {
-  const m = $('#modal'); m.classList.add('on');
-  m.innerHTML = `<div class="box"><div class="row sb"><h2>New custom scenario</h2><button class="btn sm" data-close="1">Close</button></div><div class="note">Combine effects to describe a scenario. Offsets are minutes after the scenario starts; leave length blank to apply until it ends.</div>
+  openModal('New custom scenario', `<div class="box"><div class="row sb"><h2>New custom scenario</h2><button class="btn sm" data-close="1">Close</button></div><div class="note">Combine effects to describe a scenario. Offsets are minutes after the scenario starts; leave length blank to apply until it ends.</div>
   <div class="field"><label>Name</label><input id="cbName" placeholder="e.g. Tower evacuation"></div><div class="field"><label>Description</label><input id="cbDesc" placeholder="One line on what happens"></div>
   <div class="row" style="gap:14px"><div class="field"><label>Default start (min)</label><input type="number" id="cbStart" value="30"></div><div class="field"><label>Default duration</label><input type="number" id="cbDur" value="60"></div><div class="field"><label>Restoration</label><input type="number" id="cbRest" value="20"></div></div>
   <h3>Effects</h3><div id="cbEff">${effRow('src')}</div><div class="row" style="margin:8px 0 14px;flex-wrap:wrap">${Object.entries(EFF_TYPES).map(([k, l]) => `<button class="btn sm" data-add-eff="${k}">+ ${l}</button>`).join('')}</div>
-  <div class="row"><button class="btn pri" id="cbSave">Save to library</button></div></div>`;
+  <div class="row"><button class="btn pri" id="cbSave">Save to library</button></div></div>`);
 }
 function openIO(txt) {
-  const m = $('#modal'); m.classList.add('on'); const cur = txt || JSON.stringify(Object.values(SCEN).filter(s => s.custom).map(({ id, name, blurb, start, dur, restore, staticEvents }) => ({ id, name, blurb, start, dur, restore, staticEvents })), null, 1);
-  m.innerHTML = `<div class="box"><div class="row sb"><h2>Import / export scenarios</h2><button class="btn sm" data-close="1">Close</button></div><div class="note">Custom scenarios as JSON. Copy this to share with teammates, or paste a JSON array here and import.</div><textarea id="ioText">${esc(cur)}</textarea><div class="row" style="margin-top:10px"><button class="btn" id="ioCopy">Copy</button><button class="btn pri" id="ioImport">Import pasted JSON</button></div></div>`;
+  const cur = txt || JSON.stringify(Object.values(SCEN).filter(s => s.custom).map(({ id, name, blurb, start, dur, restore, staticEvents }) => ({ id, name, blurb, start, dur, restore, staticEvents })), null, 1);
+  openModal('Import or export scenarios', `<div class="box"><div class="row sb"><h2>Import / export scenarios</h2><button class="btn sm" data-close="1">Close</button></div><div class="note">Custom scenarios as JSON. Copy this to share with teammates, or paste a JSON array here and import.</div><textarea id="ioText">${esc(cur)}</textarea><div class="row" style="margin-top:10px"><button class="btn" id="ioCopy">Copy</button><button class="btn pri" id="ioImport">Import pasted JSON</button></div></div>`);
 }
 $('#modal').addEventListener('click', e => {
   const t = e.target;
-  if (t === $('#modal') || t.closest('[data-close]')) { $('#modal').classList.remove('on'); return; }
+  if (t === $('#modal') || t.closest('[data-close]')) { closeModal(); return; }
   const add = t.closest('[data-add-eff]'); if (add) { $('#cbEff').insertAdjacentHTML('beforeend', effRow(add.dataset.addEff)); return; }
   if (t.closest('[data-x]')) { t.closest('.effrow').remove(); return; }
   if (t.id === 'cbSave') {
@@ -448,23 +478,31 @@ $('#modal').addEventListener('click', e => {
       if (ty === 'src') Object.assign(o, { fac: g('a'), src: g('b'), st: g('c') }); if (ty === 'wx') Object.assign(o, { ap: g('a'), type: g('b'), sev: +g('c') }); if (ty === 'rwy') Object.assign(o, { ap: FOC, rwy: g('a') }); if (ty === 'cap') Object.assign(o, { ap: g('a'), m: +g('c') }); if (ty === 'taxi') Object.assign(o, { id: g('a') }); return o; });
     if (!evs.length) { toast('Add at least one effect'); return; }
     regCustom({ name: $('#cbName').value.trim() || 'Custom scenario', blurb: $('#cbDesc').value.trim(), start: +$('#cbStart').value, dur: +$('#cbDur').value, restore: +$('#cbRest').value, staticEvents: evs });
-    saveCustom(); $('#modal').classList.remove('on'); renderLab(); toast('Scenario saved to library');
+    saveCustom(); closeModal(); renderLab(); toast('Scenario saved to library');
   }
   if (t.id === 'ioCopy') { const v = $('#ioText').value; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast('Copied'), () => { $('#ioText').select(); toast('Press Ctrl/Cmd+C to copy'); }); }
-  if (t.id === 'ioImport') { try { let d = JSON.parse($('#ioText').value); if (!Array.isArray(d)) d = [d]; d.forEach(x => { if (x.staticEvents) regCustom({ ...x, id: null }); }); saveCustom(); $('#modal').classList.remove('on'); renderLab(); toast('Imported ' + d.length + ' scenario(s)'); } catch (err) { toast('Could not read JSON'); } }
+  if (t.id === 'ioImport') { try { let d = JSON.parse($('#ioText').value); if (!Array.isArray(d)) d = [d]; d.forEach(x => { if (x.staticEvents) regCustom({ ...x, id: null }); }); saveCustom(); closeModal(); renderLab(); toast('Imported ' + d.length + ' scenario(s)'); } catch (err) { toast('Could not read JSON'); } }
 });
 
-/* ---------- guide ---------- */
-$('#guide').onclick = () => { const m = $('#modal'); m.classList.add('on'); m.innerHTML = `<div class="box"><div class="row sb"><h2>AeroFlo — how it works</h2><button class="btn sm" data-close="1">Close</button></div>
-  <p class="muted" style="margin:8px 0 12px">A human-supervised decision-support and training tool for air traffic control teams, centered on JFK, LGA and EWR (switch the focus airport in the sidebar or at the top). It organizes information, flags developing problems and lets teams rehearse disruptions. It never issues clearances, directs aircraft or activates procedures.</p>
-  <div class="list" style="gap:8px;font-size:12.5px">
-  <div><b>Network</b> — synthetic nationwide traffic across 30 airports and 20 ARTCC regions. Click an airport; watch how a problem at the focus airport ripples through aircraft rotations to connecting airports.</div>
-  <div><b>Surface</b> — runway configuration and utilization, taxiway congestion, departure queues and arrival flow.</div>
-  <div><b>What-If Lab</b> — stack hypothetical failures, test advisory responses, run them against the same traffic and compare. Add or import your own scenarios any time.</div>
-  <div><b>Degraded Ops</b> — which sources and capabilities remain, a human task board with owners, and restoration tracking.</div>
-  <div><b>Weather layer</b> — faint rain and snow, clouds, moving winds aloft, storm cells, a cold-front line, crosswind arrows and rings on airports with poor flying weather (Network view, Layers; the Surface view lists runway crosswinds). Click an airport for its conditions. Weather scenarios from the Lab strengthen it. Synthetic, not a real forecast.</div>
-  <div><b>Alerts &amp; Checks</b> — every alert explains its trigger, sources and uncertainty; instruction-vs-observed checks flag inconsistencies. Decisions are logged for human review.</div></div>
-  <div class="row" style="margin-top:14px;gap:6px;flex-wrap:wrap">${tag('PUBLIC')}${tag('SYNTHETIC')}${tag('ESTIMATED')}${tag('SIMULATED')}<span class="muted" style="font-size:11.5px">every panel labels what kind of data it shows. Drag the timeline to scrub; the scenario windows are shaded.</span></div></div>`; };
+/* ---------- guide ----------
+   Counts, seeds and airport names come from the model itself, so this text cannot go out of date. */
+function guideHTML() {
+  const net = AIRPORTS.length - DETAILED_IDS.length, g = metroOf(FOC), row = (t, d) => `<div><b>${t}</b><br>${d}</div>`;
+  return `<div class="box"><div class="row sb"><h2>How AeroFlo works</h2><button class="btn sm" data-close="1">Close</button></div>
+  <p class="muted" style="margin:8px 0 12px">A research and teaching simulator for disruptions in a synthetic air traffic network. All traffic, capacities and outcomes are generated by a model. It has not been validated against real operations, and it never issues clearances or directs aircraft.</p>
+  <div class="list guide" style="gap:10px;font-size:12.5px">
+  ${row(`Focus airport: ${FOC} now`, `${DETAILED_IDS.length} airports have a detailed model with runways, flows, queues and a surface view: ${DETAILED_IDS.join(', ')}. Choose one with the airport selector, or from an airport card on the map. Changing it clears the scenario and the saved runs, because they belong to the old airport.`)}
+  ${row(`${net} network-only airports`, `The other ${net} airports each have one synthetic hourly rate. They send, receive and delay flights, but have no runways or surface view and cannot be the focus airport.`)}
+  ${row('Network map and Surface', 'The map shows synthetic flights between all airports and how delay spreads as aircraft fly on. Surface shows the focus airport only: runways in use, taxiways, the departure queue and arrivals.')}
+  ${row('Try a guided experiment', `In the What-if lab, add <b>Severe weather</b> and open Impact. AeroFlo screens ${MITS.length} responses on traffic seed ${ADV_SELECT_SEED}, chooses between the best few, or no response, on seeds ${seedRange(advValidationSeeds())}, then tests that choice on ${ADV.nEval} seeds it has not used. The last step is the result to read.`)}
+  ${row('Reading a result', `Look at the change in weighted flight-minutes first (negative is better), then how many seeds improved or got worse. Results can be mixed, worse, or "no response preferred". Percentages are hidden when the no-response score is too small for them to mean much.`)}
+  ${row('Comparing airports', `<b>${CMP_MODES.same}</b> tests whether one response transfers. <b>${CMP_MODES.own}</b> repeats the search at each one. Each airport keeps its own profile, so neither is a ranking of airports.`)}
+  ${row('Synthetic assumptions', `Runway layouts come from FAA data. Hourly rates, flows, runway-loss shares and response effects are assumptions.${g ? ` At ${FOC}, some capacity loss also spreads to its metro neighbours (${g.members.filter(x => x !== FOC).join(', ')}).` : ` ${FOC} has no metro neighbours in this network, so its capacity loss is not shared with a nearby airport.`} See <a href="/methods" target="_blank" rel="noopener">Methods</a> and the <a href="/research" target="_blank" rel="noopener">benchmark and sensitivity results</a>.`)}
+  ${row('Alerts, checks and degraded ops', 'Each alert explains its trigger, sources and uncertainty. Degraded ops lists which data sources still work and a task board for people to run. Accepting an option only records a decision.')}
+  ${row('Weather layer', 'Synthetic rain, clouds, winds and storm cells on the map. It is not a forecast and uses no live data.')}</div>
+  <div class="row" style="margin-top:14px;gap:6px;flex-wrap:wrap">${tag('PUBLIC')}${tag('SYNTHETIC')}${tag('ESTIMATED')}${tag('SIMULATED')}<span class="muted" style="font-size:11.5px">Panels label the kind of data they show. Model ${MODEL.version}, airport profiles ${PROFILE_VERSION}.</span></div></div>`;
+}
+$('#guide').onclick = () => openModal('How AeroFlo works', guideHTML());
 
 /* ---------- focus airport: any airport with a detailed profile (profiles.js) ---------- */
 function setFocus(id) {

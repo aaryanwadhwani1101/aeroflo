@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, Bot, Check, Link2, CircleHelp, FlaskConical, Gauge, Lightbulb, List, Map as MapIcon, MapPin, Plane, PlaneTakeoff, RotateCcw, Search, Settings, TriangleAlert, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BarChart3, BookOpen, Bot, Check, Link2, CircleHelp, FlaskConical, Gauge, Lightbulb, List, Map as MapIcon, MapPin, Menu, Plane, PlaneTakeoff, RotateCcw, Search, Settings, TriangleAlert, Volume2, VolumeX, X } from "lucide-react";
 import { Assistant } from "./Assistant";
 import { createAlertVoice, readMuted, saveMuted, type AlertSeverity } from "../alertVoice";
 import { locations } from "../data/locations";
@@ -21,10 +21,12 @@ type Zip2DSnapshot = {
   activeScenario: Array<{ id: string; name: string; startMinute: number; durationMinutes: number; restorationMinutes: number }>;
   assumptions: string[]; responseRanking?: ResponseRanking; receivedAt: number;
 };
-type ResponseRanking = Array<{ response: string; selectionSeedChangePct: number; verdict: string; recommended: boolean; tradeoffs: string[]; benefits?: string[];
-  evaluation?: { seeds: number; medianChangePct: number; improved: number; worsened: number; unchanged: number; limitedSample: boolean; scoreWeights: string } | null }>;
-// The live scenario's recommended response, summarized by its evaluation-seed result (not the selection seed).
-type Advice = { status: "none" | "running" | "done" | "cancelled" | "error"; best: { name: string; median: number; improved: number; n: number } | null };
+type ResponseRanking = Array<{ response: string; selectionSeedChange: number; selectionSeedChangePct: number | null; verdict: string; recommended: boolean; tradeoffs: string[]; benefits?: string[];
+  evaluation?: { seeds: number; verdict: string; decision: string; exploratory: boolean; noResponseScore: number; medianChange: number; medianChangePct: number | null; improved: number; worsened: number; unchanged: number; limitedSample: boolean; scoreWeights: string } | null }>;
+// The live scenario's evaluated candidate, summarized by its evaluation-seed result (not the selection seed).
+const RECOMMEND = ["response", "unclear", "none"] as const;
+type Advice = { status: "none" | "running" | "done" | "cancelled" | "error"; best: { name: string; recommend: (typeof RECOMMEND)[number]; change: number; improved: number; n: number } | null };
+const signedScore = (v: number) => v === 0 ? "0" : `${v > 0 ? "+" : "−"}${Math.abs(v).toLocaleString("en-US")}`;
 const isCount = (v: unknown): v is number => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 1000;
 type ServerStatus = { server: string; ai: { configured: boolean; state: string; provider: string }; voice?: { configured: boolean; provider: string } };
 type ProposalHandoff = {
@@ -48,7 +50,9 @@ const initialPanel: Panel = requestedPanel === "assistant" ? "assistant"
 // ?experiment=first opens a guided first experiment: severe weather at the focus airport (JFK unless &focus= names
 // another detailed airport), with the ranked responses in Impact.
 const firstExperimentParam = initialQuery.get("experiment") === "first";
-const initialZipView: ZipView = firstExperimentParam ? "alr" : initialQuery.get("mode") === "simulation" ? "lab" : "net";
+// ?tab= restores the view a link was copied from. Without it, simulation links open the lab and the others open the map.
+const tabParam = initialQuery.get("tab");
+const initialZipView: ZipView = firstExperimentParam ? "alr" : (["net", "sfc", "lab", "deg", "alr"] as const).find(v => v === tabParam) ?? (initialQuery.get("mode") === "simulation" ? "lab" : "net");
 const viewLabel: Record<ZipView, string> = { net: "Network map", sfc: "Surface", lab: "What-if lab", deg: "Degraded ops", alr: "Alerts & checks" };
 const views: ZipView[] = ["net", "sfc", "lab", "deg", "alr"];
 // The sidebar groups the five simulator views into four items: Degraded ops and
@@ -120,6 +124,9 @@ export function Portal() {
   voiceRef.current ??= createAlertVoice({ useServerVoice: () => serverVoiceRef.current, isMuted: () => mutedRef.current });
   const zipFrameRef = useRef<HTMLIFrameElement>(null);
   const zipFrameReadyRef = useRef(false);
+  // Phones: everything except the airport and the four views lives in a menu that opens from the top bar.
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null), guideButtonRef = useRef<HTMLButtonElement>(null);
   const pendingProposalRef = useRef<ProposalHandoff | null>(null);
 
   // Search only appears where it does something: the network map (pan to any modeled
@@ -176,8 +183,12 @@ export function Portal() {
       }
       if (event.data?.type === "airspace-zip-advice" && ["none", "running", "done", "cancelled", "error"].includes(event.data.status)) {
         const best = event.data.best;
-        const ok = best && typeof best.name === "string" && Number.isFinite(best.median) && isCount(best.improved) && isCount(best.n) && best.n > 0;
-        setAdvice({ status: event.data.status, best: ok ? { name: best.name.slice(0, 120), median: best.median, improved: best.improved, n: best.n } : null });
+        const ok = best && typeof best.name === "string" && RECOMMEND.includes(best.recommend) && Number.isFinite(best.change) && isCount(best.improved) && isCount(best.n) && best.n > 0;
+        setAdvice({ status: event.data.status, best: ok ? { name: best.name.slice(0, 120), recommend: best.recommend, change: best.change, improved: best.improved, n: best.n } : null });
+        return;
+      }
+      if (event.data?.type === "airspace-zip-dialog-closed") { // give focus back to the button that opened the dialog
+        const button = guideButtonRef.current; (button?.offsetParent ? button : menuButtonRef.current)?.focus();
         return;
       }
       if (event.data?.type === "airspace-zip-scenario" && Array.isArray(event.data.names)) {
@@ -215,6 +226,9 @@ export function Portal() {
     const url = new URL(window.location.href);
     if (scenarioIds.length) url.searchParams.set("scenario", scenarioIds.join(","));
     else url.searchParams.delete("scenario");
+    // A running scenario is a simulation, so a link must not still say it is the plain traffic demo.
+    if (scenarioNames.length) url.searchParams.set("mode", "simulation");
+    if (scenarioIds.length) url.searchParams.set("tab", zipView); else url.searchParams.delete("tab");
     if (scenarioIds.length || focusAirport !== "JFK") url.searchParams.set("focus", focusAirport);
     else url.searchParams.delete("focus");
     if (scenarioIds.length && scenarioSetup) { url.searchParams.set("setup", scenarioSetup.setup); url.searchParams.set("model", scenarioSetup.model); }
@@ -222,13 +236,14 @@ export function Portal() {
     url.searchParams.delete("experiment"); // the guided walkthrough runs once; shared links open the plain setup
     url.search = url.searchParams.toString().replace(/%2C/g, ","); // keep "weather,runway" readable
     if (url.href !== window.location.href) window.history.replaceState(null, "", url);
-  }, [mapReported, scenarioIds, scenarioSetup, focusAirport]);
+  }, [mapReported, scenarioIds, scenarioNames, scenarioSetup, focusAirport, zipView]);
   async function copyScenarioLink() {
     try { await navigator.clipboard.writeText(window.location.href); setLinkCopied(true); setTimeout(() => setLinkCopied(false), 2000); }
     catch { window.prompt("Copy this link:", window.location.href); }
   }
 
   function showView(view: ZipView) {
+    setMenuOpen(false);
     setZipView(view);
     setPanel("overview");
     zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-view", view }, window.location.origin);
@@ -240,6 +255,7 @@ export function Portal() {
     else voiceRef.current?.announce({ id: 0, sev: "info", title: "Voice alerts on" });
   }
   function resetToStart() {
+    setMenuOpen(false);
     voiceRef.current?.stop();
     zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-reset" }, window.location.origin);
   }
@@ -249,10 +265,14 @@ export function Portal() {
     showView("alr");
   }
   function openGuide() {
+    setMenuOpen(false);
     zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-guide" }, window.location.origin);
   }
   function chooseFocusAirport(id: FocusAirport) {
+    if (id === focusAirport) return;
     setFocusAirport(id);
+    // The map starts fresh at a new airport, so never show the old scenario or its result next to the new name.
+    setScenarioNames([]); setScenarioIds([]); setScenarioSetup(null); setAdvice({ status: "none", best: null });
     zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-set-focus", id }, window.location.origin);
   }
   function chooseLocation(place: Place) {
@@ -273,6 +293,7 @@ export function Portal() {
     chooseLocation(place);
   }
   function go(panelName: Panel) {
+    setMenuOpen(false);
     if (panelName === panel) { setPanel("overview"); return; }
     if (panelName === "flights") { showView("net"); setPanel("flights"); return; }
     setPanel(panelName);
@@ -309,9 +330,20 @@ export function Portal() {
   };
   const updatedAt = snapshot?.receivedAt ? new Date(snapshot.receivedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "Waiting for map data";
 
+  const stateText = scenarioNames.length ? `${scenarioNames.join(" + ")} at ${focusAirport}` : `No scenario at ${focusAirport}`;
+
   return <div className="portal">
-    <aside className="portal-sidebar">
-      <a className="portal-brand" href="/"><span className="brand-glyph"><Plane size={20} fill="currentColor"/></span><span>AeroFlo</span></a>
+    <aside className={`portal-sidebar ${menuOpen ? "menu-open" : ""}`} onKeyDown={event => { if (event.key === "Escape" && menuOpen) { setMenuOpen(false); menuButtonRef.current?.focus(); } }}>
+      <div className="sidebar-top">
+        <a className="portal-brand" href="/"><span className="brand-glyph"><Plane size={20} fill="currentColor"/></span><span>AeroFlo</span></a>
+        <label className="focus-select"><span>Focus airport</span>
+          <select aria-label="Focus airport (detailed model)" value={focusAirport} onChange={event => chooseFocusAirport(event.target.value as FocusAirport)}>
+            {FOCUS_AIRPORTS.map(id => <option key={id} value={id}>{id}</option>)}
+          </select>
+        </label>
+        <button ref={menuButtonRef} className="menu-button" aria-expanded={menuOpen} aria-controls="portal-menu" onClick={() => setMenuOpen(open => !open)}>{menuOpen ? <X size={18}/> : <Menu size={18}/>}<span>Menu</span></button>
+      </div>
+      <div className="mobile-state">{scenarioNames.length ? <b>Simulation</b> : <b>Demo traffic</b>} · {stateText} · synthetic</div>
       <div className="sidebar-caption">Focus airport · detailed model</div>
       <div className="focus-switch" role="radiogroup" aria-label="Focus airport (detailed model)">
         {FOCUS_AIRPORTS.map(id => <button key={id} role="radio" aria-checked={focusAirport === id} className={focusAirport === id ? "on" : ""} onClick={() => chooseFocusAirport(id)}
@@ -334,6 +366,7 @@ export function Portal() {
           })}
         </nav>
       </div>)}
+      <div id="portal-menu" className="sidebar-menu">
       <div className="sidebar-caption">Tools</div>
       <nav aria-label="Tools">
         <button className={panel === "flights" ? "active" : ""} aria-pressed={panel === "flights"} onClick={() => go("flights")}><List size={16}/><span className="nav-text">Flights</span></button>
@@ -341,14 +374,14 @@ export function Portal() {
         {showDevPanels && <button className={panel === "status" ? "active" : ""} aria-pressed={panel === "status"} onClick={() => go("status")}><Gauge size={16}/><span className="nav-text">Data status</span></button>}
       </nav>
       <div className="sidebar-status" aria-live="polite">
-        <span className="sidebar-status-label">Running</span>
-        <strong>{scenarioNames.length ? scenarioNames.join(" + ") : "Baseline, no scenario"}</strong>
-        {scenarioNames.length > 0 && advice.status !== "none" && <button className="advice-link" onClick={() => showView("alr")} title="See the recommended response in Impact">
+        <span className="sidebar-status-label">{scenarioNames.length ? "Simulation running" : "Synthetic traffic demo"}</span>
+        <strong>{scenarioNames.length ? stateText : "Baseline, no scenario"}</strong>
+        {scenarioNames.length > 0 && advice.status !== "none" && <button className="advice-link" onClick={() => showView("alr")} title="See the full result in Impact">
           <Lightbulb size={14}/>
           {advice.status === "running" ? <span>Testing responses…</span>
             : advice.status === "cancelled" || advice.status === "error" ? <span>Analysis stopped · open Impact to run it again</span>
-            : advice.best ? <span>Try <b>{advice.best.name}</b> · median {advice.best.median >= 0 ? "−" : "+"}{Math.abs(advice.best.median)}% disruption, {advice.best.improved} of {advice.best.n} seeds improved</span>
-            : <span>No response clearly helps</span>}
+            : advice.best ? <span>{advice.best.recommend === "response" ? <>Recommended in the model: <b>{advice.best.name}</b></> : advice.best.recommend === "unclear" ? <>No clear recommendation. Candidate: <b>{advice.best.name}</b></> : <>No response preferred. Closest: <b>{advice.best.name}</b></>} · median {signedScore(advice.best.change)} weighted flight-min, {advice.best.improved} of {advice.best.n} seeds improved</span>
+            : <span>No response preferred: none changed the score</span>}
         </button>}
         {scenarioNames.length === 0 && <button className="first-run" onClick={startFirstExperiment} title={`Start severe weather at ${focusAirport} and see how AeroFlo compares the responses. Pick another focus airport above to run it there.`}>
           <FlaskConical size={14}/><span><b>Run your first experiment</b><small>Severe weather at {focusAirport} · about a minute</small></span>
@@ -367,10 +400,12 @@ export function Portal() {
         </button>
       </div>
       <div className="sidebar-bottom">
-        <button onClick={openGuide}><CircleHelp size={16}/> How it works</button>
+        <button ref={guideButtonRef} onClick={openGuide}><CircleHelp size={16}/> How it works</button>
         <a href="/methods" target="_blank" rel="noopener"><BookOpen size={16}/> Methods & limitations</a>
+        <a href="/research" target="_blank" rel="noopener"><BarChart3 size={16}/> Research results</a>
         {showDevPanels && <button className={panel === "help" ? "active" : ""} onClick={() => go("help")}><Settings size={16}/> Setup & help</button>}
         <a href="/"><ArrowLeft size={16}/> Landing page</a>
+      </div>
       </div>
     </aside>
     <div className={`portal-main ${searchScope || isImpact(zipView) ? "" : "no-header"}`}>
@@ -383,7 +418,6 @@ export function Portal() {
           : <span className="header-context impact-empty">No scenario running, so everything is normal. <button type="button" className="text-button" onClick={() => showView("lab")}>Start one in the What-if lab →</button></span>}
       </header>}
       {searchScope && <header className="portal-header">
-        <div className="mobile-brand">AeroFlo</div>
         <form className="portal-search" role="search" onSubmit={submitSearch}
           onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setSearchOpen(false); }}
           onKeyDown={event => { if (event.key === "Escape") setSearchOpen(false); }}>
@@ -399,7 +433,7 @@ export function Portal() {
         {searchScope === "surface" && <span className="header-context">Showing <strong>{focusAirport}</strong> surface</span>}
       </header>}
       {searchError && <div className="search-error" role="alert">{searchError}<button onClick={() => setSearchError(null)} aria-label="Dismiss search error"><X size={15}/></button></div>}
-      <iframe ref={zipFrameRef} className="zip2d-frame" title="AeroFlo U.S. 2D flight workspace" src={`/zip2d/airspace.html?mode=${mode}&embed=1#${zipView}`} onLoad={() => {
+      <iframe ref={zipFrameRef} className="zip2d-frame" title={`${viewLabel[zipView]}, ${zipView === "net" ? "U.S. network with" : "for"} focus airport ${focusAirport}: ${scenarioNames.length ? "simulation running" : "no scenario"}, synthetic traffic`} src={`/zip2d/airspace.html?mode=${mode}&embed=1#${zipView}`} onLoad={() => {
         zipFrameReadyRef.current = true;
         zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-view", view: zipView }, window.location.origin);
         const pending = pendingProposalRef.current;

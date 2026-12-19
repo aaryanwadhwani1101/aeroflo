@@ -1,421 +1,461 @@
-airport,disruption,policy,response,seed,score,avgJfkDep,p95JfkDep,jfkLate,avgJfkHold,p95JfkHold,thr,ops,focusDiverted,peakRisk,avgNet,late,diverted,impacted,groundMin,normalOps
-LGA,weather,baseline,No response,1001,2689.66,6.71,16.66,14,5.16,16,57.4,372,0,36.72,1.53,15,0,0,0,368
-LGA,weather,playbook,Ground delay program,1001,13471.41,17.74,85.08,52,5.86,19,54.12,363,0,29.5,4.76,99,0,4,7608,368
-LGA,weather,aeroflo,No response (advisor found none that helps),1001,2689.66,6.71,16.66,14,5.16,16,57.4,372,0,36.72,1.53,15,0,0,0,368
-LGA,weather,baseline,No response,1002,8262.61,18.51,45.98,81,20.16,51,49.54,338,0,33.6,1.61,97,0,0,0,355
-LGA,weather,playbook,Ground delay program,1002,13158.22,21.53,84.04,76,14.61,47,49.56,339,0,33.6,4.67,132,0,5,5793,355
-LGA,weather,aeroflo,No response (advisor found none that helps),1002,8262.61,18.51,45.98,81,20.16,51,49.54,338,0,33.6,1.61,97,0,0,0,355
-LGA,weather,baseline,No response,1003,8914.27,18.14,42.52,99,19.06,47,57.12,383,0,35.48,2.33,129,0,1,0,376
-LGA,weather,playbook,Ground delay program,1003,17291.71,23.19,83.79,96,11.89,42,57.06,392,0,35.48,6.83,178,0,10,9244,376
-LGA,weather,aeroflo,No response (advisor found none that helps),1003,8914.27,18.14,42.52,99,19.06,47,57.12,383,0,35.48,2.33,129,0,1,0,376
-LGA,weather,baseline,No response,1004,5741.28,14.39,36.5,84,12.16,39,53.76,351,0,35.48,2.21,106,0,1,0,382
-LGA,weather,playbook,Ground delay program,1004,13294.86,18.98,66.43,89,7.25,34,53.36,359,0,35.48,5.47,156,0,8,7955,382
-LGA,weather,aeroflo,No response (advisor found none that helps),1004,5741.28,14.39,36.5,84,12.16,39,53.76,351,0,35.48,2.21,106,0,1,0,382
-LGA,weather,baseline,No response,1005,11397.38,24.9,47.74,138,21.9,48,57.7,391,1,38.6,3.44,186,1,1,0,405
-LGA,weather,playbook,Ground delay program,1005,15206.24,24.19,75.09,115,13.69,41,57.69,403,0,38.6,5.9,189,0,4,6198,405
-LGA,weather,aeroflo,No response (advisor found none that helps),1005,11397.38,24.9,47.74,138,21.9,48,57.7,391,1,38.6,3.44,186,1,1,0,405
-LGA,weather,baseline,No response,1006,4747.55,11.54,27.31,80,10.37,31,58.93,353,0,36.1,2.12,94,0,0,0,363
-LGA,weather,playbook,Ground delay program,1006,11939.34,17.08,66.94,84,6.39,27,58.38,350,0,36.1,4.99,137,0,4,6853,363
-LGA,weather,aeroflo,No response (advisor found none that helps),1006,4747.55,11.54,27.31,80,10.37,31,58.93,353,0,36.1,2.12,94,0,0,0,363
-LGA,weather,baseline,No response,1007,5526.85,13.76,34,78,11.37,37,57.44,360,0,36.72,2.48,117,0,0,0,377
-LGA,weather,playbook,Ground delay program,1007,16414.02,22.72,72.26,104,9.27,34,56.48,373,0,36.72,5.95,183,0,6,9588,377
-LGA,weather,aeroflo,No response (advisor found none that helps),1007,5526.85,13.76,34,78,11.37,37,57.44,360,0,36.72,2.48,117,0,0,0,377
-LGA,weather,baseline,No response,1008,6107.8,13.32,32.03,76,13.4,35,53.99,365,0,33.6,1.47,86,0,0,0,359
-LGA,weather,playbook,Ground delay program,1008,16198.58,17.58,80.02,62,7.61,26,53.39,343,0,33.6,4.98,115,0,7,8581,359
-LGA,weather,aeroflo,No response (advisor found none that helps),1008,6107.8,13.32,32.03,76,13.4,35,53.99,365,0,33.6,1.47,86,0,0,0,359
-LGA,weather,baseline,No response,1009,3644.9,8.21,26,39,8.89,30,53.3,337,0,33.6,1.34,48,0,0,0,383
-LGA,weather,playbook,Ground delay program,1009,10960.27,13.79,68.21,45,5.76,21,51.07,335,0,34.22,3.95,83,0,4,6972,383
-LGA,weather,aeroflo,No response (advisor found none that helps),1009,3644.9,8.21,26,39,8.89,30,53.3,337,0,33.6,1.34,48,0,0,0,383
-LGA,weather,baseline,No response,1010,6466.95,15.79,33.96,93,11.29,31,57.59,395,0,38.6,3.07,139,0,1,0,376
-LGA,weather,playbook,Ground delay program,1010,17926.18,23.12,79.9,106,8.11,27,56.76,380,0,38.6,6.67,191,0,7,9464,376
-LGA,weather,aeroflo,No response (advisor found none that helps),1010,6466.95,15.79,33.96,93,11.29,31,57.59,395,0,38.6,3.07,139,0,1,0,376
-LGA,weather,baseline,No response,1011,8299.63,17.02,29.66,132,16.68,32,57.36,396,0,35.65,2.04,148,0,0,0,383
-LGA,weather,playbook,Ground delay program,1011,13808.04,18.49,66.32,94,8.09,30,56.8,379,0,35.48,4.43,144,0,4,5955,383
-LGA,weather,aeroflo,No response (advisor found none that helps),1011,8299.63,17.02,29.66,132,16.68,32,57.36,396,0,35.65,2.04,148,0,0,0,383
-LGA,weather,baseline,No response,1012,12766.14,29.55,55.64,147,22.97,54,59.31,392,2,40.47,4.04,195,2,1,0,383
-LGA,weather,playbook,Ground delay program,1012,21056.6,33.27,92.81,142,16.14,45,59.31,386,0,41.1,8.13,251,0,9,9207,383
-LGA,weather,aeroflo,No response (advisor found none that helps),1012,12766.14,29.55,55.64,147,22.97,54,59.31,392,2,40.47,4.04,195,2,1,0,383
-LGA,weather,baseline,No response,1013,8502.76,22.24,47.58,104,16.23,49,58.59,365,0,39.23,3.85,160,0,2,0,394
-LGA,weather,playbook,Ground delay program,1013,17811.2,28.25,77.36,128,14.32,47,58.58,397,0,39.85,7.08,209,0,8,7929,394
-LGA,weather,aeroflo,No response (advisor found none that helps),1013,8502.76,22.24,47.58,104,16.23,49,58.59,365,0,39.23,3.85,160,0,2,0,394
-LGA,weather,baseline,No response,1014,7035.91,15.08,35.63,89,14.14,39,56.49,387,0,35.48,2.03,110,0,0,0,411
-LGA,weather,playbook,Ground delay program,1014,15135.5,20.4,80.59,92,9.93,34,56.6,390,0,35.48,5.64,168,0,3,8259,411
-LGA,weather,aeroflo,No response (advisor found none that helps),1014,7035.91,15.08,35.63,89,14.14,39,56.49,387,0,35.48,2.03,110,0,0,0,411
-LGA,weather,baseline,No response,1015,11557.48,22.75,41.43,138,23.57,45,54.07,395,0,34.85,1.78,155,0,0,0,375
-LGA,weather,playbook,Ground delay program,1015,17344.3,20.39,67.36,90,11.83,38,54.15,360,0,34.85,4.72,144,0,6,6281,375
-LGA,weather,aeroflo,No response (advisor found none that helps),1015,11557.48,22.75,41.43,138,23.57,45,54.07,395,0,34.85,1.78,155,0,0,0,375
-LGA,weather,baseline,No response,1016,6754.59,15.72,33.08,96,13.82,33,57.39,372,0,37.98,2.71,128,0,0,0,381
-LGA,weather,playbook,Ground delay program,1016,11721.33,18.33,63.53,94,7.26,24,57.22,373,0,37.98,4.91,154,0,2,6259,381
-LGA,weather,aeroflo,No response (advisor found none that helps),1016,6754.59,15.72,33.08,96,13.82,33,57.39,372,0,37.98,2.71,128,0,0,0,381
-LGA,weather,baseline,No response,1017,5922.13,14.66,29.17,99,12.49,30,58.54,355,0,36.72,2.36,120,0,1,0,357
-LGA,weather,playbook,Ground delay program,1017,14785.31,20.86,86.25,87,6.81,24,57.59,336,0,36.72,5.73,150,0,7,7253,357
-LGA,weather,aeroflo,No response (advisor found none that helps),1017,5922.13,14.66,29.17,99,12.49,30,58.54,355,0,36.72,2.36,120,0,1,0,357
-LGA,weather,baseline,No response,1018,4909.47,12.32,36.57,65,11.26,38,55.1,337,0,35.48,1.99,95,0,1,0,351
-LGA,weather,playbook,Ground delay program,1018,15953.83,21.13,80.84,94,12.67,36,54.4,371,0,35.48,4.99,167,0,4,8506,351
-LGA,weather,aeroflo,No response (advisor found none that helps),1018,4909.47,12.32,36.57,65,11.26,38,55.1,337,0,35.48,1.99,95,0,1,0,351
-LGA,weather,baseline,No response,1019,6213.16,16.1,36.95,93,11.67,37,57.87,370,0,39.23,3.08,131,0,0,0,388
-LGA,weather,playbook,Ground delay program,1019,16203.63,25.5,83.02,118,8.75,31,57.18,380,0,39.23,6.73,208,0,6,8853,388
-LGA,weather,aeroflo,No response (advisor found none that helps),1019,6213.16,16.1,36.95,93,11.67,37,57.87,370,0,39.23,3.08,131,0,0,0,388
-LGA,weather,baseline,No response,1020,8999.51,17.98,36.62,123,17.43,39,56.22,407,0,36.72,2.35,147,0,0,0,424
-LGA,weather,playbook,Ground delay program,1020,19372.07,21.03,76.04,107,11.2,33,55.51,396,0,37.35,6,171,0,8,10572,424
-LGA,weather,aeroflo,No response (advisor found none that helps),1020,8999.51,17.98,36.62,123,17.43,39,56.22,407,0,36.72,2.35,147,0,0,0,424
-LGA,runway,baseline,No response,1001,680.18,1.65,5.79,0,1.54,7,60.28,343,0,15.08,0.77,0,0,0,0,368
-LGA,runway,playbook,Runway configuration change,1001,750.5,1.81,6.43,0,1.42,6,60.97,381,0,11.63,0.67,0,0,0,0,368
-LGA,runway,aeroflo,No response (advisor found none that helps),1001,680.18,1.65,5.79,0,1.54,7,60.28,343,0,15.08,0.77,0,0,0,0,368
-LGA,runway,baseline,No response,1002,6181.83,13.51,36.81,74,14.85,41,52.82,344,0,24.5,1.2,95,0,1,0,355
-LGA,runway,playbook,Runway configuration change,1002,6454.12,12.99,35.09,71,14.1,39,54.24,375,0,24.5,1.15,88,0,0,0,355
-LGA,runway,aeroflo,No response (advisor found none that helps),1002,6181.83,13.51,36.81,74,14.85,41,52.82,344,0,24.5,1.2,95,0,1,0,355
-LGA,runway,baseline,No response,1003,4912.9,11,32.16,57,11.01,37,62.62,358,0,25.75,1.69,67,0,0,0,376
-LGA,runway,playbook,Runway configuration change,1003,3691.7,7.58,24.73,35,7.6,29,64.42,390,0,25.12,1.46,40,0,0,0,376
-LGA,runway,aeroflo,No response (advisor found none that helps),1003,4912.9,11,32.16,57,11.01,37,62.62,358,0,25.75,1.69,67,0,0,0,376
-LGA,runway,baseline,No response,1004,4580.45,10.05,31.63,43,10.47,36,56.92,354,0,23.25,1.41,56,0,0,0,382
-LGA,runway,playbook,Runway configuration change,1004,3456.8,7.33,26.23,32,7.99,30,57.94,356,0,24.5,1.3,37,0,0,0,382
-LGA,runway,aeroflo,No response (advisor found none that helps),1004,4580.45,10.05,31.63,43,10.47,36,56.92,354,0,23.25,1.41,56,0,0,0,382
-LGA,runway,baseline,No response,1005,7487.32,16.33,36.41,99,14.77,37,62.17,390,0,27,2.39,122,0,1,0,405
-LGA,runway,playbook,Runway configuration change,1005,5135.41,11.07,29.05,66,9.98,30,64.49,395,0,27,2.09,85,0,0,0,405
-LGA,runway,aeroflo,No response (advisor found none that helps),1005,7487.32,16.33,36.41,99,14.77,37,62.17,390,0,27,2.39,122,0,1,0,405
-LGA,runway,baseline,No response,1006,2934.97,6.02,13.09,4,5.73,15,63.41,403,0,24.5,1.53,4,0,0,0,363
-LGA,runway,playbook,Runway configuration change,1006,1890.12,4.07,10.26,2,3.53,14,65.48,404,0,23.25,1.19,2,0,0,0,363
-LGA,runway,aeroflo,No response (advisor found none that helps),1006,2934.97,6.02,13.09,4,5.73,15,63.41,403,0,24.5,1.53,4,0,0,0,363
-LGA,runway,baseline,No response,1007,3150.31,7.25,20.25,34,6.14,24,63.15,383,0,25.75,1.58,36,0,0,0,377
-LGA,runway,playbook,Runway configuration change,1007,2051.53,4.4,15.05,10,4.23,18,64.79,384,0,24.5,1.25,10,0,0,0,377
-LGA,runway,aeroflo,No response (advisor found none that helps),1007,3150.31,7.25,20.25,34,6.14,24,63.15,383,0,25.75,1.58,36,0,0,0,377
-LGA,runway,baseline,No response,1008,4251.82,8.74,26.94,46,10.77,31,56.98,344,0,23.88,0.93,53,0,0,0,359
-LGA,runway,playbook,Runway configuration change,1008,3793.85,7.08,23.97,37,8.19,27,57.88,391,0,23.88,0.85,40,0,0,0,359
-LGA,runway,aeroflo,No response (advisor found none that helps),1008,4251.82,8.74,26.94,46,10.77,31,56.98,344,0,23.88,0.93,53,0,0,0,359
-LGA,runway,baseline,No response,1009,2388.23,4.73,17.57,15,6.05,20,56.06,344,0,23.88,0.83,15,0,0,0,383
-LGA,runway,playbook,Runway configuration change,1009,1682.51,3.44,13.69,4,4.18,17,57.02,347,0,23.25,0.79,4,0,0,0,383
-LGA,runway,aeroflo,No response (advisor found none that helps),1009,2388.23,4.73,17.57,15,6.05,20,56.06,344,0,23.88,0.83,15,0,0,0,383
-LGA,runway,baseline,No response,1010,3466.04,9.1,23.84,62,6.35,26,61.88,372,0,27.63,2.12,74,0,0,0,376
-LGA,runway,playbook,Runway configuration change,1010,3439.26,6.65,18.4,25,4.23,20,63.32,363,0,26.38,1.78,26,0,0,0,376
-LGA,runway,aeroflo,No response (advisor found none that helps),1010,3466.04,9.1,23.84,62,6.35,26,61.88,372,0,27.63,2.12,74,0,0,0,376
-LGA,runway,baseline,No response,1011,2420.07,5.43,17.21,16,4.87,22,61.64,381,0,23.88,1.23,17,0,0,0,383
-LGA,runway,playbook,Runway configuration change,1011,2806.08,5.55,19.29,21,5.74,22,62.78,380,0,24.5,1.16,27,0,0,0,383
-LGA,runway,aeroflo,No response (advisor found none that helps),1011,2420.07,5.43,17.21,16,4.87,22,61.64,381,0,23.88,1.23,17,0,0,0,383
-LGA,runway,baseline,No response,1012,10684.8,23.34,42.69,143,20.17,43,63.28,400,0,28.88,3.25,189,0,0,0,383
-LGA,runway,playbook,Runway configuration change,1012,9282.8,19.4,38.07,130,16.49,37,65.41,395,0,28.25,2.97,163,0,1,0,383
-LGA,runway,aeroflo,No response (advisor found none that helps),1012,10684.8,23.34,42.69,143,20.17,43,63.28,400,0,28.88,3.25,189,0,0,0,383
-LGA,runway,baseline,No response,1013,7848.04,17.32,36.23,111,15.05,37,62.38,393,0,28.25,2.95,147,0,1,0,394
-LGA,runway,playbook,Runway configuration change,1013,6178.22,12.6,30.58,80,11.12,29,64.66,389,0,27.63,2.61,111,0,0,0,394
-LGA,runway,aeroflo,No response (advisor found none that helps),1013,7848.04,17.32,36.23,111,15.05,37,62.38,393,0,28.25,2.95,147,0,1,0,394
-LGA,runway,baseline,No response,1014,5852.12,12.38,28.74,75,12.08,29,61.46,385,0,26.38,1.68,82,0,1,0,411
-LGA,runway,playbook,Runway configuration change,1014,3528.09,7.15,22.22,31,7.44,26,63.57,387,0,25.12,1.3,35,0,0,0,411
-LGA,runway,aeroflo,No response (advisor found none that helps),1014,5852.12,12.38,28.74,75,12.08,29,61.46,385,0,26.38,1.68,82,0,1,0,411
-LGA,runway,baseline,No response,1015,5847.91,10.91,24.52,82,12.14,26,58.22,399,0,23.88,0.95,84,0,0,0,375
-LGA,runway,playbook,Runway configuration change,1015,4113.56,7.48,21.4,48,8.24,22,59.93,411,0,23.88,0.82,50,0,0,0,375
-LGA,runway,aeroflo,No response (advisor found none that helps),1015,5847.91,10.91,24.52,82,12.14,26,58.22,399,0,23.88,0.95,84,0,0,0,375
-LGA,runway,baseline,No response,1016,2386.85,6.81,18.37,21,3.94,15,62.33,375,0,24.18,1.82,25,0,0,0,381
-LGA,runway,playbook,Runway configuration change,1016,1908.1,4.91,12.92,4,3.1,12,64.23,374,0,23.55,1.48,4,0,0,0,381
-LGA,runway,aeroflo,No response (advisor found none that helps),1016,2386.85,6.81,18.37,21,3.94,15,62.33,375,0,24.18,1.82,25,0,0,0,381
-LGA,runway,baseline,No response,1017,3510.77,7.56,19.68,30,7.46,19,62.38,376,0,25.12,1.61,37,0,0,0,357
-LGA,runway,playbook,Runway configuration change,1017,4023.94,7.62,20.32,36,8.56,24,64.59,394,0,23.88,1.34,40,0,0,0,357
-LGA,runway,aeroflo,No response (advisor found none that helps),1017,3510.77,7.56,19.68,30,7.46,19,62.38,376,0,25.12,1.61,37,0,0,0,357
-LGA,runway,baseline,No response,1018,3400.51,7.26,24.87,46,7.88,29,58.9,358,0,25.12,1.32,58,0,1,0,351
-LGA,runway,playbook,Runway configuration change,1018,3585.9,5.93,21.11,32,6.04,24,60.56,350,0,25.12,1.11,35,0,0,0,351
-LGA,runway,aeroflo,No response (advisor found none that helps),1018,3400.51,7.26,24.87,46,7.88,29,58.9,358,0,25.12,1.32,58,0,1,0,351
-LGA,runway,baseline,No response,1019,7330.22,15,29.18,111,13.93,31,62.33,409,0,27.63,2.12,128,0,1,0,388
-LGA,runway,playbook,Runway configuration change,1019,4130.99,8.25,20.18,39,7.6,23,64.34,421,0,26.38,1.76,44,0,0,0,388
-LGA,runway,aeroflo,No response (advisor found none that helps),1019,7330.22,15,29.18,111,13.93,31,62.33,409,0,27.63,2.12,128,0,1,0,388
-LGA,runway,baseline,No response,1020,7307.27,13.44,28.56,92,14.72,30,60.69,412,0,25.75,1.39,105,0,0,0,424
-LGA,runway,playbook,Runway configuration change,1020,7799.68,12.88,24.63,97,15.61,28,62.57,429,0,24.5,1.19,102,0,0,0,424
-LGA,runway,aeroflo,No response (advisor found none that helps),1020,7307.27,13.44,28.56,92,14.72,30,60.69,412,0,25.75,1.39,105,0,0,0,424
-LGA,comms_tower,baseline,No response,1001,3094.73,8.86,28.9,46,6.09,22,49.03,344,0,56.13,1.88,66,0,0,0,368
-LGA,comms_tower,playbook,Activate backup communications,1001,1132.4,3,11.67,2,1.84,7,60,394,0,31.65,0.79,2,0,0,0,368
-LGA,comms_tower,aeroflo,Activate backup communications,1001,1132.4,3,11.67,2,1.84,7,60,394,0,31.65,0.79,2,0,0,0,368
-LGA,comms_tower,baseline,No response,1002,8241.09,17.35,41.01,94,19.23,44,39.69,355,0,49.88,0.85,123,0,1,0,355
-LGA,comms_tower,playbook,Activate backup communications,1002,6068.43,8.73,24.46,49,10.74,28,49.76,340,0,31.5,0.58,59,0,0,0,355
-LGA,comms_tower,aeroflo,Activate backup communications,1002,6068.43,8.73,24.46,49,10.74,28,49.76,340,0,31.5,0.58,59,0,0,0,355
-LGA,comms_tower,baseline,No response,1003,7457.94,17.33,37.72,101,15.66,39,49.13,367,0,56.13,2.34,150,0,0,0,376
-LGA,comms_tower,playbook,Activate backup communications,1003,4037.56,7.95,19.92,28,8.17,23,61.36,401,0,31.77,1.29,32,0,0,0,376
-LGA,comms_tower,aeroflo,Activate backup communications,1003,4037.56,7.95,19.92,28,8.17,23,61.36,401,0,31.77,1.29,32,0,0,0,376
-LGA,comms_tower,baseline,No response,1004,3852.63,11.68,37.55,65,7.32,27,47.8,340,0,50.78,2.48,98,0,2,0,382
-LGA,comms_tower,playbook,Activate backup communications,1004,2289.75,5.55,17.55,20,4.96,20,55.12,352,0,28.2,1.45,23,0,0,0,382
-LGA,comms_tower,aeroflo,Activate backup communications,1004,2289.75,5.55,17.55,20,4.96,20,55.12,352,0,28.2,1.45,23,0,0,0,382
-LGA,comms_tower,baseline,No response,1005,11447.86,24.41,47.89,128,22.63,49,48.71,385,2,58,2.6,194,2,1,0,405
-LGA,comms_tower,playbook,Activate backup communications,1005,7557.57,14.22,28.74,103,15.28,31,60.82,408,0,36,1.69,120,0,1,0,405
-LGA,comms_tower,aeroflo,Activate backup communications,1005,7557.57,14.22,28.74,103,15.28,31,60.82,408,0,36,1.69,120,0,1,0,405
-LGA,comms_tower,baseline,No response,1006,7434.77,16.94,34.19,109,15.64,34,50.01,370,0,56.75,2.43,156,0,0,0,363
-LGA,comms_tower,playbook,Activate backup communications,1006,3695.83,5.35,12.75,2,5.79,15,62.29,360,0,33.23,1.38,2,0,0,0,363
-LGA,comms_tower,aeroflo,Activate backup communications,1006,3695.83,5.35,12.75,2,5.79,15,62.29,360,0,33.23,1.38,2,0,0,0,363
-LGA,comms_tower,baseline,No response,1007,6380.89,15.58,34.17,94,12.87,35,50.02,366,0,56.75,2.37,148,0,0,0,377
-LGA,comms_tower,playbook,Activate backup communications,1007,2363.81,5.35,14.08,8,5.02,16,62,368,0,33.75,1.37,8,0,0,0,377
-LGA,comms_tower,aeroflo,Activate backup communications,1007,2363.81,5.35,14.08,8,5.02,16,62,368,0,33.75,1.37,8,0,0,0,377
-LGA,comms_tower,baseline,No response,1008,3895.42,10.58,31.41,63,7.75,21,47.12,351,0,54.87,1.99,78,0,0,0,359
-LGA,comms_tower,playbook,Activate backup communications,1008,2555.04,3.22,10.25,0,3.14,10,55.14,341,0,26,0.93,0,0,0,0,359
-LGA,comms_tower,aeroflo,Activate backup communications,1008,2555.04,3.22,10.25,0,3.14,10,55.14,341,0,26,0.93,0,0,0,0,359
-LGA,comms_tower,baseline,No response,1009,4304.24,10.47,25.71,72,9.92,27,43.01,340,0,53.63,1.64,101,0,0,0,383
-LGA,comms_tower,playbook,Activate backup communications,1009,1382.69,2.54,9.88,2,3.34,13,53.79,365,0,31.03,0.7,2,0,0,0,383
-LGA,comms_tower,aeroflo,Activate backup communications,1009,1382.69,2.54,9.88,2,3.34,13,53.79,365,0,31.03,0.7,2,0,0,0,383
-LGA,comms_tower,baseline,No response,1010,8981.73,20.88,41.44,134,16.2,34,47.71,397,0,59.88,2.84,185,0,1,0,376
-LGA,comms_tower,playbook,Activate backup communications,1010,5451.57,7.09,21.48,26,5.27,14,59.83,375,0,38.88,2.05,33,0,0,0,376
-LGA,comms_tower,aeroflo,Activate backup communications,1010,5451.57,7.09,21.48,26,5.27,14,59.83,375,0,38.88,2.05,33,0,0,0,376
-LGA,comms_tower,baseline,No response,1011,7570.25,16.92,35.6,114,14.73,33,49.26,389,0,57.38,2.59,162,0,1,0,383
-LGA,comms_tower,playbook,Activate backup communications,1011,2019.14,4.42,15.6,11,3.18,14,60.46,387,0,34.48,1.57,11,0,0,0,383
-LGA,comms_tower,aeroflo,Activate backup communications,1011,2019.14,4.42,15.6,11,3.18,14,60.46,387,0,34.48,1.57,11,0,0,0,383
-LGA,comms_tower,baseline,No response,1012,12938.3,30.34,49.52,150,24.22,46,49.98,389,0,61.12,3.18,204,0,3,0,383
-LGA,comms_tower,playbook,Activate backup communications,1012,6739.43,15.81,32.8,117,11.83,30,62.43,402,0,42.95,2.59,172,0,0,0,383
-LGA,comms_tower,aeroflo,Activate backup communications,1012,6739.43,15.81,32.8,117,11.83,30,62.43,402,0,42.95,2.59,172,0,0,0,383
-LGA,comms_tower,baseline,No response,1013,11531.58,26.14,47.48,128,21.66,48,49.12,394,0,59.88,3.08,188,0,2,0,394
-LGA,comms_tower,playbook,Activate backup communications,1013,6385.83,13.2,29.63,102,11.04,31,61.49,389,0,37.3,2.33,138,0,0,0,394
-LGA,comms_tower,aeroflo,Activate backup communications,1013,6385.83,13.2,29.63,102,11.04,31,61.49,389,0,37.3,2.33,138,0,0,0,394
-LGA,comms_tower,baseline,No response,1014,10839.86,21.67,37.5,149,21.47,42,47.83,403,0,56.13,2.43,207,0,1,0,411
-LGA,comms_tower,playbook,Activate backup communications,1014,3760.19,7.18,20.65,27,7.52,23,60.07,409,0,30.7,1.33,31,0,0,0,411
-LGA,comms_tower,aeroflo,Activate backup communications,1014,3760.19,7.18,20.65,27,7.52,23,60.07,409,0,30.7,1.33,31,0,0,0,411
-LGA,comms_tower,baseline,No response,1015,10564.41,20.95,33.06,143,21.03,35,44.6,400,0,53.63,1.6,182,0,0,0,375
-LGA,comms_tower,playbook,Activate backup communications,1015,4872.83,6.91,17.24,29,8.91,20,56.12,393,0,28.2,0.6,30,0,0,0,375
-LGA,comms_tower,aeroflo,Activate backup communications,1015,4872.83,6.91,17.24,29,8.91,20,56.12,393,0,28.2,0.6,30,0,0,0,375
-LGA,comms_tower,baseline,No response,1016,7291.01,17.49,39.34,99,13.65,33,48.66,384,0,58.63,2.84,150,0,0,0,381
-LGA,comms_tower,playbook,Activate backup communications,1016,2673.64,6.59,18.88,28,4.5,13,60.96,401,0,32.9,1.96,33,0,0,0,381
-LGA,comms_tower,aeroflo,Activate backup communications,1016,2673.64,6.59,18.88,28,4.5,13,60.96,401,0,32.9,1.96,33,0,0,0,381
-LGA,comms_tower,baseline,No response,1017,6476.15,15.32,38.44,95,13.82,32,49.32,361,0,57.38,2.48,140,0,0,0,357
-LGA,comms_tower,playbook,Activate backup communications,1017,3635.06,4.32,17.58,11,3.76,13,61.73,345,0,43.9,1.54,15,0,0,0,357
-LGA,comms_tower,aeroflo,Activate backup communications,1017,3635.06,4.32,17.58,11,3.76,13,61.73,345,0,43.9,1.54,15,0,0,0,357
-LGA,comms_tower,baseline,No response,1018,10625.09,21.72,37.23,137,21.3,39,44.92,395,0,55.5,1.99,192,0,1,0,351
-LGA,comms_tower,playbook,Activate backup communications,1018,9172.58,6.64,20.21,33,7.42,22,57.06,344,0,33.19,1.05,37,0,0,0,351
-LGA,comms_tower,aeroflo,Activate backup communications,1018,9172.58,6.64,20.21,33,7.42,22,57.06,344,0,33.19,1.05,37,0,0,0,351
-LGA,comms_tower,baseline,No response,1019,8258.36,19.13,42.58,122,15.66,36,49.2,388,0,59.25,2.89,176,0,2,0,388
-LGA,comms_tower,playbook,Activate backup communications,1019,3288.02,7.78,21.58,29,5.74,19,61.48,401,0,34.48,1.97,34,0,0,0,388
-LGA,comms_tower,aeroflo,Activate backup communications,1019,3288.02,7.78,21.58,29,5.74,19,61.48,401,0,34.48,1.97,34,0,0,0,388
-LGA,comms_tower,baseline,No response,1020,6609.81,14.34,35.79,91,13.06,39,48.65,390,0,56.75,2.03,136,0,0,0,424
-LGA,comms_tower,playbook,Activate backup communications,1020,2006.93,3.72,12.23,1,4.23,15,60.5,400,0,29.23,0.97,1,0,0,0,424
-LGA,comms_tower,aeroflo,Activate backup communications,1020,2006.93,3.72,12.23,1,4.23,15,60.5,400,0,29.23,0.97,1,0,0,0,424
-LGA,comms_collapse,baseline,No response,1001,13761.52,33.53,91.6,111,23.59,53,27.18,340,15,64.48,4.37,219,17,9,0,368
-LGA,comms_collapse,playbook,Activate backup communications,1001,11309.38,27.84,55.49,127,21.18,43,41.87,379,0,42.88,3.05,168,0,2,0,368
-LGA,comms_collapse,aeroflo,Activate backup communications,1001,7453.18,22.06,52.46,93,13.86,41,43.12,348,0,42.88,2.86,131,0,2,0,368
-LGA,comms_collapse,baseline,No response,1002,13107.38,30.76,74.34,84,23.53,55,21.54,291,29,58.23,4.04,189,29,7,0,355
-LGA,comms_collapse,playbook,Activate backup communications,1002,11623.5,25.98,52.23,99,23.85,55,36.04,336,10,37.82,1.98,136,10,1,0,355
-LGA,comms_collapse,aeroflo,Activate backup communications,1002,11433.25,24.45,50.99,99,24.75,55,36.96,332,10,37.26,1.7,131,10,1,0,355
-LGA,comms_collapse,baseline,No response,1003,15435.51,37.57,97.45,111,24.02,55,27.13,328,26,64.48,5,204,28,5,0,376
-LGA,comms_collapse,playbook,Activate backup communications,1003,13812.82,32.05,60.38,123,25.14,54,41.75,366,9,42.88,3.61,169,9,2,0,376
-LGA,comms_collapse,aeroflo,Activate backup communications,1003,12593.74,29.39,57.45,118,22.34,54,43.07,374,7,42.88,3.37,165,7,7,0,376
-LGA,comms_collapse,baseline,No response,1004,14909.69,40.65,100.92,115,24.26,55,25.87,322,20,65.1,3.98,208,21,7,0,382
-LGA,comms_collapse,playbook,Activate backup communications,1004,10387.74,30.49,61.94,120,18.74,50,40.55,355,0,44.01,3.38,165,0,4,0,382
-LGA,comms_collapse,aeroflo,Activate backup communications,1004,8566.25,27.72,58.94,106,14.96,48,41.7,342,0,44.01,3.32,151,0,4,0,382
-LGA,comms_collapse,baseline,No response,1005,17049.05,41.39,102.13,131,26.24,55,26.23,324,31,65.1,5.45,247,33,12,0,405
-LGA,comms_collapse,playbook,Activate backup communications,1005,17871.15,41.16,65.89,157,29.99,55,40.91,373,15,44.01,3.91,210,15,4,0,405
-LGA,comms_collapse,aeroflo,Activate backup communications,1005,14168.58,34.76,62.88,130,23.45,54,42.33,364,12,44.57,3.7,181,12,5,0,405
-LGA,comms_collapse,baseline,No response,1006,18743.49,44.13,93.69,150,33.73,54,27.76,340,21,64.48,3.66,247,22,9,0,363
-LGA,comms_collapse,playbook,Activate backup communications,1006,14018.75,35.16,60.72,144,28.66,54,42.46,357,1,42.88,3.39,192,1,3,0,363
-LGA,comms_collapse,aeroflo,Activate backup communications,1006,12762.8,33.25,58,131,25.39,51,43.86,358,0,43.45,3.2,181,0,3,0,363
-LGA,comms_collapse,baseline,No response,1007,14628.58,35.34,95.81,107,22.45,55,27.51,323,26,64.48,3.48,203,29,8,0,377
-LGA,comms_collapse,playbook,Activate backup communications,1007,10967.12,28.45,58.76,103,20.11,53,42.2,354,5,43.45,3.2,145,5,3,0,377
-LGA,comms_collapse,aeroflo,Activate backup communications,1007,14936.04,34.12,56.54,156,26.99,54,43.6,381,6,43.45,3.02,198,6,3,0,377
-LGA,comms_collapse,baseline,No response,1008,16209.41,42.41,95.78,126,28.9,54,25.66,336,14,64.48,4.35,223,15,6,0,359
-LGA,comms_collapse,playbook,Activate backup communications,1008,8986.98,25.82,57.25,106,16.18,42,40.34,330,0,43.45,3.07,161,0,2,0,359
-LGA,comms_collapse,aeroflo,Activate backup communications,1008,9276.11,25.76,50.78,114,18.82,44,41.32,344,0,42.88,2.79,157,0,0,0,359
-LGA,comms_collapse,baseline,No response,1009,15292.61,38.72,92.95,134,28.57,54,22.74,316,20,60.73,4.86,233,20,6,0,383
-LGA,comms_collapse,playbook,Activate backup communications,1009,11940.76,30.77,51.28,126,27.25,54,37.42,330,1,40.07,2.83,167,1,1,0,383
-LGA,comms_collapse,aeroflo,Activate backup communications,1009,10094.56,26.84,47.88,115,22.51,49,38.95,333,0,40.07,2.58,160,0,0,0,383
-LGA,comms_collapse,baseline,No response,1010,19799.81,51.65,101.88,146,28.34,55,25.22,335,24,66.98,4.44,242,34,8,0,376
-LGA,comms_collapse,playbook,Activate backup communications,1010,20271.59,50.82,72.76,168,37.01,53,39.9,374,3,46.63,4.33,236,3,9,0,376
-LGA,comms_collapse,aeroflo,Activate backup communications,1010,15614.67,42.62,69.74,161,26.59,54,41.32,370,3,45.7,4.13,218,3,6,0,376
-LGA,comms_collapse,baseline,No response,1011,14984.81,40.53,102.47,127,24.24,54,27.07,330,18,65.72,4.53,252,19,13,0,383
-LGA,comms_collapse,playbook,Activate backup communications,1011,15349.73,38.68,65.6,165,27.54,53,41.68,369,5,44.57,3.54,215,5,3,0,383
-LGA,comms_collapse,aeroflo,Activate backup communications,1011,13912.63,34.66,61.6,167,25.56,46,42.89,381,0,44.57,3.39,220,0,6,0,383
-LGA,comms_collapse,baseline,No response,1012,19650.49,51.8,107.27,135,28.01,55,27.28,326,34,68.85,5.52,227,36,8,0,383
-LGA,comms_collapse,playbook,Activate backup communications,1012,18857.59,47.99,76.76,161,29.24,55,41.97,366,17,48.5,4.28,208,17,5,0,383
-LGA,comms_collapse,aeroflo,Activate backup communications,1012,17169,44.94,74.09,145,26.42,55,43.37,369,13,46.82,4.1,194,13,5,0,383
-LGA,comms_collapse,baseline,No response,1013,15620.64,41.08,103.94,119,19.26,55,26.54,334,33,66.98,4.89,216,33,8,0,394
-LGA,comms_collapse,playbook,Activate backup communications,1013,13829.96,36.17,74.28,123,20.93,55,41.23,363,13,45.7,4.18,167,13,3,0,394
-LGA,comms_collapse,aeroflo,Activate backup communications,1013,13982.54,37.66,72.28,144,21.25,55,42.65,368,10,46.26,4.05,191,10,3,0,394
-LGA,comms_collapse,baseline,No response,1014,15788.93,37.98,98.8,106,24.33,55,25.97,324,22,64.48,4.21,180,31,7,0,411
-LGA,comms_collapse,playbook,Activate backup communications,1014,13402.93,33.27,59.2,126,24.23,55,40.6,361,7,42.88,3.62,172,7,3,0,411
-LGA,comms_collapse,aeroflo,Activate backup communications,1014,18031.22,41.09,56.57,168,34.44,54,42.03,378,4,42.88,3.35,211,4,3,0,411
-LGA,comms_collapse,baseline,No response,1015,18482.83,44.84,88.28,146,34.99,55,23.97,327,21,61.98,5.09,281,21,10,0,375
-LGA,comms_collapse,playbook,Activate backup communications,1015,16535.23,35.64,53.9,149,32.39,55,38.58,368,8,41.2,3.07,202,8,2,0,375
-LGA,comms_collapse,aeroflo,Activate backup communications,1015,18474.86,40.11,55.09,159,36.72,55,40.03,371,6,41.2,2.81,206,6,3,0,375
-LGA,comms_collapse,baseline,No response,1016,17756.61,48.47,104.34,139,27.81,54,26.28,327,19,66.98,4.61,243,25,10,0,381
-LGA,comms_collapse,playbook,Activate backup communications,1016,16123.39,44.2,68.88,157,27.33,51,40.97,376,1,45.7,3.92,201,1,4,0,381
-LGA,comms_collapse,aeroflo,Activate backup communications,1016,17578.29,45.69,65.25,165,31.69,51,42.21,377,0,45.7,3.62,217,0,3,0,381
-LGA,comms_collapse,baseline,No response,1017,13995.98,38.53,94.5,110,23.31,54,27.03,299,22,65.1,4.82,231,25,6,0,357
-LGA,comms_collapse,playbook,Activate backup communications,1017,13237.69,34.95,70.44,137,24.8,52,41.73,357,3,51.65,3.59,183,3,5,0,357
-LGA,comms_collapse,aeroflo,Activate backup communications,1017,10864.4,32.8,67.34,121,22.44,48,43.14,327,0,44.01,3.41,164,0,0,0,357
-LGA,comms_collapse,baseline,No response,1018,15751.18,37.15,92.1,113,23.29,54,23.72,324,25,63.22,4.82,249,34,6,0,351
-LGA,comms_collapse,playbook,Activate backup communications,1018,14400.73,33.84,58.11,143,26.49,55,38.41,365,8,42.32,3.62,206,8,1,0,351
-LGA,comms_collapse,aeroflo,Activate backup communications,1018,11651.49,29.82,56.05,121,23.69,52,39.82,342,4,42.32,3.27,172,4,3,0,351
-LGA,comms_collapse,baseline,No response,1019,18890.77,47.57,103.19,150,30.08,55,27.03,343,24,66.35,5.25,292,25,8,0,388
-LGA,comms_collapse,playbook,Activate backup communications,1019,19252.66,44.06,68.55,167,35.86,54,41.73,383,4,44.57,3.67,214,4,5,0,388
-LGA,comms_collapse,aeroflo,Activate backup communications,1019,14455.71,38.24,66.68,153,23.64,54,42.76,376,5,45.13,3.56,197,5,3,0,388
-LGA,comms_collapse,baseline,No response,1020,20320.19,42.98,95.32,149,36.23,55,26.73,343,25,64.48,4.84,266,30,8,0,424
-LGA,comms_collapse,playbook,Activate backup communications,1020,15691.18,34.39,58.23,165,30.05,54,41.35,382,4,42.88,3.12,211,4,3,0,424
-LGA,comms_collapse,aeroflo,Activate backup communications,1020,15081.8,33.35,55.79,164,28.63,53,42.66,385,3,43.45,2.88,213,3,3,0,424
-LGA,feed,baseline,No response,1001,4265.26,11.73,38.47,67,7.35,27,48.74,375,0,31.37,2.36,103,0,0,0,368
-LGA,feed,playbook,Manual coordination procedures,1001,2455.4,3.33,13.71,6,1.09,7,57.95,362,0,16.95,1.32,7,0,0,0,368
-LGA,feed,aeroflo,Manual coordination procedures,1001,1276.99,3.47,10.71,0,2.1,9,59,386,0,16.33,1.06,0,0,0,0,368
-LGA,feed,baseline,No response,1002,11793.06,25.53,48.46,117,26.78,54,40.67,354,1,25.12,1.23,153,1,1,0,355
-LGA,feed,playbook,Manual coordination procedures,1002,5649.75,11.74,31.85,76,13.48,35,49.71,354,0,23.25,0.73,93,0,0,0,355
-LGA,feed,aeroflo,Manual coordination procedures,1002,5840.89,11.54,29.72,76,13.16,34,49.9,371,0,23.25,0.72,97,0,0,0,355
-LGA,feed,baseline,No response,1003,11980.43,25.63,45.45,144,24.29,48,48.63,389,0,32,2.91,198,0,2,0,376
-LGA,feed,playbook,Manual coordination procedures,1003,6030.72,11.9,24.91,88,10.22,28,58.71,382,0,27.63,1.98,107,0,0,0,376
-LGA,feed,aeroflo,Manual coordination procedures,1003,6527.9,10.83,28.62,69,10.09,30,59.53,375,0,27.63,1.69,83,0,0,0,376
-LGA,feed,baseline,No response,1004,5081.36,16.16,44.03,86,8.73,31,47.26,347,0,33.25,2.88,125,0,0,0,382
-LGA,feed,playbook,Manual coordination procedures,1004,2778.79,7.29,22.11,46,5.2,22,54.58,368,0,27,1.88,55,0,0,0,382
-LGA,feed,aeroflo,Manual coordination procedures,1004,3383.48,8.23,23.05,50,7.3,25,54.84,353,0,26.38,1.71,63,0,0,0,382
-LGA,feed,baseline,No response,1005,13432.9,30.98,50.15,152,25.56,48,47.97,388,0,33.25,3.24,211,0,1,0,405
-LGA,feed,playbook,Manual coordination procedures,1005,9286.76,18.72,33.03,136,16.73,33,58.03,424,0,29.5,2.42,190,0,0,0,405
-LGA,feed,aeroflo,Manual coordination procedures,1005,7861.5,17.8,32.64,132,14.55,32,59.21,397,0,29.5,2.27,167,0,0,0,405
-LGA,feed,baseline,No response,1006,8450.44,20.07,42.21,116,16.23,36,49.6,381,0,31.37,2.89,163,0,1,0,363
-LGA,feed,playbook,Manual coordination procedures,1006,4625.88,8.6,20.26,43,7.01,18,59.66,372,0,27.63,2.01,50,0,0,0,363
-LGA,feed,aeroflo,Manual coordination procedures,1006,3215.24,7.23,16.79,25,6.13,17,61.13,392,0,27,1.7,27,0,0,0,363
-LGA,feed,baseline,No response,1007,7334.92,19.66,41.36,96,14.3,39,49.28,357,0,32,2.73,140,0,1,0,377
-LGA,feed,playbook,Manual coordination procedures,1007,3139.63,8.58,20.54,49,5.75,21,59.36,365,0,27.63,1.94,58,0,0,0,377
-LGA,feed,aeroflo,Manual coordination procedures,1007,3775.9,7.84,19.22,34,5.54,19,59.99,349,0,27,1.83,38,0,0,0,377
-LGA,feed,baseline,No response,1008,5644.12,14.32,37.63,99,10.75,26,46.55,371,0,30.75,2.39,134,0,0,0,359
-LGA,feed,playbook,Manual coordination procedures,1008,4494.31,6.39,17.11,19,6.29,18,54.76,357,0,23.25,1.32,19,0,0,0,359
-LGA,feed,aeroflo,Manual coordination procedures,1008,3756.37,4.95,15.93,11,4.9,17,54.82,358,0,22.63,1.12,11,0,0,0,359
-LGA,feed,baseline,No response,1009,5676.38,14.53,31.88,86,12.46,32,43.43,342,0,28.88,2.08,124,0,0,0,383
-LGA,feed,playbook,Manual coordination procedures,1009,2933.75,5.88,20,21,6.29,21,53.15,381,0,24.5,1.02,23,0,0,0,383
-LGA,feed,aeroflo,Manual coordination procedures,1009,1148.4,2.5,8.78,0,2.56,11,54.22,361,0,19.48,0.77,0,0,0,0,383
-LGA,feed,baseline,No response,1010,7912.17,23.5,51.98,109,12.86,33,46.82,370,0,34.5,3.62,165,0,1,0,376
-LGA,feed,playbook,Manual coordination procedures,1010,4392.8,13.16,32.44,84,6.7,19,56.92,378,0,30.75,2.8,113,0,0,0,376
-LGA,feed,aeroflo,Manual coordination procedures,1010,3440.46,11.12,29.49,65,4.85,15,58.4,374,0,29.5,2.5,86,0,0,0,376
-LGA,feed,baseline,No response,1011,7664.63,19.57,46.16,111,13.51,32,48.59,385,0,33.25,2.98,155,0,0,0,383
-LGA,feed,playbook,Manual coordination procedures,1011,3726.09,7.8,24.34,37,4.59,16,58.4,377,0,25.75,2.1,49,0,0,0,383
-LGA,feed,aeroflo,Manual coordination procedures,1011,3285.15,7.04,20.34,26,5.13,18,59.12,381,0,25.12,1.77,37,0,0,0,383
-LGA,feed,baseline,No response,1012,16034.28,40.58,63.37,152,27.22,54,49.14,388,2,36.38,3.79,195,2,4,0,383
-LGA,feed,playbook,Manual coordination procedures,1012,10276.71,24.51,42.54,137,14.98,34,59.2,376,0,32.63,3.33,198,0,0,0,383
-LGA,feed,aeroflo,Manual coordination procedures,1012,9138.88,21.81,40.86,121,13.08,32,60.7,377,0,32.63,3.06,179,0,1,0,383
-LGA,feed,baseline,No response,1013,16310.94,38.04,58.63,176,27.91,53,48.32,402,2,35.13,3.76,231,2,7,0,394
-LGA,feed,playbook,Manual coordination procedures,1013,10540.24,18.4,38.02,108,12.62,33,58.38,372,0,31.37,3.15,157,0,0,0,394
-LGA,feed,aeroflo,Manual coordination procedures,1013,7680.8,17.16,37.38,100,10.95,34,59.87,393,0,30.75,2.88,156,0,0,0,394
-LGA,feed,baseline,No response,1014,15029.58,30.56,49.95,178,28.74,52,47.51,401,2,31.37,2.98,241,2,1,0,411
-LGA,feed,playbook,Manual coordination procedures,1014,6077.89,11.21,22.54,78,9.15,25,57.47,391,0,27,1.98,89,0,0,0,411
-LGA,feed,aeroflo,Manual coordination procedures,1014,7721.04,10.82,26.26,60,9.96,29,58.74,377,0,27,1.68,66,0,0,0,411
-LGA,feed,baseline,No response,1015,13087.77,27.67,43.88,150,25.71,44,44.84,393,0,30.13,2.29,196,0,1,0,375
-LGA,feed,playbook,Manual coordination procedures,1015,4551.73,8.46,18.8,40,9.36,21,54.89,401,0,25.75,1.08,44,0,0,0,375
-LGA,feed,aeroflo,Manual coordination procedures,1015,5857.84,9.16,23.43,52,9.64,25,55.8,382,0,25.12,0.97,61,0,0,0,375
-LGA,feed,baseline,No response,1016,11142.19,28.87,48.73,149,19.24,38,47.72,386,0,34.5,3.26,198,0,1,0,381
-LGA,feed,playbook,Manual coordination procedures,1016,6429.35,13.9,27.66,101,8.11,19,57.82,373,0,30.13,2.59,141,0,0,0,381
-LGA,feed,aeroflo,Manual coordination procedures,1016,5119.6,9.24,23.92,63,4.55,15,58.85,368,0,29.5,2.31,83,0,0,0,381
-LGA,feed,baseline,No response,1017,9215.83,23.11,48.87,139,17.26,34,48.88,376,0,32.63,3.04,189,0,1,0,357
-LGA,feed,playbook,Manual coordination procedures,1017,5989.67,8.27,29.33,35,5.42,16,58.93,350,0,26.68,2.22,50,0,0,0,357
-LGA,feed,aeroflo,Manual coordination procedures,1017,2518.33,6.72,25.26,28,4.41,15,60.37,378,0,27.63,1.93,38,0,0,0,357
-LGA,feed,baseline,No response,1018,9455.23,22.24,40.89,121,19.14,43,45.01,371,0,30.75,2.62,178,0,1,0,351
-LGA,feed,playbook,Manual coordination procedures,1018,6768.9,10.67,24.1,67,9.91,27,54.96,352,0,27.63,1.66,84,0,0,0,351
-LGA,feed,aeroflo,Manual coordination procedures,1018,5559.55,9.68,25.33,60,9.23,28,56.49,360,0,27,1.39,75,0,0,0,351
-LGA,feed,baseline,No response,1019,9652.94,25.62,52.4,137,16.44,37,48.43,384,0,34.5,3.34,199,0,0,0,388
-LGA,feed,playbook,Manual coordination procedures,1019,6446.47,15.53,29.68,111,10.26,23,58.51,417,0,30.13,2.61,152,0,0,0,388
-LGA,feed,aeroflo,Manual coordination procedures,1019,4828.49,13.33,29.63,91,7.65,23,59.51,389,0,29.5,2.48,125,0,1,0,388
-LGA,feed,baseline,No response,1020,8187.81,18.83,41.18,109,15.86,38,48.2,385,0,32,2.52,159,0,0,0,424
-LGA,feed,playbook,Manual coordination procedures,1020,4352.54,9.4,19.56,43,8.58,22,58.01,392,0,27.63,1.59,46,0,0,0,424
-LGA,feed,aeroflo,Manual coordination procedures,1020,3150.41,7.55,19.92,38,5.69,23,58.07,392,0,27.63,1.59,46,0,0,0,424
-LGA,power,baseline,No response,1001,10151.07,25.38,61.56,99,19.55,52,39.96,358,3,61.22,2.19,128,3,1,0,368
-LGA,power,playbook,Activate backup communications + Manual coordination procedures,1001,11070.52,26.63,54.56,113,21.79,49,42.91,373,0,45.63,2.07,150,0,1,0,368
-LGA,power,aeroflo,Activate backup communications + Manual coordination procedures,1001,11070.52,26.63,54.56,113,21.79,49,42.91,373,0,45.63,2.07,150,0,1,0,368
-LGA,power,baseline,No response,1002,14278.74,30.34,52.98,116,26.61,55,31.38,333,21,56.21,1.59,139,21,1,0,355
-LGA,power,playbook,Activate backup communications + Manual coordination procedures,1002,12539.44,26.63,51.47,103,24.62,55,34.42,333,16,41.7,1.57,129,16,1,0,355
-LGA,power,aeroflo,Activate backup communications + Manual coordination procedures,1002,12539.44,26.63,51.47,103,24.62,55,34.42,333,16,41.7,1.57,129,16,1,0,355
-LGA,power,baseline,No response,1003,16278.6,34.15,60.96,144,30.22,55,40.25,359,17,59.97,2.31,171,17,1,0,376
-LGA,power,playbook,Activate backup communications + Manual coordination procedures,1003,12364.79,25.26,55.45,101,22.63,55,43.86,351,9,45.63,2.22,137,9,1,0,376
-LGA,power,aeroflo,Activate backup communications + Manual coordination procedures,1003,12364.79,25.26,55.45,101,22.63,55,43.86,351,9,45.63,2.22,137,9,1,0,376
-LGA,power,baseline,No response,1004,11910.37,29.93,69.03,111,21.67,55,37.42,339,11,61.84,2.55,140,11,2,0,382
-LGA,power,playbook,Activate backup communications + Manual coordination procedures,1004,12747.49,29.44,59.68,111,23.3,55,39.85,358,10,45.07,2.41,144,10,0,0,382
-LGA,power,aeroflo,Activate backup communications + Manual coordination procedures,1004,12747.49,29.44,59.68,111,23.3,55,39.85,358,10,45.07,2.41,144,10,0,0,382
-LGA,power,baseline,No response,1005,14441.48,33.56,70.99,134,23.9,55,39.37,354,18,63.09,2.71,168,18,4,0,405
-LGA,power,playbook,Activate backup communications + Manual coordination procedures,1005,14280.66,33.12,63.31,133,22.84,55,42.91,374,14,48.45,2.67,173,14,3,0,405
-LGA,power,aeroflo,Activate backup communications + Manual coordination procedures,1005,14280.66,33.12,63.31,133,22.84,55,42.91,374,14,48.45,2.67,173,14,3,0,405
-LGA,power,baseline,No response,1006,13596.37,31.99,66.19,129,27.74,54,41.57,358,4,61.22,2.46,156,4,4,0,363
-LGA,power,playbook,Activate backup communications + Manual coordination procedures,1006,9723.48,25.01,57.38,95,19.08,49,45.12,363,0,46.2,2.38,135,0,2,0,363
-LGA,power,aeroflo,Activate backup communications + Manual coordination procedures,1006,9723.48,25.01,57.38,95,19.08,49,45.12,363,0,46.2,2.38,135,0,2,0,363
-LGA,power,baseline,No response,1007,10333.34,26.26,64.22,85,18.58,53,40.48,342,9,61.22,2.36,123,9,1,0,377
-LGA,power,playbook,Activate backup communications + Manual coordination procedures,1007,9966.98,25.79,56.46,95,18.6,55,43.95,349,5,46.2,2.28,126,5,0,0,377
-LGA,power,aeroflo,Activate backup communications + Manual coordination procedures,1007,9966.98,25.79,56.46,95,18.6,55,43.95,349,5,46.2,2.28,126,5,0,0,377
-LGA,power,baseline,No response,1008,13701.23,32.08,60.47,119,27.25,54,36.5,346,9,58.72,2.04,154,9,3,0,359
-LGA,power,playbook,Activate backup communications + Manual coordination procedures,1008,13627.54,29.89,54.62,110,26.12,55,39.83,333,5,43.38,1.88,150,5,2,0,359
-LGA,power,aeroflo,Activate backup communications + Manual coordination procedures,1008,13627.54,29.89,54.62,110,26.12,55,39.83,333,5,43.38,1.88,150,5,2,0,359
-LGA,power,baseline,No response,1009,11070.87,25.76,52.6,105,22.61,51,35.45,343,7,58.09,1.9,133,7,2,0,383
-LGA,power,playbook,Activate backup communications + Manual coordination procedures,1009,11370.77,26.93,46.76,115,24.65,51,38.64,341,2,42.82,1.75,139,2,1,0,383
-LGA,power,aeroflo,Activate backup communications + Manual coordination procedures,1009,11370.77,26.93,46.76,115,24.65,51,38.64,341,2,42.82,1.75,139,2,1,0,383
-LGA,power,baseline,No response,1010,13866.2,34.99,74.76,127,23.58,55,39.06,360,10,63.72,2.9,167,10,6,0,376
-LGA,power,playbook,Activate backup communications + Manual coordination procedures,1010,13805.85,34.87,66.98,144,23.23,54,42.59,372,7,48.45,2.75,188,7,4,0,376
-LGA,power,aeroflo,Activate backup communications + Manual coordination procedures,1010,13805.85,34.87,66.98,144,23.23,54,42.59,372,7,48.45,2.75,188,7,4,0,376
-LGA,power,baseline,No response,1011,16812.31,35.29,66.34,151,33.66,54,40.42,367,9,60.59,2.33,181,9,1,0,383
-LGA,power,playbook,Activate backup communications + Manual coordination procedures,1011,16854.88,36.2,56.52,152,34.36,54,43.8,376,3,45.63,2.21,192,3,2,0,383
-LGA,power,aeroflo,Activate backup communications + Manual coordination procedures,1011,16854.88,36.2,56.52,152,34.36,54,43.8,376,3,45.63,2.21,192,3,2,0,383
-LGA,power,baseline,No response,1012,17267.92,41.03,79.76,136,27.58,55,40.76,358,21,64.96,2.94,167,21,5,0,383
-LGA,power,playbook,Activate backup communications + Manual coordination procedures,1012,16366.57,39.71,73.09,141,25.58,55,44.31,370,16,49.57,2.97,178,16,2,0,383
-LGA,power,aeroflo,Activate backup communications + Manual coordination procedures,1012,16366.57,39.71,73.09,141,25.58,55,44.31,370,16,49.57,2.97,178,16,2,0,383
-LGA,power,baseline,No response,1013,16025.5,37.76,75.74,137,25.91,55,39.9,368,16,63.72,2.84,169,16,4,0,394
-LGA,power,playbook,Activate backup communications + Manual coordination procedures,1013,14561.11,35.43,71.06,139,24.1,54,43.38,370,11,48.45,2.86,174,11,5,0,394
-LGA,power,aeroflo,Activate backup communications + Manual coordination procedures,1013,14561.11,35.43,71.06,139,24.1,54,43.38,370,11,48.45,2.86,174,11,5,0,394
-LGA,power,baseline,No response,1014,16457.41,33.18,62.27,133,29.3,55,38.8,361,21,60.59,2.44,165,21,2,0,411
-LGA,power,playbook,Activate backup communications + Manual coordination procedures,1014,15943.87,32.65,55.46,141,29.59,55,42.44,373,13,45.63,2.3,179,13,3,0,411
-LGA,power,aeroflo,Activate backup communications + Manual coordination procedures,1014,15943.87,32.65,55.46,141,29.59,55,42.44,373,13,45.63,2.3,179,13,3,0,411
-LGA,power,baseline,No response,1015,19743.86,41.5,55.76,146,40.76,55,35.99,354,12,59.34,1.96,182,12,3,0,375
-LGA,power,playbook,Activate backup communications + Manual coordination procedures,1015,16220.97,36.92,52.76,145,32.56,54,39.1,363,5,45.63,1.94,181,5,3,0,375
-LGA,power,aeroflo,Activate backup communications + Manual coordination procedures,1015,16220.97,36.92,52.76,145,32.56,54,39.1,363,5,45.63,1.94,181,5,3,0,375
-LGA,power,baseline,No response,1016,16328.86,37.47,68.98,154,31.68,53,39.62,367,6,62.46,2.46,190,6,6,0,381
-LGA,power,playbook,Activate backup communications + Manual coordination procedures,1016,15533.84,37.23,61.81,151,29.65,53,43.22,377,1,47.32,2.43,182,1,2,0,381
-LGA,power,aeroflo,Activate backup communications + Manual coordination procedures,1016,15533.84,37.23,61.81,151,29.65,53,43.22,377,1,47.32,2.43,182,1,2,0,381
-LGA,power,baseline,No response,1017,13109.5,30.94,72.44,135,24.56,53,40.65,362,7,61.22,2.41,171,7,3,0,357
-LGA,power,playbook,Activate backup communications + Manual coordination procedures,1017,12012.6,28.68,65.34,120,22.8,52,43.97,356,1,46.76,2.37,157,1,1,0,357
-LGA,power,aeroflo,Activate backup communications + Manual coordination procedures,1017,12012.6,28.68,65.34,120,22.8,52,43.97,356,1,46.76,2.37,157,1,1,0,357
-LGA,power,baseline,No response,1018,11786.11,27.1,59.79,89,20.71,55,36.63,339,16,60.59,1.97,119,16,2,0,351
-LGA,power,playbook,Activate backup communications + Manual coordination procedures,1018,10569.88,25.05,54.4,88,20.7,55,40.08,351,6,45.07,1.86,121,6,1,0,351
-LGA,power,aeroflo,Activate backup communications + Manual coordination procedures,1018,10569.88,25.05,54.4,88,20.7,55,40.08,351,6,45.07,1.86,121,6,1,0,351
-LGA,power,baseline,No response,1019,17487.3,38.31,75.4,155,30.63,55,39.29,372,15,63.72,2.61,193,15,3,0,388
-LGA,power,playbook,Activate backup communications + Manual coordination procedures,1019,14210.16,34.18,66.99,135,23.84,55,42.77,372,10,47.88,2.58,171,10,2,0,388
-LGA,power,aeroflo,Activate backup communications + Manual coordination procedures,1019,14210.16,34.18,66.99,135,23.84,55,42.77,372,10,47.88,2.58,171,10,2,0,388
-LGA,power,baseline,No response,1020,15917.13,33.77,68.3,152,29.43,55,37.93,368,13,61.84,2.25,184,13,1,0,424
-LGA,power,playbook,Activate backup communications + Manual coordination procedures,1020,18171.79,37.14,58.39,153,35.96,54,41.28,377,8,46.2,2.17,188,8,2,0,424
-LGA,power,aeroflo,Activate backup communications + Manual coordination procedures,1020,18171.79,37.14,58.39,153,35.96,54,41.28,377,8,46.2,2.17,188,8,2,0,424
-LGA,surface,baseline,No response,1001,360.17,1.83,8.49,0,0.19,2,60.08,336,0,4.7,0.98,0,0,0,0,368
-LGA,surface,playbook,Runway configuration change,1001,360.17,1.83,8.49,0,0.19,2,60.08,336,0,4.7,0.98,0,0,0,0,368
-LGA,surface,aeroflo,No response (advisor found none that helps),1001,360.17,1.83,8.49,0,0.19,2,60.08,336,0,4.7,0.98,0,0,0,0,368
-LGA,surface,baseline,No response,1002,2392.83,5.12,16.07,19,5.58,19,48.48,353,0,23.25,0.56,19,0,0,0,355
-LGA,surface,playbook,Runway configuration change,1002,2392.83,5.12,16.07,19,5.58,19,48.48,353,0,23.25,0.56,19,0,0,0,355
-LGA,surface,aeroflo,No response (advisor found none that helps),1002,2392.83,5.12,16.07,19,5.58,19,48.48,353,0,23.25,0.56,19,0,0,0,355
-LGA,surface,baseline,No response,1003,1747.43,4.59,14.92,9,3.46,13,62.9,358,0,23.25,1.39,9,0,0,0,376
-LGA,surface,playbook,Runway configuration change,1003,1747.43,4.59,14.92,9,3.46,13,62.9,358,0,23.25,1.39,9,0,0,0,376
-LGA,surface,aeroflo,No response (advisor found none that helps),1003,1747.43,4.59,14.92,9,3.46,13,62.9,358,0,23.25,1.39,9,0,0,0,376
-LGA,surface,baseline,No response,1004,1787.94,5.34,19.11,21,3.31,15,54.35,347,0,23.25,1.46,23,0,0,0,382
-LGA,surface,playbook,Runway configuration change,1004,1787.94,5.34,19.11,21,3.31,15,54.35,347,0,23.25,1.46,23,0,0,0,382
-LGA,surface,aeroflo,No response (advisor found none that helps),1004,1787.94,5.34,19.11,21,3.31,15,54.35,347,0,23.25,1.46,23,0,0,0,382
-LGA,surface,baseline,No response,1005,2995.2,7.15,20.35,31,5.2,15,62.49,401,0,26.38,1.61,36,0,0,0,405
-LGA,surface,playbook,Runway configuration change,1005,2995.2,7.15,20.35,31,5.2,15,62.49,401,0,26.38,1.61,36,0,0,0,405
-LGA,surface,aeroflo,No response (advisor found none that helps),1005,2995.2,7.15,20.35,31,5.2,15,62.49,401,0,26.38,1.61,36,0,0,0,405
-LGA,surface,baseline,No response,1006,892.65,3.05,10.97,2,1.1,6,63.1,376,0,11.93,1.58,2,0,0,0,363
-LGA,surface,playbook,Runway configuration change,1006,892.65,3.05,10.97,2,1.1,6,63.1,376,0,11.93,1.58,2,0,0,0,363
-LGA,surface,aeroflo,No response (advisor found none that helps),1006,892.65,3.05,10.97,2,1.1,6,63.1,376,0,11.93,1.58,2,0,0,0,363
-LGA,surface,baseline,No response,1007,896.29,3.24,12.76,8,1.09,6,63.64,367,0,15.08,1.57,11,0,0,0,377
-LGA,surface,playbook,Runway configuration change,1007,896.29,3.24,12.76,8,1.09,6,63.64,367,0,15.08,1.57,11,0,0,0,377
-LGA,surface,aeroflo,No response (advisor found none that helps),1007,896.29,3.24,12.76,8,1.09,6,63.64,367,0,15.08,1.57,11,0,0,0,377
-LGA,surface,baseline,No response,1008,861.3,2.92,10.79,0,1.34,7,54.49,350,0,15.4,1.05,0,0,0,0,359
-LGA,surface,playbook,Runway configuration change,1008,861.3,2.92,10.79,0,1.34,7,54.49,350,0,15.4,1.05,0,0,0,0,359
-LGA,surface,aeroflo,No response (advisor found none that helps),1008,861.3,2.92,10.79,0,1.34,7,54.49,350,0,15.4,1.05,0,0,0,0,359
-LGA,surface,baseline,No response,1009,744.67,2.22,8.88,0,1.28,6,52.99,360,0,15.4,0.78,0,0,0,0,383
-LGA,surface,playbook,Runway configuration change,1009,744.67,2.22,8.88,0,1.28,6,52.99,360,0,15.4,0.78,0,0,0,0,383
-LGA,surface,aeroflo,No response (advisor found none that helps),1009,744.67,2.22,8.88,0,1.28,6,52.99,360,0,15.4,0.78,0,0,0,0,383
-LGA,surface,baseline,No response,1010,1366.57,4.73,17.88,24,1.65,7,61.69,380,0,16.33,1.75,27,0,0,0,376
-LGA,surface,playbook,Runway configuration change,1010,1366.57,4.73,17.88,24,1.65,7,61.69,380,0,16.33,1.75,27,0,0,0,376
-LGA,surface,aeroflo,No response (advisor found none that helps),1010,1366.57,4.73,17.88,24,1.65,7,61.69,380,0,16.33,1.75,27,0,0,0,376
-LGA,surface,baseline,No response,1011,1140.87,3.77,16.3,12,1.54,6,60.15,375,0,13.2,1.55,17,0,0,0,383
-LGA,surface,playbook,Runway configuration change,1011,1140.87,3.77,16.3,12,1.54,6,60.15,375,0,13.2,1.55,17,0,0,0,383
-LGA,surface,aeroflo,No response (advisor found none that helps),1011,1140.87,3.77,16.3,12,1.54,6,60.15,375,0,13.2,1.55,17,0,0,0,383
-LGA,surface,baseline,No response,1012,6574.94,17.93,35.89,125,12,30,63.89,366,0,32,2.3,172,0,1,0,383
-LGA,surface,playbook,Runway configuration change,1012,6574.94,17.93,35.89,125,12,30,63.89,366,0,32,2.3,172,0,1,0,383
-LGA,surface,aeroflo,No response (advisor found none that helps),1012,6574.94,17.93,35.89,125,12,30,63.89,366,0,32,2.3,172,0,1,0,383
-LGA,surface,baseline,No response,1013,5154.61,12.52,27.5,102,8.38,23,62.81,411,0,29.5,1.91,127,0,0,0,394
-LGA,surface,playbook,Runway configuration change,1013,5154.61,12.52,27.5,102,8.38,23,62.81,411,0,29.5,1.91,127,0,0,0,394
-LGA,surface,aeroflo,No response (advisor found none that helps),1013,5154.61,12.52,27.5,102,8.38,23,62.81,411,0,29.5,1.91,127,0,0,0,394
-LGA,surface,baseline,No response,1014,1543.76,4.3,14.66,10,2.13,8,61.48,411,0,16.02,1.5,12,0,0,0,411
-LGA,surface,playbook,Runway configuration change,1014,1543.76,4.3,14.66,10,2.13,8,61.48,411,0,16.02,1.5,12,0,0,0,411
-LGA,surface,aeroflo,No response (advisor found none that helps),1014,1543.76,4.3,14.66,10,2.13,8,61.48,411,0,16.02,1.5,12,0,0,0,411
-LGA,surface,baseline,No response,1015,2099.7,4.36,14.35,8,4.13,13,56.88,397,0,24.5,0.59,8,0,0,0,375
-LGA,surface,playbook,Runway configuration change,1015,2099.7,4.36,14.35,8,4.13,13,56.88,397,0,24.5,0.59,8,0,0,0,375
-LGA,surface,aeroflo,No response (advisor found none that helps),1015,2099.7,4.36,14.35,8,4.13,13,56.88,397,0,24.5,0.59,8,0,0,0,375
-LGA,surface,baseline,No response,1016,1366.88,4.06,19.14,16,1.88,7,62.81,397,0,19.45,1.69,20,0,0,0,381
-LGA,surface,playbook,Runway configuration change,1016,1366.88,4.06,19.14,16,1.88,7,62.81,397,0,19.45,1.69,20,0,0,0,381
-LGA,surface,aeroflo,No response (advisor found none that helps),1016,1366.88,4.06,19.14,16,1.88,7,62.81,397,0,19.45,1.69,20,0,0,0,381
-LGA,surface,baseline,No response,1017,1334.83,3.96,14.92,8,2.58,12,63.35,341,0,20.1,1.5,8,0,0,0,357
-LGA,surface,playbook,Runway configuration change,1017,1334.83,3.96,14.92,8,2.58,12,63.35,341,0,20.1,1.5,8,0,0,0,357
-LGA,surface,aeroflo,No response (advisor found none that helps),1017,1334.83,3.96,14.92,8,2.58,12,63.35,341,0,20.1,1.5,8,0,0,0,357
-LGA,surface,baseline,No response,1018,1891.52,4.85,13.3,3,3.83,11,57.3,357,0,22.63,1.11,3,0,0,0,351
-LGA,surface,playbook,Runway configuration change,1018,1891.52,4.85,13.3,3,3.83,11,57.3,357,0,22.63,1.11,3,0,0,0,351
-LGA,surface,aeroflo,No response (advisor found none that helps),1018,1891.52,4.85,13.3,3,3.83,11,57.3,357,0,22.63,1.11,3,0,0,0,351
-LGA,surface,baseline,No response,1019,2166.47,5.71,20.42,21,2.98,9,63.08,426,0,22.3,1.77,30,0,0,0,388
-LGA,surface,playbook,Runway configuration change,1019,2166.47,5.71,20.42,21,2.98,9,63.08,426,0,22.3,1.77,30,0,0,0,388
-LGA,surface,aeroflo,No response (advisor found none that helps),1019,2166.47,5.71,20.42,21,2.98,9,63.08,426,0,22.3,1.77,30,0,0,0,388
-LGA,surface,baseline,No response,1020,2250.23,5.19,14.62,9,4.03,13,60.91,401,0,22.63,1.06,9,0,0,0,424
-LGA,surface,playbook,Runway configuration change,1020,2250.23,5.19,14.62,9,4.03,13,60.91,401,0,22.63,1.06,9,0,0,0,424
-LGA,surface,aeroflo,No response (advisor found none that helps),1020,2250.23,5.19,14.62,9,4.03,13,60.91,401,0,22.63,1.06,9,0,0,0,424
+airport,disruption,policy,response,seed,score,scoreChange,scorePctChange,scorePctStatus,scoreOutcome,avgJfkDep,p95JfkDep,jfkLate,avgJfkHold,p95JfkHold,thr,ops,focusDiverted,peakRisk,groundMin,avgNet,late,diverted,impacted
+LGA,weather,baseline,No response,1001,2689.663,0,0,ok,unchanged,6.706,16.664,14,5.159,16,57.403,372,0,36.725,0,1.532,15,0,0
+LGA,weather,playbook,Ground delay program,1001,13471.406,10781.743,400.859,ok,worse,17.738,85.079,52,5.859,19,54.116,363,0,29.5,7608,4.76,99,0,4
+LGA,weather,aeroflo,Runway configuration change,1001,1005.503,-1684.16,-62.616,ok,improved,1.997,5.532,0,2,6,59.652,401,0,22.925,0,0.699,0,0,0
+LGA,weather,baseline,No response,1002,8262.613,0,0,ok,unchanged,18.507,45.975,81,20.164,51,49.536,338,0,33.6,0,1.614,97,0,0
+LGA,weather,playbook,Ground delay program,1002,13158.223,4895.611,59.25,ok,worse,21.532,84.04,76,14.606,47,49.558,339,0,33.6,5793,4.67,132,0,5
+LGA,weather,aeroflo,Runway configuration change,1002,6908.691,-1353.922,-16.386,ok,improved,15.357,38.684,75,16.837,44,54.309,339,0,32.975,0,1.434,93,0,1
+LGA,weather,baseline,No response,1003,8914.273,0,0,ok,unchanged,18.145,42.523,99,19.064,47,57.116,383,0,35.475,0,2.334,129,0,1
+LGA,weather,playbook,Ground delay program,1003,17291.707,8377.435,93.978,ok,worse,23.194,83.786,96,11.892,42,57.061,392,0,35.475,9244,6.834,178,0,10
+LGA,weather,aeroflo,Runway configuration change,1003,3951.898,-4962.375,-55.668,ok,improved,7.925,24.198,40,8.551,29,62.884,383,0,34.225,0,1.561,42,0,0
+LGA,weather,baseline,No response,1004,5741.282,0,0,ok,unchanged,14.394,36.505,84,12.162,39,53.762,351,0,35.475,0,2.21,106,0,1
+LGA,weather,playbook,Ground delay program,1004,13294.863,7553.58,131.566,ok,worse,18.982,66.432,89,7.253,34,53.359,359,0,35.475,7955,5.473,156,0,8
+LGA,weather,aeroflo,Runway configuration change,1004,4410.707,-1330.575,-23.176,ok,improved,9.322,27.227,50,9.408,30,57.586,375,0,32.35,0,1.564,59,0,0
+LGA,weather,baseline,No response,1005,11397.385,0,0,ok,unchanged,24.9,47.745,138,21.897,48,57.696,391,1,38.6,0,3.441,186,1,1
+LGA,weather,playbook,Ground delay program,1005,15206.244,3808.859,33.419,ok,worse,24.191,75.091,115,13.695,41,57.685,403,0,38.6,6198,5.905,189,0,4
+LGA,weather,aeroflo,Runway configuration change,1005,7025.131,-4372.254,-38.362,ok,improved,15.026,31.18,100,13.673,34,63.569,396,0,36.725,0,2.578,127,0,0
+LGA,weather,baseline,No response,1006,4747.546,0,0,ok,unchanged,11.538,27.307,80,10.369,31,58.934,353,0,36.1,0,2.125,94,0,0
+LGA,weather,playbook,Ground delay program,1006,11939.336,7191.791,151.484,ok,worse,17.081,66.938,84,6.389,27,58.381,350,0,36.1,6853,4.992,137,0,4
+LGA,weather,aeroflo,Runway configuration change,1006,1499.909,-3247.637,-68.407,ok,improved,3.392,10.904,1,2.942,13,64.569,385,0,32.235,0,1.153,1,0,0
+LGA,weather,baseline,No response,1007,5526.849,0,0,ok,unchanged,13.763,34.002,78,11.368,37,57.442,360,0,36.725,0,2.477,117,0,0
+LGA,weather,playbook,Ground delay program,1007,16414.02,10887.171,196.987,ok,worse,22.723,72.26,104,9.267,34,56.481,373,0,36.725,9588,5.95,183,0,6
+LGA,weather,aeroflo,Runway configuration change,1007,4143.06,-1383.789,-25.038,ok,improved,8.711,24.085,53,8.172,27,63.315,395,0,33.6,0,1.684,58,0,0
+LGA,weather,baseline,No response,1008,6107.798,0,0,ok,unchanged,13.317,32.03,76,13.397,35,53.989,365,0,33.6,0,1.472,86,0,0
+LGA,weather,playbook,Ground delay program,1008,16198.579,10090.781,165.211,ok,worse,17.585,80.019,62,7.614,26,53.392,343,0,33.6,8581,4.982,115,0,7
+LGA,weather,aeroflo,Runway configuration change,1008,6215.604,107.806,1.765,ok,unchanged,5.346,18.001,17,6.416,22,57.575,334,0,32.975,0,0.976,17,0,0
+LGA,weather,baseline,No response,1009,3644.897,0,0,ok,unchanged,8.213,25.997,39,8.895,30,53.304,337,0,33.6,0,1.34,48,0,0
+LGA,weather,playbook,Ground delay program,1009,10960.274,7315.377,200.702,ok,worse,13.788,68.215,45,5.757,21,51.066,335,0,34.225,6972,3.947,83,0,4
+LGA,weather,aeroflo,Runway configuration change,1009,2448.922,-1195.975,-32.812,ok,improved,4.648,16.882,12,6.177,21,57.265,353,0,32.975,0,0.929,12,0,0
+LGA,weather,baseline,No response,1010,6466.952,0,0,ok,unchanged,15.795,33.96,93,11.29,31,57.586,395,0,38.6,0,3.074,139,0,1
+LGA,weather,playbook,Ground delay program,1010,17926.183,11459.231,177.197,ok,worse,23.125,79.897,106,8.113,27,56.757,380,0,38.6,9464,6.669,191,0,7
+LGA,weather,aeroflo,Runway configuration change,1010,5085,-1381.951,-21.369,ok,improved,7.694,19.934,41,4.423,20,63.337,375,0,36.725,0,2.141,47,0,0
+LGA,weather,baseline,No response,1011,8299.631,0,0,ok,unchanged,17.023,29.662,132,16.677,32,57.359,396,0,35.645,0,2.038,148,0,0
+LGA,weather,playbook,Ground delay program,1011,13808.043,5508.412,66.369,ok,worse,18.49,66.323,94,8.09,30,56.801,379,0,35.475,5955,4.426,144,0,4
+LGA,weather,aeroflo,Runway configuration change,1011,4020.449,-4279.182,-51.559,ok,improved,6.522,19.572,25,6.605,23,61.436,389,0,32.975,0,1.302,28,0,0
+LGA,weather,baseline,No response,1012,12766.136,0,0,ok,unchanged,29.548,55.641,147,22.974,54,59.315,392,2,40.475,0,4.04,195,2,1
+LGA,weather,playbook,Ground delay program,1012,21056.595,8290.459,64.941,ok,worse,33.272,92.809,142,16.138,45,59.315,386,0,41.1,9207,8.129,251,0,9
+LGA,weather,aeroflo,Runway configuration change,1012,9415.361,-3350.775,-26.247,ok,improved,19.577,41.661,111,14.622,40,65.16,379,0,38.6,0,3.296,156,0,0
+LGA,weather,baseline,No response,1013,8502.763,0,0,ok,unchanged,22.24,47.58,104,16.23,49,58.586,365,0,39.225,0,3.854,160,0,2
+LGA,weather,playbook,Ground delay program,1013,17811.2,9308.437,109.475,ok,worse,28.246,77.365,128,14.325,47,58.58,397,0,39.85,7929,7.078,209,0,8
+LGA,weather,aeroflo,Runway configuration change,1013,6447.349,-2055.413,-24.173,ok,improved,15.348,34.627,93,11.871,32,64.403,389,0,37.975,0,3.057,126,0,1
+LGA,weather,baseline,No response,1014,7035.912,0,0,ok,unchanged,15.075,35.629,89,14.138,39,56.486,387,0,35.475,0,2.034,110,0,0
+LGA,weather,playbook,Ground delay program,1014,15135.496,8099.584,115.118,ok,worse,20.399,80.59,92,9.929,34,56.597,390,0,35.475,8259,5.642,168,0,3
+LGA,weather,aeroflo,Runway configuration change,1014,5901.698,-1134.214,-16.12,ok,improved,9.789,29.887,55,12.213,33,62.171,419,0,33.6,0,1.257,64,0,0
+LGA,weather,baseline,No response,1015,11557.479,0,0,ok,unchanged,22.751,41.431,138,23.569,45,54.066,395,0,34.85,0,1.782,155,0,0
+LGA,weather,playbook,Ground delay program,1015,17344.299,5786.82,50.07,ok,worse,20.393,67.36,90,11.834,38,54.149,360,0,34.85,6281,4.724,144,0,6
+LGA,weather,aeroflo,Runway configuration change,1015,7619.262,-3938.217,-34.075,ok,improved,13.945,28.956,99,15.393,32,59.519,408,0,34.225,0,1.267,115,0,0
+LGA,weather,baseline,No response,1016,6754.586,0,0,ok,unchanged,15.723,33.078,96,13.818,33,57.392,372,0,37.975,0,2.708,128,0,0
+LGA,weather,playbook,Ground delay program,1016,11721.332,4966.746,73.531,ok,worse,18.332,63.535,94,7.265,24,57.221,373,0,37.975,6259,4.914,154,0,2
+LGA,weather,aeroflo,Runway configuration change,1016,3617.948,-3136.638,-46.437,ok,improved,8.103,16.736,18,7.217,17,63.326,383,0,35.475,0,1.754,21,0,0
+LGA,weather,baseline,No response,1017,5922.13,0,0,ok,unchanged,14.657,29.169,99,12.494,30,58.536,355,0,36.725,0,2.356,120,0,1
+LGA,weather,playbook,Ground delay program,1017,14785.309,8863.179,149.662,ok,worse,20.856,86.253,87,6.812,24,57.591,336,0,36.725,7253,5.726,150,0,7
+LGA,weather,aeroflo,Runway configuration change,1017,2930.076,-2992.054,-50.523,ok,improved,6.838,18.265,26,5.968,18,64.287,371,0,34.85,0,1.634,26,0,0
+LGA,weather,baseline,No response,1018,4909.467,0,0,ok,unchanged,12.316,36.569,65,11.259,38,55.105,337,0,35.475,0,1.994,95,0,1
+LGA,weather,playbook,Ground delay program,1018,15953.834,11044.367,224.961,ok,worse,21.13,80.836,94,12.668,36,54.398,371,0,35.475,8506,4.994,167,0,4
+LGA,weather,aeroflo,Runway configuration change,1018,2610.332,-2299.135,-46.831,ok,improved,5.872,22.893,35,6.04,27,60.254,349,0,34.225,0,1.315,40,0,0
+LGA,weather,baseline,No response,1019,6213.158,0,0,ok,unchanged,16.102,36.952,93,11.67,37,57.873,370,0,39.225,0,3.078,131,0,0
+LGA,weather,playbook,Ground delay program,1019,16203.632,9990.474,160.795,ok,worse,25.503,83.025,118,8.746,31,57.177,380,0,39.225,8853,6.731,208,0,6
+LGA,weather,aeroflo,Runway configuration change,1019,7719.089,1505.931,24.238,ok,worse,15.296,25.851,123,14.162,27,63.265,423,0,36.1,0,2.246,134,0,0
+LGA,weather,baseline,No response,1020,8999.513,0,0,ok,unchanged,17.975,36.622,123,17.432,39,56.221,407,0,36.725,0,2.353,147,0,0
+LGA,weather,playbook,Ground delay program,1020,19372.07,10372.557,115.257,ok,worse,21.028,76.041,107,11.195,33,55.514,396,0,37.35,10572,5.995,171,0,8
+LGA,weather,aeroflo,Runway configuration change,1020,5465.454,-3534.059,-39.269,ok,improved,9.05,24.797,46,9.755,29,61.536,401,0,33.6,0,1.562,59,0,1
+LGA,runway,baseline,No response,1001,680.178,0,0,ok,unchanged,1.647,5.785,0,1.537,7,60.276,343,0,15.075,0,0.768,0,0,0
+LGA,runway,playbook,Runway configuration change,1001,750.501,70.323,10.339,ok,worse,1.807,6.426,0,1.418,6,60.967,381,0,11.625,0,0.671,0,0,0
+LGA,runway,aeroflo,Runway configuration change,1001,750.501,70.323,10.339,ok,worse,1.807,6.426,0,1.418,6,60.967,381,0,11.625,0,0.671,0,0,0
+LGA,runway,baseline,No response,1002,6181.834,0,0,ok,unchanged,13.511,36.813,74,14.851,41,52.818,344,0,24.5,0,1.196,95,0,1
+LGA,runway,playbook,Runway configuration change,1002,6454.122,272.288,4.405,ok,worse,12.992,35.093,71,14.098,39,54.243,375,0,24.5,0,1.149,88,0,0
+LGA,runway,aeroflo,Runway configuration change,1002,6454.122,272.288,4.405,ok,worse,12.992,35.093,71,14.098,39,54.243,375,0,24.5,0,1.149,88,0,0
+LGA,runway,baseline,No response,1003,4912.904,0,0,ok,unchanged,10.999,32.157,57,11.006,37,62.624,358,0,25.75,0,1.691,67,0,0
+LGA,runway,playbook,Runway configuration change,1003,3691.701,-1221.203,-24.857,ok,improved,7.584,24.725,35,7.604,29,64.42,390,0,25.125,0,1.458,40,0,0
+LGA,runway,aeroflo,Runway configuration change,1003,3691.701,-1221.203,-24.857,ok,improved,7.584,24.725,35,7.604,29,64.42,390,0,25.125,0,1.458,40,0,0
+LGA,runway,baseline,No response,1004,4580.454,0,0,ok,unchanged,10.046,31.627,43,10.47,36,56.917,354,0,23.25,0,1.407,56,0,0
+LGA,runway,playbook,Runway configuration change,1004,3456.795,-1123.659,-24.532,ok,improved,7.332,26.227,32,7.989,30,57.939,356,0,24.5,0,1.304,37,0,0
+LGA,runway,aeroflo,Runway configuration change,1004,3456.795,-1123.659,-24.532,ok,improved,7.332,26.227,32,7.989,30,57.939,356,0,24.5,0,1.304,37,0,0
+LGA,runway,baseline,No response,1005,7487.322,0,0,ok,unchanged,16.33,36.414,99,14.771,37,62.166,390,0,27,0,2.387,122,0,1
+LGA,runway,playbook,Runway configuration change,1005,5135.413,-2351.909,-31.412,ok,improved,11.075,29.045,66,9.985,30,64.492,395,0,27,0,2.094,85,0,0
+LGA,runway,aeroflo,Runway configuration change,1005,5135.413,-2351.909,-31.412,ok,improved,11.075,29.045,66,9.985,30,64.492,395,0,27,0,2.094,85,0,0
+LGA,runway,baseline,No response,1006,2934.972,0,0,ok,unchanged,6.019,13.086,4,5.727,15,63.409,403,0,24.5,0,1.529,4,0,0
+LGA,runway,playbook,Runway configuration change,1006,1890.116,-1044.855,-35.6,ok,improved,4.072,10.259,2,3.527,14,65.481,404,0,23.25,0,1.189,2,0,0
+LGA,runway,aeroflo,Runway configuration change,1006,1890.116,-1044.855,-35.6,ok,improved,4.072,10.259,2,3.527,14,65.481,404,0,23.25,0,1.189,2,0,0
+LGA,runway,baseline,No response,1007,3150.311,0,0,ok,unchanged,7.252,20.247,34,6.136,24,63.155,383,0,25.75,0,1.581,36,0,0
+LGA,runway,playbook,Runway configuration change,1007,2051.535,-1098.776,-34.878,ok,improved,4.399,15.048,10,4.231,18,64.79,384,0,24.5,0,1.253,10,0,0
+LGA,runway,aeroflo,Runway configuration change,1007,2051.535,-1098.776,-34.878,ok,improved,4.399,15.048,10,4.231,18,64.79,384,0,24.5,0,1.253,10,0,0
+LGA,runway,baseline,No response,1008,4251.823,0,0,ok,unchanged,8.74,26.936,46,10.768,31,56.983,344,0,23.875,0,0.933,53,0,0
+LGA,runway,playbook,Runway configuration change,1008,3793.852,-457.971,-10.771,ok,improved,7.084,23.968,37,8.188,27,57.878,391,0,23.875,0,0.849,40,0,0
+LGA,runway,aeroflo,Runway configuration change,1008,3793.852,-457.971,-10.771,ok,improved,7.084,23.968,37,8.188,27,57.878,391,0,23.875,0,0.849,40,0,0
+LGA,runway,baseline,No response,1009,2388.226,0,0,ok,unchanged,4.732,17.567,15,6.051,20,56.055,344,0,23.875,0,0.83,15,0,0
+LGA,runway,playbook,Runway configuration change,1009,1682.507,-705.719,-29.55,ok,improved,3.437,13.691,4,4.179,17,57.022,347,0,23.25,0,0.794,4,0,0
+LGA,runway,aeroflo,Runway configuration change,1009,1682.507,-705.719,-29.55,ok,improved,3.437,13.691,4,4.179,17,57.022,347,0,23.25,0,0.794,4,0,0
+LGA,runway,baseline,No response,1010,3466.04,0,0,ok,unchanged,9.103,23.839,62,6.353,26,61.878,372,0,27.625,0,2.119,74,0,0
+LGA,runway,playbook,Runway configuration change,1010,3439.26,-26.78,-0.773,ok,unchanged,6.649,18.396,25,4.235,20,63.32,363,0,26.375,0,1.781,26,0,0
+LGA,runway,aeroflo,Runway configuration change,1010,3439.26,-26.78,-0.773,ok,unchanged,6.649,18.396,25,4.235,20,63.32,363,0,26.375,0,1.781,26,0,0
+LGA,runway,baseline,No response,1011,2420.071,0,0,ok,unchanged,5.428,17.214,16,4.867,22,61.635,381,0,23.875,0,1.232,17,0,0
+LGA,runway,playbook,Runway configuration change,1011,2806.078,386.007,15.95,ok,worse,5.552,19.288,21,5.745,22,62.779,380,0,24.5,0,1.161,27,0,0
+LGA,runway,aeroflo,Runway configuration change,1011,2806.078,386.007,15.95,ok,worse,5.552,19.288,21,5.745,22,62.779,380,0,24.5,0,1.161,27,0,0
+LGA,runway,baseline,No response,1012,10684.796,0,0,ok,unchanged,23.343,42.687,143,20.169,43,63.282,400,0,28.875,0,3.249,189,0,0
+LGA,runway,playbook,Runway configuration change,1012,9282.802,-1401.994,-13.121,ok,improved,19.401,38.074,130,16.492,37,65.414,395,0,28.25,0,2.968,163,0,1
+LGA,runway,aeroflo,Runway configuration change,1012,9282.802,-1401.994,-13.121,ok,improved,19.401,38.074,130,16.492,37,65.414,395,0,28.25,0,2.968,163,0,1
+LGA,runway,baseline,No response,1013,7848.037,0,0,ok,unchanged,17.323,36.234,111,15.051,37,62.381,393,0,28.25,0,2.953,147,0,1
+LGA,runway,playbook,Runway configuration change,1013,6178.22,-1669.817,-21.277,ok,improved,12.602,30.58,80,11.123,29,64.663,389,0,27.625,0,2.607,111,0,0
+LGA,runway,aeroflo,Runway configuration change,1013,6178.22,-1669.817,-21.277,ok,improved,12.602,30.58,80,11.123,29,64.663,389,0,27.625,0,2.607,111,0,0
+LGA,runway,baseline,No response,1014,5852.117,0,0,ok,unchanged,12.378,28.736,75,12.085,29,61.459,385,0,26.375,0,1.682,82,0,1
+LGA,runway,playbook,Runway configuration change,1014,3528.092,-2324.025,-39.713,ok,improved,7.15,22.216,31,7.437,26,63.569,387,0,25.125,0,1.297,35,0,0
+LGA,runway,aeroflo,Runway configuration change,1014,3528.092,-2324.025,-39.713,ok,improved,7.15,22.216,31,7.437,26,63.569,387,0,25.125,0,1.297,35,0,0
+LGA,runway,baseline,No response,1015,5847.911,0,0,ok,unchanged,10.907,24.524,82,12.137,26,58.215,399,0,23.875,0,0.948,84,0,0
+LGA,runway,playbook,Runway configuration change,1015,4113.562,-1734.349,-29.658,ok,improved,7.48,21.401,48,8.239,22,59.934,411,0,23.875,0,0.816,50,0,0
+LGA,runway,aeroflo,Runway configuration change,1015,4113.562,-1734.349,-29.658,ok,improved,7.48,21.401,48,8.239,22,59.934,411,0,23.875,0,0.816,50,0,0
+LGA,runway,baseline,No response,1016,2386.85,0,0,ok,unchanged,6.807,18.375,21,3.941,15,62.326,375,0,24.175,0,1.819,25,0,0
+LGA,runway,playbook,Runway configuration change,1016,1908.102,-478.748,-20.058,ok,improved,4.905,12.925,4,3.103,12,64.232,374,0,23.55,0,1.479,4,0,0
+LGA,runway,aeroflo,Runway configuration change,1016,1908.102,-478.748,-20.058,ok,improved,4.905,12.925,4,3.103,12,64.232,374,0,23.55,0,1.479,4,0,0
+LGA,runway,baseline,No response,1017,3510.769,0,0,ok,unchanged,7.559,19.68,30,7.462,19,62.376,376,0,25.125,0,1.608,37,0,0
+LGA,runway,playbook,Runway configuration change,1017,4023.944,513.175,14.617,ok,worse,7.618,20.315,36,8.556,24,64.591,394,0,23.875,0,1.341,40,0,0
+LGA,runway,aeroflo,Runway configuration change,1017,4023.944,513.175,14.617,ok,worse,7.618,20.315,36,8.556,24,64.591,394,0,23.875,0,1.341,40,0,0
+LGA,runway,baseline,No response,1018,3400.511,0,0,ok,unchanged,7.261,24.87,46,7.875,29,58.901,358,0,25.125,0,1.317,58,0,1
+LGA,runway,playbook,Runway configuration change,1018,3585.9,185.388,5.452,ok,worse,5.928,21.114,32,6.04,24,60.558,350,0,25.125,0,1.111,35,0,0
+LGA,runway,aeroflo,Runway configuration change,1018,3585.9,185.388,5.452,ok,worse,5.928,21.114,32,6.04,24,60.558,350,0,25.125,0,1.111,35,0,0
+LGA,runway,baseline,No response,1019,7330.22,0,0,ok,unchanged,14.999,29.176,111,13.926,31,62.326,409,0,27.625,0,2.12,128,0,1
+LGA,runway,playbook,Runway configuration change,1019,4130.988,-3199.232,-43.644,ok,improved,8.25,20.176,39,7.598,23,64.343,421,0,26.375,0,1.755,44,0,0
+LGA,runway,aeroflo,Runway configuration change,1019,4130.988,-3199.232,-43.644,ok,improved,8.25,20.176,39,7.598,23,64.343,421,0,26.375,0,1.755,44,0,0
+LGA,runway,baseline,No response,1020,7307.274,0,0,ok,unchanged,13.439,28.555,92,14.717,30,60.685,412,0,25.75,0,1.393,105,0,0
+LGA,runway,playbook,Runway configuration change,1020,7799.681,492.407,6.739,ok,worse,12.879,24.628,97,15.606,28,62.575,429,0,24.5,0,1.192,102,0,0
+LGA,runway,aeroflo,Runway configuration change,1020,7799.681,492.407,6.739,ok,worse,12.879,24.628,97,15.606,28,62.575,429,0,24.5,0,1.192,102,0,0
+LGA,comms_tower,baseline,No response,1001,3094.728,0,0,ok,unchanged,8.862,28.895,46,6.087,22,49.033,344,0,56.125,0,1.881,66,0,0
+LGA,comms_tower,playbook,Activate backup communications,1001,1132.396,-1962.332,-63.409,ok,improved,2.999,11.665,2,1.835,7,60,394,0,31.65,0,0.795,2,0,0
+LGA,comms_tower,aeroflo,Activate backup communications,1001,1132.396,-1962.332,-63.409,ok,improved,2.999,11.665,2,1.835,7,60,394,0,31.65,0,0.795,2,0,0
+LGA,comms_tower,baseline,No response,1002,8241.093,0,0,ok,unchanged,17.354,41.011,94,19.232,44,39.686,355,0,49.875,0,0.847,123,0,1
+LGA,comms_tower,playbook,Activate backup communications,1002,6068.434,-2172.659,-26.364,ok,improved,8.731,24.465,49,10.744,28,49.76,340,0,31.5,0,0.578,59,0,0
+LGA,comms_tower,aeroflo,Activate backup communications,1002,6068.434,-2172.659,-26.364,ok,improved,8.731,24.465,49,10.744,28,49.76,340,0,31.5,0,0.578,59,0,0
+LGA,comms_tower,baseline,No response,1003,7457.942,0,0,ok,unchanged,17.333,37.717,101,15.663,39,49.132,367,0,56.125,0,2.341,150,0,0
+LGA,comms_tower,playbook,Activate backup communications,1003,4037.558,-3420.384,-45.862,ok,improved,7.954,19.921,28,8.173,23,61.355,401,0,31.77,0,1.289,32,0,0
+LGA,comms_tower,aeroflo,Activate backup communications,1003,4037.558,-3420.384,-45.862,ok,improved,7.954,19.921,28,8.173,23,61.355,401,0,31.77,0,1.289,32,0,0
+LGA,comms_tower,baseline,No response,1004,3852.633,0,0,ok,unchanged,11.684,37.548,65,7.322,27,47.802,340,0,50.775,0,2.477,98,0,2
+LGA,comms_tower,playbook,Activate backup communications,1004,2289.75,-1562.883,-40.567,ok,improved,5.547,17.55,20,4.961,20,55.116,352,0,28.2,0,1.447,23,0,0
+LGA,comms_tower,aeroflo,Activate backup communications,1004,2289.75,-1562.883,-40.567,ok,improved,5.547,17.55,20,4.961,20,55.116,352,0,28.2,0,1.447,23,0,0
+LGA,comms_tower,baseline,No response,1005,11447.856,0,0,ok,unchanged,24.407,47.891,128,22.626,49,48.711,385,2,58,0,2.604,194,2,1
+LGA,comms_tower,playbook,Activate backup communications,1005,7557.568,-3890.288,-33.983,ok,improved,14.216,28.745,103,15.277,31,60.818,408,0,36,0,1.694,120,0,1
+LGA,comms_tower,aeroflo,Activate backup communications,1005,7557.568,-3890.288,-33.983,ok,improved,14.216,28.745,103,15.277,31,60.818,408,0,36,0,1.694,120,0,1
+LGA,comms_tower,baseline,No response,1006,7434.775,0,0,ok,unchanged,16.944,34.191,109,15.637,34,50.008,370,0,56.75,0,2.434,156,0,0
+LGA,comms_tower,playbook,Activate backup communications,1006,3695.833,-3738.941,-50.29,ok,improved,5.348,12.747,2,5.789,15,62.289,360,0,33.225,0,1.38,2,0,0
+LGA,comms_tower,aeroflo,Activate backup communications,1006,3695.833,-3738.941,-50.29,ok,improved,5.348,12.747,2,5.789,15,62.289,360,0,33.225,0,1.38,2,0,0
+LGA,comms_tower,baseline,No response,1007,6380.892,0,0,ok,unchanged,15.578,34.167,94,12.874,35,50.025,366,0,56.75,0,2.372,148,0,0
+LGA,comms_tower,playbook,Activate backup communications,1007,2363.815,-4017.077,-62.955,ok,improved,5.349,14.085,8,5.022,16,62,368,0,33.75,0,1.367,8,0,0
+LGA,comms_tower,aeroflo,Activate backup communications,1007,2363.815,-4017.077,-62.955,ok,improved,5.349,14.085,8,5.022,16,62,368,0,33.75,0,1.367,8,0,0
+LGA,comms_tower,baseline,No response,1008,3895.418,0,0,ok,unchanged,10.576,31.412,63,7.749,21,47.116,351,0,54.875,0,1.99,78,0,0
+LGA,comms_tower,playbook,Activate backup communications,1008,2555.036,-1340.383,-34.409,ok,improved,3.217,10.255,0,3.139,10,55.14,341,0,26,0,0.932,0,0,0
+LGA,comms_tower,aeroflo,Activate backup communications,1008,2555.036,-1340.383,-34.409,ok,improved,3.217,10.255,0,3.139,10,55.14,341,0,26,0,0.932,0,0,0
+LGA,comms_tower,baseline,No response,1009,4304.238,0,0,ok,unchanged,10.469,25.711,72,9.917,27,43.008,340,0,53.625,0,1.64,101,0,0
+LGA,comms_tower,playbook,Activate backup communications,1009,1382.687,-2921.551,-67.876,ok,improved,2.54,9.882,2,3.335,13,53.785,365,0,31.025,0,0.696,2,0,0
+LGA,comms_tower,aeroflo,Activate backup communications,1009,1382.687,-2921.551,-67.876,ok,improved,2.54,9.882,2,3.335,13,53.785,365,0,31.025,0,0.696,2,0,0
+LGA,comms_tower,baseline,No response,1010,8981.731,0,0,ok,unchanged,20.883,41.435,134,16.203,34,47.711,397,0,59.875,0,2.841,185,0,1
+LGA,comms_tower,playbook,Activate backup communications,1010,5451.57,-3530.162,-39.304,ok,improved,7.09,21.481,26,5.274,14,59.835,375,0,38.875,0,2.053,33,0,0
+LGA,comms_tower,aeroflo,Activate backup communications,1010,5451.57,-3530.162,-39.304,ok,improved,7.09,21.481,26,5.274,14,59.835,375,0,38.875,0,2.053,33,0,0
+LGA,comms_tower,baseline,No response,1011,7570.254,0,0,ok,unchanged,16.915,35.598,114,14.733,33,49.256,389,0,57.375,0,2.587,162,0,1
+LGA,comms_tower,playbook,Activate backup communications,1011,2019.142,-5551.111,-73.328,ok,improved,4.423,15.598,11,3.18,14,60.463,387,0,34.475,0,1.568,11,0,0
+LGA,comms_tower,aeroflo,Activate backup communications,1011,2019.142,-5551.111,-73.328,ok,improved,4.423,15.598,11,3.18,14,60.463,387,0,34.475,0,1.568,11,0,0
+LGA,comms_tower,baseline,No response,1012,12938.296,0,0,ok,unchanged,30.336,49.518,150,24.216,46,49.983,389,0,61.125,0,3.182,204,0,3
+LGA,comms_tower,playbook,Activate backup communications,1012,6739.43,-6198.866,-47.911,ok,improved,15.808,32.795,117,11.833,30,62.43,402,0,42.95,0,2.588,172,0,0
+LGA,comms_tower,aeroflo,Activate backup communications,1012,6739.43,-6198.866,-47.911,ok,improved,15.808,32.795,117,11.833,30,62.43,402,0,42.95,0,2.588,172,0,0
+LGA,comms_tower,baseline,No response,1013,11531.576,0,0,ok,unchanged,26.135,47.476,128,21.665,48,49.124,394,0,59.875,0,3.076,188,0,2
+LGA,comms_tower,playbook,Activate backup communications,1013,6385.834,-5145.742,-44.623,ok,improved,13.202,29.627,102,11.036,31,61.488,389,0,37.3,0,2.325,138,0,0
+LGA,comms_tower,aeroflo,Activate backup communications,1013,6385.834,-5145.742,-44.623,ok,improved,13.202,29.627,102,11.036,31,61.488,389,0,37.3,0,2.325,138,0,0
+LGA,comms_tower,baseline,No response,1014,10839.862,0,0,ok,unchanged,21.669,37.498,149,21.47,42,47.835,403,0,56.125,0,2.435,207,0,1
+LGA,comms_tower,playbook,Activate backup communications,1014,3760.192,-7079.67,-65.311,ok,improved,7.181,20.648,27,7.517,23,60.066,409,0,30.7,0,1.33,31,0,0
+LGA,comms_tower,aeroflo,Activate backup communications,1014,3760.192,-7079.67,-65.311,ok,improved,7.181,20.648,27,7.517,23,60.066,409,0,30.7,0,1.33,31,0,0
+LGA,comms_tower,baseline,No response,1015,10564.414,0,0,ok,unchanged,20.953,33.062,143,21.034,35,44.603,400,0,53.625,0,1.598,182,0,0
+LGA,comms_tower,playbook,Activate backup communications,1015,4872.834,-5691.581,-53.875,ok,improved,6.909,17.238,29,8.912,20,56.124,393,0,28.2,0,0.602,30,0,0
+LGA,comms_tower,aeroflo,Activate backup communications,1015,4872.834,-5691.581,-53.875,ok,improved,6.909,17.238,29,8.912,20,56.124,393,0,28.2,0,0.602,30,0,0
+LGA,comms_tower,baseline,No response,1016,7291.009,0,0,ok,unchanged,17.487,39.338,99,13.648,33,48.661,384,0,58.625,0,2.844,150,0,0
+LGA,comms_tower,playbook,Activate backup communications,1016,2673.637,-4617.372,-63.33,ok,improved,6.588,18.877,28,4.5,13,60.959,401,0,32.9,0,1.965,33,0,0
+LGA,comms_tower,aeroflo,Activate backup communications,1016,2673.637,-4617.372,-63.33,ok,improved,6.588,18.877,28,4.5,13,60.959,401,0,32.9,0,1.965,33,0,0
+LGA,comms_tower,baseline,No response,1017,6476.146,0,0,ok,unchanged,15.318,38.441,95,13.817,32,49.322,361,0,57.375,0,2.475,140,0,0
+LGA,comms_tower,playbook,Activate backup communications,1017,3635.062,-2841.084,-43.87,ok,improved,4.324,17.579,11,3.763,13,61.727,345,0,43.9,0,1.541,15,0,0
+LGA,comms_tower,aeroflo,Activate backup communications,1017,3635.062,-2841.084,-43.87,ok,improved,4.324,17.579,11,3.763,13,61.727,345,0,43.9,0,1.541,15,0,0
+LGA,comms_tower,baseline,No response,1018,10625.092,0,0,ok,unchanged,21.718,37.234,137,21.3,39,44.917,395,0,55.5,0,1.994,192,0,1
+LGA,comms_tower,playbook,Activate backup communications,1018,9172.582,-1452.51,-13.671,ok,improved,6.642,20.21,33,7.421,22,57.058,344,0,33.188,0,1.052,37,0,0
+LGA,comms_tower,aeroflo,Activate backup communications,1018,9172.582,-1452.51,-13.671,ok,improved,6.642,20.21,33,7.421,22,57.058,344,0,33.188,0,1.052,37,0,0
+LGA,comms_tower,baseline,No response,1019,8258.364,0,0,ok,unchanged,19.129,42.579,122,15.656,36,49.198,388,0,59.25,0,2.888,176,0,2
+LGA,comms_tower,playbook,Activate backup communications,1019,3288.018,-4970.346,-60.186,ok,improved,7.78,21.579,29,5.739,19,61.479,401,0,34.475,0,1.967,34,0,0
+LGA,comms_tower,aeroflo,Activate backup communications,1019,3288.018,-4970.346,-60.186,ok,improved,7.78,21.579,29,5.739,19,61.479,401,0,34.475,0,1.967,34,0,0
+LGA,comms_tower,baseline,No response,1020,6609.815,0,0,ok,unchanged,14.338,35.794,91,13.057,39,48.653,390,0,56.75,0,2.03,136,0,0
+LGA,comms_tower,playbook,Activate backup communications,1020,2006.931,-4602.884,-69.637,ok,improved,3.72,12.228,1,4.227,15,60.504,400,0,29.228,0,0.97,1,0,0
+LGA,comms_tower,aeroflo,Activate backup communications,1020,2006.931,-4602.884,-69.637,ok,improved,3.72,12.228,1,4.227,15,60.504,400,0,29.228,0,0.97,1,0,0
+LGA,comms_collapse,baseline,No response,1001,13761.524,0,0,ok,unchanged,33.533,91.603,111,23.59,53,27.179,340,15,64.475,0,4.374,219,17,9
+LGA,comms_collapse,playbook,Activate backup communications,1001,11309.382,-2452.142,-17.819,ok,improved,27.843,55.494,127,21.176,43,41.868,379,0,42.885,0,3.046,168,0,2
+LGA,comms_collapse,aeroflo,Activate backup communications + Divert long holds,1001,7466.632,-6294.892,-45.743,ok,improved,17.143,56.003,66,8.834,20,41.868,366,16,43.448,0,2.919,90,16,0
+LGA,comms_collapse,baseline,No response,1002,13107.38,0,0,ok,unchanged,30.763,74.336,84,23.53,55,21.536,291,29,58.225,0,4.038,189,29,7
+LGA,comms_collapse,playbook,Activate backup communications,1002,11623.501,-1483.879,-11.321,ok,improved,25.979,52.234,99,23.85,55,36.04,336,10,37.823,0,1.984,136,10,1
+LGA,comms_collapse,aeroflo,Activate backup communications + Divert long holds,1002,6436.384,-6670.996,-50.895,ok,improved,7.982,30.256,33,5.827,20,36.026,296,33,37.823,0,1.721,53,33,0
+LGA,comms_collapse,baseline,No response,1003,15435.515,0,0,ok,unchanged,37.566,97.454,111,24.025,55,27.132,328,26,64.475,0,4.998,204,28,5
+LGA,comms_collapse,playbook,Activate backup communications,1003,13812.819,-1622.696,-10.513,ok,improved,32.052,60.381,123,25.141,54,41.748,366,9,42.885,0,3.605,169,9,2
+LGA,comms_collapse,aeroflo,Activate backup communications + Divert long holds,1003,7488.243,-7947.272,-51.487,ok,improved,15.885,59.244,59,5.445,20,41.742,332,29,42.885,0,3.341,94,29,2
+LGA,comms_collapse,baseline,No response,1004,14909.689,0,0,ok,unchanged,40.65,100.918,115,24.256,55,25.868,322,20,65.1,0,3.978,208,21,7
+LGA,comms_collapse,playbook,Activate backup communications,1004,10387.736,-4521.953,-30.329,ok,improved,30.49,61.937,120,18.738,50,40.55,355,0,44.01,0,3.383,165,0,4
+LGA,comms_collapse,aeroflo,Activate backup communications + Divert long holds,1004,6505.274,-8404.415,-56.369,ok,improved,16.405,61.937,59,4.64,20,40.159,321,22,44.01,0,3.342,94,22,0
+LGA,comms_collapse,baseline,No response,1005,17049.053,0,0,ok,unchanged,41.386,102.134,131,26.241,55,26.225,324,31,65.1,0,5.45,247,33,12
+LGA,comms_collapse,playbook,Activate backup communications,1005,17871.15,822.096,4.822,ok,worse,41.158,65.885,157,29.989,55,40.907,373,15,44.01,0,3.907,210,15,4
+LGA,comms_collapse,aeroflo,Activate backup communications + Divert long holds,1005,10901.93,-6147.123,-36.056,ok,improved,21.033,64.843,96,9.779,20,40.907,362,37,44.01,0,3.566,131,37,1
+LGA,comms_collapse,baseline,No response,1006,18743.487,0,0,ok,unchanged,44.132,93.692,150,33.729,54,27.762,340,21,64.475,0,3.661,247,22,9
+LGA,comms_collapse,playbook,Activate backup communications,1006,14018.746,-4724.741,-25.207,ok,improved,35.155,60.716,144,28.663,54,42.457,357,1,42.885,0,3.387,192,1,3
+LGA,comms_collapse,aeroflo,Activate backup communications + Divert long holds,1006,8548.518,-10194.969,-54.392,ok,improved,15.935,59.216,63,6.874,20,42.457,329,24,42.885,0,3.168,94,24,0
+LGA,comms_collapse,baseline,No response,1007,14628.582,0,0,ok,unchanged,35.336,95.815,107,22.447,55,27.51,323,26,64.475,0,3.483,203,29,8
+LGA,comms_collapse,playbook,Activate backup communications,1007,10967.124,-3661.458,-25.029,ok,improved,28.454,58.765,103,20.11,53,42.199,354,5,43.448,0,3.202,145,5,3
+LGA,comms_collapse,aeroflo,Activate backup communications + Divert long holds,1007,7244.589,-7383.993,-50.476,ok,improved,15.64,58.139,60,5.871,20,42.106,338,26,42.885,0,3.033,92,26,0
+LGA,comms_collapse,baseline,No response,1008,16209.405,0,0,ok,unchanged,42.413,95.782,126,28.905,54,25.656,336,14,64.475,0,4.35,223,15,6
+LGA,comms_collapse,playbook,Activate backup communications,1008,8986.983,-7222.422,-44.557,ok,improved,25.817,57.255,106,16.178,42,40.344,330,0,43.448,0,3.071,161,0,2
+LGA,comms_collapse,aeroflo,Activate backup communications + Divert long holds,1008,7547.987,-8661.418,-53.435,ok,improved,16.226,57.255,66,5.899,20,40.344,323,16,43.448,0,3.029,100,16,3
+LGA,comms_collapse,baseline,No response,1009,15292.608,0,0,ok,unchanged,38.724,92.947,134,28.566,54,22.742,316,20,60.725,0,4.856,233,20,6
+LGA,comms_collapse,playbook,Activate backup communications,1009,11940.757,-3351.851,-21.918,ok,improved,30.768,51.277,126,27.248,54,37.424,330,1,40.072,0,2.828,167,1,1
+LGA,comms_collapse,aeroflo,Activate backup communications + Divert long holds,1009,7502.151,-7790.457,-50.943,ok,improved,14.174,45.872,55,10.509,20,37.47,333,21,40.072,0,2.597,79,21,0
+LGA,comms_collapse,baseline,No response,1010,19799.812,0,0,ok,unchanged,51.647,101.885,146,28.335,55,25.219,335,24,66.975,0,4.444,242,34,8
+LGA,comms_collapse,playbook,Activate backup communications,1010,20271.59,471.778,2.383,ok,unchanged,50.821,72.758,168,37.005,53,39.901,374,3,46.625,0,4.327,236,3,9
+LGA,comms_collapse,aeroflo,Activate backup communications + Divert long holds,1010,9258.961,-10540.851,-53.237,ok,improved,23.4,69.33,90,7.361,20,39.901,359,26,46.625,0,4.082,140,26,1
+LGA,comms_collapse,baseline,No response,1011,14984.806,0,0,ok,unchanged,40.534,102.469,127,24.242,54,27.073,330,18,65.725,0,4.529,252,19,13
+LGA,comms_collapse,playbook,Activate backup communications,1011,15349.726,364.92,2.435,ok,unchanged,38.682,65.598,165,27.541,53,41.682,369,5,44.573,0,3.538,215,5,3
+LGA,comms_collapse,aeroflo,Activate backup communications + Divert long holds,1011,8600.106,-6384.699,-42.608,ok,improved,20.012,65.891,78,7.018,20,41.682,341,28,44.573,0,3.455,125,28,2
+LGA,comms_collapse,baseline,No response,1012,19650.494,0,0,ok,unchanged,51.802,107.272,135,28.006,55,27.285,326,34,68.85,0,5.517,227,36,8
+LGA,comms_collapse,playbook,Activate backup communications,1012,18857.593,-792.901,-4.035,ok,improved,47.99,76.758,161,29.243,55,41.974,366,17,48.5,0,4.276,208,17,5
+LGA,comms_collapse,aeroflo,Activate backup communications + Divert long holds,1012,10096.147,-9554.347,-48.621,ok,improved,23.356,75.414,78,5.987,20,41.954,324,38,48.5,0,3.942,121,38,2
+LGA,comms_collapse,baseline,No response,1013,15620.638,0,0,ok,unchanged,41.08,103.94,119,19.26,55,26.543,334,33,66.975,0,4.894,216,33,8
+LGA,comms_collapse,playbook,Activate backup communications,1013,13829.958,-1790.68,-11.464,ok,improved,36.172,74.281,123,20.928,55,41.225,363,13,45.697,0,4.183,167,13,3
+LGA,comms_collapse,aeroflo,Activate backup communications + Divert long holds,1013,10538.019,-5082.619,-32.538,ok,improved,21.781,70.54,76,6.583,20,41.225,325,36,45.697,0,3.832,118,36,0
+LGA,comms_collapse,baseline,No response,1014,15788.934,0,0,ok,unchanged,37.981,98.804,106,24.327,55,25.974,324,22,64.475,0,4.21,180,31,7
+LGA,comms_collapse,playbook,Activate backup communications,1014,13402.929,-2386.004,-15.112,ok,improved,33.268,59.197,126,24.228,55,40.596,361,7,42.885,0,3.622,172,7,3
+LGA,comms_collapse,aeroflo,Activate backup communications + Divert long holds,1014,7547.584,-8241.35,-52.197,ok,improved,16.049,58.753,67,5.481,20,40.596,324,30,43.448,0,3.406,103,30,2
+LGA,comms_collapse,baseline,No response,1015,18482.826,0,0,ok,unchanged,44.836,88.283,146,34.994,55,23.974,327,21,61.975,0,5.093,281,21,10
+LGA,comms_collapse,playbook,Activate backup communications,1015,16535.229,-1947.597,-10.537,ok,improved,35.642,53.896,149,32.389,55,38.583,368,8,41.198,0,3.074,202,8,2
+LGA,comms_collapse,aeroflo,Activate backup communications + Divert long holds,1015,9771.425,-8711.401,-47.132,ok,improved,15.722,48.397,63,11.256,20,38.609,349,34,41.198,0,2.858,100,34,0
+LGA,comms_collapse,baseline,No response,1016,17756.607,0,0,ok,unchanged,48.47,104.338,139,27.815,54,26.285,327,19,66.975,0,4.605,243,25,10
+LGA,comms_collapse,playbook,Activate backup communications,1016,16123.392,-1633.215,-9.198,ok,improved,44.2,68.877,157,27.328,51,40.967,376,1,45.697,0,3.918,201,1,4
+LGA,comms_collapse,aeroflo,Activate backup communications + Divert long holds,1016,9649.917,-8106.69,-45.654,ok,improved,25.739,68.292,119,9.934,20,40.967,338,23,45.697,0,3.705,169,23,0
+LGA,comms_collapse,baseline,No response,1017,13995.984,0,0,ok,unchanged,38.533,94.499,110,23.306,54,27.033,299,22,65.1,0,4.817,231,25,6
+LGA,comms_collapse,playbook,Activate backup communications,1017,13237.687,-758.297,-5.418,ok,improved,34.945,70.441,137,24.803,52,41.728,357,3,51.65,0,3.593,183,3,5
+LGA,comms_collapse,aeroflo,Activate backup communications + Divert long holds,1017,7276.504,-6719.48,-48.01,ok,improved,19.578,62.04,66,7.932,20,41.728,301,21,51.65,0,3.263,105,21,2
+LGA,comms_collapse,baseline,No response,1018,15751.179,0,0,ok,unchanged,37.149,92.104,113,23.291,54,23.722,324,25,63.225,0,4.821,249,34,6
+LGA,comms_collapse,playbook,Activate backup communications,1018,14400.731,-1350.448,-8.574,ok,improved,33.837,58.11,143,26.486,55,38.411,365,8,42.322,0,3.618,206,8,1
+LGA,comms_collapse,aeroflo,Activate backup communications + Divert long holds,1018,11478.98,-4272.198,-27.123,ok,improved,15.684,54.965,54,5.428,20,37.98,289,32,41.76,0,3.35,110,32,1
+LGA,comms_collapse,baseline,No response,1019,18890.774,0,0,ok,unchanged,47.573,103.188,150,30.08,55,27.033,343,24,66.35,0,5.254,292,25,8
+LGA,comms_collapse,playbook,Activate backup communications,1019,19252.657,361.883,1.916,ok,unchanged,44.059,68.545,167,35.862,54,41.728,383,4,44.573,0,3.667,214,4,5
+LGA,comms_collapse,aeroflo,Activate backup communications + Divert long holds,1019,9430.278,-9460.496,-50.08,ok,improved,21.283,68.545,84,8.46,20,41.728,372,26,44.573,0,3.504,114,26,2
+LGA,comms_collapse,baseline,No response,1020,20320.192,0,0,ok,unchanged,42.983,95.317,149,36.23,55,26.728,343,25,64.475,0,4.844,266,30,8
+LGA,comms_collapse,playbook,Activate backup communications,1020,15691.181,-4629.011,-22.78,ok,improved,34.395,58.23,165,30.052,54,41.351,382,4,42.885,0,3.12,211,4,3
+LGA,comms_collapse,aeroflo,Activate backup communications + Divert long holds,1020,8408.37,-11911.821,-58.621,ok,improved,17.222,56.115,73,8.84,20,41.351,371,23,42.885,0,2.971,98,23,1
+LGA,feed,baseline,No response,1001,4265.26,0,0,ok,unchanged,11.73,38.47,67,7.349,27,48.743,375,0,31.375,0,2.363,103,0,0
+LGA,feed,playbook,Manual coordination procedures,1001,2455.399,-1809.861,-42.433,ok,improved,3.326,13.705,6,1.093,7,57.949,362,0,16.95,0,1.319,7,0,0
+LGA,feed,aeroflo,Manual coordination procedures,1001,1276.989,-2988.271,-70.061,ok,improved,3.469,10.705,0,2.098,9,59,386,0,16.325,0,1.064,0,0,0
+LGA,feed,baseline,No response,1002,11793.064,0,0,ok,unchanged,25.535,48.465,117,26.778,54,40.669,354,1,25.125,0,1.225,153,1,1
+LGA,feed,playbook,Manual coordination procedures,1002,5649.746,-6143.318,-52.093,ok,improved,11.743,31.853,76,13.483,35,49.713,354,0,23.25,0,0.733,93,0,0
+LGA,feed,aeroflo,Manual coordination procedures,1002,5840.888,-5952.176,-50.472,ok,improved,11.544,29.725,76,13.163,34,49.904,371,0,23.25,0,0.721,97,0,0
+LGA,feed,baseline,No response,1003,11980.431,0,0,ok,unchanged,25.633,45.454,144,24.29,48,48.632,389,0,32,0,2.911,198,0,2
+LGA,feed,playbook,Manual coordination procedures,1003,6030.724,-5949.707,-49.662,ok,improved,11.903,24.906,88,10.218,28,58.706,382,0,27.625,0,1.978,107,0,0
+LGA,feed,aeroflo,Manual coordination procedures,1003,6527.899,-5452.532,-45.512,ok,improved,10.828,28.62,69,10.087,30,59.529,375,0,27.625,0,1.687,83,0,0
+LGA,feed,baseline,No response,1004,5081.364,0,0,ok,unchanged,16.162,44.034,86,8.733,31,47.257,347,0,33.25,0,2.885,125,0,0
+LGA,feed,playbook,Manual coordination procedures,1004,2778.792,-2302.572,-45.314,ok,improved,7.289,22.106,46,5.203,22,54.581,368,0,27,0,1.875,55,0,0
+LGA,feed,aeroflo,Manual coordination procedures,1004,3383.477,-1697.886,-33.414,ok,improved,8.234,23.054,50,7.295,25,54.838,353,0,26.375,0,1.71,63,0,0
+LGA,feed,baseline,No response,1005,13432.904,0,0,ok,unchanged,30.982,50.15,152,25.557,48,47.971,388,0,33.25,0,3.238,211,0,1
+LGA,feed,playbook,Manual coordination procedures,1005,9286.759,-4146.145,-30.866,ok,improved,18.716,33.032,136,16.726,33,58.029,424,0,29.5,0,2.416,190,0,0
+LGA,feed,aeroflo,Manual coordination procedures,1005,7861.496,-5571.408,-41.476,ok,improved,17.805,32.64,132,14.553,32,59.213,397,0,29.5,0,2.265,167,0,0
+LGA,feed,baseline,No response,1006,8450.438,0,0,ok,unchanged,20.072,42.21,116,16.229,36,49.596,381,0,31.375,0,2.885,163,0,1
+LGA,feed,playbook,Manual coordination procedures,1006,4625.879,-3824.559,-45.259,ok,improved,8.597,20.265,43,7.005,18,59.662,372,0,27.625,0,2.012,50,0,0
+LGA,feed,aeroflo,Manual coordination procedures,1006,3215.242,-5235.196,-61.952,ok,improved,7.232,16.789,25,6.135,17,61.125,392,0,27,0,1.703,27,0,0
+LGA,feed,baseline,No response,1007,7334.924,0,0,ok,unchanged,19.658,41.358,96,14.299,39,49.279,357,0,32,0,2.731,140,0,1
+LGA,feed,playbook,Manual coordination procedures,1007,3139.633,-4195.291,-57.196,ok,improved,8.585,20.537,49,5.746,21,59.36,365,0,27.625,0,1.944,58,0,0
+LGA,feed,aeroflo,Manual coordination procedures,1007,3775.897,-3559.027,-48.522,ok,improved,7.839,19.221,34,5.538,19,59.993,349,0,27,0,1.832,38,0,0
+LGA,feed,baseline,No response,1008,5644.12,0,0,ok,unchanged,14.316,37.631,99,10.75,26,46.551,371,0,30.75,0,2.392,134,0,0
+LGA,feed,playbook,Manual coordination procedures,1008,4494.306,-1149.814,-20.372,ok,improved,6.389,17.109,19,6.291,18,54.765,357,0,23.25,0,1.317,19,0,0
+LGA,feed,aeroflo,Manual coordination procedures,1008,3756.371,-1887.75,-33.446,ok,improved,4.95,15.925,11,4.898,17,54.816,358,0,22.625,0,1.121,11,0,0
+LGA,feed,baseline,No response,1009,5676.379,0,0,ok,unchanged,14.531,31.882,86,12.459,32,43.426,342,0,28.875,0,2.076,124,0,0
+LGA,feed,playbook,Manual coordination procedures,1009,2933.749,-2742.63,-48.317,ok,improved,5.878,19.997,21,6.292,21,53.154,381,0,24.5,0,1.02,23,0,0
+LGA,feed,aeroflo,Manual coordination procedures,1009,1148.4,-4527.98,-79.769,ok,improved,2.499,8.778,0,2.563,11,54.221,361,0,19.475,0,0.772,0,0,0
+LGA,feed,baseline,No response,1010,7912.167,0,0,ok,unchanged,23.501,51.978,109,12.86,33,46.824,370,0,34.5,0,3.619,165,0,1
+LGA,feed,playbook,Manual coordination procedures,1010,4392.796,-3519.371,-44.48,ok,improved,13.159,32.435,84,6.701,19,56.919,378,0,30.75,0,2.798,113,0,0
+LGA,feed,aeroflo,Manual coordination procedures,1010,3440.459,-4471.708,-56.517,ok,improved,11.123,29.487,65,4.85,15,58.404,374,0,29.5,0,2.503,86,0,0
+LGA,feed,baseline,No response,1011,7664.633,0,0,ok,unchanged,19.574,46.163,111,13.508,32,48.588,385,0,33.25,0,2.979,155,0,0
+LGA,feed,playbook,Manual coordination procedures,1011,3726.089,-3938.544,-51.386,ok,improved,7.796,24.339,37,4.587,16,58.397,377,0,25.75,0,2.105,49,0,0
+LGA,feed,aeroflo,Manual coordination procedures,1011,3285.147,-4379.486,-57.139,ok,improved,7.039,20.339,26,5.134,18,59.118,381,0,25.125,0,1.773,37,0,0
+LGA,feed,baseline,No response,1012,16034.275,0,0,ok,unchanged,40.58,63.373,152,27.224,54,49.14,388,2,36.375,0,3.788,195,2,4
+LGA,feed,playbook,Manual coordination procedures,1012,10276.709,-5757.566,-35.908,ok,improved,24.506,42.538,137,14.984,34,59.199,376,0,32.625,0,3.331,198,0,0
+LGA,feed,aeroflo,Manual coordination procedures,1012,9138.882,-6895.393,-43.004,ok,improved,21.805,40.855,121,13.082,32,60.699,377,0,32.625,0,3.065,179,0,1
+LGA,feed,baseline,No response,1013,16310.937,0,0,ok,unchanged,38.038,58.627,176,27.907,53,48.324,402,2,35.125,0,3.765,231,2,7
+LGA,feed,playbook,Manual coordination procedures,1013,10540.244,-5770.693,-35.379,ok,improved,18.405,38.016,108,12.617,33,58.382,372,0,31.375,0,3.154,157,0,0
+LGA,feed,aeroflo,Manual coordination procedures,1013,7680.803,-8630.134,-52.91,ok,improved,17.162,37.379,100,10.954,34,59.868,393,0,30.75,0,2.876,156,0,0
+LGA,feed,baseline,No response,1014,15029.578,0,0,ok,unchanged,30.556,49.95,178,28.743,52,47.507,401,2,31.375,0,2.98,241,2,1
+LGA,feed,playbook,Manual coordination procedures,1014,6077.894,-8951.684,-59.56,ok,improved,11.215,22.537,78,9.153,25,57.471,391,0,27,0,1.983,89,0,0
+LGA,feed,aeroflo,Manual coordination procedures,1014,7721.036,-7308.542,-48.628,ok,improved,10.823,26.261,60,9.957,29,58.743,377,0,27,0,1.684,66,0,0
+LGA,feed,baseline,No response,1015,13087.774,0,0,ok,unchanged,27.672,43.878,150,25.714,44,44.838,393,0,30.125,0,2.29,196,0,1
+LGA,feed,playbook,Manual coordination procedures,1015,4551.735,-8536.039,-65.221,ok,improved,8.46,18.801,40,9.356,21,54.89,401,0,25.75,0,1.078,44,0,0
+LGA,feed,aeroflo,Manual coordination procedures,1015,5857.842,-7229.932,-55.242,ok,improved,9.155,23.427,52,9.643,25,55.801,382,0,25.125,0,0.972,61,0,0
+LGA,feed,baseline,No response,1016,11142.192,0,0,ok,unchanged,28.874,48.73,149,19.238,38,47.721,386,0,34.5,0,3.263,198,0,1
+LGA,feed,playbook,Manual coordination procedures,1016,6429.345,-4712.847,-42.297,ok,improved,13.904,27.656,101,8.115,19,57.816,373,0,30.125,0,2.592,141,0,0
+LGA,feed,aeroflo,Manual coordination procedures,1016,5119.602,-6022.59,-54.052,ok,improved,9.244,23.925,63,4.552,15,58.846,368,0,29.5,0,2.311,83,0,0
+LGA,feed,baseline,No response,1017,9215.83,0,0,ok,unchanged,23.109,48.869,139,17.265,34,48.875,376,0,32.625,0,3.038,189,0,1
+LGA,feed,playbook,Manual coordination procedures,1017,5989.672,-3226.157,-35.007,ok,improved,8.268,29.33,35,5.419,16,58.926,350,0,26.675,0,2.217,50,0,0
+LGA,feed,aeroflo,Manual coordination procedures,1017,2518.335,-6697.495,-72.674,ok,improved,6.717,25.259,28,4.405,15,60.368,378,0,27.625,0,1.934,38,0,0
+LGA,feed,baseline,No response,1018,9455.234,0,0,ok,unchanged,22.245,40.893,121,19.14,43,45.007,371,0,30.75,0,2.616,178,0,1
+LGA,feed,playbook,Manual coordination procedures,1018,6768.905,-2686.329,-28.411,ok,improved,10.666,24.104,67,9.909,27,54.963,352,0,27.625,0,1.663,84,0,0
+LGA,feed,aeroflo,Manual coordination procedures,1018,5559.549,-3895.684,-41.201,ok,improved,9.682,25.329,60,9.232,28,56.485,360,0,27,0,1.393,75,0,0
+LGA,feed,baseline,No response,1019,9652.944,0,0,ok,unchanged,25.62,52.396,137,16.438,37,48.426,384,0,34.5,0,3.336,199,0,0
+LGA,feed,playbook,Manual coordination procedures,1019,6446.469,-3206.475,-33.218,ok,improved,15.531,29.678,111,10.258,23,58.507,417,0,30.125,0,2.612,152,0,0
+LGA,feed,aeroflo,Manual coordination procedures,1019,4828.494,-4824.45,-49.979,ok,improved,13.332,29.629,91,7.653,23,59.515,389,0,29.5,0,2.475,125,0,1
+LGA,feed,baseline,No response,1020,8187.81,0,0,ok,unchanged,18.831,41.177,109,15.862,38,48.199,385,0,32,0,2.525,159,0,0
+LGA,feed,playbook,Manual coordination procedures,1020,4352.543,-3835.267,-46.841,ok,improved,9.397,19.555,43,8.575,22,58.015,392,0,27.625,0,1.586,46,0,0
+LGA,feed,aeroflo,Manual coordination procedures,1020,3150.405,-5037.405,-61.523,ok,improved,7.548,19.917,38,5.691,23,58.074,392,0,27.625,0,1.592,46,0,0
+LGA,power,baseline,No response,1001,10151.073,0,0,ok,unchanged,25.378,61.565,99,19.547,52,39.957,358,3,61.215,0,2.192,128,3,1
+LGA,power,playbook,Activate backup communications + Manual coordination procedures,1001,11070.524,919.451,9.058,ok,worse,26.63,54.563,113,21.787,49,42.913,373,0,45.633,0,2.073,150,0,1
+LGA,power,aeroflo,No response,1001,10151.073,0,0,ok,unchanged,25.378,61.565,99,19.547,52,39.957,358,3,61.215,0,2.192,128,3,1
+LGA,power,exploratory,Activate backup communications,1001,12742.156,2591.083,25.525,ok,worse,23.868,59.494,85,16.904,54,40.733,318,1,52.512,0,2.121,124,1,2
+LGA,power,baseline,No response,1002,14278.739,0,0,ok,unchanged,30.339,52.98,116,26.607,55,31.379,333,21,56.215,0,1.588,139,21,1
+LGA,power,playbook,Activate backup communications + Manual coordination procedures,1002,12539.437,-1739.301,-12.181,ok,improved,26.628,51.475,103,24.624,55,34.416,333,16,41.696,0,1.574,129,16,1
+LGA,power,aeroflo,No response,1002,14278.739,0,0,ok,unchanged,30.339,52.98,116,26.607,55,31.379,333,21,56.215,0,1.588,139,21,1
+LGA,power,exploratory,Activate backup communications,1002,14701.306,422.567,2.959,ok,unchanged,26.758,53.991,89,24.863,55,32.304,316,21,48.012,0,1.586,119,21,1
+LGA,power,baseline,No response,1003,16278.604,0,0,ok,unchanged,34.149,60.964,144,30.22,55,40.255,359,17,59.965,0,2.311,171,17,1
+LGA,power,playbook,Activate backup communications + Manual coordination procedures,1003,12364.792,-3913.812,-24.043,ok,improved,25.256,55.454,101,22.631,55,43.857,351,9,45.633,0,2.219,137,9,1
+LGA,power,aeroflo,No response,1003,16278.604,0,0,ok,unchanged,34.149,60.964,144,30.22,55,40.255,359,17,59.965,0,2.311,171,17,1
+LGA,power,exploratory,Activate backup communications,1003,13313.722,-2964.882,-18.213,ok,improved,27.823,58.211,110,24.393,55,41.491,355,12,51.387,0,2.266,141,12,2
+LGA,power,baseline,No response,1004,11910.37,0,0,ok,unchanged,29.93,69.034,111,21.674,55,37.416,339,11,61.84,0,2.55,140,11,2
+LGA,power,playbook,Activate backup communications + Manual coordination procedures,1004,12747.487,837.117,7.028,ok,worse,29.437,59.679,111,23.301,55,39.851,358,10,45.071,0,2.413,144,10,0
+LGA,power,aeroflo,No response,1004,11910.37,0,0,ok,unchanged,29.93,69.034,111,21.674,55,37.416,339,11,61.84,0,2.55,140,11,2
+LGA,power,exploratory,Activate backup communications,1004,13922.055,2011.685,16.89,ok,worse,34.785,65.112,126,25.847,55,38.05,342,11,51.949,0,2.467,155,11,1
+LGA,power,baseline,No response,1005,14441.476,0,0,ok,unchanged,33.559,70.985,134,23.903,55,39.366,354,18,63.09,0,2.71,168,18,4
+LGA,power,playbook,Activate backup communications + Manual coordination procedures,1005,14280.658,-160.818,-1.114,ok,unchanged,33.125,63.314,133,22.835,55,42.907,374,14,48.446,0,2.666,173,14,3
+LGA,power,aeroflo,No response,1005,14441.476,0,0,ok,unchanged,33.559,70.985,134,23.903,55,39.366,354,18,63.09,0,2.71,168,18,4
+LGA,power,exploratory,Activate backup communications,1005,15880.654,1439.178,9.966,ok,worse,35.903,67.483,146,26.503,55,40.627,369,16,54.762,0,2.678,183,16,4
+LGA,power,baseline,No response,1006,13596.375,0,0,ok,unchanged,31.989,66.191,129,27.74,54,41.565,358,4,61.215,0,2.456,156,4,4
+LGA,power,playbook,Activate backup communications + Manual coordination procedures,1006,9723.476,-3872.899,-28.485,ok,improved,25.005,57.38,95,19.078,49,45.118,363,0,46.196,0,2.383,135,0,2
+LGA,power,aeroflo,No response,1006,13596.375,0,0,ok,unchanged,31.989,66.191,129,27.74,54,41.565,358,4,61.215,0,2.456,156,4,4
+LGA,power,exploratory,Activate backup communications,1006,14393.82,797.446,5.865,ok,worse,33.304,62.191,139,28.743,54,42.814,353,3,52.512,0,2.387,177,3,2
+LGA,power,baseline,No response,1007,10333.343,0,0,ok,unchanged,26.262,64.215,85,18.58,53,40.484,342,9,61.215,0,2.365,123,9,1
+LGA,power,playbook,Activate backup communications + Manual coordination procedures,1007,9966.976,-366.367,-3.545,ok,improved,25.788,56.459,95,18.598,55,43.95,349,5,46.196,0,2.279,126,5,0
+LGA,power,aeroflo,No response,1007,10333.343,0,0,ok,unchanged,26.262,64.215,85,18.58,53,40.484,342,9,61.215,0,2.365,123,9,1
+LGA,power,exploratory,Activate backup communications,1007,10369.323,35.98,0.348,ok,unchanged,25.405,61.139,91,18.354,54,41.658,351,9,53.074,0,2.299,128,9,1
+LGA,power,baseline,No response,1008,13701.233,0,0,ok,unchanged,32.082,60.474,119,27.249,54,36.503,346,9,58.715,0,2.038,154,9,3
+LGA,power,playbook,Activate backup communications + Manual coordination procedures,1008,13627.538,-73.695,-0.538,ok,unchanged,29.886,54.622,110,26.123,55,39.832,333,5,43.383,0,1.879,150,5,2
+LGA,power,aeroflo,No response,1008,13701.233,0,0,ok,unchanged,32.082,60.474,119,27.249,54,36.503,346,9,58.715,0,2.038,154,9,3
+LGA,power,exploratory,Activate backup communications,1008,12911.714,-789.519,-5.762,ok,improved,30.172,55.616,113,25.793,54,37.59,347,8,49.699,0,1.951,143,8,1
+LGA,power,baseline,No response,1009,11070.873,0,0,ok,unchanged,25.758,52.605,105,22.614,51,35.453,343,7,58.09,0,1.899,133,7,2
+LGA,power,playbook,Activate backup communications + Manual coordination procedures,1009,11370.77,299.897,2.709,ok,unchanged,26.934,46.758,115,24.647,51,38.64,341,2,42.821,0,1.749,139,2,1
+LGA,power,aeroflo,No response,1009,11070.873,0,0,ok,unchanged,25.758,52.605,105,22.614,51,35.453,343,7,58.09,0,1.899,133,7,2
+LGA,power,exploratory,Activate backup communications,1009,11809.365,738.492,6.671,ok,worse,26.965,50.019,117,23.743,51,36.733,357,5,50.262,0,1.804,144,5,0
+LGA,power,baseline,No response,1010,13866.202,0,0,ok,unchanged,34.99,74.758,127,23.582,55,39.056,360,10,63.715,0,2.896,167,10,6
+LGA,power,playbook,Activate backup communications + Manual coordination procedures,1010,13805.855,-60.347,-0.435,ok,unchanged,34.866,66.978,144,23.229,54,42.59,372,7,48.446,0,2.747,188,7,4
+LGA,power,aeroflo,No response,1010,13866.202,0,0,ok,unchanged,34.99,74.758,127,23.582,55,39.056,360,10,63.715,0,2.896,167,10,6
+LGA,power,exploratory,Activate backup communications,1010,16406.956,2540.754,18.323,ok,worse,40.152,72.481,146,29.636,54,40.292,365,8,54.762,0,2.848,180,8,5
+LGA,power,baseline,No response,1011,16812.31,0,0,ok,unchanged,35.292,66.339,151,33.656,54,40.416,367,9,60.59,0,2.334,181,9,1
+LGA,power,playbook,Activate backup communications + Manual coordination procedures,1011,16854.881,42.571,0.253,ok,unchanged,36.204,56.516,152,34.356,54,43.795,376,3,45.633,0,2.212,192,3,2
+LGA,power,aeroflo,No response,1011,16812.31,0,0,ok,unchanged,35.292,66.339,151,33.656,54,40.416,367,9,60.59,0,2.334,181,9,1
+LGA,power,exploratory,Activate backup communications,1011,15740.554,-1071.756,-6.375,ok,improved,33.348,60.039,150,31.755,54,41.503,368,7,51.387,0,2.247,188,7,2
+LGA,power,baseline,No response,1012,17267.917,0,0,ok,unchanged,41.032,79.758,136,27.577,55,40.764,358,21,64.965,0,2.937,167,21,5
+LGA,power,playbook,Activate backup communications + Manual coordination procedures,1012,16366.575,-901.342,-5.22,ok,improved,39.706,73.086,141,25.579,55,44.311,370,16,49.571,0,2.972,178,16,2
+LGA,power,aeroflo,No response,1012,17267.917,0,0,ok,unchanged,41.032,79.758,136,27.577,55,40.764,358,21,64.965,0,2.937,167,21,5
+LGA,power,exploratory,Activate backup communications,1012,17196.475,-71.441,-0.414,ok,unchanged,39.361,77.086,130,25.682,55,42.019,346,19,55.887,0,2.93,169,19,4
+LGA,power,baseline,No response,1013,16025.496,0,0,ok,unchanged,37.764,75.74,137,25.915,55,39.901,368,16,63.715,0,2.843,169,16,4
+LGA,power,playbook,Activate backup communications + Manual coordination procedures,1013,14561.112,-1464.384,-9.138,ok,improved,35.431,71.063,139,24.098,54,43.379,370,11,48.446,0,2.865,174,11,5
+LGA,power,aeroflo,No response,1013,16025.496,0,0,ok,unchanged,37.764,75.74,137,25.915,55,39.901,368,16,63.715,0,2.843,169,16,4
+LGA,power,exploratory,Activate backup communications,1013,14994.463,-1031.033,-6.434,ok,improved,34.121,75.023,123,22.883,54,41.093,361,15,54.762,0,2.818,161,15,3
+LGA,power,baseline,No response,1014,16457.406,0,0,ok,unchanged,33.181,62.266,133,29.297,55,38.801,361,21,60.59,0,2.437,165,21,2
+LGA,power,playbook,Activate backup communications + Manual coordination procedures,1014,15943.867,-513.539,-3.12,ok,improved,32.645,55.46,141,29.59,55,42.441,373,13,45.633,0,2.296,179,13,3
+LGA,power,aeroflo,No response,1014,16457.406,0,0,ok,unchanged,33.181,62.266,133,29.297,55,38.801,361,21,60.59,0,2.437,165,21,2
+LGA,power,exploratory,Activate backup communications,1014,16592.87,135.465,0.823,ok,unchanged,34.093,59.27,150,29.596,55,40.112,359,19,51.949,0,2.364,186,19,4
+LGA,power,baseline,No response,1015,19743.861,0,0,ok,unchanged,41.502,55.763,146,40.755,55,35.988,354,12,59.34,0,1.956,182,12,3
+LGA,power,playbook,Activate backup communications + Manual coordination procedures,1015,16220.971,-3522.89,-17.843,ok,improved,36.924,52.763,145,32.565,54,39.099,363,5,45.633,0,1.943,181,5,3
+LGA,power,aeroflo,No response,1015,19743.861,0,0,ok,unchanged,41.502,55.763,146,40.755,55,35.988,354,12,59.34,0,1.956,182,12,3
+LGA,power,exploratory,Activate backup communications,1015,18411.991,-1331.87,-6.746,ok,improved,39.448,55.759,148,36.801,55,37.012,359,11,51.387,0,1.928,185,11,2
+LGA,power,baseline,No response,1016,16328.86,0,0,ok,unchanged,37.466,68.982,154,31.676,53,39.621,367,6,62.465,0,2.461,190,6,6
+LGA,power,playbook,Activate backup communications + Manual coordination procedures,1016,15533.845,-795.015,-4.869,ok,improved,37.234,61.809,151,29.653,53,43.217,377,1,47.321,0,2.432,182,1,2
+LGA,power,aeroflo,No response,1016,16328.86,0,0,ok,unchanged,37.466,68.982,154,31.676,53,39.621,367,6,62.465,0,2.461,190,6,6
+LGA,power,exploratory,Activate backup communications,1016,13926.496,-2402.364,-14.712,ok,improved,33.639,65.982,141,26,53,40.925,367,5,53.637,0,2.437,176,5,2
+LGA,power,baseline,No response,1017,13109.498,0,0,ok,unchanged,30.942,72.441,135,24.564,53,40.646,362,7,61.215,0,2.409,171,7,3
+LGA,power,playbook,Activate backup communications + Manual coordination procedures,1017,12012.599,-1096.899,-8.367,ok,improved,28.685,65.341,120,22.805,52,43.969,356,1,46.758,0,2.372,157,1,1
+LGA,power,aeroflo,No response,1017,13109.498,0,0,ok,unchanged,30.942,72.441,135,24.564,53,40.646,362,7,61.215,0,2.409,171,7,3
+LGA,power,exploratory,Activate backup communications,1017,13748.986,639.488,4.878,ok,worse,31.45,70.922,135,26.277,54,41.708,358,5,53.074,0,2.355,170,5,2
+LGA,power,baseline,No response,1018,11786.107,0,0,ok,unchanged,27.102,59.79,89,20.713,55,36.627,339,16,60.59,0,1.973,119,16,2
+LGA,power,playbook,Activate backup communications + Manual coordination procedures,1018,10569.881,-1216.226,-10.319,ok,improved,25.051,54.405,88,20.705,55,40.081,351,6,45.071,0,1.855,121,6,1
+LGA,power,aeroflo,No response,1018,11786.107,0,0,ok,unchanged,27.102,59.79,89,20.713,55,36.627,339,16,60.59,0,1.973,119,16,2
+LGA,power,exploratory,Activate backup communications,1018,12567.014,780.907,6.626,ok,worse,28.657,57.561,111,23.976,55,37.745,341,13,51.387,0,1.892,137,13,2
+LGA,power,baseline,No response,1019,17487.304,0,0,ok,unchanged,38.309,75.396,155,30.633,55,39.292,372,15,63.715,0,2.612,193,15,3
+LGA,power,playbook,Activate backup communications + Manual coordination procedures,1019,14210.16,-3277.144,-18.74,ok,improved,34.181,66.995,135,23.844,55,42.77,372,10,47.883,0,2.58,171,10,2
+LGA,power,aeroflo,No response,1019,17487.304,0,0,ok,unchanged,38.309,75.396,155,30.633,55,39.292,372,15,63.715,0,2.612,193,15,3
+LGA,power,exploratory,Activate backup communications,1019,17174.528,-312.776,-1.789,ok,unchanged,36.847,72.928,143,27.36,55,40.466,355,11,54.199,0,2.544,182,11,4
+LGA,power,baseline,No response,1020,15917.134,0,0,ok,unchanged,33.77,68.301,152,29.43,55,37.932,368,13,61.84,0,2.245,184,13,1
+LGA,power,playbook,Activate backup communications + Manual coordination procedures,1020,18171.788,2254.654,14.165,ok,worse,37.141,58.385,153,35.963,54,41.28,377,8,46.196,0,2.172,188,8,2
+LGA,power,aeroflo,No response,1020,15917.134,0,0,ok,unchanged,33.77,68.301,152,29.43,55,37.932,368,13,61.84,0,2.245,184,13,1
+LGA,power,exploratory,Activate backup communications,1020,13679.676,-2237.459,-14.057,ok,improved,30.196,64.301,141,23.87,54,38.975,367,12,52.512,0,2.159,168,12,1
+LGA,surface,baseline,No response,1001,360.17,0,0,small,unchanged,1.826,8.494,0,0.194,2,60.075,336,0,4.7,0,0.984,0,0,0
+LGA,surface,playbook,Runway configuration change,1001,360.17,0,0,small,unchanged,1.826,8.494,0,0.194,2,60.075,336,0,4.7,0,0.984,0,0,0
+LGA,surface,aeroflo,No response,1001,360.17,0,0,small,unchanged,1.826,8.494,0,0.194,2,60.075,336,0,4.7,0,0.984,0,0,0
+LGA,surface,exploratory,Ground stop (focus-airport-bound),1001,622.547,262.377,72.848,small,worse,2.925,13.307,7,0.377,3,58.858,354,0,11,0,1.626,20,0,0
+LGA,surface,baseline,No response,1002,2392.829,0,0,ok,unchanged,5.118,16.069,19,5.583,19,48.481,353,0,23.25,0,0.562,19,0,0
+LGA,surface,playbook,Runway configuration change,1002,2392.829,0,0,ok,unchanged,5.118,16.069,19,5.583,19,48.481,353,0,23.25,0,0.562,19,0,0
+LGA,surface,aeroflo,No response,1002,2392.829,0,0,ok,unchanged,5.118,16.069,19,5.583,19,48.481,353,0,23.25,0,0.562,19,0,0
+LGA,surface,exploratory,Ground stop (focus-airport-bound),1002,3248.154,855.325,35.745,ok,worse,4.772,19.361,12,3.879,17,48.528,341,0,23.875,0,1.328,26,0,1
+LGA,surface,baseline,No response,1003,1747.435,0,0,ok,unchanged,4.589,14.921,9,3.462,13,62.896,358,0,23.25,0,1.394,9,0,0
+LGA,surface,playbook,Runway configuration change,1003,1747.435,0,0,ok,unchanged,4.589,14.921,9,3.462,13,62.896,358,0,23.25,0,1.394,9,0,0
+LGA,surface,aeroflo,No response,1003,1747.435,0,0,ok,unchanged,4.589,14.921,9,3.462,13,62.896,358,0,23.25,0,1.394,9,0,0
+LGA,surface,exploratory,Ground stop (focus-airport-bound),1003,2191.14,443.706,25.392,ok,worse,5.574,22.556,19,2.231,9,63.009,353,0,18.2,0,2.572,36,0,0
+LGA,surface,baseline,No response,1004,1787.94,0,0,ok,unchanged,5.341,19.106,21,3.31,15,54.349,347,0,23.25,0,1.456,23,0,0
+LGA,surface,playbook,Runway configuration change,1004,1787.94,0,0,ok,unchanged,5.341,19.106,21,3.31,15,54.349,347,0,23.25,0,1.456,23,0,0
+LGA,surface,aeroflo,No response,1004,1787.94,0,0,ok,unchanged,5.341,19.106,21,3.31,15,54.349,347,0,23.25,0,1.456,23,0,0
+LGA,surface,exploratory,Ground stop (focus-airport-bound),1004,1764.07,-23.87,-1.335,ok,unchanged,5.739,20.962,23,2.894,10,54.349,351,0,22,0,1.961,34,0,0
+LGA,surface,baseline,No response,1005,2995.204,0,0,ok,unchanged,7.15,20.35,31,5.196,15,62.491,401,0,26.375,0,1.613,36,0,0
+LGA,surface,playbook,Runway configuration change,1005,2995.204,0,0,ok,unchanged,7.15,20.35,31,5.196,15,62.491,401,0,26.375,0,1.613,36,0,0
+LGA,surface,aeroflo,No response,1005,2995.204,0,0,ok,unchanged,7.15,20.35,31,5.196,15,62.491,401,0,26.375,0,1.613,36,0,0
+LGA,surface,exploratory,Ground stop (focus-airport-bound),1005,4224.509,1229.305,41.042,ok,worse,8.306,22.382,32,5.155,15,62.443,392,0,26.375,0,2.532,52,0,0
+LGA,surface,baseline,No response,1006,892.647,0,0,ok,unchanged,3.047,10.972,2,1.104,6,63.104,376,0,11.925,0,1.576,2,0,0
+LGA,surface,playbook,Runway configuration change,1006,892.647,0,0,ok,unchanged,3.047,10.972,2,1.104,6,63.104,376,0,11.925,0,1.576,2,0,0
+LGA,surface,aeroflo,No response,1006,892.647,0,0,ok,unchanged,3.047,10.972,2,1.104,6,63.104,376,0,11.925,0,1.576,2,0,0
+LGA,surface,exploratory,Ground stop (focus-airport-bound),1006,1279.926,387.279,43.385,ok,worse,4.51,13.21,8,1.438,6,62.849,384,0,11.925,0,2.476,20,0,1
+LGA,surface,baseline,No response,1007,896.291,0,0,ok,unchanged,3.241,12.765,8,1.093,6,63.642,367,0,15.075,0,1.569,11,0,0
+LGA,surface,playbook,Runway configuration change,1007,896.291,0,0,ok,unchanged,3.241,12.765,8,1.093,6,63.642,367,0,15.075,0,1.569,11,0,0
+LGA,surface,aeroflo,No response,1007,896.291,0,0,ok,unchanged,3.241,12.765,8,1.093,6,63.642,367,0,15.075,0,1.569,11,0,0
+LGA,surface,exploratory,Ground stop (focus-airport-bound),1007,1014.873,118.582,13.23,ok,worse,3.814,16.807,11,1.048,6,63.821,376,0,15.075,0,2.338,24,0,1
+LGA,surface,baseline,No response,1008,861.304,0,0,ok,unchanged,2.916,10.789,0,1.341,7,54.491,350,0,15.4,0,1.046,0,0,0
+LGA,surface,playbook,Runway configuration change,1008,861.304,0,0,ok,unchanged,2.916,10.789,0,1.341,7,54.491,350,0,15.4,0,1.046,0,0,0
+LGA,surface,aeroflo,No response,1008,861.304,0,0,ok,unchanged,2.916,10.789,0,1.341,7,54.491,350,0,15.4,0,1.046,0,0,0
+LGA,surface,exploratory,Ground stop (focus-airport-bound),1008,926.099,64.795,7.523,ok,worse,3.681,13.255,8,0.89,6,54.387,367,0,15.4,0,1.836,18,0,0
+LGA,surface,baseline,No response,1009,744.674,0,0,ok,unchanged,2.22,8.882,0,1.28,6,52.991,360,0,15.4,0,0.783,0,0,0
+LGA,surface,playbook,Runway configuration change,1009,744.674,0,0,ok,unchanged,2.22,8.882,0,1.28,6,52.991,360,0,15.4,0,0.783,0,0,0
+LGA,surface,aeroflo,No response,1009,744.674,0,0,ok,unchanged,2.22,8.882,0,1.28,6,52.991,360,0,15.4,0,0.783,0,0,0
+LGA,surface,exploratory,Ground stop (focus-airport-bound),1009,874.53,129.856,17.438,ok,worse,2.865,12.727,8,1.332,5,52.528,361,0,11,0,1.521,18,0,0
+LGA,surface,baseline,No response,1010,1366.574,0,0,ok,unchanged,4.731,17.885,24,1.649,7,61.689,380,0,16.325,0,1.749,27,0,0
+LGA,surface,playbook,Runway configuration change,1010,1366.574,0,0,ok,unchanged,4.731,17.885,24,1.649,7,61.689,380,0,16.325,0,1.749,27,0,0
+LGA,surface,aeroflo,No response,1010,1366.574,0,0,ok,unchanged,4.731,17.885,24,1.649,7,61.689,380,0,16.325,0,1.749,27,0,0
+LGA,surface,exploratory,Ground stop (focus-airport-bound),1010,4992.6,3626.025,265.337,ok,worse,5.952,19.156,29,1.771,8,61.255,351,0,16.325,0,2.518,40,0,0
+LGA,surface,baseline,No response,1011,1140.867,0,0,ok,unchanged,3.766,16.302,12,1.538,6,60.151,375,0,13.2,0,1.548,17,0,0
+LGA,surface,playbook,Runway configuration change,1011,1140.867,0,0,ok,unchanged,3.766,16.302,12,1.538,6,60.151,375,0,13.2,0,1.548,17,0,0
+LGA,surface,aeroflo,No response,1011,1140.867,0,0,ok,unchanged,3.766,16.302,12,1.538,6,60.151,375,0,13.2,0,1.548,17,0,0
+LGA,surface,exploratory,Ground stop (focus-airport-bound),1011,1688.353,547.486,47.989,ok,worse,5.612,21.556,24,2.118,11,60.142,382,0,19.8,0,2.512,40,0,0
+LGA,surface,baseline,No response,1012,6574.943,0,0,ok,unchanged,17.932,35.887,125,12,30,63.887,366,0,32,0,2.302,172,0,1
+LGA,surface,playbook,Runway configuration change,1012,6574.943,0,0,ok,unchanged,17.932,35.887,125,12,30,63.887,366,0,32,0,2.302,172,0,1
+LGA,surface,aeroflo,No response,1012,6574.943,0,0,ok,unchanged,17.932,35.887,125,12,30,63.887,366,0,32,0,2.302,172,0,1
+LGA,surface,exploratory,Ground stop (focus-airport-bound),1012,5671.34,-903.602,-13.743,ok,improved,16.122,32.565,120,8.868,25,63.887,385,0,32,0,2.948,175,0,0
+LGA,surface,baseline,No response,1013,5154.606,0,0,ok,unchanged,12.517,27.502,102,8.377,23,62.811,411,0,29.5,0,1.908,127,0,0
+LGA,surface,playbook,Runway configuration change,1013,5154.606,0,0,ok,unchanged,12.517,27.502,102,8.377,23,62.811,411,0,29.5,0,1.908,127,0,0
+LGA,surface,aeroflo,No response,1013,5154.606,0,0,ok,unchanged,12.517,27.502,102,8.377,23,62.811,411,0,29.5,0,1.908,127,0,0
+LGA,surface,exploratory,Ground stop (focus-airport-bound),1013,5675.103,520.497,10.098,ok,worse,12.153,27.712,93,6.415,18,62.811,400,0,29.5,0,2.983,133,0,1
+LGA,surface,baseline,No response,1014,1543.758,0,0,ok,unchanged,4.3,14.657,10,2.129,8,61.481,411,0,16.025,0,1.497,12,0,0
+LGA,surface,playbook,Runway configuration change,1014,1543.758,0,0,ok,unchanged,4.3,14.657,10,2.129,8,61.481,411,0,16.025,0,1.497,12,0,0
+LGA,surface,aeroflo,No response,1014,1543.758,0,0,ok,unchanged,4.3,14.657,10,2.129,8,61.481,411,0,16.025,0,1.497,12,0,0
+LGA,surface,exploratory,Ground stop (focus-airport-bound),1014,5888.735,4344.976,281.454,ok,worse,6.046,19.004,21,2.353,11,61.434,377,0,22.625,0,2.472,35,0,0
+LGA,surface,baseline,No response,1015,2099.704,0,0,ok,unchanged,4.361,14.347,8,4.129,13,56.877,397,0,24.5,0,0.593,8,0,0
+LGA,surface,playbook,Runway configuration change,1015,2099.704,0,0,ok,unchanged,4.361,14.347,8,4.129,13,56.877,397,0,24.5,0,0.593,8,0,0
+LGA,surface,aeroflo,No response,1015,2099.704,0,0,ok,unchanged,4.361,14.347,8,4.129,13,56.877,397,0,24.5,0,0.593,8,0,0
+LGA,surface,exploratory,Ground stop (focus-airport-bound),1015,1486.345,-613.359,-29.212,ok,improved,3.405,13.246,8,1.559,7,56.255,394,0,14.45,0,1.413,20,0,0
+LGA,surface,baseline,No response,1016,1366.879,0,0,ok,unchanged,4.065,19.141,16,1.879,7,62.811,397,0,19.45,0,1.687,20,0,0
+LGA,surface,playbook,Runway configuration change,1016,1366.879,0,0,ok,unchanged,4.065,19.141,16,1.879,7,62.811,397,0,19.45,0,1.687,20,0,0
+LGA,surface,aeroflo,No response,1016,1366.879,0,0,ok,unchanged,4.065,19.141,16,1.879,7,62.811,397,0,19.45,0,1.687,20,0,0
+LGA,surface,exploratory,Ground stop (focus-airport-bound),1016,5707.322,4340.443,317.544,ok,worse,5.643,21.689,27,1.356,7,61.736,361,0,19.45,0,2.669,47,0,0
+LGA,surface,baseline,No response,1017,1334.834,0,0,ok,unchanged,3.959,14.922,8,2.578,12,63.349,341,0,20.1,0,1.498,8,0,0
+LGA,surface,playbook,Runway configuration change,1017,1334.834,0,0,ok,unchanged,3.959,14.922,8,2.578,12,63.349,341,0,20.1,0,1.498,8,0,0
+LGA,surface,aeroflo,No response,1017,1334.834,0,0,ok,unchanged,3.959,14.922,8,2.578,12,63.349,341,0,20.1,0,1.498,8,0,0
+LGA,surface,exploratory,Ground stop (focus-airport-bound),1017,1584.905,250.071,18.734,ok,worse,5.398,24.077,21,1.936,9,63.151,380,0,20.1,0,2.548,37,0,0
+LGA,surface,baseline,No response,1018,1891.525,0,0,ok,unchanged,4.848,13.302,3,3.828,11,57.302,357,0,22.625,0,1.114,3,0,0
+LGA,surface,playbook,Runway configuration change,1018,1891.525,0,0,ok,unchanged,4.848,13.302,3,3.828,11,57.302,357,0,22.625,0,1.114,3,0,0
+LGA,surface,aeroflo,No response,1018,1891.525,0,0,ok,unchanged,4.848,13.302,3,3.828,11,57.302,357,0,22.625,0,1.114,3,0,0
+LGA,surface,exploratory,Ground stop (focus-airport-bound),1018,4151.331,2259.806,119.47,ok,worse,5.705,17.426,12,3.584,12,57.623,338,0,22.3,0,1.957,20,0,0
+LGA,surface,baseline,No response,1019,2166.468,0,0,ok,unchanged,5.705,20.421,21,2.981,9,63.075,426,0,22.3,0,1.767,30,0,0
+LGA,surface,playbook,Runway configuration change,1019,2166.468,0,0,ok,unchanged,5.705,20.421,21,2.981,9,63.075,426,0,22.3,0,1.767,30,0,0
+LGA,surface,aeroflo,No response,1019,2166.468,0,0,ok,unchanged,5.705,20.421,21,2.981,9,63.075,426,0,22.3,0,1.767,30,0,0
+LGA,surface,exploratory,Ground stop (focus-airport-bound),1019,5693.063,3526.594,162.781,ok,worse,6.912,25.183,33,2.829,9,63.066,397,0,20.7,0,2.732,55,0,0
+LGA,surface,baseline,No response,1020,2250.234,0,0,ok,unchanged,5.188,14.623,9,4.025,13,60.906,401,0,22.625,0,1.062,9,0,0
+LGA,surface,playbook,Runway configuration change,1020,2250.234,0,0,ok,unchanged,5.188,14.623,9,4.025,13,60.906,401,0,22.625,0,1.062,9,0,0
+LGA,surface,aeroflo,No response,1020,2250.234,0,0,ok,unchanged,5.188,14.623,9,4.025,13,60.906,401,0,22.625,0,1.062,9,0,0
+LGA,surface,exploratory,Ground stop (focus-airport-bound),1020,1599.441,-650.792,-28.921,ok,improved,4.059,14.381,9,2.522,9,60.981,408,0,19.8,0,1.597,16,0,0

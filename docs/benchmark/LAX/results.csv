@@ -1,421 +1,481 @@
-airport,disruption,policy,response,seed,score,avgJfkDep,p95JfkDep,jfkLate,avgJfkHold,p95JfkHold,thr,ops,focusDiverted,peakRisk,avgNet,late,diverted,impacted,groundMin,normalOps
-LAX,weather,baseline,No response,1001,544.13,1.32,6.61,0,0.85,6,75.11,418,0,26.7,0.75,0,0,0,0,415
-LAX,weather,playbook,Ground delay program,1001,8376.51,3.85,14.49,10,0.92,7,73.71,401,0,26.7,3.6,49,0,3,5285,415
-LAX,weather,aeroflo,Runway configuration change,1001,1443.1,0.81,2.58,0,0.25,2,75.2,408,0,17.9,0.59,0,0,0,0,415
-LAX,weather,baseline,No response,1002,244.66,0.79,2.51,0,0.23,2,73.74,429,0,16.33,0.59,0,0,0,0,436
-LAX,weather,playbook,Ground delay program,1002,9389.27,3.15,3.86,7,0.2,2,71.53,388,0,16.33,3,37,0,3,3794,436
-LAX,weather,aeroflo,Runway configuration change,1002,181.26,0.66,1.59,0,0.11,1,73.14,440,0,14.12,0.54,0,0,0,0,436
-LAX,weather,baseline,No response,1003,819.47,1.45,7.27,0,1.59,9,75.57,427,0,33.77,0.74,0,0,0,0,430
-LAX,weather,playbook,Ground delay program,1003,11134.45,6.17,44.39,18,1.17,7,73.18,405,0,27.95,4.73,72,0,9,6879,430
-LAX,weather,aeroflo,Runway configuration change,1003,365.49,0.79,2.86,0,0.59,4,76.45,434,0,23.55,0.59,0,0,0,0,430
-LAX,weather,baseline,No response,1004,1053.83,1.56,6.77,0,1.87,11,82.24,479,0,31.73,0.8,0,0,0,0,446
-LAX,weather,playbook,Ground delay program,1004,10055.29,4.99,39.12,15,1.61,10,79.66,453,0,28.9,2.98,51,0,4,5280,446
-LAX,weather,aeroflo,Runway configuration change,1004,327.98,0.63,1.79,0,0.47,3,83.67,488,0,18.53,0.54,0,0,0,0,446
-LAX,weather,baseline,No response,1005,303.2,0.78,2.35,0,0.41,3,79,438,0,20.1,0.6,0,0,0,0,458
-LAX,weather,playbook,Ground delay program,1005,8710.7,3.39,8.27,8,0.4,2,76.66,417,0,20.1,3.8,50,0,5,5363,458
-LAX,weather,aeroflo,Runway configuration change,1005,187.12,0.62,1.24,0,0.15,1,79.14,450,0,20.1,0.54,0,0,0,0,458
-LAX,weather,baseline,No response,1006,580.38,1.03,4.07,0,1.19,7,74.8,412,0,30.78,0.61,0,0,0,0,408
-LAX,weather,playbook,Ground delay program,1006,8963.94,4.75,42.75,13,0.58,3,71.67,414,0,22.93,4.14,62,0,5,7809,408
-LAX,weather,aeroflo,Runway configuration change,1006,325.79,0.64,1.75,0,0.24,2,75.39,411,0,20.73,0.53,0,0,0,0,408
-LAX,weather,baseline,No response,1007,183.9,0.64,1.59,0,0.17,1,68.98,413,0,15.7,0.53,0,0,0,0,412
-LAX,weather,playbook,Ground delay program,1007,10044.09,7.12,68.32,21,0.16,1,64.35,399,0,13.5,4.42,66,0,6,6934,412
-LAX,weather,aeroflo,Runway configuration change,1007,143.29,0.64,1.7,0,0.04,0,69.16,418,0,13.5,0.52,0,0,0,0,412
-LAX,weather,baseline,No response,1008,498.61,0.99,3.58,0,0.96,5,75.48,412,0,22.98,0.6,0,0,0,0,417
-LAX,weather,playbook,Ground delay program,1008,9615.37,5.84,55.96,14,0.88,4,74.06,396,0,21.35,4.06,55,0,5,6291,417
-LAX,weather,aeroflo,Runway configuration change,1008,154.73,0.62,1.58,0,0.07,1,77.02,428,0,13.5,0.52,0,0,0,0,417
-LAX,weather,baseline,No response,1009,554.58,1.49,6.33,0,0.69,3,76.31,439,0,19.15,0.83,0,0,0,0,434
-LAX,weather,playbook,Ground delay program,1009,9862.44,6.01,41.06,14,0.74,3,73.06,420,0,19.78,4.99,59,0,4,6093,434
-LAX,weather,aeroflo,Runway configuration change,1009,851.09,0.76,2.08,0,0.26,2,75.02,434,0,17.9,0.56,0,0,0,0,434
-LAX,weather,baseline,No response,1010,496.77,1.19,4.82,0,0.8,6,76.14,416,0,27.63,0.69,0,0,0,0,425
-LAX,weather,playbook,Ground delay program,1010,8391.12,5.13,45.37,13,0.65,4,73.91,397,0,25.42,3.45,52,0,3,4917,425
-LAX,weather,aeroflo,Runway configuration change,1010,238.44,0.67,1.79,0,0.29,3,76.05,435,0,22.93,0.54,0,0,0,0,425
-LAX,weather,baseline,No response,1011,489.75,0.95,3.6,0,0.82,6,72.64,448,0,24.5,0.61,0,0,0,0,438
-LAX,weather,playbook,Ground delay program,1011,12353.02,7.5,61.52,25,0.46,3,67.06,427,0,20.1,5.55,87,0,9,8121,438
-LAX,weather,aeroflo,Runway configuration change,1011,209.76,0.64,1.81,0,0.19,2,72.3,457,0,17.9,0.53,0,0,0,0,438
-LAX,weather,baseline,No response,1012,509.35,0.89,2.91,0,0.86,6,78.06,464,0,24.5,0.61,0,0,0,0,481
-LAX,weather,playbook,Ground delay program,1012,8171.63,5.35,53.42,19,0.61,4,76.26,456,0,22.3,3.89,65,0,4,5805,481
-LAX,weather,aeroflo,Runway configuration change,1012,687.37,0.73,1.94,0,0.46,3,79.67,461,0,20.1,0.56,0,0,0,0,481
-LAX,weather,baseline,No response,1013,993.74,1.63,6.98,0,1.77,8,78.88,463,0,29.2,0.91,0,0,0,0,465
-LAX,weather,playbook,Ground delay program,1013,7440.38,4.73,30.06,15,1.75,8,78.38,468,0,28.58,3.83,60,0,5,5733,465
-LAX,weather,aeroflo,Runway configuration change,1013,285.24,0.7,1.99,0,0.36,2,80.69,464,0,17.9,0.59,0,0,0,0,465
-LAX,weather,baseline,No response,1014,890.25,1.36,6.76,0,1.8,10,76.52,437,0,28.9,0.71,0,0,0,0,458
-LAX,weather,playbook,Ground delay program,1014,8472.71,5.33,50.93,14,1.67,9,74.19,429,0,28.9,3.78,60,0,5,5830,458
-LAX,weather,aeroflo,Runway configuration change,1014,1569.67,0.69,1.97,0,0.32,2,76.64,426,0,17.9,0.55,0,0,0,0,458
-LAX,weather,baseline,No response,1015,1747.22,3.37,13.76,7,3.25,14,73.8,423,0,36.1,1.25,7,0,0,0,451
-LAX,weather,playbook,Ground delay program,1015,7684.83,6.49,25.36,18,2.78,14,72.2,435,0,32.35,4.34,61,0,5,5370,451
-LAX,weather,aeroflo,Runway configuration change,1015,635.88,1.58,7.22,0,0.84,6,75.26,448,0,26.7,0.85,0,0,0,0,451
-LAX,weather,baseline,No response,1016,1042.31,1.71,7.61,0,2.07,11,77.99,430,0,32.35,0.78,0,0,0,0,415
-LAX,weather,playbook,Ground delay program,1016,8749.34,4.85,20.71,12,1.78,11,75.08,409,0,32.35,3.22,44,0,5,4702,415
-LAX,weather,aeroflo,Runway configuration change,1016,2838.38,0.89,3.38,0,0.83,5,76.75,410,0,22.93,0.61,0,0,0,0,415
-LAX,weather,baseline,No response,1017,304.57,0.8,2.65,0,0.38,3,73.59,442,0,20.73,0.59,0,0,0,0,442
-LAX,weather,playbook,Ground delay program,1017,11290.16,6.51,70.63,17,0.4,3,69.73,409,0,20.73,4.15,60,0,4,5861,442
-LAX,weather,aeroflo,Runway configuration change,1017,193.36,0.66,1.29,0,0.14,1,72.09,444,0,18.53,0.54,0,0,0,0,442
-LAX,weather,baseline,No response,1018,269.13,0.75,1.94,0,0.29,2,74,453,0,15.7,0.58,0,0,0,0,441
-LAX,weather,playbook,Ground delay program,1018,11613.22,4.43,37.98,13,0.26,2,70.66,415,0,15.7,4.47,62,0,4,6047,441
-LAX,weather,aeroflo,Runway configuration change,1018,1277.55,0.61,1.63,0,0.19,1,73.04,444,0,15.7,0.55,0,0,0,0,441
-LAX,weather,baseline,No response,1019,144.12,0.58,1.23,0,0.11,1,70.59,391,0,14.75,0.5,0,0,0,0,395
-LAX,weather,playbook,Ground delay program,1019,8923.06,4.71,37.9,14,0.09,1,67.51,372,0,14.75,4.46,66,0,5,5751,395
-LAX,weather,aeroflo,Runway configuration change,1019,1208.19,0.57,0.99,0,0.07,1,70.29,382,0,14.12,0.5,0,0,0,0,395
-LAX,weather,baseline,No response,1020,1177.67,1.92,8.46,0,2.31,12,76.14,435,0,32.98,0.85,0,0,0,0,419
-LAX,weather,playbook,Ground delay program,1020,12996.86,5.04,12.34,9,2.03,11,73.05,392,0,32.98,4.19,50,0,5,6253,419
-LAX,weather,aeroflo,Runway configuration change,1020,1163.34,0.71,1.86,0,0.53,3,77.87,428,0,20.1,0.57,0,0,0,0,419
-LAX,runway,baseline,No response,1001,192.06,0.72,2.03,0,0.15,1,73.43,404,0,6.6,0.56,0,0,0,0,415
-LAX,runway,playbook,Runway configuration change,1001,192.06,0.72,2.03,0,0.15,1,73.43,404,0,6.6,0.56,0,0,0,0,415
-LAX,runway,aeroflo,No response (advisor found none that helps),1001,192.06,0.72,2.03,0,0.15,1,73.43,404,0,6.6,0.56,0,0,0,0,415
-LAX,runway,baseline,No response,1002,147.36,0.58,1.33,0,0.06,1,72.13,436,0,6.6,0.51,0,0,0,0,436
-LAX,runway,playbook,Runway configuration change,1002,147.36,0.58,1.33,0,0.06,1,72.13,436,0,6.6,0.51,0,0,0,0,436
-LAX,runway,aeroflo,No response (advisor found none that helps),1002,147.36,0.58,1.33,0,0.06,1,72.13,436,0,6.6,0.51,0,0,0,0,436
-LAX,runway,baseline,No response,1003,211.06,0.65,1.52,0,0.23,2,73.79,427,0,8.8,0.55,0,0,0,0,430
-LAX,runway,playbook,Runway configuration change,1003,211.06,0.65,1.52,0,0.23,2,73.79,427,0,8.8,0.55,0,0,0,0,430
-LAX,runway,aeroflo,No response (advisor found none that helps),1003,211.06,0.65,1.52,0,0.23,2,73.79,427,0,8.8,0.55,0,0,0,0,430
-LAX,runway,baseline,No response,1004,180.11,0.57,1.3,0,0.16,2,81.49,452,0,6.6,0.51,0,0,0,0,446
-LAX,runway,playbook,Runway configuration change,1004,163.46,0.56,1.07,0,0.11,1,81.67,462,0,6.6,0.51,0,0,0,0,446
-LAX,runway,aeroflo,No response (advisor found none that helps),1004,180.11,0.57,1.3,0,0.16,2,81.49,452,0,6.6,0.51,0,0,0,0,446
-LAX,runway,baseline,No response,1005,154.72,0.54,0.99,0,0.1,0,77.76,448,0,8.8,0.52,0,0,0,0,458
-LAX,runway,playbook,Runway configuration change,1005,154.72,0.54,0.99,0,0.1,0,77.76,448,0,8.8,0.52,0,0,0,0,458
-LAX,runway,aeroflo,No response (advisor found none that helps),1005,154.72,0.54,0.99,0,0.1,0,77.76,448,0,8.8,0.52,0,0,0,0,458
-LAX,runway,baseline,No response,1006,165.9,0.58,1.03,0,0.16,1,73.29,404,0,9.43,0.51,0,0,0,0,408
-LAX,runway,playbook,Runway configuration change,1006,165.9,0.58,1.03,0,0.16,1,73.29,404,0,9.43,0.51,0,0,0,0,408
-LAX,runway,aeroflo,No response (advisor found none that helps),1006,165.9,0.58,1.03,0,0.16,1,73.29,404,0,9.43,0.51,0,0,0,0,408
-LAX,runway,baseline,No response,1007,122.11,0.55,1.11,0,0.04,0,66.67,412,0,4.4,0.5,0,0,0,0,412
-LAX,runway,playbook,Runway configuration change,1007,122.11,0.55,1.11,0,0.04,0,66.67,412,0,4.4,0.5,0,0,0,0,412
-LAX,runway,aeroflo,No response (advisor found none that helps),1007,122.11,0.55,1.11,0,0.04,0,66.67,412,0,4.4,0.5,0,0,0,0,412
-LAX,runway,baseline,No response,1008,120.62,0.56,1.13,0,0.01,0,74.2,416,0,2.2,0.5,0,0,0,0,417
-LAX,runway,playbook,Runway configuration change,1008,120.62,0.56,1.13,0,0.01,0,74.2,416,0,2.2,0.5,0,0,0,0,417
-LAX,runway,aeroflo,No response (advisor found none that helps),1008,120.62,0.56,1.13,0,0.01,0,74.2,416,0,2.2,0.5,0,0,0,0,417
-LAX,runway,baseline,No response,1009,170.98,0.65,1.56,0,0.1,1,73.8,429,0,6.6,0.52,0,0,0,0,434
-LAX,runway,playbook,Runway configuration change,1009,170.98,0.65,1.56,0,0.1,1,73.8,429,0,6.6,0.52,0,0,0,0,434
-LAX,runway,aeroflo,No response (advisor found none that helps),1009,170.98,0.65,1.56,0,0.1,1,73.8,429,0,6.6,0.52,0,0,0,0,434
-LAX,runway,baseline,No response,1010,181.66,0.57,1.27,0,0.2,2,74.5,425,0,11,0.51,0,0,0,0,425
-LAX,runway,playbook,Runway configuration change,1010,181.66,0.57,1.27,0,0.2,2,74.5,425,0,11,0.51,0,0,0,0,425
-LAX,runway,aeroflo,No response (advisor found none that helps),1010,181.66,0.57,1.27,0,0.2,2,74.5,425,0,11,0.51,0,0,0,0,425
-LAX,runway,baseline,No response,1011,169.61,0.57,1.57,0,0.14,1,70.24,439,0,8.8,0.52,0,0,0,0,438
-LAX,runway,playbook,Runway configuration change,1011,169.61,0.57,1.57,0,0.14,1,70.24,439,0,8.8,0.52,0,0,0,0,438
-LAX,runway,aeroflo,No response (advisor found none that helps),1011,169.61,0.57,1.57,0,0.14,1,70.24,439,0,8.8,0.52,0,0,0,0,438
-LAX,runway,baseline,No response,1012,210.59,0.6,1.56,0,0.21,2,79.06,463,0,8.8,0.54,0,0,0,0,481
-LAX,runway,playbook,Runway configuration change,1012,1165.47,0.61,1.61,0,0.2,2,79.06,455,0,8.8,0.55,0,0,0,0,481
-LAX,runway,aeroflo,No response (advisor found none that helps),1012,210.59,0.6,1.56,0,0.21,2,79.06,463,0,8.8,0.54,0,0,0,0,481
-LAX,runway,baseline,No response,1013,188.28,0.58,1.52,0,0.17,1,78.86,456,0,6.6,0.55,0,0,0,0,465
-LAX,runway,playbook,Runway configuration change,1013,188.28,0.58,1.52,0,0.17,1,78.86,456,0,6.6,0.55,0,0,0,0,465
-LAX,runway,aeroflo,No response (advisor found none that helps),1013,188.28,0.58,1.52,0,0.17,1,78.86,456,0,6.6,0.55,0,0,0,0,465
-LAX,runway,baseline,No response,1014,186.09,0.65,1.69,0,0.12,1,74.55,448,0,6.6,0.53,0,0,0,0,458
-LAX,runway,playbook,Runway configuration change,1014,190.85,0.65,1.73,0,0.13,1,74.56,454,0,6.6,0.52,0,0,0,0,458
-LAX,runway,aeroflo,No response (advisor found none that helps),1014,186.09,0.65,1.69,0,0.12,1,74.55,448,0,6.6,0.53,0,0,0,0,458
-LAX,runway,baseline,No response,1015,438.73,1.24,5.21,0,0.48,4,72.93,448,0,13.2,0.74,0,0,0,0,451
-LAX,runway,playbook,Runway configuration change,1015,760.14,1.15,4.55,0,0.43,3,73.25,445,0,11,0.7,0,0,0,0,451
-LAX,runway,aeroflo,No response (advisor found none that helps),1015,438.73,1.24,5.21,0,0.48,4,72.93,448,0,13.2,0.74,0,0,0,0,451
-LAX,runway,baseline,No response,1016,307.42,0.69,1.82,0,0.51,4,74.87,422,0,11,0.56,0,0,0,0,415
-LAX,runway,playbook,Runway configuration change,1016,285.46,0.69,1.86,0,0.43,3,74.89,427,0,11,0.55,0,0,0,0,415
-LAX,runway,aeroflo,No response (advisor found none that helps),1016,307.42,0.69,1.82,0,0.51,4,74.87,422,0,11,0.56,0,0,0,0,415
-LAX,runway,baseline,No response,1017,159.18,0.6,1.08,0,0.09,1,70.68,432,0,6.6,0.53,0,0,0,0,442
-LAX,runway,playbook,Runway configuration change,1017,159.18,0.6,1.08,0,0.09,1,70.68,432,0,6.6,0.53,0,0,0,0,442
-LAX,runway,aeroflo,No response (advisor found none that helps),1017,159.18,0.6,1.08,0,0.09,1,70.68,432,0,6.6,0.53,0,0,0,0,442
-LAX,runway,baseline,No response,1018,160.14,0.6,1.17,0,0.09,1,71.88,437,0,4.4,0.53,0,0,0,0,441
-LAX,runway,playbook,Runway configuration change,1018,160.14,0.6,1.17,0,0.09,1,71.88,437,0,4.4,0.53,0,0,0,0,441
-LAX,runway,aeroflo,No response (advisor found none that helps),1018,160.14,0.6,1.17,0,0.09,1,71.88,437,0,4.4,0.53,0,0,0,0,441
-LAX,runway,baseline,No response,1019,110.22,0.54,0.96,0,0.02,0,68.75,395,0,2.2,0.48,0,0,0,0,395
-LAX,runway,playbook,Runway configuration change,1019,110.22,0.54,0.96,0,0.02,0,68.75,395,0,2.2,0.48,0,0,0,0,395
-LAX,runway,aeroflo,No response (advisor found none that helps),1019,110.22,0.54,0.96,0,0.02,0,68.75,395,0,2.2,0.48,0,0,0,0,395
-LAX,runway,baseline,No response,1020,163.24,0.58,1.41,0,0.13,1,75.78,421,0,4.4,0.53,0,0,0,0,419
-LAX,runway,playbook,Runway configuration change,1020,398.11,0.58,1.38,0,0.12,1,75.78,419,0,4.4,0.53,0,0,0,0,419
-LAX,runway,aeroflo,No response (advisor found none that helps),1020,163.24,0.58,1.41,0,0.13,1,75.78,421,0,4.4,0.53,0,0,0,0,419
-LAX,comms_tower,baseline,No response,1001,1526.74,2.83,13.36,5,2.83,17,70.21,431,0,50.5,1,5,0,0,0,415
-LAX,comms_tower,playbook,Activate backup communications,1001,3693.9,0.65,1.63,0,0.27,2,74.83,402,0,28.2,0.52,0,0,0,0,415
-LAX,comms_tower,aeroflo,No response (advisor found none that helps),1001,1526.74,2.83,13.36,5,2.83,17,70.21,431,0,50.5,1,5,0,0,0,415
-LAX,comms_tower,baseline,No response,1002,1828.02,3.14,15.57,12,3.62,20,65.93,428,0,49.88,1.02,13,0,0,0,436
-LAX,comms_tower,playbook,Activate backup communications,1002,180.79,0.65,2.04,0,0.13,1,72.85,430,0,31.65,0.55,0,0,0,0,436
-LAX,comms_tower,aeroflo,No response (advisor found none that helps),1002,1828.02,3.14,15.57,12,3.62,20,65.93,428,0,49.88,1.02,13,0,0,0,436
-LAX,comms_tower,baseline,No response,1003,961.71,1.56,6.64,1,1.9,11,68.01,435,0,48.62,0.64,1,0,0,0,430
-LAX,comms_tower,playbook,Activate backup communications,1003,4285.91,0.62,1.52,0,0.27,2,70.5,401,0,26,0.53,0,0,0,0,430
-LAX,comms_tower,aeroflo,No response (advisor found none that helps),1003,961.71,1.56,6.64,1,1.9,11,68.01,435,0,48.62,0.64,1,0,0,0,430
-LAX,comms_tower,baseline,No response,1004,2419.08,4.3,14.98,11,4.09,17,70.45,462,0,53,1.28,12,0,0,0,446
-LAX,comms_tower,playbook,Activate backup communications,1004,1442.45,0.6,1.42,0,0.32,2,80.56,452,0,32.6,0.52,0,0,0,0,446
-LAX,comms_tower,aeroflo,No response (advisor found none that helps),1004,2419.08,4.3,14.98,11,4.09,17,70.45,462,0,53,1.28,12,0,0,0,446
-LAX,comms_tower,baseline,No response,1005,1166.37,2.03,11.76,4,2.25,15,69.35,429,0,49.88,0.89,4,0,0,0,458
-LAX,comms_tower,playbook,Activate backup communications,1005,179.34,0.54,1.02,0,0.18,1,72.79,445,0,28.2,0.53,0,0,0,0,458
-LAX,comms_tower,aeroflo,No response (advisor found none that helps),1005,1166.37,2.03,11.76,4,2.25,15,69.35,429,0,49.88,0.89,4,0,0,0,458
-LAX,comms_tower,baseline,No response,1006,828.82,1.1,4.73,0,1.94,11,63.17,413,0,48,0.57,0,0,0,0,408
-LAX,comms_tower,playbook,Activate backup communications,1006,611.56,0.57,1.25,0,0.05,0,66.78,409,0,26,0.5,0,0,0,0,408
-LAX,comms_tower,aeroflo,No response (advisor found none that helps),1006,828.82,1.1,4.73,0,1.94,11,63.17,413,0,48,0.57,0,0,0,0,408
-LAX,comms_tower,baseline,No response,1007,355.46,0.79,3.2,0,0.59,4,58.12,423,0,37.63,0.57,0,0,0,0,412
-LAX,comms_tower,playbook,Activate backup communications,1007,3473.15,0.55,1.14,0,0.02,0,59.26,395,0,26,0.49,0,0,0,0,412
-LAX,comms_tower,aeroflo,No response (advisor found none that helps),1007,355.46,0.79,3.2,0,0.59,4,58.12,423,0,37.63,0.57,0,0,0,0,412
-LAX,comms_tower,baseline,No response,1008,881.32,1.31,6.67,0,1.9,10,65.33,422,0,48,0.58,0,0,0,0,417
-LAX,comms_tower,playbook,Activate backup communications,1008,127.62,0.55,1,0,0.04,0,67.92,424,0,26,0.49,0,0,0,0,417
-LAX,comms_tower,aeroflo,No response (advisor found none that helps),1008,881.32,1.31,6.67,0,1.9,10,65.33,422,0,48,0.58,0,0,0,0,417
-LAX,comms_tower,baseline,No response,1009,2131.07,3.78,18.06,21,3.73,22,67.86,453,0,52.38,1.35,25,0,0,0,434
-LAX,comms_tower,playbook,Activate backup communications,1009,4021.54,0.69,1.89,0,0.49,4,74.82,422,0,37,0.57,0,0,0,0,434
-LAX,comms_tower,aeroflo,No response (advisor found none that helps),1009,2131.07,3.78,18.06,21,3.73,22,67.86,453,0,52.38,1.35,25,0,0,0,434
-LAX,comms_tower,baseline,No response,1010,1124.39,2.17,10.1,0,2.11,14,67.31,420,0,49.88,0.9,0,0,0,0,425
-LAX,comms_tower,playbook,Activate backup communications,1010,150.23,0.61,1.55,0,0.06,0,70.69,432,0,26,0.5,0,0,0,0,425
-LAX,comms_tower,aeroflo,No response (advisor found none that helps),1010,1124.39,2.17,10.1,0,2.11,14,67.31,420,0,49.88,0.9,0,0,0,0,425
-LAX,comms_tower,baseline,No response,1011,797.22,1.36,6.37,0,1.46,7,62.94,448,0,39.83,0.8,0,0,0,0,438
-LAX,comms_tower,playbook,Activate backup communications,1011,300.71,0.82,3.52,0,0.33,3,65.86,459,0,34.8,0.55,0,0,0,0,438
-LAX,comms_tower,aeroflo,No response (advisor found none that helps),1011,797.22,1.36,6.37,0,1.46,7,62.94,448,0,39.83,0.8,0,0,0,0,438
-LAX,comms_tower,baseline,No response,1012,1631.8,2.41,10.67,4,3.03,14,67.62,466,0,49.88,0.92,4,0,0,0,481
-LAX,comms_tower,playbook,Activate backup communications,1012,4125.66,0.66,1.79,0,0.08,1,72.55,433,0,30.4,0.55,0,0,0,0,481
-LAX,comms_tower,aeroflo,No response (advisor found none that helps),1012,1631.8,2.41,10.67,4,3.03,14,67.62,466,0,49.88,0.92,4,0,0,0,481
-LAX,comms_tower,baseline,No response,1013,2106.46,3.55,16.54,17,3.56,18,69.64,472,0,52.38,1.13,19,0,0,0,465
-LAX,comms_tower,playbook,Activate backup communications,1013,296.94,0.6,1.65,0,0.43,3,77.78,478,0,30.4,0.55,0,0,0,0,465
-LAX,comms_tower,aeroflo,No response (advisor found none that helps),1013,2106.46,3.55,16.54,17,3.56,18,69.64,472,0,52.38,1.13,19,0,0,0,465
-LAX,comms_tower,baseline,No response,1014,788.29,1.28,6.21,0,1.45,8,66.41,454,0,43.6,0.59,0,0,0,0,458
-LAX,comms_tower,playbook,Activate backup communications,1014,182.58,0.63,1.65,0,0.12,1,69.11,454,0,26,0.51,0,0,0,0,458
-LAX,comms_tower,aeroflo,No response (advisor found none that helps),1014,788.29,1.28,6.21,0,1.45,8,66.41,454,0,43.6,0.59,0,0,0,0,458
-LAX,comms_tower,baseline,No response,1015,1381.99,2.27,12.09,2,2.58,15,63.21,448,0,48,0.63,2,0,0,0,451
-LAX,comms_tower,playbook,Activate backup communications,1015,1211.9,0.7,1.82,0,0.65,5,67.78,441,0,26.63,0.54,0,0,0,0,451
-LAX,comms_tower,aeroflo,No response (advisor found none that helps),1015,1381.99,2.27,12.09,2,2.58,15,63.21,448,0,48,0.63,2,0,0,0,451
-LAX,comms_tower,baseline,No response,1016,1709.17,2.7,10.6,3,3.43,14,61.45,432,0,48.62,0.75,3,0,0,0,415
-LAX,comms_tower,playbook,Activate backup communications,1016,2633.68,0.69,1.82,0,0.3,2,67.6,412,0,30.4,0.53,0,0,0,0,415
-LAX,comms_tower,aeroflo,No response (advisor found none that helps),1016,1709.17,2.7,10.6,3,3.43,14,61.45,432,0,48.62,0.75,3,0,0,0,415
-LAX,comms_tower,baseline,No response,1017,1214.59,1.78,9.89,1,2.68,14,63.13,420,0,49.88,0.69,1,0,0,0,442
-LAX,comms_tower,playbook,Activate backup communications,1017,193.03,0.65,1.66,0,0.14,1,66.63,445,0,26,0.52,0,0,0,0,442
-LAX,comms_tower,aeroflo,No response (advisor found none that helps),1017,1214.59,1.78,9.89,1,2.68,14,63.13,420,0,49.88,0.69,1,0,0,0,442
-LAX,comms_tower,baseline,No response,1018,480.31,1.3,6.42,0,0.6,4,70.13,437,0,38.55,0.88,0,0,0,0,441
-LAX,comms_tower,playbook,Activate backup communications,1018,1140.42,0.65,1.68,0,0.13,1,70.33,429,0,31.03,0.55,0,0,0,0,441
-LAX,comms_tower,aeroflo,No response (advisor found none that helps),1018,480.31,1.3,6.42,0,0.6,4,70.13,437,0,38.55,0.88,0,0,0,0,441
-LAX,comms_tower,baseline,No response,1019,534.23,1.49,6.99,0,0.77,6,65.98,404,0,43.9,0.9,0,0,0,0,395
-LAX,comms_tower,playbook,Activate backup communications,1019,2645.44,0.59,1.27,0,0.05,0,67.05,383,0,26,0.5,0,0,0,0,395
-LAX,comms_tower,aeroflo,No response (advisor found none that helps),1019,534.23,1.49,6.99,0,0.77,6,65.98,404,0,43.9,0.9,0,0,0,0,395
-LAX,comms_tower,baseline,No response,1020,1811.4,2.81,11.67,1,3.74,14,64.64,430,0,49.88,0.8,1,0,0,0,419
-LAX,comms_tower,playbook,Activate backup communications,1020,1502.06,0.62,1.51,0,0.17,1,71.78,419,0,32.6,0.54,0,0,0,0,419
-LAX,comms_tower,aeroflo,No response (advisor found none that helps),1020,1811.4,2.81,11.67,1,3.74,14,64.64,430,0,49.88,0.8,1,0,0,0,419
-LAX,comms_collapse,baseline,No response,1001,11121.42,23.99,80.59,83,13.76,54,36.93,386,21,64.48,3.99,102,21,3,0,415
-LAX,comms_collapse,playbook,Activate backup communications,1001,4751.86,10.85,31.36,85,7.9,33,64.7,419,0,40.64,3.06,107,0,0,0,415
-LAX,comms_collapse,aeroflo,Activate backup communications,1001,3411.14,8.2,25.1,64,5.49,25,67.33,415,0,40.64,2.4,76,0,0,0,415
-LAX,comms_collapse,baseline,No response,1002,11189.72,22.22,69.24,87,15.89,53,35.5,387,19,61.35,3.36,107,19,1,0,436
-LAX,comms_collapse,playbook,Activate backup communications,1002,4601.27,8.93,28.11,64,8.17,30,63.26,435,0,39.4,2.28,80,0,0,0,436
-LAX,comms_collapse,aeroflo,Activate backup communications,1002,3603.65,6.91,24.11,47,6.5,27,64.74,433,0,37.82,1.95,54,0,0,0,436
-LAX,comms_collapse,baseline,No response,1003,12241.28,24.04,70.37,103,17.74,52,34.81,398,18,61.98,3.45,133,18,0,0,430
-LAX,comms_collapse,playbook,Activate backup communications,1003,4234.33,8.29,23.73,62,7.91,26,62.95,421,0,37.82,2.02,66,0,0,0,430
-LAX,comms_collapse,aeroflo,Activate backup communications,1003,3260.58,6.24,20.53,36,5.98,22,65.63,428,0,38.39,1.43,40,0,0,0,430
-LAX,comms_collapse,baseline,No response,1004,13142.49,25.31,75.96,95,16.18,54,35.86,419,23,65.1,3.62,122,23,2,0,446
-LAX,comms_collapse,playbook,Activate backup communications,1004,6534.82,13.56,34.96,95,10.08,36,64.46,455,0,43.5,2.93,125,0,0,0,446
-LAX,comms_collapse,aeroflo,Activate backup communications,1004,5418.21,11.59,30.46,91,7.97,31,67.14,460,0,42.32,2.69,114,0,0,0,446
-LAX,comms_collapse,baseline,No response,1005,12261.74,25.14,78.45,104,16.42,52,36.24,406,18,64.48,3.84,132,18,1,0,458
-LAX,comms_collapse,playbook,Activate backup communications,1005,4504.58,10.19,27.55,84,7.04,25,64.77,434,0,40.07,2.92,103,0,0,0,458
-LAX,comms_collapse,aeroflo,Activate backup communications,1005,3652.04,7.76,22.27,60,5.71,22,67.05,447,0,40.07,2.26,66,0,0,0,458
-LAX,comms_collapse,baseline,No response,1006,12556.05,23.45,56.96,104,20.93,55,33.3,405,12,58.23,2.51,128,12,1,0,408
-LAX,comms_collapse,playbook,Activate backup communications,1006,3524.84,6.18,21.61,37,7.33,25,60.32,409,0,35.57,1.2,41,0,0,0,408
-LAX,comms_collapse,aeroflo,Activate backup communications,1006,2624.28,4.48,18.08,19,5.24,21,63.03,426,0,36.14,1.05,20,0,0,0,408
-LAX,comms_collapse,baseline,No response,1007,11304.56,23.67,63.43,107,18.38,53,33.46,417,5,60.73,3.19,136,5,1,0,412
-LAX,comms_collapse,playbook,Activate backup communications,1007,1522.62,3,11.43,4,2.73,12,59.91,427,0,36.7,1.1,4,0,0,0,412
-LAX,comms_collapse,aeroflo,Activate backup communications,1007,3202.62,3.01,12.43,5,2.63,13,59.83,402,0,37.26,1.08,5,0,0,0,412
-LAX,comms_collapse,baseline,No response,1008,11864.9,24.51,61.89,104,20.01,54,35.58,382,12,60.1,2.86,133,12,1,0,417
-LAX,comms_collapse,playbook,Activate backup communications,1008,3940.6,6.87,21.79,46,7.46,24,63.69,436,0,37.26,1.26,52,0,0,0,417
-LAX,comms_collapse,aeroflo,Activate backup communications,1008,3323.88,6.28,19.45,37,6.57,22,64.29,412,0,37.26,1.25,38,0,0,0,417
-LAX,comms_collapse,baseline,No response,1009,9982.99,19.62,68.18,86,12.57,53,37.01,388,21,63.22,3.39,112,21,2,0,434
-LAX,comms_collapse,playbook,Activate backup communications,1009,4409.62,8.51,31.22,51,7.8,30,65.23,435,0,44.13,2.49,72,0,0,0,434
-LAX,comms_collapse,aeroflo,Activate backup communications,1009,4270.35,8.52,30.89,57,7.04,26,66.27,447,0,40.64,2.48,72,0,0,0,434
-LAX,comms_collapse,baseline,No response,1010,12067.14,26.46,70.79,103,16.95,55,36.68,410,12,64.48,3.36,135,12,1,0,425
-LAX,comms_collapse,playbook,Activate backup communications,1010,3810.44,8.54,22.36,62,6.32,23,64.6,409,0,39.51,1.97,67,0,0,0,425
-LAX,comms_collapse,aeroflo,Activate backup communications,1010,4101.73,8.61,21.44,64,6.49,23,64.89,407,0,40.07,1.9,68,0,0,0,425
-LAX,comms_collapse,baseline,No response,1011,10603.84,20.14,56.76,86,17.31,52,34.26,402,11,58.23,2.53,109,11,0,0,438
-LAX,comms_collapse,playbook,Activate backup communications,1011,2762.5,4.98,17.9,26,5,21,60.94,442,0,45.7,1.52,27,0,0,0,438
-LAX,comms_collapse,aeroflo,Activate backup communications,1011,2346.55,4.72,16.8,19,3.74,19,63.42,454,0,38.39,1.49,21,0,0,0,438
-LAX,comms_collapse,baseline,No response,1012,12935.21,26.08,70.33,104,19.12,53,34.87,402,16,61.98,3.47,124,16,1,0,481
-LAX,comms_collapse,playbook,Activate backup communications,1012,5313.84,10.2,26.21,84,9.28,28,63.64,439,0,39.73,2.23,97,0,0,0,481
-LAX,comms_collapse,aeroflo,Activate backup communications,1012,4456.5,8.53,23,72,7.77,25,65.4,441,0,38.95,1.95,77,0,0,0,481
-LAX,comms_collapse,baseline,No response,1013,12263.5,21.74,67.22,92,15.55,54,36.99,432,21,61.98,3.26,116,21,0,0,465
-LAX,comms_collapse,playbook,Activate backup communications,1013,5308.6,9.64,30.62,78,8.63,34,65.2,469,0,39.73,2.43,103,0,0,0,465
-LAX,comms_collapse,aeroflo,Activate backup communications,1013,4457.14,8.76,28.62,76,6.68,30,67.34,474,0,41.2,2.41,97,0,0,0,465
-LAX,comms_collapse,baseline,No response,1014,12642.16,23.27,69.62,112,17.91,54,35.58,447,12,61.98,3.3,139,12,2,0,458
-LAX,comms_collapse,playbook,Activate backup communications,1014,3471.7,6.87,21.03,38,5.71,24,64.1,449,0,37.82,1.78,42,0,0,0,458
-LAX,comms_collapse,aeroflo,Activate backup communications,1014,2726.81,4.71,19.13,26,4.65,23,66.3,464,0,36.14,1.15,28,0,0,0,458
-LAX,comms_collapse,baseline,No response,1015,12052.25,22.26,68.05,93,16.24,55,33.36,419,19,61.98,3.29,117,19,0,0,451
-LAX,comms_collapse,playbook,Activate backup communications,1015,4699.9,8.62,26.93,58,8.16,31,61.71,450,0,36.7,1.63,66,0,0,0,451
-LAX,comms_collapse,aeroflo,Activate backup communications,1015,3762.59,6.79,26.55,45,6.97,30,62.11,435,0,36.14,1.19,51,0,0,0,451
-LAX,comms_collapse,baseline,No response,1016,14029.69,26.75,62,113,22.4,55,31.13,396,17,59.48,2.9,143,17,0,0,415
-LAX,comms_collapse,playbook,Activate backup communications,1016,5429.47,9.55,28.2,66,10.1,32,59.26,437,0,38.78,1.65,79,0,0,0,415
-LAX,comms_collapse,aeroflo,Activate backup communications,1016,5002.73,9.23,25.95,64,9.84,30,61.17,415,0,37.82,1.47,73,0,0,0,415
-LAX,comms_collapse,baseline,No response,1017,10193.14,18.57,59.15,86,14.87,54,34.38,399,17,59.48,2.84,105,17,0,0,442
-LAX,comms_collapse,playbook,Activate backup communications,1017,3452.4,5.77,23.28,34,6.67,27,62.25,436,0,35.57,1.32,41,0,0,0,442
-LAX,comms_collapse,aeroflo,Activate backup communications,1017,3175.85,5.67,21.37,37,6.38,26,62.97,418,0,36.14,1.31,42,0,0,0,442
-LAX,comms_collapse,baseline,No response,1018,10820.22,23.38,76.29,97,14.89,51,39.06,426,9,65.72,3.85,125,9,3,0,441
-LAX,comms_collapse,playbook,Activate backup communications,1018,2669.41,7.06,28.11,40,3.39,16,65.65,440,0,40.64,2.58,49,0,0,0,441
-LAX,comms_collapse,aeroflo,Activate backup communications,1018,1749.37,5.08,22.94,28,1.92,11,68.11,438,0,40.07,2.02,33,0,0,0,441
-LAX,comms_collapse,baseline,No response,1019,10007.51,26.79,77.44,93,14.73,48,37.44,361,10,65.72,4.12,115,10,2,0,395
-LAX,comms_collapse,playbook,Activate backup communications,1019,2255.59,7.11,26.63,40,2.92,12,64.4,393,0,41.76,2.54,51,0,0,0,395
-LAX,comms_collapse,aeroflo,Activate backup communications,1019,1586.39,4.88,20.63,23,1.95,10,65.95,410,0,40.07,1.88,25,0,0,0,395
-LAX,comms_collapse,baseline,No response,1020,13009.93,26.29,69.58,101,20.62,55,33.38,383,17,60.73,3.17,118,17,0,0,419
-LAX,comms_collapse,playbook,Activate backup communications,1020,5352.58,9.75,28.46,74,9.65,31,61.77,440,0,39.1,1.73,92,0,0,0,419
-LAX,comms_collapse,aeroflo,Activate backup communications,1020,4225.14,7.91,24.4,59,7.79,28,62.7,431,0,37.82,1.59,67,0,0,0,419
-LAX,feed,baseline,No response,1001,1643.02,3.92,14.42,8,2.91,19,71.26,397,0,26.38,1.47,8,0,0,0,415
-LAX,feed,playbook,Manual coordination procedures,1001,279.25,0.71,1.65,0,0.4,3,75.45,425,0,13.2,0.53,0,0,0,0,415
-LAX,feed,aeroflo,Manual coordination procedures,1001,281.64,0.67,1.69,0,0.44,3,75.46,427,0,13.2,0.52,0,0,0,0,415
-LAX,feed,baseline,No response,1002,1876.78,3.51,15.32,12,3.57,18,68.13,424,0,25.75,1.32,13,0,0,0,436
-LAX,feed,playbook,Manual coordination procedures,1002,190.85,0.66,1.69,0,0.14,1,74.69,438,0,5.65,0.57,0,0,0,0,436
-LAX,feed,aeroflo,Manual coordination procedures,1002,176.8,0.65,1.73,0,0.11,1,73.12,428,0,5.03,0.55,0,0,0,0,436
-LAX,feed,baseline,No response,1003,1017.38,1.81,7.6,3,1.98,11,69.88,426,0,25.75,0.8,3,0,0,0,430
-LAX,feed,playbook,Manual coordination procedures,1003,1099.12,0.66,1.64,0,0.38,2,72.57,419,0,13.2,0.55,0,0,0,0,430
-LAX,feed,aeroflo,Manual coordination procedures,1003,1585.17,0.7,1.65,0,0.39,2,73.02,415,0,13.2,0.54,0,0,0,0,430
-LAX,feed,baseline,No response,1004,2761.74,5.74,19.33,34,4.16,20,72.88,461,0,29.5,1.82,36,0,0,0,446
-LAX,feed,playbook,Manual coordination procedures,1004,398.35,0.67,1.82,0,0.67,5,81.45,472,0,13.2,0.54,0,0,0,0,446
-LAX,feed,aeroflo,Manual coordination procedures,1004,406.09,0.69,1.96,0,0.68,5,81.44,470,0,13.2,0.54,0,0,0,0,446
-LAX,feed,baseline,No response,1005,1457.48,3.14,12.02,6,2.67,16,71.06,408,0,26.38,1.37,6,0,0,0,458
-LAX,feed,playbook,Manual coordination procedures,1005,176.44,0.55,1.16,0,0.2,1,75.07,415,0,11,0.55,0,0,0,0,458
-LAX,feed,aeroflo,Manual coordination procedures,1005,201.4,0.6,1.54,0,0.2,1,75.32,447,0,11,0.53,0,0,0,0,458
-LAX,feed,baseline,No response,1006,1234.17,1.95,8.86,0,2.58,11,66.78,423,0,23.25,0.66,0,0,0,0,408
-LAX,feed,playbook,Manual coordination procedures,1006,381.2,0.55,1.17,0,0.08,1,70.28,421,0,7.23,0.5,0,0,0,0,408
-LAX,feed,aeroflo,Manual coordination procedures,1006,381.2,0.55,1.17,0,0.08,1,70.28,421,0,7.23,0.5,0,0,0,0,408
-LAX,feed,baseline,No response,1007,537.92,1.22,5.45,0,0.85,7,61.16,432,0,20.43,0.71,0,0,0,0,412
-LAX,feed,playbook,Manual coordination procedures,1007,734.78,0.59,1.5,0,0.04,0,61.72,427,0,4.4,0.5,0,0,0,0,412
-LAX,feed,aeroflo,Manual coordination procedures,1007,734.78,0.59,1.5,0,0.04,0,61.72,427,0,4.4,0.5,0,0,0,0,412
-LAX,feed,baseline,No response,1008,1109.92,1.76,8.21,2,2.3,13,67.85,424,0,23.25,0.67,2,0,0,0,417
-LAX,feed,playbook,Manual coordination procedures,1008,176.69,0.62,1.58,0,0.12,1,71.38,437,0,4.4,0.5,0,0,0,0,417
-LAX,feed,aeroflo,Manual coordination procedures,1008,176.69,0.62,1.58,0,0.12,1,71.38,437,0,4.4,0.5,0,0,0,0,417
-LAX,feed,baseline,No response,1009,2225.98,4.63,20.49,33,3.78,23,70.71,432,0,28.88,1.8,35,0,0,0,434
-LAX,feed,playbook,Manual coordination procedures,1009,1148.62,1.17,5.62,0,0.56,4,75.21,426,0,11,0.76,0,0,0,0,434
-LAX,feed,aeroflo,Manual coordination procedures,1009,382.19,1.22,6.29,0,0.36,3,74.32,434,0,6.6,0.76,0,0,0,0,434
-LAX,feed,baseline,No response,1010,1532.74,3.18,11.65,3,2.85,14,69.25,410,0,25.75,1.2,3,0,0,0,425
-LAX,feed,playbook,Manual coordination procedures,1010,166.34,0.64,1.82,0,0.08,1,73.21,442,0,6.6,0.52,0,0,0,0,425
-LAX,feed,aeroflo,Manual coordination procedures,1010,166.34,0.64,1.82,0,0.08,1,73.21,442,0,6.6,0.52,0,0,0,0,425
-LAX,feed,baseline,No response,1011,791.86,1.72,10.1,1,1.14,7,66.11,461,0,23.25,0.96,1,0,0,0,438
-LAX,feed,playbook,Manual coordination procedures,1011,1522.33,0.84,3.81,0,0.4,3,67.74,451,0,9.43,0.58,0,0,0,0,438
-LAX,feed,aeroflo,Manual coordination procedures,1011,4074.79,0.79,2.96,0,0.21,2,67.57,429,0,8.8,0.58,0,0,0,0,438
-LAX,feed,baseline,No response,1012,1738.19,2.96,11.46,1,3.06,14,70.76,459,0,26.38,1.21,1,0,0,0,481
-LAX,feed,playbook,Manual coordination procedures,1012,2462.88,0.68,2.03,0,0.1,1,74.79,440,0,4.4,0.55,0,0,0,0,481
-LAX,feed,aeroflo,Manual coordination procedures,1012,174.58,0.61,1.58,0,0.1,1,75.13,461,0,4.4,0.55,0,0,0,0,481
-LAX,feed,baseline,No response,1013,2696.39,5.06,17.62,25,4.22,20,71.82,473,0,28.88,1.67,27,0,0,0,465
-LAX,feed,playbook,Manual coordination procedures,1013,1452.04,0.79,2.87,0,0.88,5,79.26,465,0,17.27,0.61,0,0,0,0,465
-LAX,feed,aeroflo,Manual coordination procedures,1013,552.73,0.76,2.49,0,0.71,4,78.44,472,0,13.5,0.6,0,0,0,0,465
-LAX,feed,baseline,No response,1014,1092.34,1.81,8.83,1,1.94,13,68.52,461,0,23.88,0.7,1,0,0,0,458
-LAX,feed,playbook,Manual coordination procedures,1014,2817.55,0.69,1.77,0,0.44,3,71.54,440,0,13.2,0.52,0,0,0,0,458
-LAX,feed,aeroflo,Manual coordination procedures,1014,2817.55,0.69,1.77,0,0.44,3,71.54,440,0,13.2,0.52,0,0,0,0,458
-LAX,feed,baseline,No response,1015,1903.3,3.08,16.14,13,3.82,20,65.39,431,0,22,0.78,13,0,0,0,451
-LAX,feed,playbook,Manual coordination procedures,1015,614.41,1.03,5,0,1.19,8,71.03,436,0,22,0.61,0,0,0,0,451
-LAX,feed,aeroflo,Manual coordination procedures,1015,593.49,0.96,4.51,0,1.18,8,70.78,432,0,22,0.59,0,0,0,0,451
-LAX,feed,baseline,No response,1016,2405.08,4.09,14.3,10,4.23,18,65.13,457,0,25.12,0.99,10,0,0,0,415
-LAX,feed,playbook,Manual coordination procedures,1016,3137.71,0.78,2.08,0,0.64,5,71.81,434,0,16.65,0.56,0,0,0,0,415
-LAX,feed,aeroflo,Manual coordination procedures,1016,4392.7,0.71,1.85,0,0.51,5,70.77,423,0,16.65,0.56,0,0,0,0,415
-LAX,feed,baseline,No response,1017,1352.27,2.15,10.94,3,2.76,16,65.9,430,0,23.88,0.82,4,0,0,0,442
-LAX,feed,playbook,Manual coordination procedures,1017,578.31,0.64,1.68,0,0.25,2,68.77,427,0,10.05,0.53,0,0,0,0,442
-LAX,feed,aeroflo,Manual coordination procedures,1017,578.31,0.64,1.68,0,0.25,2,68.77,427,0,10.05,0.53,0,0,0,0,442
-LAX,feed,baseline,No response,1018,605.91,2.12,13.71,8,0.41,4,71.5,441,0,15.38,1.21,9,0,0,0,441
-LAX,feed,playbook,Manual coordination procedures,1018,215.08,0.75,2.17,0,0.15,1,71.63,441,0,6.6,0.59,0,0,0,0,441
-LAX,feed,aeroflo,Manual coordination procedures,1018,4504.74,0.72,1.93,0,0.13,1,71.1,405,0,6.6,0.58,0,0,0,0,441
-LAX,feed,baseline,No response,1019,554.46,2.29,11.63,0,0.33,3,67.97,404,0,11.3,1.21,0,0,0,0,395
-LAX,feed,playbook,Manual coordination procedures,1019,2999.35,0.57,1,0,0.05,0,68.31,380,0,5.65,0.51,0,0,0,0,395
-LAX,feed,aeroflo,Manual coordination procedures,1019,2999.35,0.57,1,0,0.05,0,68.31,380,0,5.65,0.51,0,0,0,0,395
-LAX,feed,baseline,No response,1020,2174.89,3.56,13.18,4,4.23,17,67.29,437,0,24.5,0.93,4,0,0,0,419
-LAX,feed,playbook,Manual coordination procedures,1020,2236.85,0.63,1.81,0,0.2,1,74.39,420,0,7.23,0.56,0,0,0,0,419
-LAX,feed,aeroflo,Manual coordination procedures,1020,2941.99,0.63,1.77,0,0.17,1,74.22,414,0,7.23,0.55,0,0,0,0,419
-LAX,power,baseline,No response,1001,7214.26,15.64,49.11,80,12.81,52,53.5,408,1,61.22,2.2,95,1,0,0,415
-LAX,power,playbook,Activate backup communications + Manual coordination procedures,1001,6540.89,12.88,44.58,72,10.07,45,57.83,400,0,46.2,2.19,96,0,0,0,415
-LAX,power,aeroflo,Manual coordination procedures + Divert long holds,1001,8971.04,6.49,36.99,31,2.04,15,54.13,370,22,55.35,1.92,40,22,0,0,415
-LAX,power,baseline,No response,1002,7736.35,16.51,49.59,88,12.7,51,51.14,435,0,61.22,2.28,115,0,1,0,436
-LAX,power,playbook,Activate backup communications + Manual coordination procedures,1002,6668.26,13.2,41.28,79,8.36,38,56.51,425,0,49.01,2.42,101,0,1,0,436
-LAX,power,aeroflo,Manual coordination procedures + Divert long holds,1002,7844.84,7.36,39.11,35,2.63,14,53.16,409,20,57.23,2.13,52,20,0,0,436
-LAX,power,baseline,No response,1003,8373.53,17.63,42.32,100,13.95,45,50.29,434,0,61.84,2.25,129,0,1,0,430
-LAX,power,playbook,Activate backup communications + Manual coordination procedures,1003,6991.68,14.4,39.34,93,10.59,39,53.96,430,0,47.32,2.24,118,0,0,0,430
-LAX,power,aeroflo,Manual coordination procedures + Divert long holds,1003,10963.51,9.09,38.29,48,4.06,20,52.07,386,19,56.6,2.09,63,19,0,0,430
-LAX,power,baseline,No response,1004,10420.96,21.93,49.62,112,15.75,51,52.97,457,0,65.59,2.68,138,0,1,0,446
-LAX,power,playbook,Activate backup communications + Manual coordination procedures,1004,7875.58,17.38,44.55,98,11.1,44,57.27,456,0,50.7,2.6,115,0,1,0,446
-LAX,power,aeroflo,Manual coordination procedures + Divert long holds,1004,10909.23,10.11,44.53,54,3.24,19,54.72,418,26,59.73,2.4,70,26,0,0,446
-LAX,power,baseline,No response,1005,8704.46,17.01,49.12,97,14.09,50,51.4,443,2,59.97,2.12,129,2,0,0,458
-LAX,power,playbook,Activate backup communications + Manual coordination procedures,1005,6711.78,13.19,40.35,83,9.48,35,57.36,437,0,47.32,2.21,104,0,0,0,458
-LAX,power,aeroflo,Manual coordination procedures + Divert long holds,1005,6581.5,7.65,36.58,43,3.78,18,54.6,430,18,55.98,1.97,53,18,0,0,458
-LAX,power,baseline,No response,1006,9392.47,18.58,44.29,108,16.59,47,46.29,432,0,59.34,1.87,139,0,0,0,408
-LAX,power,playbook,Activate backup communications + Manual coordination procedures,1006,8702.96,15.03,39.39,95,12.39,39,50.74,418,0,45.63,1.92,121,0,1,0,408
-LAX,power,aeroflo,Manual coordination procedures + Divert long holds,1006,12931.7,7.78,36.05,41,4.22,20,48.66,370,24,54.1,1.75,51,24,0,0,408
-LAX,power,baseline,No response,1007,6963.99,14.97,43.84,88,11.88,43,43.65,424,0,58.72,2.09,116,0,0,0,412
-LAX,power,playbook,Activate backup communications + Manual coordination procedures,1007,7480.12,13.33,40.52,83,9.6,36,47.11,409,0,43.38,2.12,99,0,0,0,412
-LAX,power,aeroflo,Manual coordination procedures + Divert long holds,1007,10532.08,7,40.52,30,3.01,17,45.59,372,18,53.48,1.93,41,18,0,0,412
-LAX,power,baseline,No response,1008,8992.37,17.9,44.87,106,15.82,47,47.63,432,0,59.34,1.98,127,0,0,0,417
-LAX,power,playbook,Activate backup communications + Manual coordination procedures,1008,7374.32,14.46,37.16,96,11.52,38,52.45,427,0,46.2,2.04,120,0,0,0,417
-LAX,power,aeroflo,Manual coordination procedures + Divert long holds,1008,12200.16,7.98,33.49,45,4.39,19,50.2,373,20,54.73,1.86,56,20,0,0,417
-LAX,power,baseline,No response,1009,7394.54,18.02,52.93,96,10.71,50,53.3,434,0,67.47,3.03,115,0,1,0,434
-LAX,power,playbook,Activate backup communications + Manual coordination procedures,1009,6047.35,15.31,49.33,83,6.41,32,58.34,428,0,54.63,3.15,103,0,1,0,434
-LAX,power,aeroflo,Manual coordination procedures + Divert long holds,1009,7782.53,11.47,50.29,44,2.85,15,55.47,409,13,62.85,2.88,61,13,0,0,434
-LAX,power,baseline,No response,1010,9175.45,20.06,50.74,103,15.07,50,48.47,429,0,61.22,2.29,125,0,0,0,425
-LAX,power,playbook,Activate backup communications + Manual coordination procedures,1010,7200.34,14.83,39.75,93,10.51,40,54.14,423,0,46.76,2.16,124,0,0,0,425
-LAX,power,aeroflo,Manual coordination procedures + Divert long holds,1010,9099.28,8.23,34.75,40,3.43,17,51.12,396,21,55.35,1.95,50,21,0,0,425
-LAX,power,baseline,No response,1011,6338.03,14.47,43.33,83,9.6,39,48.76,439,0,62.46,2.38,113,0,0,0,438
-LAX,power,playbook,Activate backup communications + Manual coordination procedures,1011,5181.73,12.31,41.33,76,7.4,33,52.35,443,0,48.45,2.41,96,0,0,0,438
-LAX,power,aeroflo,Manual coordination procedures + Divert long holds,1011,7511.8,8.3,41.33,46,2.84,19,50.09,414,16,57.23,2.3,58,16,1,0,438
-LAX,power,baseline,No response,1012,8662.95,17.67,44.39,100,13.88,45,50.71,450,0,62.46,2.46,129,0,0,0,481
-LAX,power,playbook,Activate backup communications + Manual coordination procedures,1012,8355.69,15.66,40.77,96,10.61,37,54.98,438,0,49.01,2.52,118,0,0,0,481
-LAX,power,aeroflo,Manual coordination procedures + Divert long holds,1012,9719.85,9.39,41.04,55,3.83,20,53.53,415,20,57.85,2.31,65,20,0,0,481
-LAX,power,baseline,No response,1013,9508.84,19.04,51.69,91,14.63,54,50.7,452,2,63.09,2.72,123,2,1,0,465
-LAX,power,playbook,Activate backup communications + Manual coordination procedures,1013,7593.47,16.1,45.87,87,11.12,45,56.01,463,0,49.01,2.63,107,0,0,0,465
-LAX,power,aeroflo,Manual coordination procedures + Divert long holds,1013,9536.98,8.24,45.38,38,2.38,15,52.08,420,27,57.85,2.37,56,27,0,0,465
-LAX,power,baseline,No response,1014,7641.74,14.91,41.48,88,12.42,45,50.07,455,0,58.72,1.87,114,0,0,0,458
-LAX,power,playbook,Activate backup communications + Manual coordination procedures,1014,6638.99,12.93,37.99,83,10.75,40,53.47,456,0,43.95,1.84,109,0,0,0,458
-LAX,power,aeroflo,Manual coordination procedures + Divert long holds,1014,10019.81,6.18,32.64,36,2.71,18,51.27,411,22,52.85,1.68,43,22,0,0,458
-LAX,power,baseline,No response,1015,8879.64,17.04,50,90,15.22,53,44.84,427,3,58.09,1.84,111,3,2,0,451
-LAX,power,playbook,Activate backup communications + Manual coordination procedures,1015,7882.98,15.64,46.76,93,13.7,48,48.39,435,0,43.38,1.83,113,0,0,0,451
-LAX,power,aeroflo,Manual coordination procedures + Divert long holds,1015,10307.36,5.74,29.52,30,2.76,18,45.5,387,30,52.85,1.61,36,30,0,0,451
-LAX,power,baseline,No response,1016,11152.03,22.57,50.29,116,19.59,52,43.96,428,0,59.34,2.04,140,0,0,0,415
-LAX,power,playbook,Activate backup communications + Manual coordination procedures,1016,8856.75,17.16,39.95,105,13.6,41,49.8,420,0,47.88,2.17,130,0,1,0,415
-LAX,power,aeroflo,Manual coordination procedures + Divert long holds,1016,14179.17,8.2,36.27,43,3.97,20,47.22,360,29,55.35,1.92,57,29,0,0,415
-LAX,power,baseline,No response,1017,7580.62,15.73,44.34,84,13.77,49,48.03,417,0,59.97,2.03,110,0,1,0,442
-LAX,power,playbook,Activate backup communications + Manual coordination procedures,1017,5812.09,12.73,40.09,76,9.63,41,52.37,428,0,46.2,2.07,102,0,0,0,442
-LAX,power,aeroflo,Manual coordination procedures + Divert long holds,1017,8448.56,6.11,34.46,31,1.93,15,49.83,383,22,55.35,1.86,39,22,0,0,442
-LAX,power,baseline,No response,1018,6029.29,13.78,47.73,78,8.64,39,53.78,451,0,63.09,2.55,102,0,0,0,441
-LAX,power,playbook,Activate backup communications + Manual coordination procedures,1018,6266.4,11.53,45.73,71,5.97,31,57.73,436,0,48.45,2.53,90,0,0,0,441
-LAX,power,aeroflo,Manual coordination procedures + Divert long holds,1018,7396.35,8.24,47.11,39,2.24,13,55.59,425,15,58.48,2.45,52,15,0,0,441
-LAX,power,baseline,No response,1019,5668.07,15.41,44.37,79,9.57,39,51.78,381,0,63.09,2.64,100,0,1,0,395
-LAX,power,playbook,Activate backup communications + Manual coordination procedures,1019,3899.68,10.51,37.86,64,5.97,27,56.58,401,0,46.2,2.27,78,0,0,0,395
-LAX,power,aeroflo,Manual coordination procedures + Divert long holds,1019,4338.45,8.96,39.86,42,3.47,18,54.57,377,10,56.6,2.32,59,10,0,0,395
-LAX,power,baseline,No response,1020,10140.5,20.2,48.6,102,16.96,51,45.83,443,0,59.97,2.17,131,0,0,0,419
-LAX,power,playbook,Activate backup communications + Manual coordination procedures,1020,11677.39,16.78,43.34,90,12.91,42,51.01,407,0,47.32,2.28,112,0,0,0,419
-LAX,power,aeroflo,Manual coordination procedures + Divert long holds,1020,14878.97,8.67,35.39,45,4.17,20,47.67,370,28,54.73,2.02,59,28,0,0,419
-LAX,surface,baseline,No response,1001,213.7,0.86,2.73,0,0.12,1,72.1,406,0,6.6,0.59,0,0,0,0,415
-LAX,surface,playbook,Runway configuration change,1001,213.7,0.86,2.73,0,0.12,1,72.1,406,0,6.6,0.59,0,0,0,0,415
-LAX,surface,aeroflo,No response (advisor found none that helps),1001,213.7,0.86,2.73,0,0.12,1,72.1,406,0,6.6,0.59,0,0,0,0,415
-LAX,surface,baseline,No response,1002,225.8,0.85,3.37,0,0.11,1,68.42,443,0,4.4,0.62,0,0,0,0,436
-LAX,surface,playbook,Runway configuration change,1002,225.8,0.85,3.37,0,0.11,1,68.42,443,0,4.4,0.62,0,0,0,0,436
-LAX,surface,aeroflo,No response (advisor found none that helps),1002,225.8,0.85,3.37,0,0.11,1,68.42,443,0,4.4,0.62,0,0,0,0,436
-LAX,surface,baseline,No response,1003,173.22,0.65,1.88,0,0.09,1,64.29,443,0,6.6,0.54,0,0,0,0,430
-LAX,surface,playbook,Runway configuration change,1003,173.22,0.65,1.88,0,0.09,1,64.29,443,0,6.6,0.54,0,0,0,0,430
-LAX,surface,aeroflo,No response (advisor found none that helps),1003,173.22,0.65,1.88,0,0.09,1,64.29,443,0,6.6,0.54,0,0,0,0,430
-LAX,surface,baseline,No response,1004,188.75,0.71,2.04,0,0.09,1,74.51,456,0,4.4,0.58,0,0,0,0,446
-LAX,surface,playbook,Runway configuration change,1004,188.75,0.71,2.04,0,0.09,1,74.51,456,0,4.4,0.58,0,0,0,0,446
-LAX,surface,aeroflo,No response (advisor found none that helps),1004,188.75,0.71,2.04,0,0.09,1,74.51,456,0,4.4,0.58,0,0,0,0,446
-LAX,surface,baseline,No response,1005,176,0.66,1.78,0,0.11,1,69.58,425,0,8.8,0.55,0,0,0,0,458
-LAX,surface,playbook,Runway configuration change,1005,176,0.66,1.78,0,0.11,1,69.58,425,0,8.8,0.55,0,0,0,0,458
-LAX,surface,aeroflo,No response (advisor found none that helps),1005,176,0.66,1.78,0,0.11,1,69.58,425,0,8.8,0.55,0,0,0,0,458
-LAX,surface,baseline,No response,1006,159.35,0.67,1.69,0,0.07,1,60.44,409,0,7.23,0.56,0,0,0,0,408
-LAX,surface,playbook,Runway configuration change,1006,159.35,0.67,1.69,0,0.07,1,60.44,409,0,7.23,0.56,0,0,0,0,408
-LAX,surface,aeroflo,No response (advisor found none that helps),1006,159.35,0.67,1.69,0,0.07,1,60.44,409,0,7.23,0.56,0,0,0,0,408
-LAX,surface,baseline,No response,1007,138.09,0.59,1.39,0,0.07,0,54.37,410,0,6.6,0.51,0,0,0,0,412
-LAX,surface,playbook,Runway configuration change,1007,138.09,0.59,1.39,0,0.07,0,54.37,410,0,6.6,0.51,0,0,0,0,412
-LAX,surface,aeroflo,No response (advisor found none that helps),1007,138.09,0.59,1.39,0,0.07,0,54.37,410,0,6.6,0.51,0,0,0,0,412
-LAX,surface,baseline,No response,1008,146.74,0.67,1.94,0,0.01,0,62.15,425,0,2.83,0.53,0,0,0,0,417
-LAX,surface,playbook,Runway configuration change,1008,146.74,0.67,1.94,0,0.01,0,62.15,425,0,2.83,0.53,0,0,0,0,417
-LAX,surface,aeroflo,No response (advisor found none that helps),1008,146.74,0.67,1.94,0,0.01,0,62.15,425,0,2.83,0.53,0,0,0,0,417
-LAX,surface,baseline,No response,1009,289.6,0.83,2.55,0,0.32,2,71.45,443,0,6.6,0.57,0,0,0,0,434
-LAX,surface,playbook,Runway configuration change,1009,289.6,0.83,2.55,0,0.32,2,71.45,443,0,6.6,0.57,0,0,0,0,434
-LAX,surface,aeroflo,No response (advisor found none that helps),1009,289.6,0.83,2.55,0,0.32,2,71.45,443,0,6.6,0.57,0,0,0,0,434
-LAX,surface,baseline,No response,1010,185.29,0.71,2.23,0,0.13,1,65.11,411,0,8.8,0.52,0,0,0,0,425
-LAX,surface,playbook,Runway configuration change,1010,185.29,0.71,2.23,0,0.13,1,65.11,411,0,8.8,0.52,0,0,0,0,425
-LAX,surface,aeroflo,No response (advisor found none that helps),1010,185.29,0.71,2.23,0,0.13,1,65.11,411,0,8.8,0.52,0,0,0,0,425
-LAX,surface,baseline,No response,1011,209.05,0.76,3.3,0,0.13,1,60.42,438,0,6.6,0.59,0,0,0,0,438
-LAX,surface,playbook,Runway configuration change,1011,209.05,0.76,3.3,0,0.13,1,60.42,438,0,6.6,0.59,0,0,0,0,438
-LAX,surface,aeroflo,No response (advisor found none that helps),1011,209.05,0.76,3.3,0,0.13,1,60.42,438,0,6.6,0.59,0,0,0,0,438
-LAX,surface,baseline,No response,1012,186.72,0.75,2.09,0,0.06,1,67.13,450,0,4.4,0.61,0,0,0,0,481
-LAX,surface,playbook,Runway configuration change,1012,186.72,0.75,2.09,0,0.06,1,67.13,450,0,4.4,0.61,0,0,0,0,481
-LAX,surface,aeroflo,No response (advisor found none that helps),1012,186.72,0.75,2.09,0,0.06,1,67.13,450,0,4.4,0.61,0,0,0,0,481
-LAX,surface,baseline,No response,1013,296.98,0.83,3.46,0,0.31,3,72.5,461,0,11,0.62,0,0,0,0,465
-LAX,surface,playbook,Runway configuration change,1013,296.98,0.83,3.46,0,0.31,3,72.5,461,0,11,0.62,0,0,0,0,465
-LAX,surface,aeroflo,No response (advisor found none that helps),1013,296.98,0.83,3.46,0,0.31,3,72.5,461,0,11,0.62,0,0,0,0,465
-LAX,surface,baseline,No response,1014,188.34,0.72,2.19,0,0.07,1,63.18,456,0,4.4,0.55,0,0,0,0,458
-LAX,surface,playbook,Runway configuration change,1014,188.34,0.72,2.19,0,0.07,1,63.18,456,0,4.4,0.55,0,0,0,0,458
-LAX,surface,aeroflo,No response (advisor found none that helps),1014,188.34,0.72,2.19,0,0.07,1,63.18,456,0,4.4,0.55,0,0,0,0,458
-LAX,surface,baseline,No response,1015,158.18,0.63,1.74,0,0.06,1,61.47,435,0,4.4,0.53,0,0,0,0,451
-LAX,surface,playbook,Runway configuration change,1015,158.18,0.63,1.74,0,0.06,1,61.47,435,0,4.4,0.53,0,0,0,0,451
-LAX,surface,aeroflo,No response (advisor found none that helps),1015,158.18,0.63,1.74,0,0.06,1,61.47,435,0,4.4,0.53,0,0,0,0,451
-LAX,surface,baseline,No response,1016,240.83,0.86,3.08,0,0.19,1,60.16,425,0,5.03,0.6,0,0,0,0,415
-LAX,surface,playbook,Runway configuration change,1016,240.83,0.86,3.08,0,0.19,1,60.16,425,0,5.03,0.6,0,0,0,0,415
-LAX,surface,aeroflo,No response (advisor found none that helps),1016,240.83,0.86,3.08,0,0.19,1,60.16,425,0,5.03,0.6,0,0,0,0,415
-LAX,surface,baseline,No response,1017,182.08,0.7,1.96,0,0.09,1,61.8,431,0,6.6,0.54,0,0,0,0,442
-LAX,surface,playbook,Runway configuration change,1017,182.08,0.7,1.96,0,0.09,1,61.8,431,0,6.6,0.54,0,0,0,0,442
-LAX,surface,aeroflo,No response (advisor found none that helps),1017,182.08,0.7,1.96,0,0.09,1,61.8,431,0,6.6,0.54,0,0,0,0,442
-LAX,surface,baseline,No response,1018,209.31,0.87,2.99,0,0.06,1,68.1,433,0,4.4,0.63,0,0,0,0,441
-LAX,surface,playbook,Runway configuration change,1018,209.31,0.87,2.99,0,0.06,1,68.1,433,0,4.4,0.63,0,0,0,0,441
-LAX,surface,aeroflo,No response (advisor found none that helps),1018,209.31,0.87,2.99,0,0.06,1,68.1,433,0,4.4,0.63,0,0,0,0,441
-LAX,surface,baseline,No response,1019,165.91,0.76,2.61,0,0.05,0,64.12,400,0,6.28,0.57,0,0,0,0,395
-LAX,surface,playbook,Runway configuration change,1019,165.91,0.76,2.61,0,0.05,0,64.12,400,0,6.28,0.57,0,0,0,0,395
-LAX,surface,aeroflo,No response (advisor found none that helps),1019,165.91,0.76,2.61,0,0.05,0,64.12,400,0,6.28,0.57,0,0,0,0,395
-LAX,surface,baseline,No response,1020,182.52,0.68,1.58,0,0.11,1,63.98,433,0,6.6,0.6,0,0,0,0,419
-LAX,surface,playbook,Runway configuration change,1020,182.52,0.68,1.58,0,0.11,1,63.98,433,0,6.6,0.6,0,0,0,0,419
-LAX,surface,aeroflo,No response (advisor found none that helps),1020,182.52,0.68,1.58,0,0.11,1,63.98,433,0,6.6,0.6,0,0,0,0,419
+airport,disruption,policy,response,seed,score,scoreChange,scorePctChange,scorePctStatus,scoreOutcome,avgJfkDep,p95JfkDep,jfkLate,avgJfkHold,p95JfkHold,thr,ops,focusDiverted,peakRisk,groundMin,avgNet,late,diverted,impacted
+LAX,weather,baseline,No response,1001,544.131,0,0,small,unchanged,1.323,6.612,0,0.854,6,75.11,418,0,26.7,0,0.753,0,0,0
+LAX,weather,playbook,Ground delay program,1001,8376.514,7832.383,1439.43,small,worse,3.847,14.492,10,0.92,7,73.707,401,0,26.7,5285,3.599,49,0,3
+LAX,weather,aeroflo,Runway configuration change,1001,1443.104,898.973,165.213,small,worse,0.809,2.577,0,0.252,2,75.204,408,0,17.9,0,0.589,0,0,0
+LAX,weather,baseline,No response,1002,244.662,0,0,small,unchanged,0.785,2.51,0,0.235,2,73.74,429,0,16.325,0,0.586,0,0,0
+LAX,weather,playbook,Ground delay program,1002,9389.273,9144.611,3737.655,small,worse,3.154,3.862,7,0.198,2,71.53,388,0,16.325,3794,3.002,37,0,3
+LAX,weather,aeroflo,Runway configuration change,1002,181.263,-63.398,-25.913,small,improved,0.657,1.592,0,0.11,1,73.144,440,0,14.125,0,0.537,0,0,0
+LAX,weather,baseline,No response,1003,819.472,0,0,ok,unchanged,1.445,7.275,0,1.585,9,75.575,427,0,33.77,0,0.736,0,0,0
+LAX,weather,playbook,Ground delay program,1003,11134.447,10314.975,1258.735,ok,worse,6.168,44.385,18,1.17,7,73.177,405,0,27.95,6879,4.726,72,0,9
+LAX,weather,aeroflo,Runway configuration change,1003,365.489,-453.983,-55.399,ok,improved,0.793,2.856,0,0.593,4,76.448,434,0,23.55,0,0.594,0,0,0
+LAX,weather,baseline,No response,1004,1053.83,0,0,ok,unchanged,1.555,6.773,0,1.874,11,82.238,479,0,31.725,0,0.799,0,0,0
+LAX,weather,playbook,Ground delay program,1004,10055.29,9001.459,854.166,ok,worse,4.992,39.122,15,1.609,10,79.657,453,0,28.9,5280,2.977,51,0,4
+LAX,weather,aeroflo,Runway configuration change,1004,327.977,-725.853,-68.878,ok,improved,0.633,1.794,0,0.472,3,83.669,488,0,18.525,0,0.54,0,0,0
+LAX,weather,baseline,No response,1005,303.197,0,0,small,unchanged,0.776,2.354,0,0.409,3,79,438,0,20.1,0,0.595,0,0,0
+LAX,weather,playbook,Ground delay program,1005,8710.698,8407.501,2772.952,small,worse,3.39,8.266,8,0.4,2,76.657,417,0,20.1,5363,3.799,50,0,5
+LAX,weather,aeroflo,Runway configuration change,1005,187.122,-116.075,-38.284,small,improved,0.619,1.235,0,0.148,1,79.138,450,0,20.1,0,0.543,0,0,0
+LAX,weather,baseline,No response,1006,580.384,0,0,small,unchanged,1.026,4.074,0,1.194,7,74.796,412,0,30.775,0,0.612,0,0,0
+LAX,weather,playbook,Ground delay program,1006,8963.937,8383.553,1444.484,small,worse,4.748,42.75,13,0.579,3,71.669,414,0,22.925,7809,4.137,62,0,5
+LAX,weather,aeroflo,Runway configuration change,1006,325.788,-254.596,-43.867,small,improved,0.638,1.754,0,0.243,2,75.387,411,0,20.725,0,0.534,0,0,0
+LAX,weather,baseline,No response,1007,183.896,0,0,small,unchanged,0.643,1.594,0,0.171,1,68.983,413,0,15.7,0,0.529,0,0,0
+LAX,weather,playbook,Ground delay program,1007,10044.093,9860.197,5361.839,small,worse,7.116,68.317,21,0.161,1,64.354,399,0,13.5,6934,4.423,66,0,6
+LAX,weather,aeroflo,Runway configuration change,1007,143.287,-40.609,-22.083,small,unchanged,0.636,1.701,0,0.042,0,69.16,418,0,13.5,0,0.52,0,0,0
+LAX,weather,baseline,No response,1008,498.605,0,0,small,unchanged,0.986,3.578,0,0.956,5,75.475,412,0,22.98,0,0.604,0,0,0
+LAX,weather,playbook,Ground delay program,1008,9615.366,9116.76,1828.452,small,worse,5.84,55.957,14,0.881,4,74.061,396,0,21.35,6291,4.062,55,0,5
+LAX,weather,aeroflo,Runway configuration change,1008,154.732,-343.874,-68.967,small,improved,0.617,1.578,0,0.074,1,77.017,428,0,13.5,0,0.518,0,0,0
+LAX,weather,baseline,No response,1009,554.577,0,0,small,unchanged,1.491,6.326,0,0.692,3,76.309,439,0,19.15,0,0.832,0,0,0
+LAX,weather,playbook,Ground delay program,1009,9862.442,9307.865,1678.373,small,worse,6.007,41.06,14,0.739,3,73.061,420,0,19.775,6093,4.993,59,0,4
+LAX,weather,aeroflo,Runway configuration change,1009,851.094,296.518,53.467,small,worse,0.76,2.082,0,0.264,2,75.017,434,0,17.9,0,0.558,0,0,0
+LAX,weather,baseline,No response,1010,496.771,0,0,small,unchanged,1.19,4.82,0,0.799,6,76.144,416,0,27.625,0,0.685,0,0,0
+LAX,weather,playbook,Ground delay program,1010,8391.119,7894.348,1589.133,small,worse,5.135,45.37,13,0.65,4,73.912,397,0,25.425,4917,3.452,52,0,3
+LAX,weather,aeroflo,Runway configuration change,1010,238.438,-258.333,-52.002,small,improved,0.671,1.785,0,0.289,3,76.05,435,0,22.925,0,0.537,0,0,0
+LAX,weather,baseline,No response,1011,489.751,0,0,small,unchanged,0.947,3.595,0,0.824,6,72.641,448,0,24.5,0,0.606,0,0,0
+LAX,weather,playbook,Ground delay program,1011,12353.022,11863.272,2422.308,small,worse,7.503,61.521,25,0.461,3,67.055,427,0,20.1,8121,5.552,87,0,9
+LAX,weather,aeroflo,Runway configuration change,1011,209.761,-279.99,-57.17,small,improved,0.635,1.807,0,0.193,2,72.298,457,0,17.9,0,0.534,0,0,0
+LAX,weather,baseline,No response,1012,509.35,0,0,small,unchanged,0.892,2.915,0,0.864,6,78.061,464,0,24.5,0,0.607,0,0,0
+LAX,weather,playbook,Ground delay program,1012,8171.633,7662.283,1504.325,small,worse,5.353,53.422,19,0.609,4,76.26,456,0,22.3,5805,3.894,65,0,4
+LAX,weather,aeroflo,Runway configuration change,1012,687.372,178.021,34.951,small,worse,0.732,1.938,0,0.459,3,79.669,461,0,20.1,0,0.563,0,0,0
+LAX,weather,baseline,No response,1013,993.739,0,0,ok,unchanged,1.628,6.976,0,1.766,8,78.884,463,0,29.2,0,0.91,0,0,0
+LAX,weather,playbook,Ground delay program,1013,7440.384,6446.645,648.726,ok,worse,4.733,30.056,15,1.751,8,78.381,468,0,28.575,5733,3.834,60,0,5
+LAX,weather,aeroflo,Runway configuration change,1013,285.244,-708.495,-71.296,ok,improved,0.695,1.989,0,0.357,2,80.691,464,0,17.9,0,0.585,0,0,0
+LAX,weather,baseline,No response,1014,890.247,0,0,ok,unchanged,1.358,6.763,0,1.805,10,76.519,437,0,28.9,0,0.714,0,0,0
+LAX,weather,playbook,Ground delay program,1014,8472.71,7582.463,851.726,ok,worse,5.329,50.932,14,1.673,9,74.188,429,0,28.9,5830,3.784,60,0,5
+LAX,weather,aeroflo,Runway configuration change,1014,1569.669,679.422,76.318,ok,worse,0.689,1.966,0,0.322,2,76.635,426,0,17.9,0,0.549,0,0,0
+LAX,weather,baseline,No response,1015,1747.218,0,0,ok,unchanged,3.37,13.764,7,3.254,14,73.796,423,0,36.1,0,1.253,7,0,0
+LAX,weather,playbook,Ground delay program,1015,7684.834,5937.617,339.833,ok,worse,6.495,25.362,18,2.776,14,72.204,435,0,32.35,5370,4.339,61,0,5
+LAX,weather,aeroflo,Runway configuration change,1015,635.882,-1111.335,-63.606,ok,improved,1.581,7.224,0,0.841,6,75.26,448,0,26.7,0,0.853,0,0,0
+LAX,weather,baseline,No response,1016,1042.314,0,0,ok,unchanged,1.706,7.607,0,2.073,11,77.994,430,0,32.35,0,0.775,0,0,0
+LAX,weather,playbook,Ground delay program,1016,8749.338,7707.023,739.415,ok,worse,4.847,20.713,12,1.78,11,75.077,409,0,32.35,4702,3.221,44,0,5
+LAX,weather,aeroflo,Runway configuration change,1016,2838.381,1796.067,172.315,ok,worse,0.888,3.38,0,0.825,5,76.746,410,0,22.925,0,0.612,0,0,0
+LAX,weather,baseline,No response,1017,304.567,0,0,small,unchanged,0.801,2.654,0,0.384,3,73.586,442,0,20.725,0,0.595,0,0,0
+LAX,weather,playbook,Ground delay program,1017,11290.165,10985.598,3606.956,small,worse,6.51,70.625,17,0.401,3,69.729,409,0,20.725,5861,4.146,60,0,4
+LAX,weather,aeroflo,Runway configuration change,1017,193.356,-111.211,-36.514,small,improved,0.659,1.29,0,0.14,1,72.088,444,0,18.525,0,0.542,0,0,0
+LAX,weather,baseline,No response,1018,269.129,0,0,small,unchanged,0.753,1.937,0,0.289,2,74,453,0,15.7,0,0.584,0,0,0
+LAX,weather,playbook,Ground delay program,1018,11613.217,11344.088,4215.111,small,worse,4.434,37.978,13,0.257,2,70.663,415,0,15.7,6047,4.475,62,0,4
+LAX,weather,aeroflo,Runway configuration change,1018,1277.549,1008.42,374.698,small,worse,0.609,1.628,0,0.188,1,73.044,444,0,15.7,0,0.546,0,0,0
+LAX,weather,baseline,No response,1019,144.123,0,0,small,unchanged,0.584,1.226,0,0.106,1,70.591,391,0,14.75,0,0.501,0,0,0
+LAX,weather,playbook,Ground delay program,1019,8923.059,8778.936,6091.28,small,worse,4.71,37.9,14,0.09,1,67.508,372,0,14.75,5751,4.455,66,0,5
+LAX,weather,aeroflo,Runway configuration change,1019,1208.191,1064.068,738.306,small,worse,0.57,0.991,0,0.072,1,70.293,382,0,14.125,0,0.496,0,0,0
+LAX,weather,baseline,No response,1020,1177.67,0,0,ok,unchanged,1.921,8.464,0,2.312,12,76.144,435,0,32.975,0,0.848,0,0,0
+LAX,weather,playbook,Ground delay program,1020,12996.861,11819.191,1003.608,ok,worse,5.043,12.343,9,2.026,11,73.05,392,0,32.975,6253,4.194,50,0,5
+LAX,weather,aeroflo,Runway configuration change,1020,1163.345,-14.326,-1.216,ok,unchanged,0.712,1.864,0,0.532,3,77.873,428,0,20.1,0,0.565,0,0,0
+LAX,runway,baseline,No response,1001,192.063,0,0,small,unchanged,0.721,2.034,0,0.146,1,73.431,404,0,6.6,0,0.557,0,0,0
+LAX,runway,playbook,Runway configuration change,1001,192.063,0,0,small,unchanged,0.721,2.034,0,0.146,1,73.431,404,0,6.6,0,0.557,0,0,0
+LAX,runway,aeroflo,No response,1001,192.063,0,0,small,unchanged,0.721,2.034,0,0.146,1,73.431,404,0,6.6,0,0.557,0,0,0
+LAX,runway,exploratory,Runway configuration change,1001,192.063,0,0,small,unchanged,0.721,2.034,0,0.146,1,73.431,404,0,6.6,0,0.557,0,0,0
+LAX,runway,baseline,No response,1002,147.36,0,0,small,unchanged,0.577,1.335,0,0.065,1,72.127,436,0,6.6,0,0.507,0,0,0
+LAX,runway,playbook,Runway configuration change,1002,147.36,0,0,small,unchanged,0.577,1.335,0,0.065,1,72.127,436,0,6.6,0,0.507,0,0,0
+LAX,runway,aeroflo,No response,1002,147.36,0,0,small,unchanged,0.577,1.335,0,0.065,1,72.127,436,0,6.6,0,0.507,0,0,0
+LAX,runway,exploratory,Runway configuration change,1002,147.36,0,0,small,unchanged,0.577,1.335,0,0.065,1,72.127,436,0,6.6,0,0.507,0,0,0
+LAX,runway,baseline,No response,1003,211.059,0,0,small,unchanged,0.654,1.516,0,0.228,2,73.79,427,0,8.8,0,0.554,0,0,0
+LAX,runway,playbook,Runway configuration change,1003,211.059,0,0,small,unchanged,0.654,1.516,0,0.228,2,73.79,427,0,8.8,0,0.554,0,0,0
+LAX,runway,aeroflo,No response,1003,211.059,0,0,small,unchanged,0.654,1.516,0,0.228,2,73.79,427,0,8.8,0,0.554,0,0,0
+LAX,runway,exploratory,Runway configuration change,1003,211.059,0,0,small,unchanged,0.654,1.516,0,0.228,2,73.79,427,0,8.8,0,0.554,0,0,0
+LAX,runway,baseline,No response,1004,180.114,0,0,small,unchanged,0.572,1.301,0,0.158,2,81.486,452,0,6.6,0,0.513,0,0,0
+LAX,runway,playbook,Runway configuration change,1004,163.461,-16.653,-9.246,small,unchanged,0.56,1.069,0,0.105,1,81.674,462,0,6.6,0,0.513,0,0,0
+LAX,runway,aeroflo,No response,1004,180.114,0,0,small,unchanged,0.572,1.301,0,0.158,2,81.486,452,0,6.6,0,0.513,0,0,0
+LAX,runway,exploratory,Runway configuration change,1004,163.461,-16.653,-9.246,small,unchanged,0.56,1.069,0,0.105,1,81.674,462,0,6.6,0,0.513,0,0,0
+LAX,runway,baseline,No response,1005,154.721,0,0,small,unchanged,0.542,0.989,0,0.105,0,77.757,448,0,8.8,0,0.524,0,0,0
+LAX,runway,playbook,Runway configuration change,1005,154.721,0,0,small,unchanged,0.542,0.989,0,0.105,0,77.757,448,0,8.8,0,0.524,0,0,0
+LAX,runway,aeroflo,No response,1005,154.721,0,0,small,unchanged,0.542,0.989,0,0.105,0,77.757,448,0,8.8,0,0.524,0,0,0
+LAX,runway,exploratory,Runway configuration change,1005,154.721,0,0,small,unchanged,0.542,0.989,0,0.105,0,77.757,448,0,8.8,0,0.524,0,0,0
+LAX,runway,baseline,No response,1006,165.896,0,0,small,unchanged,0.578,1.031,0,0.16,1,73.293,404,0,9.425,0,0.513,0,0,0
+LAX,runway,playbook,Runway configuration change,1006,165.896,0,0,small,unchanged,0.578,1.031,0,0.16,1,73.293,404,0,9.425,0,0.513,0,0,0
+LAX,runway,aeroflo,No response,1006,165.896,0,0,small,unchanged,0.578,1.031,0,0.16,1,73.293,404,0,9.425,0,0.513,0,0,0
+LAX,runway,exploratory,Runway configuration change,1006,165.896,0,0,small,unchanged,0.578,1.031,0,0.16,1,73.293,404,0,9.425,0,0.513,0,0,0
+LAX,runway,baseline,No response,1007,122.113,0,0,small,unchanged,0.546,1.11,0,0.042,0,66.674,412,0,4.4,0,0.495,0,0,0
+LAX,runway,playbook,Runway configuration change,1007,122.113,0,0,small,unchanged,0.546,1.11,0,0.042,0,66.674,412,0,4.4,0,0.495,0,0,0
+LAX,runway,aeroflo,No response,1007,122.113,0,0,small,unchanged,0.546,1.11,0,0.042,0,66.674,412,0,4.4,0,0.495,0,0,0
+LAX,runway,exploratory,Runway configuration change,1007,122.113,0,0,small,unchanged,0.546,1.11,0,0.042,0,66.674,412,0,4.4,0,0.495,0,0,0
+LAX,runway,baseline,No response,1008,120.618,0,0,small,unchanged,0.561,1.129,0,0.014,0,74.204,416,0,2.2,0,0.499,0,0,0
+LAX,runway,playbook,Runway configuration change,1008,120.618,0,0,small,unchanged,0.561,1.129,0,0.014,0,74.204,416,0,2.2,0,0.499,0,0,0
+LAX,runway,aeroflo,No response,1008,120.618,0,0,small,unchanged,0.561,1.129,0,0.014,0,74.204,416,0,2.2,0,0.499,0,0,0
+LAX,runway,exploratory,Runway configuration change,1008,120.618,0,0,small,unchanged,0.561,1.129,0,0.014,0,74.204,416,0,2.2,0,0.499,0,0,0
+LAX,runway,baseline,No response,1009,170.981,0,0,small,unchanged,0.655,1.563,0,0.097,1,73.796,429,0,6.6,0,0.523,0,0,0
+LAX,runway,playbook,Runway configuration change,1009,170.981,0,0,small,unchanged,0.655,1.563,0,0.097,1,73.796,429,0,6.6,0,0.523,0,0,0
+LAX,runway,aeroflo,No response,1009,170.981,0,0,small,unchanged,0.655,1.563,0,0.097,1,73.796,429,0,6.6,0,0.523,0,0,0
+LAX,runway,exploratory,Runway configuration change,1009,170.981,0,0,small,unchanged,0.655,1.563,0,0.097,1,73.796,429,0,6.6,0,0.523,0,0,0
+LAX,runway,baseline,No response,1010,181.661,0,0,small,unchanged,0.569,1.272,0,0.196,2,74.497,425,0,11,0,0.507,0,0,0
+LAX,runway,playbook,Runway configuration change,1010,181.661,0,0,small,unchanged,0.569,1.272,0,0.196,2,74.497,425,0,11,0,0.507,0,0,0
+LAX,runway,aeroflo,No response,1010,181.661,0,0,small,unchanged,0.569,1.272,0,0.196,2,74.497,425,0,11,0,0.507,0,0,0
+LAX,runway,exploratory,Runway configuration change,1010,181.661,0,0,small,unchanged,0.569,1.272,0,0.196,2,74.497,425,0,11,0,0.507,0,0,0
+LAX,runway,baseline,No response,1011,169.61,0,0,small,unchanged,0.574,1.575,0,0.141,1,70.238,439,0,8.8,0,0.515,0,0,0
+LAX,runway,playbook,Runway configuration change,1011,169.61,0,0,small,unchanged,0.574,1.575,0,0.141,1,70.238,439,0,8.8,0,0.515,0,0,0
+LAX,runway,aeroflo,No response,1011,169.61,0,0,small,unchanged,0.574,1.575,0,0.141,1,70.238,439,0,8.8,0,0.515,0,0,0
+LAX,runway,exploratory,Runway configuration change,1011,169.61,0,0,small,unchanged,0.574,1.575,0,0.141,1,70.238,439,0,8.8,0,0.515,0,0,0
+LAX,runway,baseline,No response,1012,210.589,0,0,small,unchanged,0.6,1.556,0,0.211,2,79.055,463,0,8.8,0,0.545,0,0,0
+LAX,runway,playbook,Runway configuration change,1012,1165.465,954.876,453.431,small,worse,0.609,1.613,0,0.199,2,79.055,455,0,8.8,0,0.546,0,0,0
+LAX,runway,aeroflo,No response,1012,210.589,0,0,small,unchanged,0.6,1.556,0,0.211,2,79.055,463,0,8.8,0,0.545,0,0,0
+LAX,runway,exploratory,Runway configuration change,1012,1165.465,954.876,453.431,small,worse,0.609,1.613,0,0.199,2,79.055,455,0,8.8,0,0.546,0,0,0
+LAX,runway,baseline,No response,1013,188.276,0,0,small,unchanged,0.581,1.517,0,0.165,1,78.856,456,0,6.6,0,0.548,0,0,0
+LAX,runway,playbook,Runway configuration change,1013,188.276,0,0,small,unchanged,0.581,1.517,0,0.165,1,78.856,456,0,6.6,0,0.548,0,0,0
+LAX,runway,aeroflo,No response,1013,188.276,0,0,small,unchanged,0.581,1.517,0,0.165,1,78.856,456,0,6.6,0,0.548,0,0,0
+LAX,runway,exploratory,Runway configuration change,1013,188.276,0,0,small,unchanged,0.581,1.517,0,0.165,1,78.856,456,0,6.6,0,0.548,0,0,0
+LAX,runway,baseline,No response,1014,186.093,0,0,small,unchanged,0.652,1.686,0,0.123,1,74.552,448,0,6.6,0,0.525,0,0,0
+LAX,runway,playbook,Runway configuration change,1014,190.847,4.754,2.555,small,unchanged,0.654,1.728,0,0.13,1,74.558,454,0,6.6,0,0.524,0,0,0
+LAX,runway,aeroflo,No response,1014,186.093,0,0,small,unchanged,0.652,1.686,0,0.123,1,74.552,448,0,6.6,0,0.525,0,0,0
+LAX,runway,exploratory,Runway configuration change,1014,190.847,4.754,2.555,small,unchanged,0.654,1.728,0,0.13,1,74.558,454,0,6.6,0,0.524,0,0,0
+LAX,runway,baseline,No response,1015,438.729,0,0,small,unchanged,1.24,5.211,0,0.482,4,72.934,448,0,13.2,0,0.736,0,0,0
+LAX,runway,playbook,Runway configuration change,1015,760.14,321.411,73.26,small,worse,1.154,4.546,0,0.43,3,73.249,445,0,11,0,0.704,0,0,0
+LAX,runway,aeroflo,No response,1015,438.729,0,0,small,unchanged,1.24,5.211,0,0.482,4,72.934,448,0,13.2,0,0.736,0,0,0
+LAX,runway,exploratory,Runway configuration change,1015,760.14,321.411,73.26,small,worse,1.154,4.546,0,0.43,3,73.249,445,0,11,0,0.704,0,0,0
+LAX,runway,baseline,No response,1016,307.42,0,0,small,unchanged,0.695,1.816,0,0.507,4,74.873,422,0,11,0,0.557,0,0,0
+LAX,runway,playbook,Runway configuration change,1016,285.461,-21.959,-7.143,small,unchanged,0.695,1.856,0,0.429,3,74.89,427,0,11,0,0.554,0,0,0
+LAX,runway,aeroflo,No response,1016,307.42,0,0,small,unchanged,0.695,1.816,0,0.507,4,74.873,422,0,11,0,0.557,0,0,0
+LAX,runway,exploratory,Runway configuration change,1016,285.461,-21.959,-7.143,small,unchanged,0.695,1.856,0,0.429,3,74.89,427,0,11,0,0.554,0,0,0
+LAX,runway,baseline,No response,1017,159.179,0,0,small,unchanged,0.595,1.075,0,0.093,1,70.68,432,0,6.6,0,0.527,0,0,0
+LAX,runway,playbook,Runway configuration change,1017,159.179,0,0,small,unchanged,0.595,1.075,0,0.093,1,70.68,432,0,6.6,0,0.527,0,0,0
+LAX,runway,aeroflo,No response,1017,159.179,0,0,small,unchanged,0.595,1.075,0,0.093,1,70.68,432,0,6.6,0,0.527,0,0,0
+LAX,runway,exploratory,Runway configuration change,1017,159.179,0,0,small,unchanged,0.595,1.075,0,0.093,1,70.68,432,0,6.6,0,0.527,0,0,0
+LAX,runway,baseline,No response,1018,160.142,0,0,small,unchanged,0.598,1.172,0,0.088,1,71.878,437,0,4.4,0,0.535,0,0,0
+LAX,runway,playbook,Runway configuration change,1018,160.142,0,0,small,unchanged,0.598,1.172,0,0.088,1,71.878,437,0,4.4,0,0.535,0,0,0
+LAX,runway,aeroflo,No response,1018,160.142,0,0,small,unchanged,0.598,1.172,0,0.088,1,71.878,437,0,4.4,0,0.535,0,0,0
+LAX,runway,exploratory,Runway configuration change,1018,160.142,0,0,small,unchanged,0.598,1.172,0,0.088,1,71.878,437,0,4.4,0,0.535,0,0,0
+LAX,runway,baseline,No response,1019,110.217,0,0,small,unchanged,0.541,0.964,0,0.024,0,68.751,395,0,2.2,0,0.484,0,0,0
+LAX,runway,playbook,Runway configuration change,1019,110.217,0,0,small,unchanged,0.541,0.964,0,0.024,0,68.751,395,0,2.2,0,0.484,0,0,0
+LAX,runway,aeroflo,No response,1019,110.217,0,0,small,unchanged,0.541,0.964,0,0.024,0,68.751,395,0,2.2,0,0.484,0,0,0
+LAX,runway,exploratory,Runway configuration change,1019,110.217,0,0,small,unchanged,0.541,0.964,0,0.024,0,68.751,395,0,2.2,0,0.484,0,0,0
+LAX,runway,baseline,No response,1020,163.245,0,0,small,unchanged,0.584,1.406,0,0.128,1,75.779,421,0,4.4,0,0.534,0,0,0
+LAX,runway,playbook,Runway configuration change,1020,398.114,234.869,143.875,small,worse,0.576,1.383,0,0.116,1,75.779,419,0,4.4,0,0.534,0,0,0
+LAX,runway,aeroflo,No response,1020,163.245,0,0,small,unchanged,0.584,1.406,0,0.128,1,75.779,421,0,4.4,0,0.534,0,0,0
+LAX,runway,exploratory,Runway configuration change,1020,398.114,234.869,143.875,small,worse,0.576,1.383,0,0.116,1,75.779,419,0,4.4,0,0.534,0,0,0
+LAX,comms_tower,baseline,No response,1001,1526.743,0,0,ok,unchanged,2.831,13.356,5,2.833,17,70.215,431,0,50.5,0,0.998,5,0,0
+LAX,comms_tower,playbook,Activate backup communications,1001,3693.903,2167.16,141.947,ok,worse,0.651,1.633,0,0.273,2,74.835,402,0,28.2,0,0.516,0,0,0
+LAX,comms_tower,aeroflo,Activate backup communications,1001,3693.903,2167.16,141.947,ok,worse,0.651,1.633,0,0.273,2,74.835,402,0,28.2,0,0.516,0,0,0
+LAX,comms_tower,baseline,No response,1002,1828.021,0,0,ok,unchanged,3.137,15.573,12,3.618,20,65.926,428,0,49.875,0,1.024,13,0,0
+LAX,comms_tower,playbook,Activate backup communications,1002,180.795,-1647.226,-90.11,ok,improved,0.647,2.041,0,0.127,1,72.851,430,0,31.65,0,0.549,0,0,0
+LAX,comms_tower,aeroflo,Activate backup communications,1002,180.795,-1647.226,-90.11,ok,improved,0.647,2.041,0,0.127,1,72.851,430,0,31.65,0,0.549,0,0,0
+LAX,comms_tower,baseline,No response,1003,961.709,0,0,ok,unchanged,1.557,6.635,1,1.9,11,68.008,435,0,48.625,0,0.644,1,0,0
+LAX,comms_tower,playbook,Activate backup communications,1003,4285.91,3324.201,345.656,ok,worse,0.617,1.519,0,0.274,2,70.496,401,0,26,0,0.527,0,0,0
+LAX,comms_tower,aeroflo,Activate backup communications,1003,4285.91,3324.201,345.656,ok,worse,0.617,1.519,0,0.274,2,70.496,401,0,26,0,0.527,0,0,0
+LAX,comms_tower,baseline,No response,1004,2419.079,0,0,ok,unchanged,4.299,14.977,11,4.089,17,70.455,462,0,53,0,1.276,12,0,0
+LAX,comms_tower,playbook,Activate backup communications,1004,1442.448,-976.632,-40.372,ok,improved,0.599,1.416,0,0.317,2,80.562,452,0,32.6,0,0.52,0,0,0
+LAX,comms_tower,aeroflo,Activate backup communications,1004,1442.448,-976.632,-40.372,ok,improved,0.599,1.416,0,0.317,2,80.562,452,0,32.6,0,0.52,0,0,0
+LAX,comms_tower,baseline,No response,1005,1166.368,0,0,ok,unchanged,2.028,11.764,4,2.25,15,69.347,429,0,49.875,0,0.893,4,0,0
+LAX,comms_tower,playbook,Activate backup communications,1005,179.338,-987.029,-84.624,ok,improved,0.54,1.02,0,0.179,1,72.793,445,0,28.2,0,0.531,0,0,0
+LAX,comms_tower,aeroflo,Activate backup communications,1005,179.338,-987.029,-84.624,ok,improved,0.54,1.02,0,0.179,1,72.793,445,0,28.2,0,0.531,0,0,0
+LAX,comms_tower,baseline,No response,1006,828.82,0,0,ok,unchanged,1.096,4.733,0,1.942,11,63.174,413,0,48,0,0.565,0,0,0
+LAX,comms_tower,playbook,Activate backup communications,1006,611.556,-217.265,-26.214,ok,improved,0.571,1.25,0,0.049,0,66.777,409,0,26,0,0.499,0,0,0
+LAX,comms_tower,aeroflo,Activate backup communications,1006,611.556,-217.265,-26.214,ok,improved,0.571,1.25,0,0.049,0,66.777,409,0,26,0,0.499,0,0,0
+LAX,comms_tower,baseline,No response,1007,355.461,0,0,small,unchanged,0.786,3.205,0,0.594,4,58.116,423,0,37.625,0,0.575,0,0,0
+LAX,comms_tower,playbook,Activate backup communications,1007,3473.148,3117.687,877.083,small,worse,0.547,1.138,0,0.025,0,59.264,395,0,26,0,0.494,0,0,0
+LAX,comms_tower,aeroflo,Activate backup communications,1007,3473.148,3117.687,877.083,small,worse,0.547,1.138,0,0.025,0,59.264,395,0,26,0,0.494,0,0,0
+LAX,comms_tower,baseline,No response,1008,881.32,0,0,ok,unchanged,1.31,6.672,0,1.901,10,65.331,422,0,48,0,0.582,0,0,0
+LAX,comms_tower,playbook,Activate backup communications,1008,127.623,-753.697,-85.519,ok,improved,0.551,0.998,0,0.037,0,67.917,424,0,26,0,0.488,0,0,0
+LAX,comms_tower,aeroflo,Activate backup communications,1008,127.623,-753.697,-85.519,ok,improved,0.551,0.998,0,0.037,0,67.917,424,0,26,0,0.488,0,0,0
+LAX,comms_tower,baseline,No response,1009,2131.066,0,0,ok,unchanged,3.778,18.056,21,3.735,22,67.86,453,0,52.375,0,1.346,25,0,0
+LAX,comms_tower,playbook,Activate backup communications,1009,4021.539,1890.473,88.71,ok,worse,0.694,1.894,0,0.49,4,74.818,422,0,37,0,0.568,0,0,0
+LAX,comms_tower,aeroflo,Activate backup communications,1009,4021.539,1890.473,88.71,ok,worse,0.694,1.894,0,0.49,4,74.818,422,0,37,0,0.568,0,0,0
+LAX,comms_tower,baseline,No response,1010,1124.393,0,0,ok,unchanged,2.166,10.095,0,2.106,14,67.306,420,0,49.875,0,0.897,0,0,0
+LAX,comms_tower,playbook,Activate backup communications,1010,150.225,-974.168,-86.639,ok,improved,0.61,1.552,0,0.064,0,70.694,432,0,26,0,0.501,0,0,0
+LAX,comms_tower,aeroflo,Activate backup communications,1010,150.225,-974.168,-86.639,ok,improved,0.61,1.552,0,0.064,0,70.694,432,0,26,0,0.501,0,0,0
+LAX,comms_tower,baseline,No response,1011,797.217,0,0,ok,unchanged,1.36,6.369,0,1.456,7,62.942,448,0,39.825,0,0.804,0,0,0
+LAX,comms_tower,playbook,Activate backup communications,1011,300.714,-496.503,-62.279,ok,improved,0.823,3.515,0,0.329,3,65.86,459,0,34.8,0,0.554,0,0,0
+LAX,comms_tower,aeroflo,Activate backup communications,1011,300.714,-496.503,-62.279,ok,improved,0.823,3.515,0,0.329,3,65.86,459,0,34.8,0,0.554,0,0,0
+LAX,comms_tower,baseline,No response,1012,1631.796,0,0,ok,unchanged,2.407,10.674,4,3.034,14,67.62,466,0,49.875,0,0.918,4,0,0
+LAX,comms_tower,playbook,Activate backup communications,1012,4125.659,2493.863,152.829,ok,worse,0.658,1.789,0,0.077,1,72.545,433,0,30.4,0,0.55,0,0,0
+LAX,comms_tower,aeroflo,Activate backup communications,1012,4125.659,2493.863,152.829,ok,worse,0.658,1.789,0,0.077,1,72.545,433,0,30.4,0,0.55,0,0,0
+LAX,comms_tower,baseline,No response,1013,2106.456,0,0,ok,unchanged,3.552,16.545,17,3.563,18,69.636,472,0,52.375,0,1.135,19,0,0
+LAX,comms_tower,playbook,Activate backup communications,1013,296.943,-1809.513,-85.903,ok,improved,0.597,1.648,0,0.43,3,77.777,478,0,30.4,0,0.546,0,0,0
+LAX,comms_tower,aeroflo,Activate backup communications,1013,296.943,-1809.513,-85.903,ok,improved,0.597,1.648,0,0.43,3,77.777,478,0,30.4,0,0.546,0,0,0
+LAX,comms_tower,baseline,No response,1014,788.288,0,0,ok,unchanged,1.281,6.21,0,1.448,8,66.413,454,0,43.6,0,0.586,0,0,0
+LAX,comms_tower,playbook,Activate backup communications,1014,182.576,-605.712,-76.839,ok,improved,0.629,1.647,0,0.124,1,69.107,454,0,26,0,0.508,0,0,0
+LAX,comms_tower,aeroflo,Activate backup communications,1014,182.576,-605.712,-76.839,ok,improved,0.629,1.647,0,0.124,1,69.107,454,0,26,0,0.508,0,0,0
+LAX,comms_tower,baseline,No response,1015,1381.985,0,0,ok,unchanged,2.269,12.086,2,2.576,15,63.215,448,0,48,0,0.63,2,0,0
+LAX,comms_tower,playbook,Activate backup communications,1015,1211.898,-170.087,-12.307,ok,improved,0.701,1.817,0,0.655,5,67.777,441,0,26.625,0,0.535,0,0,0
+LAX,comms_tower,aeroflo,Activate backup communications,1015,1211.898,-170.087,-12.307,ok,improved,0.701,1.817,0,0.655,5,67.777,441,0,26.625,0,0.535,0,0,0
+LAX,comms_tower,baseline,No response,1016,1709.17,0,0,ok,unchanged,2.705,10.598,3,3.434,14,61.455,432,0,48.625,0,0.746,3,0,0
+LAX,comms_tower,playbook,Activate backup communications,1016,2633.682,924.511,54.091,ok,worse,0.69,1.819,0,0.298,2,67.603,412,0,30.4,0,0.533,0,0,0
+LAX,comms_tower,aeroflo,Activate backup communications,1016,2633.682,924.511,54.091,ok,worse,0.69,1.819,0,0.298,2,67.603,412,0,30.4,0,0.533,0,0,0
+LAX,comms_tower,baseline,No response,1017,1214.586,0,0,ok,unchanged,1.781,9.886,1,2.683,14,63.132,420,0,49.875,0,0.687,1,0,0
+LAX,comms_tower,playbook,Activate backup communications,1017,193.027,-1021.559,-84.108,ok,improved,0.65,1.659,0,0.144,1,66.628,445,0,26,0,0.523,0,0,0
+LAX,comms_tower,aeroflo,Activate backup communications,1017,193.027,-1021.559,-84.108,ok,improved,0.65,1.659,0,0.144,1,66.628,445,0,26,0,0.523,0,0,0
+LAX,comms_tower,baseline,No response,1018,480.309,0,0,small,unchanged,1.301,6.418,0,0.6,4,70.132,437,0,38.55,0,0.875,0,0,0
+LAX,comms_tower,playbook,Activate backup communications,1018,1140.422,660.112,137.435,small,worse,0.651,1.679,0,0.126,1,70.331,429,0,31.025,0,0.552,0,0,0
+LAX,comms_tower,aeroflo,Activate backup communications,1018,1140.422,660.112,137.435,small,worse,0.651,1.679,0,0.126,1,70.331,429,0,31.025,0,0.552,0,0,0
+LAX,comms_tower,baseline,No response,1019,534.227,0,0,small,unchanged,1.494,6.991,0,0.771,6,65.983,404,0,43.9,0,0.896,0,0,0
+LAX,comms_tower,playbook,Activate backup communications,1019,2645.441,2111.214,395.19,small,worse,0.591,1.274,0,0.051,0,67.05,383,0,26,0,0.505,0,0,0
+LAX,comms_tower,aeroflo,Activate backup communications,1019,2645.441,2111.214,395.19,small,worse,0.591,1.274,0,0.051,0,67.05,383,0,26,0,0.505,0,0,0
+LAX,comms_tower,baseline,No response,1020,1811.404,0,0,ok,unchanged,2.808,11.669,1,3.736,14,64.645,430,0,49.875,0,0.798,1,0,0
+LAX,comms_tower,playbook,Activate backup communications,1020,1502.058,-309.346,-17.078,ok,improved,0.617,1.512,0,0.173,1,71.777,419,0,32.6,0,0.543,0,0,0
+LAX,comms_tower,aeroflo,Activate backup communications,1020,1502.058,-309.346,-17.078,ok,improved,0.617,1.512,0,0.173,1,71.777,419,0,32.6,0,0.543,0,0,0
+LAX,comms_collapse,baseline,No response,1001,11121.424,0,0,ok,unchanged,23.994,80.592,83,13.761,54,36.927,386,21,64.475,0,3.989,102,21,3
+LAX,comms_collapse,playbook,Activate backup communications,1001,4751.855,-6369.569,-57.273,ok,improved,10.846,31.356,85,7.899,33,64.695,419,0,40.635,0,3.064,107,0,0
+LAX,comms_collapse,aeroflo,Activate backup communications,1001,3411.136,-7710.288,-69.328,ok,improved,8.2,25.099,64,5.493,25,67.331,415,0,40.635,0,2.403,76,0,0
+LAX,comms_collapse,baseline,No response,1002,11189.723,0,0,ok,unchanged,22.22,69.236,87,15.886,53,35.503,387,19,61.35,0,3.358,107,19,1
+LAX,comms_collapse,playbook,Activate backup communications,1002,4601.274,-6588.449,-58.879,ok,improved,8.928,28.113,64,8.167,30,63.265,435,0,39.4,0,2.276,80,0,0
+LAX,comms_collapse,aeroflo,Activate backup communications,1002,3603.651,-7586.073,-67.795,ok,improved,6.911,24.113,47,6.502,27,64.742,433,0,37.823,0,1.95,54,0,0
+LAX,comms_collapse,baseline,No response,1003,12241.281,0,0,ok,unchanged,24.037,70.374,103,17.74,52,34.815,398,18,61.975,0,3.448,133,18,0
+LAX,comms_collapse,playbook,Activate backup communications,1003,4234.33,-8006.951,-65.409,ok,improved,8.295,23.729,62,7.909,26,62.947,421,0,37.823,0,2.019,66,0,0
+LAX,comms_collapse,aeroflo,Activate backup communications,1003,3260.583,-8980.698,-73.364,ok,improved,6.239,20.527,36,5.981,22,65.629,428,0,38.385,0,1.43,40,0,0
+LAX,comms_collapse,baseline,No response,1004,13142.493,0,0,ok,unchanged,25.307,75.961,95,16.182,54,35.861,419,23,65.1,0,3.618,122,23,2
+LAX,comms_collapse,playbook,Activate backup communications,1004,6534.821,-6607.672,-50.277,ok,improved,13.565,34.957,95,10.077,36,64.457,455,0,43.5,0,2.933,125,0,0
+LAX,comms_collapse,aeroflo,Activate backup communications,1004,5418.213,-7724.28,-58.773,ok,improved,11.592,30.457,91,7.97,31,67.139,460,0,42.322,0,2.694,114,0,0
+LAX,comms_collapse,baseline,No response,1005,12261.742,0,0,ok,unchanged,25.144,78.447,104,16.417,52,36.238,406,18,64.475,0,3.838,132,18,1
+LAX,comms_collapse,playbook,Activate backup communications,1005,4504.577,-7757.165,-63.263,ok,improved,10.193,27.551,84,7.041,25,64.775,434,0,40.072,0,2.918,103,0,0
+LAX,comms_collapse,aeroflo,Activate backup communications,1005,3652.04,-8609.702,-70.216,ok,improved,7.764,22.27,60,5.709,22,67.046,447,0,40.072,0,2.258,66,0,0
+LAX,comms_collapse,baseline,No response,1006,12556.045,0,0,ok,unchanged,23.445,56.962,104,20.926,55,33.305,405,12,58.225,0,2.506,128,12,1
+LAX,comms_collapse,playbook,Activate backup communications,1006,3524.836,-9031.209,-71.927,ok,improved,6.185,21.615,37,7.329,25,60.325,409,0,35.573,0,1.202,41,0,0
+LAX,comms_collapse,aeroflo,Activate backup communications,1006,2624.279,-9931.766,-79.099,ok,improved,4.476,18.079,19,5.241,21,63.033,426,0,36.135,0,1.049,20,0,0
+LAX,comms_collapse,baseline,No response,1007,11304.562,0,0,ok,unchanged,23.67,63.429,107,18.379,53,33.457,417,5,60.725,0,3.186,136,5,1
+LAX,comms_collapse,playbook,Activate backup communications,1007,1522.624,-9781.938,-86.531,ok,improved,3.001,11.433,4,2.729,12,59.907,427,0,36.697,0,1.102,4,0,0
+LAX,comms_collapse,aeroflo,Activate backup communications,1007,3202.62,-8101.942,-71.67,ok,improved,3.008,12.433,5,2.631,13,59.834,402,0,37.26,0,1.081,5,0,0
+LAX,comms_collapse,baseline,No response,1008,11864.899,0,0,ok,unchanged,24.507,61.893,104,20.01,54,35.583,382,12,60.1,0,2.863,133,12,1
+LAX,comms_collapse,playbook,Activate backup communications,1008,3940.602,-7924.298,-66.788,ok,improved,6.871,21.79,46,7.457,24,63.689,436,0,37.26,0,1.264,52,0,0
+LAX,comms_collapse,aeroflo,Activate backup communications,1008,3323.877,-8541.023,-71.986,ok,improved,6.276,19.454,37,6.573,22,64.291,412,0,37.26,0,1.245,38,0,0
+LAX,comms_collapse,baseline,No response,1009,9982.99,0,0,ok,unchanged,19.619,68.176,86,12.569,53,37.013,388,21,63.225,0,3.386,112,21,2
+LAX,comms_collapse,playbook,Activate backup communications,1009,4409.623,-5573.367,-55.829,ok,improved,8.512,31.216,51,7.797,30,65.232,435,0,44.125,0,2.489,72,0,0
+LAX,comms_collapse,aeroflo,Activate backup communications,1009,4270.354,-5712.636,-57.224,ok,improved,8.515,30.894,57,7.04,26,66.272,447,0,40.635,0,2.475,72,0,0
+LAX,comms_collapse,baseline,No response,1010,12067.143,0,0,ok,unchanged,26.458,70.794,103,16.948,55,36.675,410,12,64.475,0,3.364,135,12,1
+LAX,comms_collapse,playbook,Activate backup communications,1010,3810.443,-8256.701,-68.423,ok,improved,8.54,22.359,62,6.318,23,64.596,409,0,39.51,0,1.971,67,0,0
+LAX,comms_collapse,aeroflo,Activate backup communications,1010,4101.727,-7965.416,-66.009,ok,improved,8.606,21.441,64,6.493,23,64.887,407,0,40.072,0,1.896,68,0,0
+LAX,comms_collapse,baseline,No response,1011,10603.838,0,0,ok,unchanged,20.138,56.76,86,17.309,52,34.258,402,11,58.225,0,2.526,109,11,0
+LAX,comms_collapse,playbook,Activate backup communications,1011,2762.505,-7841.333,-73.948,ok,improved,4.984,17.9,26,4.996,21,60.94,442,0,45.7,0,1.525,27,0,0
+LAX,comms_collapse,aeroflo,Activate backup communications,1011,2346.545,-8257.293,-77.871,ok,improved,4.718,16.799,19,3.736,19,63.417,454,0,38.385,0,1.495,21,0,0
+LAX,comms_collapse,baseline,No response,1012,12935.212,0,0,ok,unchanged,26.079,70.333,104,19.123,53,34.874,402,16,61.975,0,3.472,124,16,1
+LAX,comms_collapse,playbook,Activate backup communications,1012,5313.84,-7621.371,-58.92,ok,improved,10.203,26.211,84,9.276,28,63.642,439,0,39.725,0,2.233,97,0,0
+LAX,comms_collapse,aeroflo,Activate backup communications,1012,4456.501,-8478.711,-65.548,ok,improved,8.527,22.997,72,7.775,25,65.397,441,0,38.948,0,1.954,77,0,0
+LAX,comms_collapse,baseline,No response,1013,12263.496,0,0,ok,unchanged,21.744,67.219,92,15.552,54,36.993,432,21,61.975,0,3.256,116,21,0
+LAX,comms_collapse,playbook,Activate backup communications,1013,5308.604,-6954.892,-56.712,ok,improved,9.637,30.625,78,8.634,34,65.199,469,0,39.725,0,2.428,103,0,0
+LAX,comms_collapse,aeroflo,Activate backup communications,1013,4457.138,-7806.359,-63.655,ok,improved,8.758,28.625,76,6.685,30,67.344,474,0,41.198,0,2.409,97,0,0
+LAX,comms_collapse,baseline,No response,1014,12642.164,0,0,ok,unchanged,23.271,69.616,112,17.906,54,35.583,447,12,61.975,0,3.302,139,12,2
+LAX,comms_collapse,playbook,Activate backup communications,1014,3471.696,-9170.468,-72.539,ok,improved,6.865,21.03,38,5.715,24,64.099,449,0,37.823,0,1.776,42,0,0
+LAX,comms_collapse,aeroflo,Activate backup communications,1014,2726.812,-9915.353,-78.431,ok,improved,4.712,19.131,26,4.649,23,66.305,464,0,36.135,0,1.151,28,0,0
+LAX,comms_collapse,baseline,No response,1015,12052.252,0,0,ok,unchanged,22.26,68.055,93,16.241,55,33.358,419,19,61.975,0,3.291,117,19,0
+LAX,comms_collapse,playbook,Activate backup communications,1015,4699.897,-7352.355,-61.004,ok,improved,8.618,26.926,58,8.159,31,61.709,450,0,36.697,0,1.628,66,0,0
+LAX,comms_collapse,aeroflo,Activate backup communications,1015,3762.591,-8289.661,-68.781,ok,improved,6.788,26.546,45,6.968,30,62.113,435,0,36.135,0,1.194,51,0,0
+LAX,comms_collapse,baseline,No response,1016,14029.695,0,0,ok,unchanged,26.751,62.001,113,22.397,55,31.126,396,17,59.475,0,2.898,143,17,0
+LAX,comms_collapse,playbook,Activate backup communications,1016,5429.468,-8600.227,-61.3,ok,improved,9.554,28.197,66,10.103,32,59.265,437,0,38.775,0,1.648,79,0,0
+LAX,comms_collapse,aeroflo,Activate backup communications,1016,5002.729,-9026.965,-64.342,ok,improved,9.23,25.947,64,9.84,30,61.166,415,0,37.823,0,1.471,73,0,0
+LAX,comms_collapse,baseline,No response,1017,10193.138,0,0,ok,unchanged,18.573,59.155,86,14.869,54,34.384,399,17,59.475,0,2.837,105,17,0
+LAX,comms_collapse,playbook,Activate backup communications,1017,3452.404,-6740.733,-66.13,ok,improved,5.767,23.281,34,6.674,27,62.245,436,0,35.573,0,1.315,41,0,0
+LAX,comms_collapse,aeroflo,Activate backup communications,1017,3175.848,-7017.289,-68.843,ok,improved,5.668,21.366,37,6.377,26,62.974,418,0,36.135,0,1.311,42,0,0
+LAX,comms_collapse,baseline,No response,1018,10820.219,0,0,ok,unchanged,23.382,76.288,97,14.891,51,39.06,426,9,65.725,0,3.847,125,9,3
+LAX,comms_collapse,playbook,Activate backup communications,1018,2669.405,-8150.814,-75.329,ok,improved,7.059,28.109,40,3.389,16,65.649,440,0,40.635,0,2.583,49,0,0
+LAX,comms_collapse,aeroflo,Activate backup communications,1018,1749.367,-9070.852,-83.832,ok,improved,5.076,22.937,28,1.921,11,68.106,438,0,40.072,0,2.022,33,0,0
+LAX,comms_collapse,baseline,No response,1019,10007.509,0,0,ok,unchanged,26.794,77.435,93,14.728,48,37.444,361,10,65.725,0,4.116,115,10,2
+LAX,comms_collapse,playbook,Activate backup communications,1019,2255.589,-7751.92,-77.461,ok,improved,7.113,26.633,40,2.924,12,64.404,393,0,41.76,0,2.545,51,0,0
+LAX,comms_collapse,aeroflo,Activate backup communications,1019,1586.387,-8421.122,-84.148,ok,improved,4.883,20.633,23,1.948,10,65.947,410,0,40.072,0,1.876,25,0,0
+LAX,comms_collapse,baseline,No response,1020,13009.925,0,0,ok,unchanged,26.288,69.578,101,20.624,55,33.384,383,17,60.725,0,3.172,118,17,0
+LAX,comms_collapse,playbook,Activate backup communications,1020,5352.585,-7657.34,-58.858,ok,improved,9.749,28.464,74,9.649,31,61.775,440,0,39.1,0,1.732,92,0,0
+LAX,comms_collapse,aeroflo,Activate backup communications,1020,4225.137,-8784.788,-67.524,ok,improved,7.91,24.405,59,7.792,28,62.695,431,0,37.823,0,1.595,67,0,0
+LAX,feed,baseline,No response,1001,1643.016,0,0,ok,unchanged,3.919,14.424,8,2.912,19,71.265,397,0,26.375,0,1.473,8,0,0
+LAX,feed,playbook,Manual coordination procedures,1001,279.251,-1363.766,-83.004,ok,improved,0.709,1.652,0,0.403,3,75.449,425,0,13.2,0,0.535,0,0,0
+LAX,feed,aeroflo,Manual coordination procedures,1001,281.644,-1361.373,-82.858,ok,improved,0.665,1.692,0,0.436,3,75.463,427,0,13.2,0,0.523,0,0,0
+LAX,feed,baseline,No response,1002,1876.777,0,0,ok,unchanged,3.508,15.323,12,3.569,18,68.132,424,0,25.75,0,1.323,13,0,0
+LAX,feed,playbook,Manual coordination procedures,1002,190.85,-1685.927,-89.831,ok,improved,0.656,1.694,0,0.142,1,74.691,438,0,5.65,0,0.571,0,0,0
+LAX,feed,aeroflo,Manual coordination procedures,1002,176.803,-1699.973,-90.579,ok,improved,0.655,1.729,0,0.113,1,73.118,428,0,5.025,0,0.554,0,0,0
+LAX,feed,baseline,No response,1003,1017.382,0,0,ok,unchanged,1.812,7.599,3,1.977,11,69.875,426,0,25.75,0,0.799,3,0,0
+LAX,feed,playbook,Manual coordination procedures,1003,1099.123,81.741,8.034,ok,worse,0.664,1.635,0,0.383,2,72.566,419,0,13.2,0,0.549,0,0,0
+LAX,feed,aeroflo,Manual coordination procedures,1003,1585.167,567.784,55.808,ok,worse,0.697,1.651,0,0.388,2,73.022,415,0,13.2,0,0.543,0,0,0
+LAX,feed,baseline,No response,1004,2761.743,0,0,ok,unchanged,5.737,19.334,34,4.158,20,72.875,461,0,29.5,0,1.816,36,0,0
+LAX,feed,playbook,Manual coordination procedures,1004,398.353,-2363.39,-85.576,ok,improved,0.672,1.825,0,0.671,5,81.449,472,0,13.2,0,0.536,0,0,0
+LAX,feed,aeroflo,Manual coordination procedures,1004,406.087,-2355.656,-85.296,ok,improved,0.692,1.963,0,0.683,5,81.441,470,0,13.2,0,0.538,0,0,0
+LAX,feed,baseline,No response,1005,1457.475,0,0,ok,unchanged,3.144,12.02,6,2.667,16,71.059,408,0,26.375,0,1.371,6,0,0
+LAX,feed,playbook,Manual coordination procedures,1005,176.445,-1281.03,-87.894,ok,improved,0.548,1.157,0,0.202,1,75.066,415,0,11,0,0.547,0,0,0
+LAX,feed,aeroflo,Manual coordination procedures,1005,201.404,-1256.071,-86.181,ok,improved,0.605,1.543,0,0.202,1,75.316,447,0,11,0,0.533,0,0,0
+LAX,feed,baseline,No response,1006,1234.174,0,0,ok,unchanged,1.948,8.856,0,2.582,11,66.779,423,0,23.25,0,0.66,0,0,0
+LAX,feed,playbook,Manual coordination procedures,1006,381.201,-852.973,-69.113,ok,improved,0.554,1.168,0,0.08,1,70.279,421,0,7.225,0,0.499,0,0,0
+LAX,feed,aeroflo,Manual coordination procedures,1006,381.201,-852.973,-69.113,ok,improved,0.554,1.168,0,0.08,1,70.279,421,0,7.225,0,0.499,0,0,0
+LAX,feed,baseline,No response,1007,537.924,0,0,small,unchanged,1.216,5.45,0,0.848,7,61.162,432,0,20.425,0,0.706,0,0,0
+LAX,feed,playbook,Manual coordination procedures,1007,734.779,196.855,36.595,small,worse,0.593,1.497,0,0.036,0,61.721,427,0,4.4,0,0.499,0,0,0
+LAX,feed,aeroflo,Manual coordination procedures,1007,734.779,196.855,36.595,small,worse,0.593,1.497,0,0.036,0,61.721,427,0,4.4,0,0.499,0,0,0
+LAX,feed,baseline,No response,1008,1109.923,0,0,ok,unchanged,1.758,8.208,2,2.302,13,67.853,424,0,23.25,0,0.667,2,0,0
+LAX,feed,playbook,Manual coordination procedures,1008,176.689,-933.234,-84.081,ok,improved,0.622,1.578,0,0.124,1,71.375,437,0,4.4,0,0.498,0,0,0
+LAX,feed,aeroflo,Manual coordination procedures,1008,176.689,-933.234,-84.081,ok,improved,0.622,1.578,0,0.124,1,71.375,437,0,4.4,0,0.498,0,0,0
+LAX,feed,baseline,No response,1009,2225.984,0,0,ok,unchanged,4.632,20.49,33,3.779,23,70.713,432,0,28.875,0,1.802,35,0,0
+LAX,feed,playbook,Manual coordination procedures,1009,1148.617,-1077.367,-48.4,ok,improved,1.169,5.619,0,0.561,4,75.213,426,0,11,0,0.764,0,0,0
+LAX,feed,aeroflo,Manual coordination procedures,1009,382.193,-1843.791,-82.83,ok,improved,1.218,6.291,0,0.358,3,74.316,434,0,6.6,0,0.762,0,0,0
+LAX,feed,baseline,No response,1010,1532.742,0,0,ok,unchanged,3.178,11.647,3,2.852,14,69.25,410,0,25.75,0,1.197,3,0,0
+LAX,feed,playbook,Manual coordination procedures,1010,166.338,-1366.404,-89.148,ok,improved,0.638,1.82,0,0.084,1,73.206,442,0,6.6,0,0.52,0,0,0
+LAX,feed,aeroflo,Manual coordination procedures,1010,166.338,-1366.404,-89.148,ok,improved,0.638,1.82,0,0.084,1,73.206,442,0,6.6,0,0.52,0,0,0
+LAX,feed,baseline,No response,1011,791.861,0,0,ok,unchanged,1.724,10.099,1,1.141,7,66.11,461,0,23.25,0,0.961,1,0,0
+LAX,feed,playbook,Manual coordination procedures,1011,1522.329,730.468,92.247,ok,worse,0.842,3.807,0,0.397,3,67.743,451,0,9.425,0,0.578,0,0,0
+LAX,feed,aeroflo,Manual coordination procedures,1011,4074.786,3282.925,414.583,ok,worse,0.786,2.96,0,0.214,2,67.566,429,0,8.8,0,0.579,0,0,0
+LAX,feed,baseline,No response,1012,1738.191,0,0,ok,unchanged,2.959,11.459,1,3.06,14,70.765,459,0,26.375,0,1.207,1,0,0
+LAX,feed,playbook,Manual coordination procedures,1012,2462.878,724.687,41.692,ok,worse,0.678,2.029,0,0.104,1,74.787,440,0,4.4,0,0.552,0,0,0
+LAX,feed,aeroflo,Manual coordination procedures,1012,174.583,-1563.608,-89.956,ok,improved,0.61,1.579,0,0.103,1,75.125,461,0,4.4,0,0.551,0,0,0
+LAX,feed,baseline,No response,1013,2696.392,0,0,ok,unchanged,5.059,17.625,25,4.223,20,71.824,473,0,28.875,0,1.666,27,0,0
+LAX,feed,playbook,Manual coordination procedures,1013,1452.038,-1244.354,-46.149,ok,improved,0.789,2.87,0,0.881,5,79.257,465,0,17.275,0,0.606,0,0,0
+LAX,feed,aeroflo,Manual coordination procedures,1013,552.729,-2143.663,-79.501,ok,improved,0.763,2.494,0,0.71,4,78.441,472,0,13.5,0,0.604,0,0,0
+LAX,feed,baseline,No response,1014,1092.337,0,0,ok,unchanged,1.805,8.832,1,1.944,13,68.522,461,0,23.875,0,0.704,1,0,0
+LAX,feed,playbook,Manual coordination procedures,1014,2817.55,1725.214,157.938,ok,worse,0.686,1.77,0,0.444,3,71.537,440,0,13.2,0,0.521,0,0,0
+LAX,feed,aeroflo,Manual coordination procedures,1014,2817.55,1725.214,157.938,ok,worse,0.686,1.77,0,0.444,3,71.537,440,0,13.2,0,0.521,0,0,0
+LAX,feed,baseline,No response,1015,1903.297,0,0,ok,unchanged,3.076,16.138,13,3.825,20,65.39,431,0,22,0,0.775,13,0,0
+LAX,feed,playbook,Manual coordination procedures,1015,614.407,-1288.89,-67.719,ok,improved,1.034,5.001,0,1.187,8,71.029,436,0,22,0,0.608,0,0,0
+LAX,feed,aeroflo,Manual coordination procedures,1015,593.485,-1309.811,-68.818,ok,improved,0.962,4.51,0,1.183,8,70.779,432,0,22,0,0.592,0,0,0
+LAX,feed,baseline,No response,1016,2405.082,0,0,ok,unchanged,4.094,14.297,10,4.232,18,65.125,457,0,25.125,0,0.992,10,0,0
+LAX,feed,playbook,Manual coordination procedures,1016,3137.71,732.628,30.462,ok,worse,0.777,2.083,0,0.64,5,71.809,434,0,16.65,0,0.563,0,0,0
+LAX,feed,aeroflo,Manual coordination procedures,1016,4392.703,1987.621,82.643,ok,worse,0.714,1.85,0,0.509,5,70.772,423,0,16.65,0,0.556,0,0,0
+LAX,feed,baseline,No response,1017,1352.273,0,0,ok,unchanged,2.152,10.937,3,2.758,16,65.904,430,0,23.875,0,0.823,4,0,0
+LAX,feed,playbook,Manual coordination procedures,1017,578.311,-773.963,-57.234,ok,improved,0.639,1.682,0,0.255,2,68.772,427,0,10.05,0,0.534,0,0,0
+LAX,feed,aeroflo,Manual coordination procedures,1017,578.311,-773.963,-57.234,ok,improved,0.639,1.682,0,0.255,2,68.772,427,0,10.05,0,0.534,0,0,0
+LAX,feed,baseline,No response,1018,605.907,0,0,ok,unchanged,2.121,13.708,8,0.411,4,71.5,441,0,15.375,0,1.215,9,0,0
+LAX,feed,playbook,Manual coordination procedures,1018,215.075,-390.832,-64.504,ok,improved,0.753,2.172,0,0.146,1,71.632,441,0,6.6,0,0.589,0,0,0
+LAX,feed,aeroflo,Manual coordination procedures,1018,4504.739,3898.832,643.47,ok,worse,0.718,1.927,0,0.129,1,71.103,405,0,6.6,0,0.584,0,0,0
+LAX,feed,baseline,No response,1019,554.456,0,0,small,unchanged,2.285,11.628,0,0.33,3,67.971,404,0,11.3,0,1.206,0,0,0
+LAX,feed,playbook,Manual coordination procedures,1019,2999.345,2444.889,440.953,small,worse,0.569,0.999,0,0.046,0,68.309,380,0,5.65,0,0.506,0,0,0
+LAX,feed,aeroflo,Manual coordination procedures,1019,2999.345,2444.889,440.953,small,worse,0.569,0.999,0,0.046,0,68.309,380,0,5.65,0,0.506,0,0,0
+LAX,feed,baseline,No response,1020,2174.889,0,0,ok,unchanged,3.558,13.178,4,4.234,17,67.294,437,0,24.5,0,0.932,4,0,0
+LAX,feed,playbook,Manual coordination procedures,1020,2236.854,61.964,2.849,ok,unchanged,0.63,1.807,0,0.205,1,74.39,420,0,7.225,0,0.556,0,0,0
+LAX,feed,aeroflo,Manual coordination procedures,1020,2941.988,767.099,35.271,ok,worse,0.627,1.768,0,0.166,1,74.221,414,0,7.225,0,0.553,0,0,0
+LAX,power,baseline,No response,1001,7214.264,0,0,ok,unchanged,15.638,49.107,80,12.805,52,53.497,408,1,61.215,0,2.203,95,1,0
+LAX,power,playbook,Activate backup communications + Manual coordination procedures,1001,6540.885,-673.379,-9.334,ok,improved,12.881,44.577,72,10.067,45,57.832,400,0,46.196,0,2.191,96,0,0
+LAX,power,aeroflo,No response,1001,7214.264,0,0,ok,unchanged,15.638,49.107,80,12.805,52,53.497,408,1,61.215,0,2.203,95,1,0
+LAX,power,exploratory,Manual coordination procedures + Ground stop (focus-airport-bound),1001,6460.22,-754.045,-10.452,ok,improved,14.176,45.034,82,10.444,48,56.752,433,0,55.354,0,2.768,113,0,2
+LAX,power,baseline,No response,1002,7736.35,0,0,ok,unchanged,16.511,49.592,88,12.702,51,51.137,435,0,61.215,0,2.282,115,0,1
+LAX,power,playbook,Activate backup communications + Manual coordination procedures,1002,6668.265,-1068.086,-13.806,ok,improved,13.195,41.277,79,8.355,38,56.509,425,0,49.008,0,2.417,101,0,1
+LAX,power,aeroflo,No response,1002,7736.35,0,0,ok,unchanged,16.511,49.592,88,12.702,51,51.137,435,0,61.215,0,2.282,115,0,1
+LAX,power,exploratory,Manual coordination procedures + Ground stop (focus-airport-bound),1002,6289.615,-1446.735,-18.7,ok,improved,14.768,42.51,89,9.301,44,54.776,438,0,56.604,0,3.435,131,0,1
+LAX,power,baseline,No response,1003,8373.532,0,0,ok,unchanged,17.626,42.323,100,13.954,45,50.286,434,0,61.84,0,2.248,129,0,1
+LAX,power,playbook,Activate backup communications + Manual coordination procedures,1003,6991.68,-1381.852,-16.503,ok,improved,14.395,39.34,93,10.585,39,53.957,430,0,47.321,0,2.243,118,0,0
+LAX,power,aeroflo,No response,1003,8373.532,0,0,ok,unchanged,17.626,42.323,100,13.954,45,50.286,434,0,61.84,0,2.248,129,0,1
+LAX,power,exploratory,Manual coordination procedures + Ground stop (focus-airport-bound),1003,9636.611,1263.08,15.084,ok,worse,15.801,40.815,95,11.103,41,52.901,409,0,56.604,0,2.936,131,0,0
+LAX,power,baseline,No response,1004,10420.96,0,0,ok,unchanged,21.928,49.618,112,15.753,51,52.969,457,0,65.59,0,2.683,138,0,1
+LAX,power,playbook,Activate backup communications + Manual coordination procedures,1004,7875.582,-2545.379,-24.426,ok,improved,17.385,44.549,98,11.102,44,57.273,456,0,50.696,0,2.601,115,0,1
+LAX,power,aeroflo,No response,1004,10420.96,0,0,ok,unchanged,21.928,49.618,112,15.753,51,52.969,457,0,65.59,0,2.683,138,0,1
+LAX,power,exploratory,Manual coordination procedures + Ground stop (focus-airport-bound),1004,8986.717,-1434.243,-13.763,ok,improved,18.7,46.955,99,11.693,45,55.988,450,0,59.104,0,3.23,129,0,1
+LAX,power,baseline,No response,1005,8704.456,0,0,ok,unchanged,17.009,49.118,97,14.093,50,51.404,443,2,59.965,0,2.116,129,2,0
+LAX,power,playbook,Activate backup communications + Manual coordination procedures,1005,6711.782,-1992.674,-22.893,ok,improved,13.193,40.354,83,9.482,35,57.36,437,0,47.321,0,2.214,104,0,0
+LAX,power,aeroflo,No response,1005,8704.456,0,0,ok,unchanged,17.009,49.118,97,14.093,50,51.404,443,2,59.965,0,2.116,129,2,0
+LAX,power,exploratory,Manual coordination procedures + Ground stop (focus-airport-bound),1005,9962.896,1258.441,14.457,ok,worse,15.8,45.166,96,11.683,45,54.975,418,0,55.354,0,3.118,130,0,0
+LAX,power,baseline,No response,1006,9392.467,0,0,ok,unchanged,18.577,44.29,108,16.585,47,46.286,432,0,59.34,0,1.873,139,0,0
+LAX,power,playbook,Activate backup communications + Manual coordination procedures,1006,8702.958,-689.509,-7.341,ok,improved,15.028,39.389,95,12.394,39,50.739,418,0,45.633,0,1.918,121,0,1
+LAX,power,aeroflo,No response,1006,9392.467,0,0,ok,unchanged,18.577,44.29,108,16.585,47,46.286,432,0,59.34,0,1.873,139,0,0
+LAX,power,exploratory,Manual coordination procedures + Ground stop (focus-airport-bound),1006,7162.033,-2230.435,-23.747,ok,improved,15.631,39.782,102,11.535,42,49.466,435,0,54.104,0,3.278,149,0,0
+LAX,power,baseline,No response,1007,6963.987,0,0,ok,unchanged,14.969,43.842,88,11.876,43,43.646,424,0,58.715,0,2.091,116,0,0
+LAX,power,playbook,Activate backup communications + Manual coordination procedures,1007,7480.121,516.133,7.411,ok,worse,13.331,40.523,83,9.604,36,47.112,409,0,43.383,0,2.125,99,0,0
+LAX,power,aeroflo,No response,1007,6963.987,0,0,ok,unchanged,14.969,43.842,88,11.876,43,43.646,424,0,58.715,0,2.091,116,0,0
+LAX,power,exploratory,Manual coordination procedures + Ground stop (focus-airport-bound),1007,8918.408,1954.42,28.065,ok,worse,13.809,41.609,82,9.153,37,46.497,395,0,53.479,0,2.733,110,0,0
+LAX,power,baseline,No response,1008,8992.374,0,0,ok,unchanged,17.902,44.869,106,15.819,47,47.634,432,0,59.34,0,1.976,127,0,0
+LAX,power,playbook,Activate backup communications + Manual coordination procedures,1008,7374.317,-1618.057,-17.994,ok,improved,14.462,37.162,96,11.516,38,52.447,427,0,46.196,0,2.044,120,0,0
+LAX,power,aeroflo,No response,1008,8992.374,0,0,ok,unchanged,17.902,44.869,106,15.819,47,47.634,432,0,59.34,0,1.976,127,0,0
+LAX,power,exploratory,Manual coordination procedures + Ground stop (focus-airport-bound),1008,9582.238,589.864,6.56,ok,worse,17.987,41.626,111,13.84,41,50.758,420,0,54.729,0,2.874,139,0,1
+LAX,power,baseline,No response,1009,7394.538,0,0,ok,unchanged,18.019,52.934,96,10.705,50,53.298,434,0,67.465,0,3.029,115,0,1
+LAX,power,playbook,Activate backup communications + Manual coordination procedures,1009,6047.349,-1347.189,-18.219,ok,improved,15.307,49.326,83,6.409,32,58.342,428,0,54.633,0,3.149,103,0,1
+LAX,power,aeroflo,No response,1009,7394.538,0,0,ok,unchanged,18.019,52.934,96,10.705,50,53.298,434,0,67.465,0,3.029,115,0,1
+LAX,power,exploratory,Manual coordination procedures + Ground stop (focus-airport-bound),1009,8451.027,1056.489,14.287,ok,worse,18.645,50.326,99,8.441,43,56.776,418,0,63.479,0,4.294,144,0,0
+LAX,power,baseline,No response,1010,9175.451,0,0,ok,unchanged,20.056,50.738,103,15.071,50,48.466,429,0,61.215,0,2.295,125,0,0
+LAX,power,playbook,Activate backup communications + Manual coordination procedures,1010,7200.336,-1975.115,-21.526,ok,improved,14.832,39.754,93,10.514,40,54.137,423,0,46.758,0,2.158,124,0,0
+LAX,power,aeroflo,No response,1010,9175.451,0,0,ok,unchanged,20.056,50.738,103,15.071,50,48.466,429,0,61.215,0,2.295,125,0,0
+LAX,power,exploratory,Manual coordination procedures + Ground stop (focus-airport-bound),1010,7568.277,-1607.174,-17.516,ok,improved,16.852,43.136,102,11.847,43,52.404,437,0,55.979,0,3.427,143,0,2
+LAX,power,baseline,No response,1011,6338.032,0,0,ok,unchanged,14.47,43.33,83,9.604,39,48.758,439,0,62.465,0,2.383,113,0,0
+LAX,power,playbook,Activate backup communications + Manual coordination procedures,1011,5181.733,-1156.299,-18.244,ok,improved,12.314,41.33,76,7.403,33,52.354,443,0,48.446,0,2.409,96,0,0
+LAX,power,aeroflo,No response,1011,6338.032,0,0,ok,unchanged,14.47,43.33,83,9.604,39,48.758,439,0,62.465,0,2.383,113,0,0
+LAX,power,exploratory,Manual coordination procedures + Ground stop (focus-airport-bound),1011,5627.518,-710.514,-11.21,ok,improved,12.907,42.491,81,6.849,34,51.54,434,0,57.229,0,3.183,118,0,0
+LAX,power,baseline,No response,1012,8662.945,0,0,ok,unchanged,17.674,44.387,100,13.876,45,50.708,450,0,62.465,0,2.46,129,0,0
+LAX,power,playbook,Activate backup communications + Manual coordination procedures,1012,8355.685,-307.26,-3.547,ok,improved,15.659,40.765,96,10.61,37,54.981,438,0,49.008,0,2.523,118,0,0
+LAX,power,aeroflo,No response,1012,8662.945,0,0,ok,unchanged,17.674,44.387,100,13.876,45,50.708,450,0,62.465,0,2.46,129,0,0
+LAX,power,exploratory,Manual coordination procedures + Ground stop (focus-airport-bound),1012,10793.294,2130.348,24.592,ok,worse,17.647,42.532,102,12.36,39,53.95,424,0,57.854,0,3.076,133,0,0
+LAX,power,baseline,No response,1013,9508.844,0,0,ok,unchanged,19.039,51.69,91,14.632,54,50.702,452,2,63.09,0,2.723,123,2,1
+LAX,power,playbook,Activate backup communications + Manual coordination procedures,1013,7593.47,-1915.374,-20.143,ok,improved,16.102,45.87,87,11.122,45,56.012,463,0,49.008,0,2.631,107,0,0
+LAX,power,aeroflo,No response,1013,9508.844,0,0,ok,unchanged,19.039,51.69,91,14.632,54,50.702,452,2,63.09,0,2.723,123,2,1
+LAX,power,exploratory,Manual coordination procedures + Ground stop (focus-airport-bound),1013,9265.795,-243.049,-2.556,ok,unchanged,18.665,49.459,103,13.668,49,54.143,473,0,57.854,0,3.664,147,0,0
+LAX,power,baseline,No response,1014,7641.743,0,0,ok,unchanged,14.91,41.478,88,12.416,45,50.075,455,0,58.715,0,1.87,114,0,0
+LAX,power,playbook,Activate backup communications + Manual coordination procedures,1014,6638.994,-1002.749,-13.122,ok,improved,12.931,37.987,83,10.754,40,53.472,456,0,43.946,0,1.837,109,0,0
+LAX,power,aeroflo,No response,1014,7641.743,0,0,ok,unchanged,14.91,41.478,88,12.416,45,50.075,455,0,58.715,0,1.87,114,0,0
+LAX,power,exploratory,Manual coordination procedures + Ground stop (focus-airport-bound),1014,7615.815,-25.928,-0.339,ok,unchanged,14.375,38.901,91,11.509,40,52.776,451,0,52.854,0,2.532,127,0,0
+LAX,power,baseline,No response,1015,8879.637,0,0,ok,unchanged,17.036,50.001,90,15.219,53,44.839,427,3,58.09,0,1.843,111,3,2
+LAX,power,playbook,Activate backup communications + Manual coordination procedures,1015,7882.981,-996.656,-11.224,ok,improved,15.644,46.764,93,13.695,48,48.391,435,0,43.383,0,1.826,113,0,0
+LAX,power,aeroflo,No response,1015,8879.637,0,0,ok,unchanged,17.036,50.001,90,15.219,53,44.839,427,3,58.09,0,1.843,111,3,2
+LAX,power,exploratory,Manual coordination procedures + Ground stop (focus-airport-bound),1015,9628.256,748.62,8.431,ok,worse,18.93,48.51,106,15.686,49,47.484,453,0,52.229,0,3.022,154,0,0
+LAX,power,baseline,No response,1016,11152.032,0,0,ok,unchanged,22.57,50.287,116,19.589,52,43.957,428,0,59.34,0,2.042,140,0,0
+LAX,power,playbook,Activate backup communications + Manual coordination procedures,1016,8856.75,-2295.281,-20.582,ok,improved,17.163,39.952,105,13.596,41,49.795,420,0,47.883,0,2.167,130,0,1
+LAX,power,aeroflo,No response,1016,11152.032,0,0,ok,unchanged,22.57,50.287,116,19.589,52,43.957,428,0,59.34,0,2.042,140,0,0
+LAX,power,exploratory,Manual coordination procedures + Ground stop (focus-airport-bound),1016,9914.237,-1237.794,-11.099,ok,improved,19.094,42.952,110,15.327,44,47.801,419,0,54.729,0,2.717,146,0,0
+LAX,power,baseline,No response,1017,7580.619,0,0,ok,unchanged,15.734,44.339,84,13.773,49,48.031,417,0,59.965,0,2.027,110,0,1
+LAX,power,playbook,Activate backup communications + Manual coordination procedures,1017,5812.089,-1768.529,-23.33,ok,improved,12.734,40.094,76,9.627,41,52.366,428,0,46.196,0,2.07,102,0,0
+LAX,power,aeroflo,No response,1017,7580.619,0,0,ok,unchanged,15.734,44.339,84,13.773,49,48.031,417,0,59.965,0,2.027,110,0,1
+LAX,power,exploratory,Manual coordination procedures + Ground stop (focus-airport-bound),1017,6417.369,-1163.249,-15.345,ok,improved,14.202,41.433,79,10.39,43,51.267,415,0,55.354,0,2.828,113,0,0
+LAX,power,baseline,No response,1018,6029.286,0,0,ok,unchanged,13.779,47.729,78,8.645,39,53.776,451,0,63.09,0,2.548,102,0,0
+LAX,power,playbook,Activate backup communications + Manual coordination procedures,1018,6266.402,237.116,3.933,ok,worse,11.529,45.729,71,5.972,31,57.733,436,0,48.446,0,2.534,90,0,0
+LAX,power,aeroflo,No response,1018,6029.286,0,0,ok,unchanged,13.779,47.729,78,8.645,39,53.776,451,0,63.09,0,2.548,102,0,0
+LAX,power,exploratory,Manual coordination procedures + Ground stop (focus-airport-bound),1018,9313.123,3283.836,54.465,ok,worse,13.441,47.109,78,7.059,34,56.466,415,0,58.479,0,3.306,109,0,0
+LAX,power,baseline,No response,1019,5668.068,0,0,ok,unchanged,15.415,44.365,79,9.572,39,51.776,381,0,63.09,0,2.637,100,0,1
+LAX,power,playbook,Activate backup communications + Manual coordination procedures,1019,3899.684,-1768.384,-31.199,ok,improved,10.514,37.862,64,5.97,27,56.578,401,0,46.196,0,2.273,78,0,0
+LAX,power,aeroflo,No response,1019,5668.068,0,0,ok,unchanged,15.415,44.365,79,9.572,39,51.776,381,0,63.09,0,2.637,100,0,1
+LAX,power,exploratory,Manual coordination procedures + Ground stop (focus-airport-bound),1019,4620.785,-1047.283,-18.477,ok,improved,13.301,41.365,73,6.995,32,55.161,389,0,56.604,0,3.627,109,0,0
+LAX,power,baseline,No response,1020,10140.498,0,0,ok,unchanged,20.204,48.597,102,16.965,51,45.826,443,0,59.965,0,2.175,131,0,0
+LAX,power,playbook,Activate backup communications + Manual coordination procedures,1020,11677.387,1536.889,15.156,ok,worse,16.78,43.337,90,12.912,42,51.006,407,0,47.321,0,2.281,112,0,0
+LAX,power,aeroflo,No response,1020,10140.498,0,0,ok,unchanged,20.204,48.597,102,16.965,51,45.826,443,0,59.965,0,2.175,131,0,0
+LAX,power,exploratory,Manual coordination procedures + Ground stop (focus-airport-bound),1020,9975.159,-165.338,-1.63,ok,unchanged,18.66,46.506,106,13.967,45,49.143,431,0,55.354,0,3.24,156,0,1
+LAX,surface,baseline,No response,1001,213.697,0,0,small,unchanged,0.862,2.726,0,0.116,1,72.104,406,0,6.6,0,0.586,0,0,0
+LAX,surface,playbook,Runway configuration change,1001,213.697,0,0,small,unchanged,0.862,2.726,0,0.116,1,72.104,406,0,6.6,0,0.586,0,0,0
+LAX,surface,aeroflo,No response,1001,213.697,0,0,small,unchanged,0.862,2.726,0,0.116,1,72.104,406,0,6.6,0,0.586,0,0,0
+LAX,surface,exploratory,Ground stop (focus-airport-bound),1001,389.247,175.55,82.149,small,worse,1.663,5.043,5,0.141,1,71.868,420,0,6.6,0,1.674,19,0,0
+LAX,surface,baseline,No response,1002,225.799,0,0,small,unchanged,0.847,3.372,0,0.11,1,68.425,443,0,4.4,0,0.62,0,0,0
+LAX,surface,playbook,Runway configuration change,1002,225.799,0,0,small,unchanged,0.847,3.372,0,0.11,1,68.425,443,0,4.4,0,0.62,0,0,0
+LAX,surface,aeroflo,No response,1002,225.799,0,0,small,unchanged,0.847,3.372,0,0.11,1,68.425,443,0,4.4,0,0.62,0,0,0
+LAX,surface,exploratory,Ground stop (focus-airport-bound),1002,2207.519,1981.72,877.649,small,worse,1.233,4.872,3,0.071,1,68.292,427,0,6.6,0,1.349,12,0,0
+LAX,surface,baseline,No response,1003,173.22,0,0,small,unchanged,0.65,1.885,0,0.093,1,64.292,443,0,6.6,0,0.543,0,0,0
+LAX,surface,playbook,Runway configuration change,1003,173.22,0,0,small,unchanged,0.65,1.885,0,0.093,1,64.292,443,0,6.6,0,0.543,0,0,0
+LAX,surface,aeroflo,No response,1003,173.22,0,0,small,unchanged,0.65,1.885,0,0.093,1,64.292,443,0,6.6,0,0.543,0,0,0
+LAX,surface,exploratory,Ground stop (focus-airport-bound),1003,4494.651,4321.431,2494.768,small,worse,1.384,3.622,4,0.053,0,64.217,408,0,4.4,0,1.52,17,0,1
+LAX,surface,baseline,No response,1004,188.751,0,0,small,unchanged,0.715,2.039,0,0.089,1,74.509,456,0,4.4,0,0.576,0,0,0
+LAX,surface,playbook,Runway configuration change,1004,188.751,0,0,small,unchanged,0.715,2.039,0,0.089,1,74.509,456,0,4.4,0,0.576,0,0,0
+LAX,surface,aeroflo,No response,1004,188.751,0,0,small,unchanged,0.715,2.039,0,0.089,1,74.509,456,0,4.4,0,0.576,0,0,0
+LAX,surface,exploratory,Ground stop (focus-airport-bound),1004,279.617,90.867,48.141,small,worse,1.168,3.983,2,0.051,0,74.009,459,0,4.4,0,1.084,8,0,1
+LAX,surface,baseline,No response,1005,176.001,0,0,small,unchanged,0.66,1.784,0,0.113,1,69.575,425,0,8.8,0,0.552,0,0,0
+LAX,surface,playbook,Runway configuration change,1005,176.001,0,0,small,unchanged,0.66,1.784,0,0.113,1,69.575,425,0,8.8,0,0.552,0,0,0
+LAX,surface,aeroflo,No response,1005,176.001,0,0,small,unchanged,0.66,1.784,0,0.113,1,69.575,425,0,8.8,0,0.552,0,0,0
+LAX,surface,exploratory,Ground stop (focus-airport-bound),1005,330.839,154.837,87.975,small,worse,1.393,5.268,6,0.092,1,69.321,433,0,8.8,0,1.452,16,0,0
+LAX,surface,baseline,No response,1006,159.354,0,0,small,unchanged,0.671,1.689,0,0.073,1,60.443,409,0,7.225,0,0.555,0,0,0
+LAX,surface,playbook,Runway configuration change,1006,159.354,0,0,small,unchanged,0.671,1.689,0,0.073,1,60.443,409,0,7.225,0,0.555,0,0,0
+LAX,surface,aeroflo,No response,1006,159.354,0,0,small,unchanged,0.671,1.689,0,0.073,1,60.443,409,0,7.225,0,0.555,0,0,0
+LAX,surface,exploratory,Ground stop (focus-airport-bound),1006,1435.736,1276.382,800.975,small,worse,1.626,3.857,7,0.077,1,59.858,400,0,6.6,0,1.56,20,0,1
+LAX,surface,baseline,No response,1007,138.087,0,0,small,unchanged,0.59,1.387,0,0.07,0,54.368,410,0,6.6,0,0.514,0,0,0
+LAX,surface,playbook,Runway configuration change,1007,138.087,0,0,small,unchanged,0.59,1.387,0,0.07,0,54.368,410,0,6.6,0,0.514,0,0,0
+LAX,surface,aeroflo,No response,1007,138.087,0,0,small,unchanged,0.59,1.387,0,0.07,0,54.368,410,0,6.6,0,0.514,0,0,0
+LAX,surface,exploratory,Ground stop (focus-airport-bound),1007,593.724,455.637,329.964,small,worse,1.751,6.173,8,0.033,0,53.962,408,0,4.4,0,1.706,26,0,0
+LAX,surface,baseline,No response,1008,146.742,0,0,small,unchanged,0.669,1.94,0,0.01,0,62.151,425,0,2.825,0,0.527,0,0,0
+LAX,surface,playbook,Runway configuration change,1008,146.742,0,0,small,unchanged,0.669,1.94,0,0.01,0,62.151,425,0,2.825,0,0.527,0,0,0
+LAX,surface,aeroflo,No response,1008,146.742,0,0,small,unchanged,0.669,1.94,0,0.01,0,62.151,425,0,2.825,0,0.527,0,0,0
+LAX,surface,exploratory,Ground stop (focus-airport-bound),1008,1159.647,1012.905,690.264,small,worse,1.522,7.16,6,0.01,0,61.811,418,0,2.2,0,1.549,16,0,0
+LAX,surface,baseline,No response,1009,289.602,0,0,small,unchanged,0.825,2.547,0,0.323,2,71.453,443,0,6.6,0,0.574,0,0,0
+LAX,surface,playbook,Runway configuration change,1009,289.602,0,0,small,unchanged,0.825,2.547,0,0.323,2,71.453,443,0,6.6,0,0.574,0,0,0
+LAX,surface,aeroflo,No response,1009,289.602,0,0,small,unchanged,0.825,2.547,0,0.323,2,71.453,443,0,6.6,0,0.574,0,0,0
+LAX,surface,exploratory,Ground stop (focus-airport-bound),1009,3093.371,2803.769,968.145,small,worse,1.721,8.119,7,0.282,2,71.123,421,0,6.6,0,1.622,19,0,1
+LAX,surface,baseline,No response,1010,185.292,0,0,small,unchanged,0.713,2.228,0,0.133,1,65.113,411,0,8.8,0,0.519,0,0,0
+LAX,surface,playbook,Runway configuration change,1010,185.292,0,0,small,unchanged,0.713,2.228,0,0.133,1,65.113,411,0,8.8,0,0.519,0,0,0
+LAX,surface,aeroflo,No response,1010,185.292,0,0,small,unchanged,0.713,2.228,0,0.133,1,65.113,411,0,8.8,0,0.519,0,0,0
+LAX,surface,exploratory,Ground stop (focus-airport-bound),1010,1239.548,1054.256,568.971,small,worse,1.782,6.335,7,0.146,1,65.038,404,0,6.6,0,1.631,20,0,0
+LAX,surface,baseline,No response,1011,209.05,0,0,small,unchanged,0.763,3.302,0,0.131,1,60.425,438,0,6.6,0,0.592,0,0,0
+LAX,surface,playbook,Runway configuration change,1011,209.05,0,0,small,unchanged,0.763,3.302,0,0.131,1,60.425,438,0,6.6,0,0.592,0,0,0
+LAX,surface,aeroflo,No response,1011,209.05,0,0,small,unchanged,0.763,3.302,0,0.131,1,60.425,438,0,6.6,0,0.592,0,0,0
+LAX,surface,exploratory,Ground stop (focus-airport-bound),1011,506.538,297.487,142.304,small,worse,2.118,10.678,10,0.121,1,60.17,444,0,6.6,0,1.854,27,0,0
+LAX,surface,baseline,No response,1012,186.719,0,0,small,unchanged,0.753,2.086,0,0.061,1,67.132,450,0,4.4,0,0.605,0,0,0
+LAX,surface,playbook,Runway configuration change,1012,186.719,0,0,small,unchanged,0.753,2.086,0,0.061,1,67.132,450,0,4.4,0,0.605,0,0,0
+LAX,surface,aeroflo,No response,1012,186.719,0,0,small,unchanged,0.753,2.086,0,0.061,1,67.132,450,0,4.4,0,0.605,0,0,0
+LAX,surface,exploratory,Ground stop (focus-airport-bound),1012,1112.792,926.073,495.97,small,worse,1.134,3.333,2,0.076,1,66.84,443,0,6.6,0,1.223,9,0,0
+LAX,surface,baseline,No response,1013,296.977,0,0,small,unchanged,0.829,3.463,0,0.309,3,72.5,461,0,11,0,0.617,0,0,0
+LAX,surface,playbook,Runway configuration change,1013,296.977,0,0,small,unchanged,0.829,3.463,0,0.309,3,72.5,461,0,11,0,0.617,0,0,0
+LAX,surface,aeroflo,No response,1013,296.977,0,0,small,unchanged,0.829,3.463,0,0.309,3,72.5,461,0,11,0,0.617,0,0,0
+LAX,surface,exploratory,Ground stop (focus-airport-bound),1013,448.022,151.044,50.861,small,worse,1.485,5.834,5,0.29,3,72.585,470,0,11,0,1.353,16,0,0
+LAX,surface,baseline,No response,1014,188.337,0,0,small,unchanged,0.718,2.187,0,0.07,1,63.179,456,0,4.4,0,0.547,0,0,0
+LAX,surface,playbook,Runway configuration change,1014,188.337,0,0,small,unchanged,0.718,2.187,0,0.07,1,63.179,456,0,4.4,0,0.547,0,0,0
+LAX,surface,aeroflo,No response,1014,188.337,0,0,small,unchanged,0.718,2.187,0,0.07,1,63.179,456,0,4.4,0,0.547,0,0,0
+LAX,surface,exploratory,Ground stop (focus-airport-bound),1014,414.981,226.644,120.339,small,worse,1.648,6.03,6,0.104,1,62.736,460,0,6.6,0,1.616,20,0,0
+LAX,surface,baseline,No response,1015,158.18,0,0,small,unchanged,0.629,1.743,0,0.065,1,61.472,435,0,4.4,0,0.526,0,0,0
+LAX,surface,playbook,Runway configuration change,1015,158.18,0,0,small,unchanged,0.629,1.743,0,0.065,1,61.472,435,0,4.4,0,0.526,0,0,0
+LAX,surface,aeroflo,No response,1015,158.18,0,0,small,unchanged,0.629,1.743,0,0.065,1,61.472,435,0,4.4,0,0.526,0,0,0
+LAX,surface,exploratory,Ground stop (focus-airport-bound),1015,667.949,509.769,322.272,small,worse,2.468,18.899,14,0.261,2,61.075,471,0,8.8,0,2.375,39,0,0
+LAX,surface,baseline,No response,1016,240.831,0,0,small,unchanged,0.861,3.078,0,0.186,1,60.16,425,0,5.025,0,0.6,0,0,0
+LAX,surface,playbook,Runway configuration change,1016,240.831,0,0,small,unchanged,0.861,3.078,0,0.186,1,60.16,425,0,5.025,0,0.6,0,0,0
+LAX,surface,aeroflo,No response,1016,240.831,0,0,small,unchanged,0.861,3.078,0,0.186,1,60.16,425,0,5.025,0,0.6,0,0,0
+LAX,surface,exploratory,Ground stop (focus-airport-bound),1016,835.153,594.322,246.78,small,worse,1.462,5.351,4,0.167,1,60.453,421,0,7.225,0,1.428,15,0,0
+LAX,surface,baseline,No response,1017,182.082,0,0,small,unchanged,0.698,1.962,0,0.094,1,61.802,431,0,6.6,0,0.545,0,0,0
+LAX,surface,playbook,Runway configuration change,1017,182.082,0,0,small,unchanged,0.698,1.962,0,0.094,1,61.802,431,0,6.6,0,0.545,0,0,0
+LAX,surface,aeroflo,No response,1017,182.082,0,0,small,unchanged,0.698,1.962,0,0.094,1,61.802,431,0,6.6,0,0.545,0,0,0
+LAX,surface,exploratory,Ground stop (focus-airport-bound),1017,410.593,228.511,125.499,small,worse,1.692,9.469,6,0.129,1,61.415,441,0,8.8,0,1.772,24,0,0
+LAX,surface,baseline,No response,1018,209.307,0,0,small,unchanged,0.872,2.994,0,0.065,1,68.104,433,0,4.4,0,0.626,0,0,0
+LAX,surface,playbook,Runway configuration change,1018,209.307,0,0,small,unchanged,0.872,2.994,0,0.065,1,68.104,433,0,4.4,0,0.626,0,0,0
+LAX,surface,aeroflo,No response,1018,209.307,0,0,small,unchanged,0.872,2.994,0,0.065,1,68.104,433,0,4.4,0,0.626,0,0,0
+LAX,surface,exploratory,Ground stop (focus-airport-bound),1018,421.842,212.535,101.542,small,worse,1.708,3.962,7,0.11,1,67.991,452,0,6.6,0,1.967,24,0,1
+LAX,surface,baseline,No response,1019,165.911,0,0,small,unchanged,0.758,2.611,0,0.054,0,64.123,400,0,6.275,0,0.573,0,0,0
+LAX,surface,playbook,Runway configuration change,1019,165.911,0,0,small,unchanged,0.758,2.611,0,0.054,0,64.123,400,0,6.275,0,0.573,0,0,0
+LAX,surface,aeroflo,No response,1019,165.911,0,0,small,unchanged,0.758,2.611,0,0.054,0,64.123,400,0,6.275,0,0.573,0,0,0
+LAX,surface,exploratory,Ground stop (focus-airport-bound),1019,1975.92,1810.009,1090.953,small,worse,1.447,4.775,3,0.062,0,63.953,386,0,6.275,0,1.178,11,0,1
+LAX,surface,baseline,No response,1020,182.518,0,0,small,unchanged,0.681,1.579,0,0.11,1,63.981,433,0,6.6,0,0.599,0,0,0
+LAX,surface,playbook,Runway configuration change,1020,182.518,0,0,small,unchanged,0.681,1.579,0,0.11,1,63.981,433,0,6.6,0,0.599,0,0,0
+LAX,surface,aeroflo,No response,1020,182.518,0,0,small,unchanged,0.681,1.579,0,0.11,1,63.981,433,0,6.6,0,0.599,0,0,0
+LAX,surface,exploratory,Ground stop (focus-airport-bound),1020,571.699,389.181,213.229,small,worse,2.292,14.337,10,0.195,1,63.811,451,0,8.8,0,1.967,27,0,0

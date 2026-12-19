@@ -38,3 +38,21 @@ export function fingerprint(extra = []) {
   const files = [...MODEL_FILES, ...extra];
   return { files, hash: sha(files.map(p => p + "\n" + fileText(p)).join("\n")) };
 }
+
+// Run `script --focus <id>` for every airport, each in its own process and several at a time, and prefix its output.
+// Airports do not depend on each other, so this changes only how long a study takes, never its numbers.
+import { spawn } from "node:child_process";
+import { availableParallelism } from "node:os";
+export async function eachAirport(script, ids, args) {
+  const width = Math.max(1, Math.min(ids.length, availableParallelism() - 2)), queue = [...ids];
+  const one = id => new Promise((ok, bad) => { const c = spawn(process.execPath, [script, ...args, "--focus", id], { stdio: ["ignore", "pipe", "inherit"] });
+    c.stdout.on("data", d => process.stdout.write(String(d).split("\n").filter(Boolean).map(l => `[${id}] ${l}\n`).join(""))); c.on("exit", code => code ? bad(new Error(`${id} failed (${code})`)) : ok()); });
+  await Promise.all(Array.from({ length: width }, async () => { while (queue.length) await one(queue.shift()); }));
+  return width;
+}
+
+// Number formats shared by both reports. A score change is "with response minus no response" in weighted
+// flight-minutes, so negative is better; a percentage that cannot be read is replaced by the reason.
+export const signed = (v, d = 0) => { if (v == null) return "unavailable"; const r = Number(v.toFixed(d)); return r === 0 ? "0" : `${r > 0 ? "+" : "−"}${Math.abs(r).toFixed(d)}`; };
+export const pctText = (v, status) => status === "zero" || v == null ? "no % (baseline 0)" : status === "small" ? "not shown (small baseline)" : `${signed(v * 100)}%`;
+export const csvCell = v => { const s = v == null ? "" : typeof v === "number" ? String(Math.round(v * 1000) / 1000) : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };

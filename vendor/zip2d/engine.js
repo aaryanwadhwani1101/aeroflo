@@ -51,7 +51,7 @@ function instEvents(inst) {
 }
 
 function computeFx(cfg, t) {
-  const fx = { src: {}, wx: {}, rwy: {}, cap: {}, taxi: new Set(), active: [], any: false };
+  const fx = { src: {}, wx: {}, rwy: {}, cap: {}, taxi: new Set(), active: [], any: false, facs: new Set() };
   for (const inst of cfg.stack) {
     const end = inst.start + inst.dur, evs = instEvents(inst);
     for (const e of evs) {
@@ -63,7 +63,7 @@ function computeFx(cfg, t) {
       if (e.k === 'src') {
         const st = restoring ? (e.st === 'lost' ? 'degraded' : 'ok') : e.st; if (st === 'ok') continue;
         const key = e.fac + '|' + e.src, cur = fx.src[key];
-        if (!cur || RANK[st] > RANK[cur.st]) fx.src[key] = { st, restoring, onset: a, end: b, inst: inst.uid };
+        if (!cur || RANK[st] > RANK[cur.st]) { fx.src[key] = { st, restoring, onset: a, end: b, inst: inst.uid }; fx.facs.add(e.fac); }
       } else if (e.k === 'wx') {
         const f = on ? Math.min(1, (t - a) / 15 + 0.2) * Math.min(1, (b - t) / 20 + 0.2) : 0; if (f <= 0) continue;
         const cur = fx.wx[e.ap]; if (!cur || e.sev * f > cur.sev * cur.f) fx.wx[e.ap] = { type: e.type, sev: e.sev, f };
@@ -131,7 +131,7 @@ class Sim {
     if ((src === 'RADAR' || src === 'ADSB' || src === 'FLIGHTDATA' || src === 'NETWORK') && this.mit('manualProc', t)) p *= this.as.manualProc;
     return p;
   }
-  facM(fac, t) { let m = 1; for (const s of SRCS) m *= 1 - this.pen(fac, s, t); return m; }
+  facM(fac, t) { if (!this.fx.facs.has(fac)) return 1; let m = 1; /* no outage here: nothing to multiply (half of the run time before) */ for (const s of SRCS) m *= 1 - this.pen(fac, s, t); return m; }
   updateMult(t) {
     const fx = this.fx;
     for (const id of this.ids) {

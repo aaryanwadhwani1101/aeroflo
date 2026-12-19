@@ -1,16 +1,17 @@
 # AeroFlo assumption sensitivity: LAX
 
-> Synthetic model output. **The assumption ranges are placeholders, not expert-reviewed**, so these results show how the method works and where the model is fragile. They are not findings about real operations. Generated 2026-12-13 by `npm run sensitivity` with AeroFlo ZIP 2D network model 2.0.0, commit 59ccbee (uncommitted changes).
+> Synthetic model output. **The assumption ranges are placeholders, not expert-reviewed**, so these results show how the method works and where the model is fragile. They are not findings about real operations. Generated 2026-12-19 by `npm run sensitivity` with AeroFlo ZIP 2D network model 2.0.0, commit d5405d8 (uncommitted changes).
 
 ## Design
 
-- **What varies:** 15 model assumptions (listed below), drawn by Latin hypercube sampling: 24 assumption sets, sample seed 2026. Ranges are in [`research/assumptions.json`](../../../research/assumptions.json) (hash `76b99f46c0f972a4`).
-- **For each disruption and assumption set:** the advisor picks a response on selection seed 11, exactly as the app does. No response, the rule-based playbook and the pick are then scored on 4 traffic seeds (2001, 2002, 2003, 2004), and the mean scores are compared.
+- **What varies:** 15 model assumptions (listed below), drawn by Latin hypercube sampling: 24 assumption sets, sample seed 2026. Ranges are in [`research/assumptions.json`](../../../research/assumptions.json) (hash `4a3503dccb1ba025`).
+- **For each disruption and assumption set:** the advisor chooses exactly as the app does (screening on seed 11, then a response or none on validation seeds 51–58). No response, the rule-based playbook and the choice are then scored on 4 other traffic seeds (2001, 2002, 2003, 2004), and the mean scores are compared.
 - **Score weights grid** (exact values): hold ∈ {1, 1.5, 2.5}, diversion ∈ {60, 120, 240} min, missing flight ∈ {60, 120, 240} min: 27 weightings, defaults hold 1.5, diversion 120, missing 120.
 - **Airport profile**: LAX (Los Angeles Intl), profile 1.0.0. `focusCapScale` and `rwyLossScale` vary this profile's synthetic rate and runway-loss shares; its FAA runway layout, flows, alternates and metro group stay fixed.
 - **Scope of measures**: "LAX only" measures are at the focus airport; "all airports" measures are network-wide, including LAX.
-- **"Improves"** means the pick lowers the mean disruption score by at least 3% versus no response. **"Beats playbook"** means its mean score is no worse than the playbook's.
-- **Drivers** are Spearman rank correlations between each assumption and the pick's improvement. With 24 samples, |ρ| below about 0.409 is indistinguishable from noise.
+- **"Improved" and "worse"** mean the choice changes the mean disruption score by at least 3% of the no-response score and at least 60 weighted flight-minutes. Choosing no response always counts as unchanged. **"Beats playbook"** means its mean score is no worse than the playbook's.
+- **Score changes** are in weighted flight-minutes (choice minus no response; negative is better), because many no-response scores are small: below 600, a percentage mostly shows how small the baseline is. Percentages are kept in the data files with a status flag, and are missing where the baseline is zero.
+- **Drivers** are Spearman rank correlations between each assumption and how much the choice lowers the score. With 24 samples, |ρ| below about 0.409 is indistinguishable from noise.
 - **Hypotheses** were written before the first run in [`research/hypotheses.json`](../../../research/hypotheses.json) (hash `8659ed07215206ad`).
 
 ## Hypotheses
@@ -19,127 +20,131 @@
 
 - 2026-12-13: Added capacityScale and warmupMin (13 assumptions instead of 11). Hypotheses H1-H6 were registered on 2026-12-09 for the 11-assumption design, so results from before and after this change are not directly comparable. In the 11-assumption run, H1 was supported (96%), H2 supported (92%), H3 not supported (75%), H4 supported (100%), H5 not supported (33%) and H6 supported (96%).
 - 2026-12-13: Added focusCapScale and rwyLossScale (15 assumptions instead of 13) so the study varies the airport profile's own synthetic capacity and runway-loss shares, and ran it at all 8 detailed airports. Adding parameters changes which assumption sets the Latin hypercube draws, so JFK results differ from the 13-assumption run even though the model's defaults are unchanged.
+- 2026-12-19: The advisor now screens on seed 11, chooses between the best candidates (or no response) on validation seeds 51-58, and counts a change only if it is at least 3% and 60 weighted flight-minutes. The study runs this method in every assumption set, reports absolute score changes first, and no longer treats a zero baseline as a 0% change. Assumption sets and ranges are unchanged, but choices and scores are not comparable with earlier runs. H1-H6 keep the 3% definition they were registered with.
 
 | | Statement | Needed | Observed | Result |
 |---|---|---|---|---|
-| H1 | For a tower communications loss, AeroFlo's pick lowers the disruption score by at least 3% versus no response in at least 90% of assumption samples. | ≥ 90% | 50% | **Not supported** |
+| H1 | For a tower communications loss, AeroFlo's pick lowers the disruption score by at least 3% versus no response in at least 90% of assumption samples. | ≥ 90% | 54% | **Not supported** |
 | H2 | For a data-feed outage, AeroFlo's pick lowers the score by at least 3% versus no response in at least 90% of assumption samples. | ≥ 90% | 54% | **Not supported** |
-| H3 | For a power failure cascade, AeroFlo's pick lowers the score by at least 3% versus no response in at least 90% of assumption samples. | ≥ 90% | 42% | **Not supported** |
+| H3 | For a power failure cascade, AeroFlo's pick lowers the score by at least 3% versus no response in at least 90% of assumption samples. | ≥ 90% | 67% | **Not supported** |
 | H4 | For severe weather, AeroFlo's pick scores at least as well as the rule-based playbook in at least 80% of assumption samples. | ≥ 80% | 100% | Supported |
-| H5 | For a runway closure, AeroFlo's pick lowers the score by at least 3% versus no response in at least half of assumption samples. | ≥ 50% | 13% | **Not supported** |
-| H6 | For a tower communications loss, the advisor picks the same response as under the default assumptions in at least 80% of assumption samples. | ≥ 80% | 42% | **Not supported** |
+| H5 | For a runway closure, AeroFlo's pick lowers the score by at least 3% versus no response in at least half of assumption samples. | ≥ 50% | 4% | **Not supported** |
+| H6 | For a tower communications loss, the advisor picks the same response as under the default assumptions in at least 80% of assumption samples. | ≥ 80% | 67% | **Not supported** |
 
 ## Results by disruption
 
-| Disruption | Default pick | Same pick | Improves | Beats playbook | Pick's score change (worst 10% / median / best 10%) | Playbook's (median) |
-|---|---|---|---|---|---|---|
-| Severe weather | Runway configuration change | 54% | 38% | 100% | +73% / 0% / −45% | +1047% |
-| Runway closure | No response | 58% | 13% | 96% | +138% / 0% / −4% | +99% |
-| Tower communications loss | No response | 42% | 50% | 71% | 0% / −5% / −77% | −42% |
-| Regional / total comms collapse | Activate backup communications | 92% | 100% | 88% | −21% / −59% / −93% | −59% |
-| Data-feed outage | Manual coordination procedures | 71% | 54% | 67% | +55% / −15% / −74% | −50% |
-| Power failure cascade | Divert long holds + Manual coordination procedures | 13% | 42% | 21% | +17% / 0% / −18% | −14% |
-| Surface incident / taxiway blockage | No response | 100% | 0% | 100% | 0% / 0% / 0% | 0% |
+| Disruption | Choice at defaults | No-response score | Same choice | Improved / unchanged / worse | Beats playbook | Choice's score change (best 10% / median / worst 10%) | Playbook's (median) |
+|---|---|---|---|---|---|---|---|
+| Severe weather | Runway configuration change | 1101 | 42% | 29% / 58% / 13% | 100% | −970 / 0 / +196 | +8321 |
+| Runway closure | No response | 243 | 83% | 4% / 83% / 13% | 88% | 0 / 0 / +62 | +230 |
+| Tower communications loss | Activate backup communications | 2313 | 67% | 54% / 33% / 13% | 75% | −4541 / −131 / +144 | −756 |
+| Regional / total comms collapse | Activate backup communications | 11897 | 92% | 100% / 0% / 0% | 88% | −11066 / −5796 / −2750 | −5796 |
+| Data-feed outage | Manual coordination procedures | 2587 | 67% | 54% / 33% / 13% | 67% | −3724 / −168 / +220 | −333 |
+| Power failure cascade | No response | 8590 | 17% | 67% / 21% / 13% | 33% | −1310 / −431 / +193 | −883 |
+| Surface incident / taxiway blockage | No response | 317 | 100% | 0% / 100% / 0% | 100% | 0 / 0 / 0 | 0 |
 
-Score changes are relative to no response; negative is better, as in the app. "Worst 10%" is the 10th percentile of improvement across assumption sets and "best 10%" the 90th.
+Shares are of the assumption sets. The 10% columns are the 10th and 90th percentiles across assumption sets. The no-response score is at the default assumptions.
 
 ## Three separate sources of variation
 
 These answer different questions and are not added together.
 
-- **Traffic seed** (assumptions and weights at defaults): the pick's score change on each of 4 evaluation seeds. The app reports this with 16 seeds by default, and the benchmark with 20.
+- **Traffic seed** (assumptions and weights at defaults): the choice's score change on each of the study's 4 seeds. The app reports this with 16 seeds by default, and the benchmark with 20.
 - **Model assumptions** (weights at defaults, mean over the 4 seeds): the spread across the 24 assumption sets above.
-- **Score weights only** (assumptions at defaults, selection seed 11): how many of the 27 tested weightings keep the same first choice. This grid is small and does not establish general robustness.
+- **Score weights only** (assumptions at defaults, validation seeds): how many of the 27 tested weightings keep the same choice. This grid is small. It does not establish general robustness, and agreement across weights says nothing about whether the simulation is realistic.
 
-| Disruption | Seed variation: score change, worst to best seed (n) | Assumption variation: worst 10% / best 10% | Weights only: same first choice |
+| Disruption | Seed variation: score change, best to worst seed (n) | Assumption variation: best 10% / worst 10% | Weights only: same choice |
 |---|---|---|---|
-| Severe weather | +95% to −64% (4) | +73% / −45% | 27 of 27 |
-| Runway closure | 0% to 0% (4) | +138% / −4% | 27 of 27 |
-| Tower communications loss | 0% to 0% (4) | 0% / −77% | 15 of 27 (otherwise Activate backup communications) |
-| Regional / total comms collapse | −47% to −78% (4) | −21% / −93% | 24 of 27 (otherwise Activate backup communications + Divert long holds) |
-| Data-feed outage | −30% to −85% (4) | +55% / −74% | 27 of 27 |
-| Power failure cascade | +41% to +6% (4) | +17% / −18% | 11 of 27 (otherwise Manual coordination procedures + Ground stop (focus-airport-bound), Divert long holds) |
-| Surface incident / taxiway blockage | 0% to 0% (4) | 0% / 0% | 27 of 27 |
+| Severe weather | −648 to +2331 (4) | −970 / +196 | 27 of 27 |
+| Runway closure | 0 to 0 (4) | 0 / +62 | 27 of 27 |
+| Tower communications loss | −2872 to −764 (4) | −4541 / +144 | 27 of 27 |
+| Regional / total comms collapse | −8014 to −5496 (4) | −11066 / −2750 | 21 of 27 (otherwise Activate backup communications + Divert long holds) |
+| Data-feed outage | −2516 to −799 (4) | −3724 / +220 | 27 of 27 |
+| Power failure cascade | 0 to 0 (4) | −1310 / +193 | 15 of 27 (otherwise Manual coordination procedures, Manual coordination procedures + Divert long holds) |
+| Surface incident / taxiway blockage | 0 to 0 (4) | 0 / 0 | 27 of 27 |
 
 ### Severe weather
 
-- **Picks across samples:** Runway configuration change (13), No response (11).
-- **Assumptions that matter most:** `lossScale` (ρ = 0.673), `spacingCap` (ρ = -0.428). Positive ρ means a higher value makes the pick help more.
-- **When the pick changes:** in 46% of samples; most associated with `lossScale` (ρ = -0.453), `metroScale` (ρ = -0.356), `warmupMin` (ρ = -0.338). Positive ρ means a higher value makes a different pick more likely.
+- **Choices across samples:** No response (14), Runway configuration change (10).
+- **Assumptions that matter most:** `lossScale` (ρ = 0.451), `rwycfgWx` (ρ = -0.411). Positive ρ means a higher value makes the choice help more.
+- **When the choice changes:** in 58% of samples; most associated with `gdpMaxHold` (ρ = 0.464), `focusCapScale` (ρ = 0.44), `lossScale` (ρ = -0.378). Positive ρ means a higher value makes a different choice more likely.
 
-| Measure (scope; better when) | At defaults | Across assumption sets: 10th pct / median / 90th pct | Samples where the pick made it worse |
+| Measure (scope; better when) | At defaults | Across assumption sets: 10th pct / median / 90th pct | Samples where the choice made it worse |
 |---|---|---|---|
-| Avg departure delay, min (LAX only; lower) | -1.1 | -2.7 / -0.2 / 0.0 | 0% |
-| 95th-percentile departure delay, min (LAX only; lower) | -5.5 | -11.1 / -1.1 / 0.0 | 0% |
-| Departures 15+ min late, flights (LAX only; lower) | -3.2 | -22.5 / 0.0 / 0.0 | 0% |
-| Avg airborne holding, min (LAX only; lower) | -1.5 | -3.5 / -0.1 / 0.0 | 0% |
-| 95th-percentile airborne holding, min (LAX only; lower) | -5.7 | -13.2 / -0.2 / 0.0 | 0% |
-| Operations per hour, ops/hr (LAX only; higher) | 0.7 | 0.0 / 0.0 / 3.5 | 8% |
-| Flights operated, flights (LAX only; higher) | 0.3 | -4.7 / 0.0 / 5.3 | 21% |
+| Avg departure delay, min (LAX only; lower) | -1.1 | -2.7 / 0.0 / 0.0 | 0% |
+| 95th-percentile departure delay, min (LAX only; lower) | -5.5 | -11.1 / 0.0 / 0.0 | 0% |
+| Departures 15+ min late, flights (LAX only; lower) | -3.2 | -22.2 / 0.0 / 0.0 | 0% |
+| Avg airborne holding, min (LAX only; lower) | -1.5 | -3.5 / 0.0 / 0.0 | 0% |
+| 95th-percentile airborne holding, min (LAX only; lower) | -5.7 | -13.2 / 0.0 / 0.0 | 0% |
+| Operations per hour, ops/hr (LAX only; higher) | 0.7 | 0.0 / 0.0 / 3.5 | 0% |
+| Flights operated, flights (LAX only; higher) | 0.3 | -4.5 / 0.0 / 3.5 | 21% |
 | Arrivals diverted away, flights (LAX only; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
-| Peak risk index, 0–100 (LAX only; lower) | -6.1 | -9.5 / -0.5 / 0.0 | 0% |
-| Avg departure delay, all airports, min (all airports; lower) | -0.3 | -0.6 / -0.1 / 0.0 | 0% |
+| Peak risk index, 0–100 (LAX only; lower) | -6.1 | -9.2 / 0.0 / 0.0 | 0% |
+| Ground delay at origin airports, min (all airports; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
+| Avg departure delay, all airports, min (all airports; lower) | -0.3 | -0.6 / 0.0 / 0.0 | 0% |
 | Departures 15+ min late, all airports, flights (all airports; lower) | -3.5 | -28.5 / 0.0 / 0.0 | 0% |
 | Diversions, all airports, flights (all airports; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
 | Other airports with peak delay over 15 min, airports (all airports; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
 
-Values are the pick's mean change versus no response over the evaluation seeds.
+Values are the choice's mean change versus no response over the study's seeds.
 
 ### Runway closure
 
-- **Picks across samples:** No response (14), Runway configuration change (9), Increase spacing (1).
-- **Assumptions that matter most:** none clearly. The largest is `metroScale` (ρ = -0.297). Positive ρ means a higher value makes the pick help more.
-- **When the pick changes:** in 42% of samples; most associated with `rwycfgRwy` (ρ = -0.562), `lossScale` (ρ = 0.537), `gdpRate` (ρ = -0.452). Positive ρ means a higher value makes a different pick more likely.
+- **Choices across samples:** No response (20), Runway configuration change (4).
+- **Assumptions that matter most:** none clearly. The largest is `gdpRate` (ρ = -0.308). Positive ρ means a higher value makes the choice help more.
+- **When the choice changes:** in 17% of samples; most associated with `manualProc` (ρ = -0.533), `rwycfgRwy` (ρ = -0.485), `lossScale` (ρ = 0.468). Positive ρ means a higher value makes a different choice more likely.
 
-| Measure (scope; better when) | At defaults | Across assumption sets: 10th pct / median / 90th pct | Samples where the pick made it worse |
+| Measure (scope; better when) | At defaults | Across assumption sets: 10th pct / median / 90th pct | Samples where the choice made it worse |
 |---|---|---|---|
 | Avg departure delay, min (LAX only; lower) | 0.0 | -0.6 / 0.0 / 0.0 | 0% |
 | 95th-percentile departure delay, min (LAX only; lower) | 0.0 | -3.6 / 0.0 / 0.0 | 0% |
 | Departures 15+ min late, flights (LAX only; lower) | 0.0 | -0.5 / 0.0 / 0.0 | 0% |
-| Avg airborne holding, min (LAX only; lower) | 0.0 | -0.7 / 0.0 / 0.0 | 0% |
-| 95th-percentile airborne holding, min (LAX only; lower) | 0.0 | -3.0 / 0.0 / 0.0 | 0% |
+| Avg airborne holding, min (LAX only; lower) | 0.0 | -0.5 / 0.0 / 0.0 | 0% |
+| 95th-percentile airborne holding, min (LAX only; lower) | 0.0 | -2.5 / 0.0 / 0.0 | 0% |
 | Operations per hour, ops/hr (LAX only; higher) | 0.0 | 0.0 / 0.0 / 1.2 | 0% |
-| Flights operated, flights (LAX only; higher) | 0.0 | 0.0 / 0.0 / 5.0 | 8% |
+| Flights operated, flights (LAX only; higher) | 0.0 | 0.0 / 0.0 / 3.8 | 4% |
 | Arrivals diverted away, flights (LAX only; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
-| Peak risk index, 0–100 (LAX only; lower) | 0.0 | -2.9 / 0.0 / 0.0 | 4% |
+| Peak risk index, 0–100 (LAX only; lower) | 0.0 | -1.6 / 0.0 / 0.0 | 0% |
+| Ground delay at origin airports, min (all airports; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
 | Avg departure delay, all airports, min (all airports; lower) | 0.0 | -0.1 / 0.0 / 0.0 | 0% |
 | Departures 15+ min late, all airports, flights (all airports; lower) | 0.0 | -0.5 / 0.0 / 0.0 | 0% |
 | Diversions, all airports, flights (all airports; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
 | Other airports with peak delay over 15 min, airports (all airports; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
 
-Values are the pick's mean change versus no response over the evaluation seeds.
+Values are the choice's mean change versus no response over the study's seeds.
 
 ### Tower communications loss
 
-- **Picks across samples:** Activate backup communications (14), No response (10).
-- **Assumptions that matter most:** `lossScale` (ρ = 0.667). Positive ρ means a higher value makes the pick help more.
-- **When the pick changes:** in 58% of samples; most associated with `lossScale` (ρ = 0.562), `rwycfgRwy` (ρ = -0.378), `spacingCap` (ρ = -0.33). Positive ρ means a higher value makes a different pick more likely.
+- **Choices across samples:** Activate backup communications (16), No response (8).
+- **Assumptions that matter most:** `lossScale` (ρ = 0.696). Positive ρ means a higher value makes the choice help more.
+- **When the choice changes:** in 33% of samples; most associated with `lossScale` (ρ = -0.421), `gdpRate` (ρ = 0.409), `rwycfgWx` (ρ = -0.281). Positive ρ means a higher value makes a different choice more likely.
 
-| Measure (scope; better when) | At defaults | Across assumption sets: 10th pct / median / 90th pct | Samples where the pick made it worse |
+| Measure (scope; better when) | At defaults | Across assumption sets: 10th pct / median / 90th pct | Samples where the choice made it worse |
 |---|---|---|---|
-| Avg departure delay, min (LAX only; lower) | 0.0 | -9.6 / -0.9 / 0.0 | 0% |
-| 95th-percentile departure delay, min (LAX only; lower) | 0.0 | -30.4 / -3.8 / 0.0 | 0% |
-| Departures 15+ min late, flights (LAX only; lower) | 0.0 | -70.7 / -0.2 / 0.0 | 0% |
-| Avg airborne holding, min (LAX only; lower) | 0.0 | -7.6 / -1.5 / 0.0 | 0% |
-| 95th-percentile airborne holding, min (LAX only; lower) | 0.0 | -30.0 / -6.2 / 0.0 | 0% |
-| Operations per hour, ops/hr (LAX only; higher) | 0.0 | 0.0 / 2.6 / 20.4 | 0% |
-| Flights operated, flights (LAX only; higher) | 0.0 | -6.7 / 0.0 / 11.0 | 29% |
+| Avg departure delay, min (LAX only; lower) | -3.1 | -9.6 / -1.4 / 0.0 | 0% |
+| 95th-percentile departure delay, min (LAX only; lower) | -13.7 | -30.4 / -8.8 / 0.0 | 0% |
+| Departures 15+ min late, flights (LAX only; lower) | -19.2 | -70.7 / -4.2 / 0.0 | 0% |
+| Avg airborne holding, min (LAX only; lower) | -4.0 | -7.6 / -1.5 / 0.0 | 0% |
+| 95th-percentile airborne holding, min (LAX only; lower) | -17.5 | -30.0 / -9.0 / 0.0 | 0% |
+| Operations per hour, ops/hr (LAX only; higher) | 8.2 | 0.0 / 5.6 / 20.4 | 0% |
+| Flights operated, flights (LAX only; higher) | 8.5 | -6.5 / 0.0 / 11.0 | 38% |
 | Arrivals diverted away, flights (LAX only; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
-| Peak risk index, 0–100 (LAX only; lower) | 0.0 | -31.2 / -7.4 / 0.0 | 0% |
-| Avg departure delay, all airports, min (all airports; lower) | 0.0 | -1.8 / -0.2 / 0.0 | 0% |
-| Departures 15+ min late, all airports, flights (all airports; lower) | 0.0 | -91.5 / -0.2 / 0.0 | 0% |
+| Peak risk index, 0–100 (LAX only; lower) | -18.7 | -31.2 / -13.4 / 0.0 | 0% |
+| Ground delay at origin airports, min (all airports; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
+| Avg departure delay, all airports, min (all airports; lower) | -0.4 | -1.8 / -0.3 / 0.0 | 0% |
+| Departures 15+ min late, all airports, flights (all airports; lower) | -21.5 | -91.5 / -4.2 / 0.0 | 0% |
 | Diversions, all airports, flights (all airports; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
 | Other airports with peak delay over 15 min, airports (all airports; lower) | 0.0 | -0.2 / 0.0 / 0.0 | 0% |
 
-Values are the pick's mean change versus no response over the evaluation seeds.
+Values are the choice's mean change versus no response over the study's seeds.
 
 ### Regional / total comms collapse
 
-- **Picks across samples:** Activate backup communications (22), Activate backup communications + Divert long holds (2).
-- **Assumptions that matter most:** `backupComms` (ρ = -0.776), `focusCapScale` (ρ = 0.45). Positive ρ means a higher value makes the pick help more.
-- **When the pick changes:** in 8% of samples; most associated with `focusCapScale` (ρ = -0.436), `lossScale` (ρ = 0.348), `holdLimit` (ρ = -0.262). Positive ρ means a higher value makes a different pick more likely.
+- **Choices across samples:** Activate backup communications (22), Activate backup communications + Divert long holds (2).
+- **Assumptions that matter most:** `backupComms` (ρ = -0.723), `holdLimit` (ρ = 0.416), `rwycfgRwy` (ρ = 0.409). Positive ρ means a higher value makes the choice help more.
+- **When the choice changes:** in 8% of samples; most associated with `focusCapScale` (ρ = -0.436), `lossScale` (ρ = 0.348), `holdLimit` (ρ = -0.262). Positive ρ means a higher value makes a different choice more likely.
 
-| Measure (scope; better when) | At defaults | Across assumption sets: 10th pct / median / 90th pct | Samples where the pick made it worse |
+| Measure (scope; better when) | At defaults | Across assumption sets: 10th pct / median / 90th pct | Samples where the choice made it worse |
 |---|---|---|---|
 | Avg departure delay, min (LAX only; lower) | -13.2 | -23.3 / -12.6 / -4.9 | 0% |
 | 95th-percentile departure delay, min (LAX only; lower) | -38.8 | -57.0 / -34.8 / -22.3 | 0% |
@@ -150,68 +155,71 @@ Values are the pick's mean change versus no response over the evaluation seeds.
 | Flights operated, flights (LAX only; higher) | 50.3 | -7.2 / 21.3 / 45.5 | 21% |
 | Arrivals diverted away, flights (LAX only; lower) | -21.2 | -24.5 / -8.7 / 0.0 | 0% |
 | Peak risk index, 0–100 (LAX only; lower) | -22.3 | -34.3 / -22.0 / -15.7 | 0% |
+| Ground delay at origin airports, min (all airports; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
 | Avg departure delay, all airports, min (all airports; lower) | -1.2 | -2.2 / -1.1 / 0.2 | 17% |
 | Departures 15+ min late, all airports, flights (all airports; lower) | -37.0 | -128.2 / -48.5 / 10.8 | 13% |
 | Diversions, all airports, flights (all airports; lower) | -21.2 | -24.5 / -8.7 / 0.0 | 0% |
 | Other airports with peak delay over 15 min, airports (all airports; lower) | -0.7 | -2.5 / -0.7 / 0.0 | 0% |
 
-Values are the pick's mean change versus no response over the evaluation seeds.
+Values are the choice's mean change versus no response over the study's seeds.
 
 ### Data-feed outage
 
-- **Picks across samples:** Manual coordination procedures (17), No response (7).
-- **Assumptions that matter most:** `lossScale` (ρ = 0.592), `manualProc` (ρ = -0.462), `rwycfgRwy` (ρ = -0.433). Positive ρ means a higher value makes the pick help more.
-- **When the pick changes:** in 29% of samples; most associated with `focusCapScale` (ρ = 0.377), `gdpMaxHold` (ρ = -0.377), `lossScale` (ρ = -0.298). Positive ρ means a higher value makes a different pick more likely.
+- **Choices across samples:** Manual coordination procedures (16), No response (8).
+- **Assumptions that matter most:** `lossScale` (ρ = 0.598). Positive ρ means a higher value makes the choice help more.
+- **When the choice changes:** in 33% of samples; most associated with `focusCapScale` (ρ = 0.434), `warmupMin` (ρ = -0.383), `gdpMaxHold` (ρ = 0.383). Positive ρ means a higher value makes a different choice more likely.
 
-| Measure (scope; better when) | At defaults | Across assumption sets: 10th pct / median / 90th pct | Samples where the pick made it worse |
+| Measure (scope; better when) | At defaults | Across assumption sets: 10th pct / median / 90th pct | Samples where the choice made it worse |
 |---|---|---|---|
 | Avg departure delay, min (LAX only; lower) | -3.7 | -8.7 / -2.5 / 0.0 | 0% |
 | 95th-percentile departure delay, min (LAX only; lower) | -13.6 | -28.4 / -9.6 / 0.0 | 0% |
-| Departures 15+ min late, flights (LAX only; lower) | -24.5 | -71.2 / -10.2 / 0.0 | 0% |
+| Departures 15+ min late, flights (LAX only; lower) | -24.5 | -71.2 / -15.2 / 0.0 | 0% |
 | Avg airborne holding, min (LAX only; lower) | -4.0 | -6.1 / -1.8 / 0.0 | 0% |
-| 95th-percentile airborne holding, min (LAX only; lower) | -16.5 | -25.2 / -7.7 / 0.0 | 0% |
+| 95th-percentile airborne holding, min (LAX only; lower) | -16.5 | -25.2 / -8.5 / 0.0 | 0% |
 | Operations per hour, ops/hr (LAX only; higher) | 7.4 | 0.0 / 3.8 / 12.9 | 0% |
-| Flights operated, flights (LAX only; higher) | 0.0 | -7.0 / 0.0 / 7.3 | 33% |
+| Flights operated, flights (LAX only; higher) | 0.0 | -8.0 / 0.0 / 6.3 | 33% |
 | Arrivals diverted away, flights (LAX only; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
 | Peak risk index, 0–100 (LAX only; lower) | -10.9 | -19.6 / -8.3 / 0.0 | 0% |
+| Ground delay at origin airports, min (all airports; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
 | Avg departure delay, all airports, min (all airports; lower) | -0.7 | -1.7 / -0.7 / 0.0 | 0% |
-| Departures 15+ min late, all airports, flights (all airports; lower) | -29.5 | -97.5 / -14.5 / 0.0 | 0% |
+| Departures 15+ min late, all airports, flights (all airports; lower) | -29.5 | -97.5 / -16.0 / 0.0 | 0% |
 | Diversions, all airports, flights (all airports; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
 | Other airports with peak delay over 15 min, airports (all airports; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
 
-Values are the pick's mean change versus no response over the evaluation seeds.
+Values are the choice's mean change versus no response over the study's seeds.
 
 ### Power failure cascade
 
-- **Picks across samples:** Manual coordination procedures (6), No response (5), Divert long holds (4), Activate backup communications + Manual coordination procedures (4), Divert long holds + Manual coordination procedures (3), Ground stop (focus-airport-bound) + Manual coordination procedures (1), Activate backup communications (1).
-- **Assumptions that matter most:** none clearly. The largest is `holdLimit` (ρ = -0.377). Positive ρ means a higher value makes the pick help more.
-- **When the pick changes:** in 88% of samples; most associated with `capacityScale` (ρ = 0.41), `warmupMin` (ρ = -0.337), `rwycfgRwy` (ρ = -0.337). Positive ρ means a higher value makes a different pick more likely.
+- **Choices across samples:** Manual coordination procedures (14), Activate backup communications + Manual coordination procedures (5), No response (4), Activate backup communications (1).
+- **Assumptions that matter most:** `warmupMin` (ρ = 0.604), `spacingCap` (ρ = 0.423), `lossScale` (ρ = -0.409). Positive ρ means a higher value makes the choice help more.
+- **When the choice changes:** in 83% of samples; most associated with `capacityScale` (ρ = 0.258), `warmupMin` (ρ = 0.25), `manualProc` (ρ = -0.242). Positive ρ means a higher value makes a different choice more likely.
 
-| Measure (scope; better when) | At defaults | Across assumption sets: 10th pct / median / 90th pct | Samples where the pick made it worse |
+| Measure (scope; better when) | At defaults | Across assumption sets: 10th pct / median / 90th pct | Samples where the choice made it worse |
 |---|---|---|---|
-| Avg departure delay, min (LAX only; lower) | -8.9 | -9.6 / -2.0 / 0.0 | 0% |
-| 95th-percentile departure delay, min (LAX only; lower) | -7.4 | -6.9 / -4.4 / 0.0 | 0% |
-| Departures 15+ min late, flights (LAX only; lower) | -48.7 | -51.7 / -6.7 / 0.0 | 4% |
-| Avg airborne holding, min (LAX only; lower) | -10.2 | -10.5 / -1.4 / 0.0 | 0% |
-| 95th-percentile airborne holding, min (LAX only; lower) | -30.5 | -27.2 / -4.7 / 0.0 | 0% |
-| Operations per hour, ops/hr (LAX only; higher) | 2.0 | -0.1 / 2.1 / 5.8 | 4% |
-| Flights operated, flights (LAX only; higher) | -38.5 | -36.5 / 0.0 / 5.0 | 46% |
-| Arrivals diverted away, flights (LAX only; lower) | 20.8 | -4.5 / 0.0 / 17.5 | 29% |
-| Peak risk index, 0–100 (LAX only; lower) | -4.8 | -16.1 / -4.0 / 0.0 | 0% |
-| Avg departure delay, all airports, min (all airports; lower) | -0.2 | -0.2 / -0.1 / 0.0 | 4% |
-| Departures 15+ min late, all airports, flights (all airports; lower) | -60.7 | -64.5 / -8.0 / 0.3 | 13% |
-| Diversions, all airports, flights (all airports; lower) | 20.8 | -4.5 / 0.0 / 17.5 | 29% |
-| Other airports with peak delay over 15 min, airports (all airports; lower) | -0.2 | -0.7 / 0.0 / 0.3 | 29% |
+| Avg departure delay, min (LAX only; lower) | 0.0 | -4.1 / -1.6 / 0.0 | 0% |
+| 95th-percentile departure delay, min (LAX only; lower) | 0.0 | -7.3 / -4.1 / 0.0 | 0% |
+| Departures 15+ min late, flights (LAX only; lower) | 0.0 | -13.7 / -6.2 / 0.0 | 4% |
+| Avg airborne holding, min (LAX only; lower) | 0.0 | -3.2 / -1.1 / 0.0 | 0% |
+| 95th-percentile airborne holding, min (LAX only; lower) | 0.0 | -8.7 / -3.5 / 0.0 | 0% |
+| Operations per hour, ops/hr (LAX only; higher) | 0.0 | 0.0 / 3.4 / 5.5 | 0% |
+| Flights operated, flights (LAX only; higher) | 0.0 | -7.2 / 0.0 / 7.5 | 38% |
+| Arrivals diverted away, flights (LAX only; lower) | 0.0 | -4.2 / 0.0 / 0.0 | 0% |
+| Peak risk index, 0–100 (LAX only; lower) | 0.0 | -14.8 / -6.8 / 0.0 | 0% |
+| Ground delay at origin airports, min (all airports; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
+| Avg departure delay, all airports, min (all airports; lower) | 0.0 | -0.3 / 0.0 / 0.0 | 0% |
+| Departures 15+ min late, all airports, flights (all airports; lower) | 0.0 | -13.2 / -5.7 / 1.5 | 17% |
+| Diversions, all airports, flights (all airports; lower) | 0.0 | -4.2 / 0.0 / 0.0 | 0% |
+| Other airports with peak delay over 15 min, airports (all airports; lower) | 0.0 | -0.5 / 0.0 / 0.3 | 25% |
 
-Values are the pick's mean change versus no response over the evaluation seeds.
+Values are the choice's mean change versus no response over the study's seeds.
 
 ### Surface incident / taxiway blockage
 
-- **Picks across samples:** No response (24).
-- **Assumptions that matter most:** none clearly. The largest is `capacityScale` (ρ = 0). Positive ρ means a higher value makes the pick help more.
-- **When the pick changes:** never in these samples.
+- **Choices across samples:** No response (24).
+- **Assumptions that matter most:** none clearly. The largest is `capacityScale` (ρ = 0). Positive ρ means a higher value makes the choice help more.
+- **When the choice changes:** never in these samples.
 
-| Measure (scope; better when) | At defaults | Across assumption sets: 10th pct / median / 90th pct | Samples where the pick made it worse |
+| Measure (scope; better when) | At defaults | Across assumption sets: 10th pct / median / 90th pct | Samples where the choice made it worse |
 |---|---|---|---|
 | Avg departure delay, min (LAX only; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
 | 95th-percentile departure delay, min (LAX only; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
@@ -222,32 +230,35 @@ Values are the pick's mean change versus no response over the evaluation seeds.
 | Flights operated, flights (LAX only; higher) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
 | Arrivals diverted away, flights (LAX only; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
 | Peak risk index, 0–100 (LAX only; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
+| Ground delay at origin airports, min (all airports; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
 | Avg departure delay, all airports, min (all airports; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
 | Departures 15+ min late, all airports, flights (all airports; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
 | Diversions, all airports, flights (all airports; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
 | Other airports with peak delay over 15 min, airports (all airports; lower) | 0.0 | 0.0 / 0.0 / 0.0 | 0% |
 
-Values are the pick's mean change versus no response over the evaluation seeds.
+Values are the choice's mean change versus no response over the study's seeds.
 
 ## Assumptions varied
 
-| Assumption | Default | Range | Meaning |
-|---|---|---|---|
-| `capacityScale` | 1 | 0.85–1.15 | Multiplies every airport's normal arrival and departure rate (how much spare capacity the network has before any disruption). |
-| `warmupMin` | 240 | 180–300 | Minutes simulated before 08:00 to fill the network with aircraft; excluded from results. |
-| `lossScale` | 1 | 0.6–1.4 | Multiplies every capacity loss from facility outages, weather and runway closures (disruption severity). |
-| `focusCapScale` | 1 | 0.8–1.2 | Multiplies the focus airport's own modeled hourly rate only (the synthetic capacity in its airport profile), on top of capacityScale. |
-| `rwyLossScale` | 1 | 0.7–1.3 | Multiplies the focus airport profile's runway-closure loss shares only (synthetic; for the five newer airports they come from the stated flow-role rule). |
-| `metroScale` | 1 | 0.5–1.5 | Multiplies how much focus-airport capacity loss spills over to nearby airports. |
-| `holdLimit` | 55 | 40–70 | Minutes of airborne holding before a flight diverts. |
-| `divertHold` | 20 | 15–30 | Holding limit with the Divert long holds response. |
-| `backupComms` | 0.5 | 0.3–0.7 | Share of voice/datalink capacity loss remaining with backup communications. |
-| `manualProc` | 0.55 | 0.35–0.75 | Share of radar/ADS-B/flight-data/network loss remaining with manual procedures. |
-| `rwycfgWx` | 0.7 | 0.5–0.9 | Share of weather loss remaining after a runway configuration change. |
-| `rwycfgRwy` | 0.85 | 0.7–1 | Share of runway-closure loss remaining after a runway configuration change. |
-| `spacingCap` | 0.92 | 0.88–0.96 | Focus-airport capacity with increased spacing. |
-| `gdpRate` | 0.97 | 0.9–1 | Ground delay program slot rate as a share of the reduced arrival rate. |
-| `gdpMaxHold` | 180 | 90–180 | Longest ground delay a program assigns to one flight, minutes. |
+The ranges are illustrative and **not expert-reviewed**. The last column says why each was used, not that it is right.
+
+| Assumption | Default | Range | Meaning | Why this range |
+|---|---|---|---|---|
+| `capacityScale` | 1 | 0.85–1.15 | Multiplies every airport's normal arrival and departure rate (how much spare capacity the network has before any disruption). | Illustrative ±15%. Wide enough to change how much slack every airport has, narrow enough that a day with no disruption still runs. |
+| `warmupMin` | 240 | 180–300 | Minutes simulated before 08:00 to fill the network with aircraft; excluded from results. | One hour either side of the default, to check that results do not depend on how long the network fills before 08:00. |
+| `lossScale` | 1 | 0.6–1.4 | Multiplies every capacity loss from facility outages, weather and runway closures (disruption severity). | Illustrative ±40%. Disruption severity is the least certain input, so it has the widest relative range of the scale factors. |
+| `focusCapScale` | 1 | 0.8–1.2 | Multiplies the focus airport's own modeled hourly rate only (the synthetic capacity in its airport profile), on top of capacityScale. | Illustrative ±20%. The airport rates are synthetic round numbers, so they are varied more than the network as a whole. |
+| `rwyLossScale` | 1 | 0.7–1.3 | Multiplies the focus airport profile's runway-closure loss shares only (synthetic; for the five newer airports they come from the stated flow-role rule). | Illustrative ±30%. Runway-loss shares come from a simple rule or the authors' judgement, not from measured capacity. |
+| `metroScale` | 1 | 0.5–1.5 | Multiplies how much focus-airport capacity loss spills over to nearby airports. | Half to one and a half times the default. There is no source for how strongly nearby airports are linked, so the range is wide. |
+| `holdLimit` | 55 | 40–70 | Minutes of airborne holding before a flight diverts. | 15 minutes either side of the default. Real limits depend on fuel and weather, which are not modeled. |
+| `divertHold` | 20 | 15–30 | Holding limit with the Divert long holds response. | From 5 minutes below to 10 above the default, staying under the lowest ordinary holding limit (40) so the response always has an effect. |
+| `backupComms` | 0.5 | 0.3–0.7 | Share of voice/datalink capacity loss remaining with backup communications. | 0.2 either side of the default: backup communications recover between 30% and 70% of the loss. |
+| `manualProc` | 0.55 | 0.35–0.75 | Share of radar/ADS-B/flight-data/network loss remaining with manual procedures. | 0.2 either side of the default: manual procedures recover between 25% and 65% of the loss. |
+| `rwycfgWx` | 0.7 | 0.5–0.9 | Share of weather loss remaining after a runway configuration change. | 0.2 either side of the default: from half of the weather loss recovered to almost none. |
+| `rwycfgRwy` | 0.85 | 0.7–1 | Share of runway-closure loss remaining after a runway configuration change. | 0.15 either side of the default. The upper end (1.0) means a configuration change recovers nothing after a closure. |
+| `spacingCap` | 0.92 | 0.88–0.96 | Focus-airport capacity with increased spacing. | 0.04 either side of the default: a capacity cost of 4% to 12% for extra spacing. |
+| `gdpRate` | 0.97 | 0.9–1 | Ground delay program slot rate as a share of the reduced arrival rate. | From 90% of the reduced arrival rate up to all of it, because a program is not expected to release more flights than the airport can land. |
+| `gdpMaxHold` | 180 | 90–180 | Longest ground delay a program assigns to one flight, minutes. | Only shorter limits than the default are tried (down to 90 minutes), because the default is already the longest delay allowed. |
 
 ## Not tested
 
@@ -270,8 +281,8 @@ These are fixed at their model values in every sample, so the study says nothing
 npm run sensitivity -- --samples 24 --seeds 4 --focus LAX
 ```
 
-- Model 2.0.0; code fingerprint `d2b8946158a830f7` over `vendor/zip2d/profiles.js`, `vendor/zip2d/data.js`, `vendor/zip2d/engine.js`, `vendor/zip2d/advisor.js`, `scripts/study.mjs`, `scripts/sensitivity.mjs`, `research/assumptions.json`, `research/hypotheses.json`. `npm test` fails if these change without re-running the study.
-- Sample seed 2026; selection seed 11; evaluation seeds 2001, 2002, 2003, 2004. Deterministic: the same command and code give the same numbers.
+- Model 2.0.0; code fingerprint `d87427ac63a987ea` over `vendor/zip2d/profiles.js`, `vendor/zip2d/data.js`, `vendor/zip2d/engine.js`, `vendor/zip2d/advisor.js`, `scripts/study.mjs`, `scripts/sensitivity.mjs`, `research/assumptions.json`, `research/hypotheses.json`. `npm test` fails if these change without re-running the study.
+- Sample seed 2026; selection seed 11; validation seeds 51–58; study seeds 2001, 2002, 2003, 2004. Deterministic: the same command and code give the same numbers.
 
 ## Caveats
 

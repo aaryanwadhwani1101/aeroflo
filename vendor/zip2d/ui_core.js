@@ -30,10 +30,11 @@ const sevOf = (v, a, b, c) => v >= c ? 'crit' : v >= b ? 'warn' : v >= a ? 'watc
 const cloneCfg = c => JSON.parse(JSON.stringify(c, (k, v) => k.startsWith('_') ? undefined : v));
 
 /* ---------- sim lifecycle ---------- */
+function playBtn() { const b = $('#bPlay'); b.textContent = S.playing ? '❚❚' : '▶'; b.setAttribute('aria-label', S.playing ? 'Pause' : 'Play'); }
 function newSim(cfg) {
   S.applied = cloneCfg(cfg); S.sim = new Sim(S.applied, { seed: SEED });
   S.alerts = []; S.alertByKey = {}; S.alertVer++; S.incIdx = 0; S.lastIncAt = {}; S.tasks = []; S.taskKeys = {}; S.taskVer++; S.restored = {}; S.decisions = [];
-  S.acc = 0; S.playing = true; $('#bPlay').textContent = '❚❚'; updateChip();
+  S.acc = 0; S.playing = true; playBtn(); updateChip();
 }
 function seek(t) {
   t = clamp(Math.round(t), 0, HORIZON - 1);
@@ -84,6 +85,8 @@ const CV = $('#cv'), ctx = CV.getContext('2d');
 let W = 0, H = 0, DPR = 1;
 const cam = { x: 23.2, y: 13, s: 18, ox: 0 };
 function resize() {
+  // Narrow screens: the surface view has one bottom sheet, so its second panel moves inside the first.
+  const L = $('#sfcL'), R = $('#sfcR'); if (L && R) { const inside = R.parentElement === L; if (innerWidth <= 820 && !inside) L.append(R); else if (innerWidth > 820 && inside) L.after(R); }
   DPR = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight;
   CV.width = W * DPR; CV.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   const tl = $('#tlc'); const r = tl.parentElement.getBoundingClientRect(); tl.width = Math.max(10, r.width) * DPR; tl.height = Math.max(10, r.height) * DPR;
@@ -102,7 +105,8 @@ function freeArea() { // area not covered by side panels
   return { cx: l + (W - l - r) / 2, cy: 58 + (H - 58 - 96) / 2, w: W - l - r, h: H - 154 };
 }
 function fitUS() { if (typeof ZM !== 'undefined') ZM.s = null; const a = freeArea(); cam.x = 23.2; cam.y = 13.4; cam.s = Math.max(0.5, Math.min(a.w / 47.5, a.h / 27.5)); }
-function focusNY() { if (typeof ZM !== 'undefined') ZM.s = null; const a = freeArea(); cam.x = lon2x(-74.6); cam.y = lat2y(40.6); cam.s = Math.min(a.w / 7.5, a.h / 6.5); }
+/* The focus airport and the area around it (in New York this also covers the metro neighbours). */
+function focusMetro() { if (typeof ZM !== 'undefined') ZM.s = null; const a = freeArea(); cam.x = AP[FOC].x; cam.y = AP[FOC].y; cam.s = Math.min(a.w / 7.5, a.h / 6.5); }
 function focusAp(id) { if (typeof ZM !== 'undefined') ZM.s = null; const a = freeArea(); cam.x = AP[id].x; cam.y = AP[id].y; cam.s = Math.max(cam.s, 40); }
 const w2s = (x, y) => { const a = freeArea(); return [(x - cam.x) * cam.s + a.cx, (y - cam.y) * cam.s + a.cy]; };
 const s2w = (px, py) => { const a = freeArea(); return [(px - a.cx) / cam.s + cam.x, (py - a.cy) / cam.s + cam.y]; };
@@ -361,16 +365,19 @@ function drawTimeline() {
   if (base) line(base.series, 'rgba(138,150,168,.5)', 1);
   line(sim.series, '#5aa9ff', 1.6);
   const px = X(Math.max(0, sim.t)); tctx.fillStyle = '#eef2f7'; tctx.fillRect(px - 0.5, 0, 1.5, h - padB);
-  $('#clock').textContent = clock(sim.t) + '  +' + dur(Math.max(0, sim.t));
+  setHTML($('#clock'), `${clock(sim.t)}<span class="dur">  +${dur(Math.max(0, sim.t))}</span>`);
+  const sc = $('#tScrub'); if (document.activeElement !== sc || S.playing) sc.value = Math.max(0, sim.t); sc.setAttribute('aria-valuetext', clock(sim.t));
   setHTML($('#tlLegend'), `<div><i style="background:#5aa9ff" class="sev"></i> network avg delay <b class="mono" style="color:var(--text)">${f1(sim.series.length ? sim.series[sim.series.length - 1].net : 0)}m</b></div><div><i class="sev" style="background:#8a96a8"></i> baseline</div><div><i class="sev" style="background:#b18cff"></i> scenario window</div>`);
 }
 let scrub = false, scrubT = 0;
 TL.addEventListener('pointerdown', e => { scrub = true; TL.setPointerCapture(e.pointerId); const r = TL.getBoundingClientRect(); scrubT = (e.clientX - r.left) / r.width * HORIZON; });
 TL.addEventListener('pointermove', e => { if (!scrub) return; const r = TL.getBoundingClientRect(); scrubT = clamp((e.clientX - r.left) / r.width * HORIZON, 0, HORIZON); });
 TL.addEventListener('pointerup', () => { if (!scrub) return; scrub = false; seek(scrubT); });
-$('#bPlay').onclick = () => { if (S.sim.t >= HORIZON) seek(0); S.playing = !S.playing; $('#bPlay').textContent = S.playing ? '❚❚' : '▶'; };
-$('#bRestart').onclick = () => { seek(0); S.playing = true; $('#bPlay').textContent = '❚❚'; };
-$('#spd').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.speed = +b.dataset.s / 60; $$('#spd button').forEach(x => x.classList.toggle('on', x === b)); };
+$('#bPlay').onclick = () => { if (S.sim.t >= HORIZON) seek(0); S.playing = !S.playing; playBtn(); };
+$('#tScrub').max = HORIZON - 1;
+$('#tScrub').onchange = e => { const t = +e.target.value; e.target.blur(); seek(t); }; // phones: the slider replaces the timeline chart
+$('#bRestart').onclick = () => { seek(0); S.playing = true; playBtn(); };
+$('#spd').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.speed = +b.dataset.s / 60; $$('#spd button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); };
 
 /* ---------- navigation ---------- */
 function setView(v) {
