@@ -26,7 +26,7 @@ The original hackathon code is at [Jeetski2980/EMUHackathon](https://github.com/
 
 ### Since the hackathon
 
-[@aaryanwadhwani1101](https://github.com/aaryanwadhwani1101) has kept developing it on their own:
+[@aaryanwadhwani1101](https://github.com/aaryanwadhwani1101) and [@Jeetski2980](https://github.com/Jeetski2980) have kept developing it on their own:
 
 - **Redeployed** the site on new infrastructure after the original deployment went down. It now has automatic deploys from `main`.
 - **Recommended response.** AeroFlo now tells you what to do, not just what's happening. For the running scenario it silently simulates every advisory response (and the best pairs and start times) with the same traffic on one selection seed, then compares the best few on validation seeds and chooses one, or no response. The choice is then evaluated on untouched traffic seeds, and that evaluation is the headline. You see the result, its trade-offs (for example, diversions), what makes things worse, and a one-click replay. The AI assistant answers "what should I do?" from the same ranking.
