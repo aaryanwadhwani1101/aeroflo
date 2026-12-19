@@ -346,13 +346,15 @@ function advise(stack) {
   const key = advKey(stack), hit = ADV.cache.get(key);
   if (hit) return hit;
   if (ADV.job && ADV.job.key === key) return { status: 'running', key, done: ADV.job.done, total: ADV.job.total, phase: ADV.job.phase, n: ADV.job.n };
-  ADV.pending.delete(key); ADV.pending.set(key, { stack: JSON.parse(JSON.stringify(stack)), n: ADV.nEval }); // newest request runs first
+  ADV.pending.delete(key); ADV.pending.set(key, { stack: JSON.parse(JSON.stringify(stack)), n: ADV.nEval, foc: FOC }); // newest request runs first
   while (ADV.pending.size > 3) ADV.pending.delete(ADV.pending.keys().next().value);
   if (!ADV.job) setTimeout(advNextJob, 0);
   return { status: 'running', key, done: 0, total: advTotal(ADV.nEval), phase: 1, n: ADV.nEval };
 }
 const advTotal = n => 1 + MITS.length + 5 + ADV_VAL_N * (1 + ADV_CANDIDATES) + 2 * n;
 function advNextJob() {
+  // A request waiting since before an airport switch would be simulated at the new airport and filed under the old one.
+  for (const [key, q] of ADV.pending) if (q.foc !== FOC) ADV.pending.delete(key);
   if (ADV.job || !ADV.pending.size) return;
   const key = [...ADV.pending.keys()].pop(), { stack, n } = ADV.pending.get(key); ADV.pending.delete(key);
   if (ADV.cache.has(key)) return advNextJob();

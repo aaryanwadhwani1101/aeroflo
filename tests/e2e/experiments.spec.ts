@@ -16,6 +16,7 @@ const AIRPORTS = ["JFK", "LGA", "EWR", "LAX", "ORD", "DFW", "IAH", "DTW"];
 
 test.describe("saved experiments", () => {
   test("survive airport switches and a refresh, and reopen with their exact settings", async ({ page }) => {
+    test.setTimeout(180_000); // about 16 s on a laptop and several times that on shared CI runners
     await page.goto("/portal?mode=simulation&view=us&scenario=weather&focus=JFK&tab=lab");
     await ready(page);
     const map = mapFrame(page);
@@ -216,4 +217,14 @@ test("the number of screened options is explained and adds up at every airport",
     expect(7 + Number(numbers[2] ?? 0) + Number(numbers[3] ?? 0)).toBe(r.tested);
     expect(Math.abs(r.parts - r.base), r.id).toBeLessThanOrEqual(2);
   }
+});
+
+test("an analysis waiting when the airport changes is dropped, never filed under the wrong airport", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto("/portal?mode=simulation&view=us&focus=JFK&tab=net");
+  await ready(page);
+  // One analysis running and one waiting at JFK, then a switch to LAX, where a new one is asked for.
+  expect(await sim(page, `(() => { const at = dur => [mkInst("weather", { dur })]; advise(at(120)); advNextJob(); advise(at(95)); const waiting = ADV.pending.size; setFocus("LAX", true); advise(at(60)); return [!!ADV.job, waiting]; })()`)).toEqual([true, 1]);
+  await expect.poll(() => sim(page, "!ADV.job && !ADV.pending.size && ADV.cache.size > 0"), { timeout: 90_000 }).toBe(true);
+  expect(await sim(page, "[...ADV.cache].map(([key, a]) => key.slice(0, 3) + ':' + a.focus)")).toEqual(["LAX:LAX"]);
 });
