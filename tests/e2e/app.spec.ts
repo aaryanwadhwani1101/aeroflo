@@ -235,7 +235,7 @@ test.describe("research workflow", () => {
     const map = mapFrame(page), card = map.locator("#alrAdv");
     await expect(card.locator(".adv-best").first()).toBeVisible(ANALYSIS);
     // The analysis can finish in under a second, so start it afresh and press its Cancel button before it moves on.
-    await map.locator("body").evaluate(() => (0, eval)("ADV.cache.clear(); DAYS.clear(); advChanged(); document.querySelector('#alrAdv [data-adv-cancel]').click()"));
+    await map.locator("body").evaluate(() => (0, eval)("ADV.cache.clear(); advChanged(); document.querySelector('#alrAdv [data-adv-cancel]').click()"));
     await expect(card.getByRole("alert")).toContainText("Analysis cancelled");
     await expect(map.locator("#advLive")).toHaveText("Analysis cancelled.");
     await card.getByRole("button", { name: "Run it again" }).click();
@@ -321,6 +321,7 @@ test.describe("research workflow", () => {
     await page.goto("/research");
     await expect(page.getByRole("heading", { level: 1, name: "Research results" })).toBeVisible();
     await expect(page.getByText("Not for operational use.").first()).toBeVisible();
+    await page.getByText(/^Every number: all/).click(); await page.getByText(/^Every case: how often/).click(); // the big tables open on request
     const bench = page.getByRole("table", { name: /compared with no response on 20 benchmark seeds/ });
     await expect(bench.getByRole("row")).toHaveCount(57); // 8 airports × 7 disruptions, and the header
     await page.locator("#benchmark").getByLabel("Airport", { exact: true }).selectOption("ORD");

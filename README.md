@@ -39,6 +39,7 @@ The original hackathon code is at [Jeetski2980/EMUHackathon](https://github.com/
 - **Research results page.** [`/research`](https://aeroflo.vercel.app/research) shows the benchmark and the assumption-sensitivity study for all eight airports, including weak and negative results, with CSV and JSON downloads.
 - **Phone layout.** The portal works from 320 px wide, with a compact airport picker, a menu, and tables that become cards.
 - **Accessibility.** The site passes automated WCAG 2 A/AA checks (axe-core), after contrast fixes and ARIA roles on tabs and toggles.
+- **Long sessions.** Simulations run in a background worker and the map redraws only what changed. [Measurements](docs/PERFORMANCE.md) come from a repeatable 15-minute test (`npm run soak`).
 - **Engineering.** Playwright browser tests, GitHub Actions CI, link-preview metadata and image, and Vercel Web Analytics.
 
 ## Features
@@ -81,7 +82,7 @@ AeroFlo is a synthetic model, and its results are conditional model outputs, not
 - **Assumption sensitivity.** `npm run sensitivity` varies 15 of the model's uncertain assumptions by Latin hypercube sampling at each airport. It reports how stable each choice is, what is chosen instead, how measures change, which assumptions drive it, and whether the hypotheses written beforehand hold. The ranges are illustrative, not expert-reviewed. Reports: [`docs/research/README.md`](docs/research/README.md).
 - **Both studies are on the website** at [aeroflo.vercel.app/research](https://aeroflo.vercel.app/research). `npm test` fails if either is stale.
 - **First experiment.** [`/portal?mode=simulation&experiment=first`](https://aeroflo.vercel.app/portal?mode=simulation&view=us&experiment=first) walks through choosing an airport and a problem, reading the result, comparing airports and saving it.
-- **External validation.** None has been done. The [plan](docs/VALIDATION_PLAN.md) lists public data that could be used and what it could not show.
+- **Check against real data.** `npm run validate` compares the model with public flight and weather records at JFK and LAX. The rules were written before the download. **0 of 10 checks passed, 7 failed and 3 had too few days**, so AeroFlo's minutes should not be read as predictions. See the [report](docs/validation/README.md) and the [wider plan](docs/VALIDATION_PLAN.md).
 
 ## Tech stack
 

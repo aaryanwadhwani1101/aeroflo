@@ -1,0 +1,8 @@
+{
+  "source": "FAA Airport Capacity Profiles, 2014. Runway operations per hour (arrivals plus departures), based on fiscal years 2009 and 2010. Each range runs between the facility-reported and the model-estimated rate.",
+  "limits": "Runways and procedures may have changed since. Rates are for high demand and leave out limits other than runways. FAA says they do not replace a detailed analysis.",
+  "airports": {
+    "JFK": { "url": "https://www.faa.gov/sites/faa.gov/files/airports/planning_capacity/profiles/JFK-Airport-Capacity-Profile-2014.pdf", "visual": [84, 93], "marginal": [85, 86], "instrument": [74, 84], "note": "Visual covers both modes: 84-87 with arrival priority and 90-93 with departure priority." },
+    "LAX": { "url": "https://www.faa.gov/sites/faa.gov/files/airports/planning_capacity/profiles/LAX-Airport-Capacity-Profile-2014.pdf", "visual": [167, 176], "marginal": [147, 153], "instrument": [133, 143] }
+  }
+}

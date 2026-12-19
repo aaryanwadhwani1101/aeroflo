@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { askAssistant, unsourcedNumbers } from "./ai.mjs";
+import { askAssistant, measuredResult, unsourcedNumbers } from "./ai.mjs";
 import { handleApi } from "./index.mjs";
 
 function responseHarness() {
@@ -201,10 +201,32 @@ test("the assistant receives the simulated response ranking, sanitized, for 'wha
 });
 
 test("numbers that were not in the supplied data are found, and names and times are not mistaken for them", () => {
-  const supplied = JSON.stringify({ medianChange: -2587, noResponseScore: 5745.4, seeds: 16, minute: 32 });
+  const supplied = { medianChange: -2587, noResponseScore: 5745.4, seeds: 16, minute: 32 };
   assert.deepEqual(unsourcedNumbers("The median change is \u22122,587 from 5,745 on 16 seeds at 08:32. AAL1027 (B738) used 31L, 04L/22R.", supplied), []);
   assert.deepEqual(unsourcedNumbers("It saves $45,000 and cuts delay by 73%, or 73 percent.", supplied), ["45,000", "73"]);
 });
+
+// The case that used to be flagged by mistake: severe weather at LAX, with a wide interval that includes 0.
+const LAX = { seeds: 16, verdict: "Mixed results", decision: "No clear recommendation", noResponseScore: 3120, withResponseScore: 2987, interval95: [-487, 1254], medianChange: -94, medianChangePct: -3, improved: 9, worsened: 7, unchanged: 0 };
+const M = "\u2212";
+for (const [name, answer, supplied, expected] of [
+  ["both ends of an interval, with signs and a thousands separator", `Median ${M}94 weighted flight-minutes, 95% interval ${M}487 to +1,254.`, [LAX, "95%"], []],
+  ["an interval in brackets or written with a dash", `The interval is [${M}487, 1,254], or ${M}487\u20131,254.`, LAX, []],
+  ["numbers next to each other in an array stay separate", "It is 4,871,254.", LAX, ["4,871,254"]],
+  ["a size without a sign", "It fell by 94 and could rise by 1254.", LAX, []],
+  ["a flipped sign", `The change is +94, between +487 and ${M}1,254.`, LAX, ["+94", "+487", `${M}1,254`]],
+  ["a hyphen used as a minus", "The change is -94 and -487.", LAX, []],
+  ["thousands separators on either side", "From 3,120 to 2987, not 31,200.", LAX, ["31,200"]],
+  ["decimals, rounded to what the answer shows", "Average 21.4 min, so about 21, not 21.9.", { avg: 21.437 }, ["21.9"]],
+  ["a whole number written with a decimal", "It is 45.0.", { v: 45 }, []],
+  ["a supplied percentage, with or without rounding", `A ${M}35% change, or 35 percent.`, { medianChangePct: -35 }, []],
+  ["a plain number turned into a percentage", "It improved by 94%.", LAX, ["94%"]],
+  ["the share of seeds as a percentage", "56% of the seeds improved and 44% worsened.", LAX, []],
+  ["a percentage given in text", "Severity is 80%.", "Severity 80% for 120 min", []],
+  ["a missing value is never treated as supplied", "The interval is 25 to 90.", { interval95: null, medianChangePct: null }, ["25", "90"]],
+  ["no data at all", "It saves 400 minutes.", undefined, ["400"]],
+  ["times, runways, call signs and versions", "At 08:32, AAL1027 (B738) left 31L, then 04L/22R, in model 2.0.0.", {}, []],
+]) test(`number check: ${name}`, () => assert.deepEqual(unsourcedNumbers(answer, supplied), expected));
 
 async function withGroq(reply, run) {
   const key = process.env.GROQ_API_KEY, fetchWas = globalThis.fetch;
@@ -232,4 +254,23 @@ test("a service outage gives a plain error without provider details, and no key 
   const key = process.env.GROQ_API_KEY; delete process.env.GROQ_API_KEY;
   try { const r = await askAssistant({ message: "Explain", context: { view: "us", aircraft: [] } }); assert.ok(r.status >= 400); assert.match(r.body.error, /configured|GROQ_API_KEY/i); }
   finally { if (key !== undefined) process.env.GROQ_API_KEY = key; }
+});
+
+test("a mixed result reaches the assistant whole, raises no false warning, and is restated exactly by code", async () => {
+  let input;
+  const context = { mode: "simulation", view: "us", aircraft: [], focusAirport: "LAX", analysisStatus: "done", activeScenario: [{ id: "weather", name: "Severe weather" }],
+    responseRanking: [{ response: "Runway configuration change", selectionSeedChange: -910, selectionSeedChangePct: -22, verdict: "helps", recommended: false, evaluation: LAX }] };
+  const r = await withGroq(async (_url, options) => { input = JSON.parse(JSON.parse(options.body).messages.at(-1).content); return says({ answer: `At LAX the result is mixed: median ${M}94, 95% interval ${M}487 to +1,254; 9 of 16 seeds improved and 7 worsened.` }); },
+    () => askAssistant({ message: "Explain the results", context }));
+  assert.deepEqual(input.currentMapContext.responseRanking[0].evaluation.interval95, [-487, 1254]);
+  assert.equal(input.currentMapContext.analysisStatus, "done");
+  assert.deepEqual(r.body.unsourcedNumbers, []);
+  assert.equal(r.body.measuredResult, `LAX, Severe weather. No clear recommendation: Runway configuration change. Median change ${M}94 weighted flight-min, 95% interval ${M}487 to +1,254. 9 of 16 evaluation seeds improved, 7 worsened, 0 unchanged.`);
+});
+
+test("no measured result is shown when there is none, or when parts of it are missing", () => {
+  const base = { focusAirport: "LAX", activeScenario: [] };
+  assert.equal(measuredResult({ ...base, responseRanking: [] }), null);
+  assert.equal(measuredResult({ ...base, responseRanking: [{ response: "A", evaluation: { ...LAX, medianChange: null } }] }), null);
+  assert.doesNotMatch(measuredResult({ ...base, responseRanking: [{ response: "A", evaluation: { ...LAX, interval95: null } }] }), /interval|null/);
 });

@@ -26,6 +26,8 @@ export interface AiReply {
   proposal: ScenarioProposal | null;
   /** Numbers in the answer that were not in the data the assistant was given. */
   unsourcedNumbers?: string[];
+  /** The evaluated result in one sentence, written by code from the supplied data, not by the AI. */
+  measuredResult?: string | null;
   source: string;
   sourceTimestamp: number | null;
   label: string;

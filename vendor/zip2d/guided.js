@@ -8,7 +8,7 @@ const guidedWhere = n => `<span class="muted">Step ${n} of ${GUIDED_STEPS}</span
 function openGuided(focus) { GUIDED.focus = AIRFIELD[focus] ? focus : FOC; GUIDED.sid = 'weather'; guidedAirport(); }
 function guidedAirport() {
   openModal('Guided experiment', `<div class="box guided">${guidedWhere(1)}<h2 tabindex="-1">Choose an airport</h2>
-    <p class="note">These eight have a detailed model with real runway layouts. Their traffic and hourly rates are synthetic, so expect different results at each.</p>
+    <p>AeroFlo asks one question: when something goes wrong at an airport, does responding reduce delay? You will start a problem, see what the model tries, and check the result on new traffic. It takes about a minute.</p><p class="note">All flights are made up. These eight airports have real runway layouts, but their traffic and hourly rates are synthetic.</p>
     <div class="guided-grid" role="radiogroup" aria-label="Airport">${DETAILED_IDS.map(id => `<label><input type="radio" name="gAirport" value="${id}" ${id === GUIDED.focus ? 'checked' : ''}> <b>${id}</b> <small>${esc(AP[id].name)}</small></label>`).join('')}</div>
     <div class="row guided-act"><button class="btn" data-close="1">Exit guide</button><span class="sp"></span><button class="btn pri" data-guided="problem">Next: choose a problem</button></div></div>`);
   $('#modal h2').focus();
@@ -43,7 +43,7 @@ function guidedText(n, a) {
   if (n === 4) return ['Review the response', !done ? wait : `<p>AeroFlo tried ${optionsTxt(a)}. It then compared the best few on ${ADV_VAL_N} more days.</p><p><b>${a.decision.recommend === 'response' ? `It recommends ${esc(c.label)}.` : a.decision.recommend === 'unclear' ? `It has no clear recommendation. The candidate is ${esc(c.label)}.` : 'It prefers no response.'}</b> ${a.decision.recommend === 'response' ? '' : 'That is a normal outcome: doing something is not always better.'}</p>`];
   if (n === 5) return ['Check the evaluation', !done ? wait : !e ? '<p>No response came close enough to test, so there is no evaluation here.</p>' : `<p>On <b>${e.score.n}</b> traffic days that played no part in the choice, ${esc(c.label)} improved <b>${e.score.improved}</b>, worsened ${e.score.worsened} and left ${e.score.unchanged} about the same. The middle change was <b>${signedN(e.score.change.median)}</b>; a minus means less delay.</p><p>${GUIDED_READ[e.classification.key] || ''}</p>`];
   if (n === 6) return ['Compare airports', !done ? wait : '<p>Open <b>Compare across airports</b> below, choose a few and press Compare. It is not a ranking: each airport keeps its own synthetic traffic and rates.</p><p>You can skip this step.</p>'];
-  return ['Save or share', '<p><b>Save experiment</b> keeps this in your browser, even if you switch airports. <b>Copy link</b> gives someone else the same setup.</p><p>Next, open the What-if lab to change severity, timing and responses.</p>'];
+  return ['Save or share', '<p><b>Save experiment</b> keeps this in your browser, even if you switch airports. <b>Copy link</b> gives someone else the same setup.</p><p>This is a result about the model. In a <a href="/research#validation" target="_blank" rel="noopener">check against real departures</a>, its delays did not match, so it is not a forecast.</p><p>Next, open the What-if lab to change severity, timing and responses.</p>'];
 }
 function guidedHTML(a) {
   const n = ADV.first, [title, body] = guidedText(n, a), next = ['Next: the response', 'Next: the evaluation', 'Next: other airports', 'Next: save or share'][n - 3];

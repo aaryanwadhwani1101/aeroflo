@@ -1,6 +1,6 @@
 # External validation plan
 
-**Status: not started.** AeroFlo has never been compared with real data. This is a plan, and it contains no results.
+**Status: first check done on 19 December 2026, and the model did not pass.** See the [result](validation/README.md). It covered ordinary and bad-weather days at JFK and LAX, with the rules written first in [`validation-protocol.json`](../research/validation-protocol.json). This page is the wider plan. It contains no results, and most of it is still to do.
 
 ## The question
 

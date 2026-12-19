@@ -166,6 +166,7 @@ function expCardHTML(r) {
     <div class="row exp-act"><button class="btn sm pri" data-exp-open="${id}">Open in lab</button><button class="btn sm" data-exp-play="${id}">Play on map</button><button class="btn sm" data-exp-rename="${id}" aria-label="Rename ${nm}">Rename</button><button class="btn sm" data-exp-link="${id}" aria-label="Copy link to ${nm}">Copy link</button><button class="btn sm" data-run-export="${id}" aria-label="Export run record for ${nm} as JSON">Export</button><button class="btn sm dng" data-exp-del="${id}" aria-label="Delete ${nm}">Delete</button></div></li>`;
 }
 function renderExp() {
+  const typing = EXP.rename && $('#expName'), typed = typing && { text: typing.value, from: typing.selectionStart, to: typing.selectionEnd }; // an analysis can finish, and redraw this list, while a name is being typed
   const el = $('#expMain'); if (!el) return; const airports = [...new Set(S.runs.map(r => r.focus))];
   if (EXP.filter !== 'all' && !airports.includes(EXP.filter)) EXP.filter = 'all';
   const shown = [...S.runs].reverse().filter(r => EXP.filter === 'all' || r.focus === EXP.filter), picked = S.runs.filter(r => EXP.pick.has(r.id));
@@ -174,7 +175,7 @@ function renderExp() {
   if (!S.runs.length) { setHTML(el, `${head}<div class="exp-empty"><p>Nothing saved yet. Set up a disruption in the What-if lab and choose <b>Save experiment</b>, or save a tested response from Impact.</p><button class="btn pri" data-exp-go="lab">Open the What-if lab</button></div>`); return; }
   setHTML(el, `${head}<div class="row exp-tools"><label>Airport <select data-exp-filter aria-label="Show experiments at"><option value="all">All (${S.runs.length})</option>${airports.map(id => `<option value="${esc(id)}"${EXP.filter === id ? ' selected' : ''}>${esc(id)} (${S.runs.filter(r => r.focus === id).length})</option>`).join('')}</select></label><span class="sp"></span><button class="btn sm" data-export="json">Export all (JSON)</button><button class="btn sm" data-export="csv">Export all (CSV)</button><button class="btn sm dng" data-exp-clear>Delete all…</button></div>
   <ul class="exp-list">${shown.map(expCardHTML).join('')}</ul><h3 id="expCmpH" tabindex="-1">Compare${picked.length ? ` (${picked.length} ticked)` : ''}</h3>${expCompareHTML(picked)}`);
-  if (EXP.rename) { const i = $('#expName'); if (i && document.activeElement !== i) { i.focus(); i.select(); } }
+  if (EXP.rename) { const i = $('#expName'); if (i && i !== typing) { i.focus(); if (typed) { i.value = typed.text; i.setSelectionRange(typed.from, typed.to); } else i.select(); } }
   if (picked.length > 1) drawRunChart($('#expChart'), picked, EXP.chart);
 }
 const expFocus = (attr, id) => $$(`[${attr}]`).find(b => b.getAttribute(attr) === id)?.focus();

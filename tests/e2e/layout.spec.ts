@@ -14,7 +14,7 @@ for (const [width, height, name] of [[320, 640, "small phone"], [375, 812, "phon
       const box = await frame.locator("#tScrub").boundingBox();
       if (box) expect(box.y + box.height, `${tab} playback`).toBeLessThanOrEqual(height);
     }
-    for (const path of ["/", "/methods", "/research"]) {
+    for (const path of ["/", "/methods", "/research", "/about"]) {
       await page.goto(path);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBe(0);
     }

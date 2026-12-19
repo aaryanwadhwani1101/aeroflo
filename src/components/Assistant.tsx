@@ -3,7 +3,7 @@ import { ArrowUp, Check, Plane, X } from "lucide-react";
 import { GROQ_API_KEYS_URL, isLocalDevelopment, VERCEL_ENVIRONMENT_SETTINGS_URL } from "../data/setup";
 import type { AiReply, ScenarioProposal } from "../types";
 
-interface Message { role: "user" | "assistant"; text: string; reply?: AiReply }
+interface Message { role: "user" | "assistant"; text: string; reply?: AiReply; about?: string } // about: the airport and scenario on screen when it was asked
 interface ProposalHandoffState { key: string; status: "pending" | "loaded" | "error"; message: string }
 interface Props {
   configured: boolean;
@@ -42,12 +42,13 @@ export function Assistant({ configured, providerState, context, focusAirport, sc
     const message = text.trim();
     if (!message || busy || !configured) return;
     setInput(""); setError(null); setFailed(null); setBusy(true);
+    const about = `${focusAirport} · ${scenarioName ?? "no scenario"}`; // the answer keeps this label if the airport changes later
     setMessages(previous => [...previous, { role: "user", text: message }]);
     try {
       const response = await fetch("/api/assistant", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message, context }) });
       const data = await response.json().catch(() => null); // a gateway error page is not JSON
       if (!response.ok || !data || typeof data.answer !== "string") throw new Error(data?.error ?? "The assistant did not answer. The map and simulation still work. Try again in a moment.");
-      setMessages(previous => [...previous, { role: "assistant", text: data.answer, reply: data as AiReply }]);
+      setMessages(previous => [...previous, { role: "assistant", text: data.answer, reply: data as AiReply, about }]);
       onProviderChange("working");
     } catch (cause) { setError(cause instanceof TypeError ? "AeroFlo could not reach its server. Check your connection and try again." : cause instanceof Error ? cause.message : "The AI request failed."); setFailed(message); onProviderChange("error"); }
     finally { setBusy(false); }
@@ -103,6 +104,7 @@ export function Assistant({ configured, providerState, context, focusAirport, sc
             <div className={`assistant-bubble ${message.role === "user" ? "user-bubble" : ""}`}>
               <p>{message.text}</p>
               {message.reply && <>
+                {message.reply.measuredResult && <div className="answer-list measured-result"><strong>Measured in the simulation</strong><span>{message.reply.measuredResult}</span></div>}
                 <div className="answer-meta"><span>Source</span>{message.reply.source}</div>
                 {message.reply.evidence.length > 0 && <div className="answer-list"><strong>Data used</strong>{message.reply.evidence.map((item, i) => <span key={i}>{item}</span>)}</div>}
                 {message.reply.assumptions.length > 0 && <div className="answer-list"><strong>Assumptions</strong>{message.reply.assumptions.map((item, i) => <span key={i}>{item}</span>)}</div>}
@@ -130,7 +132,7 @@ export function Assistant({ configured, providerState, context, focusAirport, sc
                 <div className="uncertain-note">AI summary · uncertain model estimate · not operational guidance.</div>
               </>}
             </div>
-            {message.reply && <div className="assistant-response-foot">Based on the visible map and model context</div>}
+            {message.reply && <div className="assistant-response-foot">Based on {message.about} in the synthetic model</div>}
           </div>
         </div>)}
         {busy && <div className="assistant-turn assistant-turn-assistant"><div className="assistant-avatar" aria-hidden="true">A</div><div className="assistant-bubble assistant-thinking"><span/><span/><span/><em>Reviewing the map…</em></div></div>}

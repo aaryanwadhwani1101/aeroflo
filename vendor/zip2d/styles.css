@@ -374,3 +374,12 @@ body.embedded #toasts{top:14px}
 .guided h2:focus{outline:none}
 @media (max-width:700px){.guided-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 button.link{min-height:24px}
+/* legend: airports, flights and scenario markers */
+.wxkey2 i.ap{width:12px;height:12px;border-radius:50%;margin:2px 5px 0}
+.wxkey2 i.ap.foc{background:#3ddc97;box-shadow:0 0 0 2px var(--panel,#0b121b),0 0 0 4px #5aa9ff}
+.wxkey2 i.ap.sel{background:none;border:1.5px dashed #eef2f7}
+.wxkey2 i.ap.dots{width:22px;height:8px;margin:4px 0 0;border-radius:0;background:radial-gradient(circle at 4px 4px,#3ddc97 3px,transparent 3.5px),radial-gradient(circle at 11px 4px,#f5b942 3px,transparent 3.5px),radial-gradient(circle at 18px 4px,#ff4d5e 3px,transparent 3.5px)}
+.wxkey2 i.pl{height:10px;background:linear-gradient(90deg,#e6eefb 33%,#f5b942 33% 66%,#b18cff 66%);clip-path:polygon(0 0,27% 50%,0 100%,0 0,33% 0,60% 50%,33% 100%,33% 0,66% 0,93% 50%,66% 100%,66% 0)}
+.wxkey2 i.rp{height:0;border-top:2px dashed #ff8a3d;margin-top:8px}
+.wxkey2 i.ou{width:12px;height:12px;border-radius:50%;border:1.5px dashed #ff4d5e;margin:2px 5px 0}
+.wxkey2 i.hzp{background:radial-gradient(closest-side,rgba(177,140,255,.75),rgba(177,140,255,.05))}

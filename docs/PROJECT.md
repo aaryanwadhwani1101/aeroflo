@@ -4,9 +4,9 @@
 
 Live site: [aeroflo.vercel.app](https://aeroflo.vercel.app) · Results: [/research](https://aeroflo.vercel.app/research) · Assumptions: [/methods](https://aeroflo.vercel.app/methods)
 
-> Everything is synthetic except the runway layouts. AeroFlo has not been validated against real operations and is not for operational use.
+> Everything is synthetic except the runway layouts. In a [first check against public records](validation/README.md), its delays did not match real ones. It is not for operational use.
 
-Text in **[brackets]** is for the author to fill in. Nothing in this document has been guessed on the author's behalf.
+Text in **[brackets]** is for the author to fill in, and so are the blanks in [`src/data/about.ts`](../src/data/about.ts), which the [About page](https://aeroflo.vercel.app/about) shows. Nothing in this document has been guessed on the author's behalf.
 
 ## What it does
 
@@ -41,6 +41,7 @@ These are standard research habits, not new methods. **[Optional: how your proje
 | Saved experiments, records and links | Storage, comparison rules, exports | [`experiments.js`](../vendor/zip2d/experiments.js), [`records.js`](../vendor/zip2d/records.js) |
 | Portal and pages | React and TypeScript around the simulator | [`src/`](../src/) |
 | Server | Small Node.js API for the assistant and voice. It holds the keys | [`server/`](../server/) |
+| Background worker | Runs the long calculations away from the page, with a fallback for browsers without workers | [`jobs.js`](../vendor/zip2d/jobs.js) |
 | Studies | Scripts that run the same simulator without a browser | [`scripts/`](../scripts/) |
 
 The studies and the website run the same simulation code, so a published number can be reproduced in the app.
@@ -72,6 +73,7 @@ All of these describe the model, not real airports. They come from the published
 - Of the 37 choices, 20 consistently improved the score on unseen traffic, 15 gave mixed results and 2 made it worse.
 - 29 of the 56 choices were kept in fewer than three-quarters of the assumption sets, so about half of the recommendations depend on unreviewed assumptions.
 - 11 of 48 hypothesis checks were supported.
+- In a first check against real departures at JFK and LAX, 0 of 10 tests passed, 7 failed and 3 had too few days to judge. On ordinary days the model gives about 2 and 1 minutes of average delay, where about 23 and 22 were observed. See the [validation report](validation/README.md).
 - 12 of the 56 cases have so little delay to begin with that a percentage would mislead, so none is shown.
 
 ## Limitations
@@ -80,6 +82,7 @@ All of these describe the model, not real airports. They come from the published
 - The score weights and verdict rules are the project's own choices.
 - The ground delay program is simplified and often scores worse than doing nothing. That may be a flaw in the model rather than a finding.
 - Each study case uses one severity and one start time.
+- Delay minutes are too low on ordinary days, so they can compare setups inside the model but can't predict delay at a real airport.
 - Airports are not ranked against each other, because their synthetic inputs differ.
 
 ## Reproduce an experiment
@@ -94,12 +97,14 @@ npm run dev            # http://127.0.0.1:5173
 npm test               # unit tests, including checks that published results match the code
 npm run benchmark      # about a minute
 npm run sensitivity    # several minutes
+npm run validate -- --download   # the check against public records; downloads about 130 MB
+npm run soak           # the 15-minute long-session test
 ```
 
 ## What comes next
 
 1. Have someone who works in aviation operations review the assumptions.
-2. Compare hourly rates and delay patterns with public data. See the [external validation plan](VALIDATION_PLAN.md).
+2. Give the model a realistic start to the day, then repeat the check against public data with more months. See the [external validation plan](VALIDATION_PLAN.md).
 3. Vary severity and timing in the studies.
 4. Improve the ground delay program model, then rerun everything.
 
@@ -134,4 +139,4 @@ From the commit history:
 | 8 Dec 2026 | Reproducible runs, first benchmark, Methods page |
 | 9 Dec 2026 | Hypotheses written down, then the first sensitivity study |
 | 13 Dec 2026 | Eight detailed airports from one profile source |
-| 19 Dec 2026 | Selection separated from evaluation, results published on the site |
+| 19 Dec 2026 | Selection separated from evaluation, results published on the site, first check against public records, [long-session fixes](PERFORMANCE.md) |

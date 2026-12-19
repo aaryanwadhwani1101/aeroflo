@@ -39,10 +39,11 @@ function wxAloft(lon, lat, h) {
 }
 
 /* ---------- haze layer (same 0.5-degree grid as the sector layer: 118 x 52, lon -125..-66, lat 50..24) ---------- */
+const WX_REFRESH_MS = 200; // the rain and cloud picture drifts slowly, so five new pictures a second look continuous
 const WXN = { cv: null, d: null, cc: null, cd: null, key: '', at: 0 };
 function wxNetImage(t) {
   const fw = S.sim.fx.wx, key = Object.keys(fw).map(k => k + (fw[k].sev * fw[k].f).toFixed(1)).join(), now = performance.now();
-  if (WXN.cv && WXN.key === key && now - WXN.at < 90) return WXN.cv; // refresh ~11x/s so everything keeps drifting even at 1x or paused
+  if (WXN.cv && WXN.key === key && now - WXN.at < WX_REFRESH_MS) return WXN.cv; // keeps drifting even at 1x or paused
   const ph = now / 1000 * 0.45, GW = 118, GH = 52;
   if (!WXN.cv) { for (const [c, d] of [['cv', 'd'], ['cc', 'cd']]) { WXN[c] = document.createElement('canvas'); WXN[c].width = GW; WXN[c].height = GH; WXN[d] = WXN[c].getContext('2d').createImageData(GW, GH); } }
   WXN.key = key; WXN.at = now; const d = WXN.d.data, cd = WXN.cd.data, h = t / 60, bl = wxBlobs(h, fw), snow = Object.values(fw).some(w => w.type === 'Snow / ice');
@@ -57,7 +58,6 @@ function wxNetImage(t) {
   }
   WXN.cv.getContext('2d').putImageData(WXN.d, 0, 0); WXN.cc.getContext('2d').putImageData(WXN.cd, 0, 0); return WXN.cv;
 }
-const wxCloudImage = t => { wxNetImage(t); return WXN.cc; };
 
 /* ---------- per-airport conditions (synthetic) ---------- */
 function wxAirport(id, t) {
@@ -153,12 +153,13 @@ function wxAirportXw(a, x, y, r, tt) { // wind arrow blowing onto the airport; a
 
 // Station model, as on a METAR plot: circle filled by sky cover, wind barb pointing to where the wind comes FROM
 // (half barb = 5 kt, full = 10, flag = 50), flight-category color, temperature, and a weather symbol (rain / snow / fog / T-storm).
+const wxShowStation = (a, tt) => NYAP.has(a.id) || a.id === S.sel || wxAirport(a.id, tt).cat !== 'VFR';
+const wxStationR = (a, r) => r + (NYAP.has(a.id) ? 5.5 : 4.5); // radius of the station circle
 function wxStation(a, x, y, r, tt) {
   const ny = NYAP.has(a.id), w = wxAirport(a.id, tt);
-  if (!(ny || a.id === S.sel || w.cat !== 'VFR')) return;
-  const col = CAT_COL[w.cat], R = ny ? 7.5 : 5.5, cover = w.ceil < 800 ? 1 : w.ceil < 2500 ? 0.75 : w.ceil < 6000 ? 0.5 : w.ceil < 9000 ? 0.25 : 0;
+  const col = CAT_COL[w.cat], cover = w.ceil < 800 ? 1 : w.ceil < 2500 ? 0.75 : w.ceil < 6000 ? 0.5 : w.ceil < 9000 ? 0.25 : 0;
   ctx.save(); ctx.translate(x, y); ctx.lineWidth = 1.4; ctx.strokeStyle = col; ctx.fillStyle = 'rgba(8,12,18,.88)';
-  const rr = r + R + 2; ctx.beginPath(); ctx.arc(0, 0, rr, 0, 7); ctx.fill(); ctx.stroke();
+  const rr = wxStationR(a, r); ctx.beginPath(); ctx.arc(0, 0, rr, 0, 7); ctx.fill(); ctx.stroke();
   ctx.fillStyle = col; if (cover >= 1) { ctx.beginPath(); ctx.arc(0, 0, rr - 2, 0, 7); ctx.fill(); }
   else if (cover > 0) { ctx.beginPath(); ctx.moveTo(0, 0); const a0 = -Math.PI / 2; ctx.arc(0, 0, rr - 2, a0, a0 + cover * 2 * Math.PI); ctx.closePath(); ctx.fill(); }
   // wind barb

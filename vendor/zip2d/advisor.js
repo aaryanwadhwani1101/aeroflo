@@ -324,22 +324,9 @@ if (typeof module !== 'undefined') module.exports = { advPlan, advEvaluate };
 
 /* ---------- background runner (browser) ---------- */
 // Loaded right after engine.js (see scripts/build-zip2d.mjs), so this state exists before the map starts.
-const ADV = { cache: new Map(), job: null, pending: new Map(), showHow: false, lastSent: '', first: false, nEval: ADV_EVAL_DEFAULT, said: '', msPerDay: 25 };
-/* Everything about a setup that changes a result. Custom scenarios carry their definition, so editing or re-importing
-   one under the same id cannot reuse an old result. */
-const stackKey = stack => JSON.stringify(stack.map(s => [s.sid, s.p, s.start, s.dur, s.restore || 0, SCEN[s.sid] && SCEN[s.sid].custom ? SCEN[s.sid].staticEvents : 0]));
-const versionKey = () => `v${MODEL.version}|p${PROFILE_VERSION}|m${ADV_METHOD.version}`;
+const ADV = { cache: new Map(), job: null, pending: new Map(), showHow: false, lastSent: '', first: false, nEval: ADV_EVAL_DEFAULT, said: '' };
 // The cache key covers everything that changes the result: airport, setup, evaluation sample size and all versions.
 function advKey(stack) { return `${FOC}|n${ADV.nEval}|${versionKey()}|${stackKey(stack)}`; }
-/* One simulated day, remembered by airport, versions, setup, response and seed. Changing the number of evaluation seeds
-   or comparing airports then re-uses the days already simulated. Same inputs always give the same result. */
-const DAYS = new Map();
-function advDay(stack, on, seed) {
-  const k = `${FOC}|${versionKey()}|${seed}|${JSON.stringify(on)}|${stackKey(stack)}`; let r = DAYS.get(k);
-  if (!r) { const t0 = performance.now(); r = runHeadless(advCfg(stack, on), HORIZON, seed).result; ADV.msPerDay += 0.1 * (performance.now() - t0 - ADV.msPerDay); DAYS.set(k, r); if (DAYS.size > 6000) DAYS.delete(DAYS.keys().next().value); }
-  return r;
-}
-const ADV_TICK_MS = 30; // longest stretch of simulation between chances for the page to respond
 /* Returns the finished advice for a stack, or its progress; queues the work if needed. */
 function advise(stack) {
   if (!stack || !stack.length) return { status: 'none' };
@@ -348,26 +335,29 @@ function advise(stack) {
   if (ADV.job && ADV.job.key === key) return { status: 'running', key, done: ADV.job.done, total: ADV.job.total, phase: ADV.job.phase, n: ADV.job.n };
   ADV.pending.delete(key); ADV.pending.set(key, { stack: JSON.parse(JSON.stringify(stack)), n: ADV.nEval, foc: FOC }); // newest request runs first
   while (ADV.pending.size > 3) ADV.pending.delete(ADV.pending.keys().next().value);
-  if (!ADV.job) setTimeout(advNextJob, 0);
+  if (!ADV.wake) { ADV.wake = true; setTimeout(() => { ADV.wake = false; advNextJob(); }, 0); }
   return { status: 'running', key, done: 0, total: advTotal(ADV.nEval), phase: 1, n: ADV.nEval };
 }
-const advTotal = n => 1 + MITS.length + 5 + ADV_VAL_N * (1 + ADV_CANDIDATES) + 2 * n;
+/* Whether anything on screen, or an experiment saved before its analysis finished, still needs this result. */
+const advWanted = key => [S.applied.stack, S.cfg.stack].some(st => st.length && advKey(st) === key) || S.runs.some(r => !r.advice && r.focus === FOC && r.cfg.stack.length && advKey(r.cfg.stack) === key);
+/* Start the newest request. One analysis runs at a time, in the simulation worker (jobs.js). */
 function advNextJob() {
-  // A request waiting since before an airport switch would be simulated at the new airport and filed under the old one.
+  // A request from before an airport switch is dropped: its setup belongs to the old airport.
   for (const [key, q] of ADV.pending) if (q.foc !== FOC) ADV.pending.delete(key);
+  if (ADV.job && (ADV.job.foc !== FOC || (ADV.pending.size && !advWanted(ADV.job.key)))) { simCancel(ADV.job.call); ADV.job = null; }
   if (ADV.job || !ADV.pending.size) return;
   const key = [...ADV.pending.keys()].pop(), { stack, n } = ADV.pending.get(key); ADV.pending.delete(key);
+  for (const k of [...ADV.pending.keys()]) if (!advWanted(k)) ADV.pending.delete(k); // setups that were edited away
   if (ADV.cache.has(key)) return advNextJob();
-  const plan = advPlan(n);
-  ADV.job = { key, stack, n, foc: FOC, plan, step: plan.next(), phase: 1, done: 0, total: advTotal(n) };
-  setTimeout(advTick, 0);
+  const job = ADV.job = { key, stack, n, foc: FOC, phase: 1, done: 0, total: advTotal(n) };
+  job.call = simRun({ kind: 'advice', airports: [FOC], stack, n }, msg => advReport(job, msg));
 }
 /* Stop the running analysis and everything queued. Each one is marked cancelled, so nothing restarts by itself;
    the user can run it again. */
 function advCancel() {
   const stop = [...ADV.pending].map(([key, q]) => ({ key, ...q })); if (ADV.job) stop.push(ADV.job);
   if (!stop.length) return;
-  ADV.job = null; ADV.pending.clear();
+  if (ADV.job) simCancel(ADV.job.call); ADV.job = null; ADV.pending.clear();
   for (const x of stop) ADV.cache.set(x.key, { status: 'cancelled', key: x.key, stack: x.stack, n: x.n });
   advChanged();
 }
@@ -377,21 +367,15 @@ const advDesign = n => ({ model: { name: MODEL.name, version: MODEL.version, dat
   seeds: { selection: [ADV_SELECT_SEED], validation: advValidationSeeds(), evaluation: advEvalSeeds(n) },
   weights: { hold: ADV_W.hold, diversion: ADV_W.diversion, missing: ADV_W.missing },
   rules: { meaningfulChange: { shareOfBaseline: ADV_W.helps, atLeastWeightedMin: ADV_W.helpsMin }, smallBaselineBelow: ADV_SMALL_BASE, verdict: { ...ADV_RULES }, limitedSampleBelow: ADV_LIMITED_N } });
-function advTick() {
-  const job = ADV.job; if (!job) return;
-  if (job.foc !== FOC) { ADV.job = null; advChanged(); return advNextJob(); } // focus airport changed: results would be wrong
-  try {
-    const t0 = performance.now();
-    while (!job.step.done && performance.now() - t0 < ADV_TICK_MS) { const q = job.step.value; job.phase = q.phase; job.step = job.plan.next(advDay(job.stack, q.on, q.seed)); job.done++; if (!job.step.done) job.total = job.step.value.total; }
-    if (!job.step.done) { advChanged(); setTimeout(advTick, 0); return; }
-    const { runs, ...plan } = job.step.value;
-    ADV.cache.set(job.key, { status: 'done', key: job.key, stack: job.stack, focus: job.foc, seed: ADV_SELECT_SEED, nEval: job.n, ...advDesign(job.n), ...plan });
+/* Progress, the finished plan or an error from the worker. A report for anything but the current job is ignored. */
+function advReport(job, msg) {
+  if (ADV.job !== job || job.foc !== FOC) return;
+  if (msg.error) { ADV.job = null; ADV.cache.set(job.key, { status: 'error', key: job.key, stack: job.stack, message: msg.error }); }
+  else if (msg.result) {
+    ADV.job = null; ADV.cache.set(job.key, { status: 'done', key: job.key, stack: job.stack, focus: job.foc, seed: ADV_SELECT_SEED, nEval: job.n, ...advDesign(job.n), ...msg.result });
     while (ADV.cache.size > 24) ADV.cache.delete(ADV.cache.keys().next().value);
-    ADV.job = null; advChanged(); advNextJob();
-  } catch (err) {
-    ADV.job = null; ADV.cache.set(job.key, { status: 'error', key: job.key, stack: job.stack, message: String(err && err.message || err).slice(0, 200) });
-    advChanged(); advNextJob();
-  }
+  } else Object.assign(job, { phase: msg.phase, done: msg.done, total: msg.total });
+  advChanged(); if (msg.result || msg.error) sendSnapshot(); advNextJob();
 }
 
 /* ---------- number formats ---------- */
@@ -581,7 +565,7 @@ function advDetailsHTML(a) {
   <p class="muted">${ADV_LIMITS}</p></details>`;
 }
 const ADV_RULES_TXT = `A change counts as meaningful on a seed if it is at least ${Math.round(ADV_W.helps * 100)}% of the no-response score and at least ${ADV_W.helpsMin} ${SCORE_UNIT}. "${ADV_CLASSES.improved}" needs a meaningful median reduction, at least ${ADV_RULES.improvedShare * 100}% of seeds improved and at most ${ADV_RULES.worsenedShareMax * 100}% worse. "${ADV_CLASSES.worsened}" needs only a meaningful median increase. "${ADV_CLASSES.none}" means the median change is not meaningful and at least half of the seeds barely changed. Fewer than ${ADV_RULES.minSeeds} usable seeds is "${ADV_CLASSES.insufficient}". Everything else is "${ADV_CLASSES.mixed}". These cut-offs are design choices.`;
-const ADV_LIMITS = `Synthetic model ${MODEL.version} (${MODEL.date}), advisor method ${ADV_METHOD.version}, airport profiles ${PROFILE_VERSION}. Traffic, schedules and outcomes are generated, not observed, and the model has not been validated against real operations. Responses are simplified capacity effects. This is a research and teaching comparison, not operational advice.`;
+const ADV_LIMITS = `Synthetic model ${MODEL.version} (${MODEL.date}), advisor method ${ADV_METHOD.version}, airport profiles ${PROFILE_VERSION}. Traffic, schedules and outcomes are generated, not observed. In a first check against public records, the model's delays did not match real ones. Responses are simplified capacity effects. This is a research and teaching comparison, not operational advice.`;
 const ADV_HOW = `<b>1. Selection.</b> Each response, a few pairs and start times are screened on seed ${ADV_SELECT_SEED} by disruption score = minutes of departure delay at the focus airport + waiting at origin airports + ${ADV_W.hold} × airborne holding + ${ADV_W.diversion} min per diversion + ${ADV_W.missing} min per flight that no longer operates by 14:00. <b>2. Validation.</b> The best ${ADV_CANDIDATES} are compared with no response on seeds ${seedRange(advValidationSeeds())}, and one of them, or no response, is chosen. <b>3. Evaluation.</b> The choice is fixed and run on untouched seeds (default ${ADV_EVAL_DEFAULT}, from ${ADV_EVAL_START}); that is the result shown. ${ADV_RULES_TXT}`;
 
 /* The recommendation card, used in Impact and in the lab (where `lab` switches the buttons to "use this"). */
@@ -664,46 +648,39 @@ if (typeof document !== 'undefined') {
   });
 }
 
-/* ---------- cross-airport comparison (browser runner) ----------
-   Short bursts of simulated days per tick: switch the airfield, run, switch back, so the live map never sees another
-   airport. Cached by mode, setup, response, airports, seeds and versions; cancellable. */
+/* ---------- cross-airport comparison (on the page) ----------
+   Runs in the simulation worker (jobs.js), so the live map never sees another airport. Cached by mode, setup, response,
+   airports, seeds and versions; cancellable. */
 const CMP = { open: false, mode: 'same', pick: new Set(DETAILED_IDS), cache: new Map(), job: null, last: {} };
 const cmpMode = a => a.candidate ? CMP.mode : 'own'; // without a candidate there is no response to carry over
 const cmpKey = (a, ids, mode) => `${a.key}|${mode}|${mode === 'same' ? a.candidate.on.map(x => x.join('@')).join('+') : ''}|${ids.join(',')}`;
-const cmpDays = (mode, airports, n) => airports * (mode === 'same' ? 2 * n : advTotal(n));
-/* The steps for one airport, as a generator of simulated days (like advPlan). */
-function* cmpSteps(mode, on, seeds) {
-  if (mode === 'own') return { plan: yield* advPlan(seeds.length) };
-  const pairs = []; for (const seed of seeds) pairs.push({ seed, base: yield { on: [], seed }, r: yield { on, seed } });
-  return { pairs, on };
-}
 function cmpStart(a) {
   const ids = DETAILED_IDS.filter(id => CMP.pick.has(id)), mode = cmpMode(a); if (!ids.length || a.status !== 'done') return;
   const key = cmpKey(a, ids, mode); CMP.last[mode] = key;
   if (CMP.cache.has(key) && CMP.cache.get(key).status === 'done') return cmpChanged();
   if (CMP.job) cmpCancel();
-  CMP.job = { key, mode, a, ids, seeds: advEvalSeeds(a.nEval), at: 0, steps: null, rows: [], done: 0, total: cmpDays(mode, ids.length, a.nEval) };
-  CMP.cache.set(key, { status: 'running', key }); setTimeout(cmpTick, 0); cmpChanged();
+  const job = CMP.job = { key, mode, a, ids, seeds: advEvalSeeds(a.nEval), at: 0, done: 0, total: cmpDays(mode, ids.length, a.nEval) };
+  CMP.cache.set(key, { status: 'running', key });
+  job.call = simRun({ kind: 'compare', airports: ids, mode, on: mode === 'same' ? a.candidate.on : null, stack: a.stack, n: a.nEval }, msg => cmpReport(job, msg));
+  advSay(`Comparing airports: ${ids[0]}, 1 of ${ids.length}.`); cmpChanged();
 }
-function cmpTick() {
-  const job = CMP.job; if (!job) return;
-  const home = FOC, id = job.ids[job.at];
-  try {
-    applyAirfield(id);
-    if (!job.steps) { const t = advTemplateFor(job.a.stack, id); Object.assign(job, { tpl: t, steps: cmpSteps(job.mode, job.mode === 'same' ? job.a.candidate.on : null, job.seeds) }); job.step = job.steps.next(); advSay(`Comparing airports: ${id}, ${job.at + 1} of ${job.ids.length}.`); }
-    const t0 = performance.now();
-    while (!job.step.done && performance.now() - t0 < ADV_TICK_MS) { const q = job.step.value; job.step = job.steps.next(advDay(job.tpl.stack, q.on, q.seed)); job.done++; }
-    if (job.step.done) { job.rows.push(advCompareSummary(id, { ...job.step.value, changes: job.tpl.changes, stack: job.tpl.stack })); job.steps = null; job.at++; job.done = cmpDays(job.mode, job.at, job.seeds.length); }
-  } catch (err) { applyAirfield(home); CMP.cache.set(job.key, { status: 'error', key: job.key, message: String(err && err.message || err).slice(0, 200) }); CMP.job = null; advSay('The airport comparison failed.'); cmpChanged(); return; }
-  finally { if (FOC !== home) applyAirfield(home); }
-  if (job.at >= job.ids.length) {
-    CMP.cache.set(job.key, { status: 'done', key: job.key, mode: job.mode, response: job.mode === 'same' ? { label: job.a.candidate.label, on: job.a.candidate.on, chosenAt: job.a.focus } : null, home: job.a.focus, seeds: job.seeds, design: advDesign(job.a.nEval), stack: job.a.stack, rows: job.rows });
+function cmpReport(job, msg) {
+  if (CMP.job !== job) return;
+  if (msg.error) { CMP.cache.set(job.key, { status: 'error', key: job.key, message: msg.error }); CMP.job = null; advSay('The airport comparison failed.'); }
+  else if (msg.result) {
+    CMP.cache.set(job.key, { status: 'done', key: job.key, mode: job.mode, response: job.mode === 'same' ? { label: job.a.candidate.label, on: job.a.candidate.on, chosenAt: job.a.focus } : null, home: job.a.focus, seeds: job.seeds, design: advDesign(job.a.nEval), stack: job.a.stack, rows: msg.result });
     while (CMP.cache.size > 12) CMP.cache.delete(CMP.cache.keys().next().value);
-    CMP.job = null; advSay(`Airport comparison finished for ${job.ids.length} airport${job.ids.length === 1 ? '' : 's'}.`); cmpChanged(); return;
-  }
-  cmpChanged(); setTimeout(cmpTick, 0);
+    CMP.job = null; advSay(`Airport comparison finished for ${job.ids.length} airport${job.ids.length === 1 ? '' : 's'}.`);
+  } else { if (msg.at !== job.at) advSay(`Comparing airports: ${job.ids[msg.at]}, ${msg.at + 1} of ${job.ids.length}.`); Object.assign(job, { at: msg.at, done: msg.done }); }
+  cmpChanged();
 }
-function cmpCancel() { const job = CMP.job; if (!job) return; CMP.job = null; CMP.cache.set(job.key, { status: 'cancelled', key: job.key }); advSay('Airport comparison cancelled.'); cmpChanged(); }
+function cmpCancel() { const job = CMP.job; if (!job) return; simCancel(job.call); CMP.job = null; CMP.cache.set(job.key, { status: 'cancelled', key: job.key }); advSay('Airport comparison cancelled.'); cmpChanged(); }
+/* The airport, scenario or sample size changed, so the comparison being calculated is no longer the one on screen:
+   stop it. Returns true if there was one. Replaying the same scenario with a response keeps it going. */
+function cmpDropStale() {
+  const job = CMP.job; if (!job || job.a.key === advKey(S.applied.stack)) return false;
+  simCancel(job.call); CMP.job = null; CMP.cache.delete(job.key); return true;
+}
 function cmpChanged() { if (S.view === 'alr' || S.view === 'deg') document.querySelectorAll('[data-cmp-slot]').forEach(cmpPaint); }
 /* The comparison shown for the current setup and mode, if there is one. Results for another airport or setup never match. */
 function cmpShown(a) { const k = CMP.last[cmpMode(a)]; return k && k.startsWith(a.key + '|') ? CMP.cache.get(k) : null; }
@@ -721,7 +698,7 @@ function cmpHTML(a, res, job) {
   const what = mode === 'same' ? `Runs <b>${scen}</b> with <b>${esc(a.candidate.label)}</b>, which was selected at <b>${esc(a.focus)}</b> and is not re-chosen elsewhere.` : `Runs <b>${scen}</b> and repeats the whole search at each airport: screening on seed ${ADV_SELECT_SEED}, validation on seeds ${seedRange(advValidationSeeds())}, then evaluation.`;
   const intro = `<p class="adv-sub">${what}</p><ul class="cmp-facts"><li><b>Shared:</b> scenario type, severity and timing, ${mode === 'same' ? 'response and its start time, ' : ''}evaluation seeds ${seeds}, model ${MODEL.version}, score weights.</li><li><b>From each airport's profile:</b> hourly rate, runways, flows, runway-closure losses, neighbours and alternates.</li><li>Different profiles can give different outcomes, and the model does not hold them equal. This is not a ranking of airports.</li></ul>`;
   const boxes = DETAILED_IDS.map(id => `<label class="cmp-pick"><input type="checkbox" data-cmp-pick="${id}" ${CMP.pick.has(id) ? 'checked' : ''}> ${id}</label>`).join('');
-  const secs = Math.max(1, Math.round(cmpDays(mode, CMP.pick.size, n) * (ADV.msPerDay + 1) / 1000));
+  const secs = Math.max(1, Math.round(cmpDays(mode, CMP.pick.size, n) * (JOBS.msPerDay + 1) / 1000));
   const controls = `<fieldset class="cmp-modes"><legend>What to compare</legend>${modes}</fieldset>${intro}<div class="cmp-picks" role="group" aria-label="Airports to compare">${boxes}</div><div class="row cmp-go"><button class="btn sm pri" data-cmp-run ${job || !CMP.pick.size ? 'disabled' : ''}>Compare ${CMP.pick.size} airport${CMP.pick.size === 1 ? '' : 's'}</button><span class="muted">about ${secs} s on this device</span></div>`;
   let body = '';
   if (job) body = `<div class="adv-run"><span data-cmp-count>${cmpCount(job)}</span><progress data-cmp-progress data-key="${esc(job.key)}" value="${job.done}" max="${job.total}" aria-label="Comparison progress"></progress><button class="btn sm" data-cmp-cancel>Cancel</button></div>`;

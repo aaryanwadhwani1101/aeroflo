@@ -19,7 +19,7 @@ type Zip2DSnapshot = {
   visibleCount: number; returnedCount: number; positionedCount: number;
   aircraft: ZipAircraft[]; altitudeAvailability: string;
   activeScenario: Array<{ id: string; name: string; startMinute: number; durationMinutes: number; restorationMinutes: number }>;
-  assumptions: string[]; responseRanking?: ResponseRanking; focusAirport?: string; receivedAt: number;
+  assumptions: string[]; responseRanking?: ResponseRanking; analysisStatus?: string; focusAirport?: string; receivedAt: number;
 };
 type ResponseRanking = Array<{ response: string; selectionSeedChange: number; selectionSeedChangePct: number | null; verdict: string; recommended: boolean; tradeoffs: string[]; benefits?: string[];
   evaluation?: { seeds: number; verdict: string; decision: string; exploratory: boolean; noResponseScore: number; medianChange: number; medianChangePct: number | null; improved: number; worsened: number; unchanged: number; limitedSample: boolean; scoreWeights: string } | null }>;
@@ -130,6 +130,7 @@ export function Portal() {
   voiceRef.current ??= createAlertVoice({ useServerVoice: () => serverVoiceRef.current, isMuted: () => mutedRef.current });
   const zipFrameRef = useRef<HTMLIFrameElement>(null);
   const zipFrameReadyRef = useRef(false);
+  const focusRef = useRef<FocusAirport>(sharedFocus ?? "JFK"); // the selected airport, readable inside the message listener
   // Phones: everything except the airport and the four views lives in a menu that opens from the top bar.
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null), guideButtonRef = useRef<HTMLButtonElement>(null);
@@ -196,9 +197,13 @@ export function Portal() {
         return;
       }
       if (event.data?.type === "airspace-zip-focus-changed" && FOCUS_AIRPORTS.includes(event.data.id)) {
+        if (event.data.id !== focusRef.current) { focusRef.current = event.data.id; clearAirportState(); }
         setFocusAirport(event.data.id);
         return;
       }
+      // Results name the airport they belong to. One still on its way from the previous airport is ignored.
+      const belongsTo = event.data?.type === "airspace-zip-snapshot" ? event.data.focusAirport : ["airspace-zip-advice", "airspace-zip-scenario"].includes(event.data?.type) ? event.data.focus : focusRef.current;
+      if (belongsTo !== focusRef.current) return;
       if (event.data?.type === "airspace-zip-advice" && ["none", "running", "done", "cancelled", "error"].includes(event.data.status)) {
         const best = event.data.best;
         const ok = best && typeof best.name === "string" && RECOMMEND.includes(best.recommend) && Number.isFinite(best.change) && isCount(best.improved) && isCount(best.n) && best.n > 0;
@@ -286,11 +291,15 @@ export function Portal() {
     setMenuOpen(false);
     zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-guide" }, window.location.origin);
   }
+  /* The map starts fresh at a new airport, so nothing from the old one (scenario, result, alerts, flights, the assistant's
+     data) may stay next to the new name. */
+  function clearAirportState() {
+    setScenarioNames([]); setScenarioIds([]); setScenarioSetup(null); setAdvice({ status: "none", best: null });
+    setSnapshot(null); setSelectedId(null); setAlerts({ critical: 0, warning: 0, total: 0 }); voiceRef.current?.stop();
+  }
   function chooseFocusAirport(id: FocusAirport) {
     if (id === focusAirport) return;
-    setFocusAirport(id); setLinkNotice(null); setLinkState("idle");
-    // The map starts fresh at a new airport, so never show the old scenario or its result next to the new name.
-    setScenarioNames([]); setScenarioIds([]); setScenarioSetup(null); setAdvice({ status: "none", best: null });
+    focusRef.current = id; setFocusAirport(id); setLinkNotice(null); setLinkState("idle"); clearAirportState();
     zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-set-focus", id }, window.location.origin);
   }
   function chooseLocation(place: Place) {
@@ -343,7 +352,7 @@ export function Portal() {
     mapView: snapshot?.mapView ?? zipView, modelMinute: snapshot?.currentMinute ?? null,
     altitudeAvailability: snapshot?.altitudeAvailability ?? "not modeled by the ZIP simulation engine",
     activeScenario: snapshot?.activeScenario ?? [], assumptions: snapshot?.assumptions ?? [],
-    responseRanking: snapshot?.responseRanking ?? [],
+    analysisStatus: snapshot?.analysisStatus ?? null, responseRanking: snapshot?.responseRanking ?? [],
     aircraft: snapshot?.aircraft.slice(0, 30) ?? [],
   };
   const updatedAt = snapshot?.receivedAt ? new Date(snapshot.receivedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "Waiting for map data";

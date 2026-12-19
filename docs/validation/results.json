@@ -1,0 +1,627 @@
+{
+ "meta": {
+  "title": "Does AeroFlo's departure delay behave like observed departure delay at JFK and LAX?",
+  "generated": "2026-12-19",
+  "model": {
+   "name": "AeroFlo ZIP 2D network model",
+   "version": "2.0.0",
+   "date": "2026-12-08",
+   "aircraft": 720,
+   "focusShare": 0.15,
+   "assumptions": {
+    "capacityScale": 1,
+    "warmupMin": 240,
+    "lossScale": 1,
+    "focusCapScale": 1,
+    "rwyLossScale": 1,
+    "metroScale": 1,
+    "holdLimit": 55,
+    "divertHold": 20,
+    "backupComms": 0.5,
+    "manualProc": 0.55,
+    "rwycfgWx": 0.7,
+    "rwycfgRwy": 0.85,
+    "spacingCap": 0.92,
+    "gdpRate": 0.97,
+    "gdpMaxHold": 180
+   },
+   "warmupMin": 240
+  },
+  "profileVersion": "1.0.0",
+  "fingerprint": {
+   "files": [
+    "vendor/zip2d/profiles.js",
+    "vendor/zip2d/data.js",
+    "vendor/zip2d/engine.js",
+    "vendor/zip2d/advisor.js",
+    "scripts/study.mjs",
+    "scripts/validate.mjs",
+    "scripts/validation-lib.mjs",
+    "research/validation-protocol.json",
+    "research/faa-capacity-profiles.json"
+   ],
+   "hash": "87c143d379b6d1a4"
+  },
+  "protocolSha256": "ff9d1e51cdc09bcc82cf6e173b8b11b1bb57e6f93591b61b9be9b41cb6498ff0",
+  "periods": {
+   "calibration": [
+    "2024-06",
+    "2024-07"
+   ],
+   "heldOut": [
+    "2025-06",
+    "2025-07"
+   ]
+  },
+  "sources": [
+   {
+    "file": "asos-JFK-2024-06.csv",
+    "bytes": 53825,
+    "sha256": "f9c62d171b453a8db5267f83b22382a83daf5baff58f659886b1a241a445050a"
+   },
+   {
+    "file": "asos-JFK-2024-07.csv",
+    "bytes": 59357,
+    "sha256": "b2907103f0ef86239f84e6a78909659dac0d929e2d0f482806fea61853fe2e69"
+   },
+   {
+    "file": "asos-JFK-2025-06.csv",
+    "bytes": 53700,
+    "sha256": "226c1d6919db0acfc028c2ebf9c31c00af28146f121a256dbf74dbe5ad927ce2"
+   },
+   {
+    "file": "asos-JFK-2025-07.csv",
+    "bytes": 56162,
+    "sha256": "3a5969e78810363b4b4a0506bcca1dc92a8d55a16662faa06c1f77309e8fa4de"
+   },
+   {
+    "file": "asos-LAX-2024-06.csv",
+    "bytes": 50634,
+    "sha256": "36a15797c0f93ae26c367c9697fec337f223ad8cc6dfa23ce82e13e311c8ee0c"
+   },
+   {
+    "file": "asos-LAX-2024-07.csv",
+    "bytes": 55887,
+    "sha256": "91ee8def548b9541bf831b049ce1058bceed937c8fc4be00743bf66c67cddfea"
+   },
+   {
+    "file": "asos-LAX-2025-06.csv",
+    "bytes": 49533,
+    "sha256": "63b553a35068bdabdd57aaa08a4ef7e0cf46adf9160e08871abc1e2d5cfdb97a"
+   },
+   {
+    "file": "asos-LAX-2025-07.csv",
+    "bytes": 52936,
+    "sha256": "3585a31e1c0d4d1ecd8da0e7c0169678558c255c957bdba73f1cd140184f60e9"
+   },
+   {
+    "file": "bts-2024-06.zip",
+    "bytes": 31226761,
+    "sha256": "4f329439fd6892aaf89b32908191b2a007e70f775e2551181a22e704ef28a0ab"
+   },
+   {
+    "file": "bts-2024-07.zip",
+    "bytes": 34427174,
+    "sha256": "4d992fee134137b3fa43094d7e8cf4a8e6feaa6a422cffb4063f1ed6c7f3f731"
+   },
+   {
+    "file": "bts-2025-06.zip",
+    "bytes": 31131411,
+    "sha256": "087b75e4e059516ca1181e58955d062f341933adb2706e5b2404ed10c9ecbdc6"
+   },
+   {
+    "file": "bts-2025-07.zip",
+    "bytes": 32208704,
+    "sha256": "74309a3a734d5104b4c212390c06eb3acacff15124b9cea49ba7d69a609a0d19"
+   }
+  ]
+ },
+ "results": {
+  "JFK": {
+   "unimpededTaxiOut": 15,
+   "days": {
+    "calibration": {
+     "ordinary": 42,
+     "adverse": 5,
+     "excluded": 14
+    },
+    "heldOut": {
+     "ordinary": 37,
+     "adverse": 9,
+     "excluded": 15
+    }
+   },
+   "hourlyRate": {
+    "model": 88,
+    "visual": [
+     84,
+     93
+    ],
+    "marginal": [
+     85,
+     86
+    ],
+    "instrument": [
+     74,
+     84
+    ],
+    "modelWeatherLoss": {
+     "thunderstorms": 0.42,
+     "lowVisibility": 0.315
+    }
+   },
+   "modelDeparturesPerDay": 195.65,
+   "observedDeparturesPerDay": 112.41803,
+   "observed": {
+    "calibration": {
+     "ordinary": {
+      "days": 42,
+      "flights": 5161,
+      "mean": 24.95078,
+      "p95": 96,
+      "late15": 0.38617,
+      "hourly": [
+       24.98638,
+       22.20082,
+       22.0348,
+       23.81263,
+       25.01867,
+       35.02513
+      ]
+     },
+     "adverse": {
+      "days": 5,
+      "flights": 622,
+      "mean": 33.54341,
+      "p95": 105,
+      "late15": 0.55627,
+      "hourly": [
+       32.81169,
+       37.11806,
+       33.43636,
+       29.99115,
+       28.18824,
+       40.02817
+      ]
+     }
+    },
+    "heldOut": {
+     "ordinary": {
+      "days": 37,
+      "flights": 3643,
+      "mean": 22.72852,
+      "p95": 81,
+      "late15": 0.4134,
+      "hourly": [
+       23.66989,
+       20.98124,
+       16.61151,
+       22.72333,
+       24.17418,
+       26.05736
+      ]
+     },
+     "adverse": {
+      "days": 9,
+      "flights": 876,
+      "mean": 27.2637,
+      "p95": 87,
+      "late15": 0.55936,
+      "hourly": [
+       32.66364,
+       28.8494,
+       21,
+       20.74057,
+       23.06557,
+       36.44565
+      ]
+     }
+    }
+   },
+   "gateDelayOnly": {
+    "heldOutOrdinary": 12.07247,
+    "heldOutAdverse": 10.871
+   },
+   "cancelledShare": {
+    "ordinary": 0.01059,
+    "adverse": 0.0068
+   },
+   "model": {
+    "ordinary": {
+     "flights": 3913,
+     "mean": 2.31904,
+     "p95": 10.02073,
+     "late15": 0.01073,
+     "hourly": [
+      1.84001,
+      1.01411,
+      3.88705,
+      3.27001,
+      1.91477,
+      1.2109
+     ]
+    },
+    "adverse": {
+     "flights": 14235,
+     "mean": 16.33225,
+     "p95": 49.0384,
+     "late15": 0.4281,
+     "hourly": [
+      3.38365,
+      4.8303,
+      15.88879,
+      29.40652,
+      25.58316,
+      17.46737
+     ]
+    }
+   },
+   "calibration": {
+    "offset": 22.63175,
+    "severity": 0.3,
+    "fit": [
+     {
+      "severity": 0.3,
+      "n": 5,
+      "mae": 21.27158,
+      "bias": -6.20168
+     },
+     {
+      "severity": 0.5,
+      "n": 5,
+      "mae": 23.90924,
+      "bias": -1.45595
+     },
+     {
+      "severity": 0.7,
+      "n": 5,
+      "mae": 25.74677,
+      "bias": 2.75823
+     },
+     {
+      "severity": 0.9,
+      "n": 5,
+      "mae": 28.97753,
+      "bias": 10.43607
+     },
+     {
+      "severity": 1,
+      "n": 5,
+      "mae": 31.02579,
+      "bias": 15.66761
+     }
+    ]
+   },
+   "heldOutError": {
+    "ordinaryDays": {
+     "uncalibrated": {
+      "n": 37,
+      "mae": 20.48904,
+      "bias": -20.48904
+     },
+     "offset": {
+      "n": 37,
+      "mae": 6.2338,
+      "bias": 2.14271
+     },
+     "simple": {
+      "n": 37,
+      "mae": 6.2338,
+      "bias": 2.14271
+     }
+    },
+    "adverseDays": {
+     "uncalibrated": {
+      "n": 9,
+      "mae": 13.31808,
+      "bias": -11.0268
+     },
+     "offset": {
+      "n": 9,
+      "mae": 13.72137,
+      "bias": 11.60495
+     },
+     "offsetAndSeverity": {
+      "n": 9,
+      "mae": 8.6519,
+      "bias": 0.58194
+     },
+     "simple": {
+      "n": 9,
+      "mae": 10.77071,
+      "bias": 6.10212
+     }
+    }
+   },
+   "marks": [
+    {
+     "id": "V1",
+     "result": "fail",
+     "modeled": 2.31904,
+     "observed": 22.72852,
+     "ratio": 0.10203
+    },
+    {
+     "id": "V2",
+     "result": "fail",
+     "modeled": 0.01073,
+     "observed": 0.4134,
+     "difference": -0.40266
+    },
+    {
+     "id": "V3",
+     "result": "fail",
+     "correlation": -0.65475,
+     "modeledPeakHour": 10,
+     "observedPeakHour": 13
+    },
+    {
+     "id": "V4",
+     "result": "fail",
+     "modeledIncrease": 14.01322,
+     "observedIncrease": 4.53518,
+     "ratio": 3.08989
+    },
+    {
+     "id": "V5",
+     "result": "not enough data",
+     "modelError": 8.6519,
+     "simpleError": 10.77071
+    }
+   ]
+  },
+  "LAX": {
+   "unimpededTaxiOut": 12,
+   "days": {
+    "calibration": {
+     "ordinary": 19,
+     "adverse": 11,
+     "excluded": 31
+    },
+    "heldOut": {
+     "ordinary": 19,
+     "adverse": 2,
+     "excluded": 40
+    }
+   },
+   "hourlyRate": {
+    "model": 160,
+    "visual": [
+     167,
+     176
+    ],
+    "marginal": [
+     147,
+     153
+    ],
+    "instrument": [
+     133,
+     143
+    ],
+    "modelWeatherLoss": {
+     "thunderstorms": 0.42,
+     "lowVisibility": 0.315
+    }
+   },
+   "modelDeparturesPerDay": 214.85,
+   "observedDeparturesPerDay": 218.09836,
+   "observed": {
+    "calibration": {
+     "ordinary": {
+      "days": 19,
+      "flights": 4162,
+      "mean": 25.17852,
+      "p95": 107,
+      "late15": 0.36016,
+      "hourly": [
+       23.02239,
+       24.43201,
+       23.39647,
+       30.37762,
+       26.46085,
+       25.98055
+      ]
+     },
+     "adverse": {
+      "days": 11,
+      "flights": 2400,
+      "mean": 26.91458,
+      "p95": 112,
+      "late15": 0.46042,
+      "hourly": [
+       22.83819,
+       29.1732,
+       25.59654,
+       28.69369,
+       26.21514,
+       30.9153
+      ]
+     }
+    },
+    "heldOut": {
+     "ordinary": {
+      "days": 19,
+      "flights": 4097,
+      "mean": 22.38687,
+      "p95": 98,
+      "late15": 0.30949,
+      "hourly": [
+       16.49511,
+       22.20787,
+       21.31655,
+       24.38811,
+       23.26452,
+       30.59397
+      ]
+     },
+     "adverse": {
+      "days": 2,
+      "flights": 428,
+      "mean": 23.40888,
+      "p95": 105,
+      "late15": 0.35514,
+      "hourly": [
+       18.01042,
+       14.56667,
+       22.08696,
+       32.46875,
+       42.65306,
+       21.45
+      ]
+     }
+    }
+   },
+   "gateDelayOnly": {
+    "heldOutOrdinary": 16.22797,
+    "heldOutAdverse": 16.50234
+   },
+   "cancelledShare": {
+    "ordinary": 0.00943,
+    "adverse": 0.00233
+   },
+   "model": {
+    "ordinary": {
+     "flights": 4297,
+     "mean": 0.66,
+     "p95": 1.77125,
+     "late15": 0,
+     "hourly": [
+      0.54189,
+      0.57445,
+      0.88982,
+      0.57856,
+      0.61278,
+      0.61609
+     ]
+    },
+    "adverse": {
+     "flights": 3450,
+     "mean": 2.10187,
+     "p95": 11.83482,
+     "late15": 0.02899,
+     "hourly": [
+      0.59673,
+      0.81314,
+      5.42737,
+      1.95384,
+      0.81559,
+      0.79375
+     ]
+    }
+   },
+   "calibration": {
+    "offset": 24.51852,
+    "severity": 0.9,
+    "fit": [
+     {
+      "severity": 0.3,
+      "n": 11,
+      "mae": 7.47189,
+      "bias": -1.48668
+     },
+     {
+      "severity": 0.5,
+      "n": 11,
+      "mae": 7.42715,
+      "bias": -1.21686
+     },
+     {
+      "severity": 0.7,
+      "n": 11,
+      "mae": 7.29879,
+      "bias": -0.56392
+     },
+     {
+      "severity": 0.9,
+      "n": 11,
+      "mae": 7.00148,
+      "bias": 0.88095
+     },
+     {
+      "severity": 1,
+      "n": 11,
+      "mae": 7.12097,
+      "bias": 2.65097
+     }
+    ]
+   },
+   "heldOutError": {
+    "ordinaryDays": {
+     "uncalibrated": {
+      "n": 19,
+      "mae": 21.70701,
+      "bias": -21.70701
+     },
+     "offset": {
+      "n": 19,
+      "mae": 4.97717,
+      "bias": 2.81151
+     },
+     "simple": {
+      "n": 19,
+      "mae": 4.97717,
+      "bias": 2.81151
+     }
+    },
+    "adverseDays": {
+     "uncalibrated": {
+      "n": 2,
+      "mae": 21.20278,
+      "bias": -21.20278
+     },
+     "offset": {
+      "n": 2,
+      "mae": 7.50256,
+      "bias": 3.31573
+     },
+     "offsetAndSeverity": {
+      "n": 2,
+      "mae": 7.61893,
+      "bias": 5.14491
+     },
+     "simple": {
+      "n": 2,
+      "mae": 7.43732,
+      "bias": 3.60997
+     }
+    }
+   },
+   "marks": [
+    {
+     "id": "V1",
+     "result": "fail",
+     "modeled": 0.66,
+     "observed": 22.38687,
+     "ratio": 0.02948
+    },
+    {
+     "id": "V2",
+     "result": "fail",
+     "modeled": 0,
+     "observed": 0.30949,
+     "difference": -0.30949
+    },
+    {
+     "id": "V3",
+     "result": "fail",
+     "correlation": -0.00114,
+     "modeledPeakHour": 10,
+     "observedPeakHour": 13
+    },
+    {
+     "id": "V4",
+     "result": "not enough data",
+     "modeledIncrease": 1.44187,
+     "observedIncrease": 1.02201,
+     "ratio": 1.41081
+    },
+    {
+     "id": "V5",
+     "result": "not enough data",
+     "modelError": 7.61893,
+     "simpleError": 7.43732
+    }
+   ]
+  }
+ }
+}

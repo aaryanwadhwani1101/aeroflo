@@ -12,5 +12,6 @@ await Promise.all([
     copy(`docs/benchmark/airports.${ext}`, `benchmark/airports.${ext}`), copy(`docs/research/airports.${ext}`, `sensitivity/airports.${ext}`),
     ...airports.flatMap(id => [copy(`docs/benchmark/${id}/results.${ext}`, `benchmark/${id}.${ext}`), copy(`docs/research/${id}/sensitivity.${ext}`, `sensitivity/${id}.${ext}`)]),
   ]),
+  copy("docs/validation/results.json", "validation/results.json"), copy("docs/validation/days.csv", "validation/days.csv"), copy("research/validation-protocol.json", "validation/protocol.json"),
   copy("research/assumptions.json", "assumptions.json"), copy("research/hypotheses.json", "hypotheses.json"),
 ]);

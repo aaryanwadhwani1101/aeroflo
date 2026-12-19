@@ -71,4 +71,5 @@ test("saved experiments, the guide and the research dashboard pass automated acc
   await sim(page, "(() => { for (const m of [null, 'gdp']) { const c = newCfg(); c.stack = [mkInst('weather')]; if (m) c.mit[m] = { on: true, at: 10, dur: 40 }; addRun('', c); } S.runs.forEach(r => EXP.pick.add(r.id)); renderExp(); return 1; })()");
   await check("experiments");
   await page.goto("/research"); await check("research");
+  await page.goto("/about"); await expect(page.locator("#found")).toBeVisible(); await check("about");
 });

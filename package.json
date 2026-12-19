@@ -9,11 +9,13 @@
     "prebuild": "node scripts/build-zip2d.mjs && node scripts/build-research.mjs",
     "build": "tsc -b && vite build",
     "preview": "node scripts/dev.mjs --preview",
-    "test": "node --test server/*.test.mjs src/data/*.test.mjs vendor/zip2d/*.test.mjs",
+    "test": "node --test server/*.test.mjs src/data/*.test.mjs vendor/zip2d/*.test.mjs scripts/*.test.mjs",
     "test:e2e": "playwright test",
     "typecheck": "tsc -b",
     "benchmark": "node scripts/benchmark.mjs",
-    "sensitivity": "node scripts/sensitivity.mjs"
+    "sensitivity": "node scripts/sensitivity.mjs",
+    "soak": "node scripts/soak.mjs",
+    "validate": "node scripts/validate.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",

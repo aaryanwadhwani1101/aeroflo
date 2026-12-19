@@ -375,6 +375,7 @@
 .research-details{margin:8px 0;border:1px solid #d6e3ee;border-radius:8px;background:#fff;padding:0 14px}
 .research-details summary{cursor:pointer;padding:10px 0;font-weight:600;color:#1d5f92}
 .research-details[open]{padding-bottom:10px}
+.research-details p:last-child{margin-bottom:4px}
 .research-files{display:inline-flex;flex-wrap:wrap;gap:12px}
 .research-files a{display:inline-flex;align-items:center;gap:4px;padding:3px 0}
 @media(max-width:700px){
@@ -428,3 +429,14 @@
 /* Tablets and landscape phones: the sidebar scrolls by itself, so the map and playback controls always fit the screen. */
 @media(min-width:561px){.portal{height:100vh;height:100dvh;min-height:0}}
 .hero-copy .hero-first{margin-top:18px}
+
+/* ---------- About page (shares the Methods page's look) ---------- */
+.about-lead{font-size:20px;line-height:1.5;color:#2b4254}
+.methods main a.button-primary{color:#06121d;text-decoration:none}
+.about h3{font-size:17px;margin:18px 0 6px}
+.about-timeline{list-style:none;padding:0;margin:14px 0}
+.about-timeline li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:8px 0;margin:0;border-top:1px solid #dde7ef}
+.about-timeline time{color:#4f6676;font-variant-numeric:tabular-nums}
+.about-todo{border:1px dashed #b58a1c;border-radius:8px;background:#fff9e8;color:#4a3800;padding:8px 12px;font-size:14px}
+@media(max-width:480px){.about-timeline li{grid-template-columns:1fr;gap:0}.about-lead{font-size:18px}}
+@media(max-width:820px){.about .methods-toc{display:none}} /* short page: start with the title on phones and tablets */

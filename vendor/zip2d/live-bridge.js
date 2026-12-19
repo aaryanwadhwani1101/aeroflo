@@ -100,12 +100,12 @@ addEventListener('message', event => {
     return;
   }
   if (event.data?.type === 'airspace-zip-select') {
-    const hit = LASTHIT.find(item => `zip2d-${item.f.id}` === event.data.id);
+    const hit = positionedFlights().find(item => `zip2d-${item.f.id}` === event.data.id);
     if (hit) { setView('net'); S.pick = hit.f; refreshPanels(true); }
     return;
   }
   if (event.data?.type === 'airspace-zip-focus-aircraft') {
-    const hit = LASTHIT.find(item => `zip2d-${item.f.id}` === event.data.id);
+    const hit = positionedFlights().find(item => `zip2d-${item.f.id}` === event.data.id);
     if (hit) { setView('net'); S.pick = hit.f; cam.x = hit.p[0]; cam.y = hit.p[1]; cam.s = Math.max(cam.s, 45); refreshPanels(true); }
     return;
   }
@@ -128,6 +128,13 @@ if (new URLSearchParams(location.search).get('mode') === 'demo') {
   $('#scenChip').textContent = 'SYNTHETIC TRAFFIC DEMO';
 }
 
+/* Every airborne flight with its position now, worked out from the simulation rather than from the last drawn map. */
+function positionedFlights() {
+  const sim = S.sim, tt = sim.t + Math.min(0.999, S.acc), out = [];
+  for (const f of sim.tails) if (f.st === 'enroute') { const p = acPos(f, tt); if (p) out.push({ f, p }); }
+  return out;
+}
+
 /* Publish a bounded, synthetic-only snapshot to the same-origin portal AI. */
 const zipMode = new URLSearchParams(location.search).get('mode');
 if (zipMode === 'demo' || zipMode === 'simulation') {
@@ -141,8 +148,10 @@ if (zipMode === 'demo' || zipMode === 'simulation') {
   };
   const makeSnapshot = () => {
     const sim = S.sim;
-    if (!sim || !Array.isArray(LASTHIT)) return;
-    const aircraft = LASTHIT.slice(0, 60).map(hit => {
+    if (!sim || document.hidden) return; // nobody is looking; sent again as soon as the page is shown
+    // On the map view, the flights on screen. The other views do not draw flights, so they report all of them.
+    const flights = S.view === 'net' && LASTHIT.length && sim.tails.includes(LASTHIT[0].f) ? LASTHIT : positionedFlights(), advice = advise(S.applied.stack);
+    const aircraft = flights.slice(0, 60).map(hit => {
       const f = hit.f, point = fromWorld(hit.p), origin = AP[f.from || f.o], destination = AP[f.d];
       const groundSpeedMs = origin && destination && Number.isFinite(f.dur) && f.dur > 0
         ? distNm(origin, destination) * 1852 / (f.dur * 60)
@@ -179,10 +188,11 @@ if (zipMode === 'demo' || zipMode === 'simulation') {
       selectedAirport: S.sel, // the airport card open on the map, which may not be the focus airport
       currentMinute: sim.t + Math.min(0.999, S.acc),
       activeScenario,
+      analysisStatus: advice.status,
       responseRanking: advForAssistant(),
-      visibleCount: LASTHIT.length,
+      visibleCount: flights.length,
       returnedCount: sim.tails.length,
-      positionedCount: LASTHIT.length,
+      positionedCount: flights.length,
       aircraft,
       altitudeAvailability: 'not modeled by the ZIP simulation engine',
       assumptions: [
@@ -193,5 +203,7 @@ if (zipMode === 'demo' || zipMode === 'simulation') {
       ],
     }, location.origin);
   };
+  sendSnapshot = makeSnapshot;
   setInterval(makeSnapshot, 1000);
+  document.addEventListener('visibilitychange', makeSnapshot);
 }

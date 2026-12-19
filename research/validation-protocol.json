@@ -1,0 +1,41 @@
+{
+  "title": "Does AeroFlo's departure delay behave like observed departure delay at JFK and LAX?",
+  "written": "2026-12-19, before any observed data was downloaded",
+  "scope": "Two airports, four months, departures scheduled 08:00-13:59 local time. This is a first check of realism. It cannot show that a response would help at a real airport.",
+  "airports": { "JFK": { "timeZone": "America/New_York" }, "LAX": { "timeZone": "America/Los_Angeles" } },
+  "periods": { "calibration": ["2024-06", "2024-07"], "heldOut": ["2025-06", "2025-07"] },
+  "sources": [
+    { "id": "bts", "name": "Reporting Carrier On-Time Performance, U.S. Bureau of Transportation Statistics", "url": "https://transtats.bts.gov/DatabaseInfo.asp?QO_VQ=EFD", "file": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_{year}_{month}.zip",
+      "fields": ["FlightDate", "Origin", "CRSDepTime", "DepDelayMinutes", "TaxiOut", "Cancelled"],
+      "limits": "Scheduled domestic passenger flights of the airlines that must report. International, cargo and private flights are missing, which is a large part of JFK and LAX. Delay is reported for every cause, including airline causes that AeroFlo does not model." },
+    { "id": "asos", "name": "Airport weather observations (METAR/ASOS), Iowa Environmental Mesonet, Iowa State University", "url": "https://mesonet.agron.iastate.edu/request/download.phtml", "fields": ["valid", "vsby", "skyc1-4", "skyl1-4", "wxcodes", "gust"],
+      "limits": "One station per airport, with little quality control. Storms along the route that miss the airport are not seen." }
+  ],
+  "measures": {
+    "observedDelay": "Departure delay in minutes (early counts as 0) plus taxi-out time above the airport's unimpeded taxi-out. Unimpeded means the 10th percentile of taxi-out in the calibration months. AeroFlo measures delay up to take-off, so the runway queue has to be included.",
+    "modelDelay": "Take-off minute minus scheduled minute. The simulation runs two hours past 14:00 so late flights are counted, with no change to the engine.",
+    "cancelled": "Cancelled flights have no delay and are left out of both. Their share is reported."
+  },
+  "dayTypes": {
+    "adverseHour": "Any observation in that hour with thunder, visibility under 3 statute miles, or a ceiling under 1,000 feet",
+    "adverseDay": "At least 2 adverse hours between 08:00 and 13:59",
+    "ordinaryDay": "Every observation has no thunder, visibility of at least 5 miles, a ceiling of at least 3,000 feet or none, and gusts under 25 knots",
+    "excluded": "All other days, and days with an hour that has no observation. Days are chosen by weather only, never by delay."
+  },
+  "model": {
+    "seeds": "3001-3020 for ordinary days. Each adverse day uses seeds 3001-3008.",
+    "ordinary": "No scenario",
+    "adverse": "The severe weather scenario at the airport only, from the first adverse hour to the last one observed that day. Type is Thunderstorms if thunder was reported, otherwise the low-visibility type. Severity cannot be observed, so it is the app's default, 0.7."
+  },
+  "calibration": { "offset": "One number per airport: observed minus modeled mean delay on ordinary days in the calibration months. It stands for everything AeroFlo leaves out.", "severity": "One severity per airport from 0.3, 0.5, 0.7, 0.9 and 1.0: the one with the lowest mean absolute error on adverse days in the calibration months, after the offset." },
+  "comparisons": ["uncalibrated model", "model with offset", "model with offset and severity", "simple baseline: the calibration months' mean for that day type, with no simulation"],
+  "minimumDays": 8,
+  "passMarks": [
+    { "id": "V1", "question": "Is the size of ordinary delay realistic without calibration?", "rule": "Uncalibrated mean delay is within 25% of the held-out mean on ordinary days" },
+    { "id": "V2", "question": "Is the share of late flights realistic without calibration?", "rule": "The share of departures delayed 15 minutes or more is within 10 percentage points on held-out ordinary days" },
+    { "id": "V3", "question": "Does delay rise and fall at the right time of day?", "rule": "Correlation of the six hourly means is at least 0.6 and the peak hour is within one hour, on held-out ordinary days" },
+    { "id": "V4", "question": "Does bad weather add about the right amount of delay?", "rule": "Modeled increase (adverse minus ordinary, uncalibrated) is between half and twice the observed increase in the held-out months" },
+    { "id": "V5", "question": "Is the simulation more useful than an average?", "rule": "On held-out adverse days, the model with offset and severity has a lower mean absolute error than the simple baseline" }
+  ],
+  "reporting": "Every mark is reported for both airports, pass or fail. A mark with fewer than the minimum number of days is reported as not enough data. The engine's numbers are not changed because of this study."
+}

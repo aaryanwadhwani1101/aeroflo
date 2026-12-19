@@ -30,21 +30,24 @@ const sevOf = (v, a, b, c) => v >= c ? 'crit' : v >= b ? 'warn' : v >= a ? 'watc
 const cloneCfg = c => JSON.parse(JSON.stringify(c, (k, v) => k.startsWith('_') ? undefined : v));
 
 /* ---------- sim lifecycle ---------- */
+let sendSnapshot = () => {}; // set in live-bridge.js: tells the portal (flight list, AI assistant) what is on screen now
 function playBtn() { const b = $('#bPlay'); b.textContent = S.playing ? '❚❚' : '▶'; b.setAttribute('aria-label', S.playing ? 'Pause' : 'Play'); }
 function newSim(cfg) {
   S.applied = cloneCfg(cfg); S.sim = new Sim(S.applied, { seed: SEED });
-  S.alerts = []; S.alertByKey = {}; S.alertVer++; S.incIdx = 0; S.lastIncAt = {}; S.tasks = []; S.taskKeys = {}; S.taskVer++; S.restored = {}; S.decisions = [];
-  S.acc = 0; S.playing = true; playBtn(); updateChip();
+  S.alerts = []; S.alertByKey = {}; S.alertVer++; S.incIdx = 0; S.lastIncAt = {}; S.tasks = []; S.taskKeys = {}; S.taskVer++; S.restored = {}; S.decisions = []; S.alertSel = null;
+  S.act = {}; S.seenSrc = {}; // outages seen in the last run, or at the last airport, must not create tasks in this one
+  S.acc = 0; S.playing = true; playBtn(); updateChip(); sendSnapshot();
 }
 function seek(t) {
   t = clamp(Math.round(t), 0, HORIZON - 1);
-  S.alerts = []; S.alertByKey = {}; S.incIdx = 0; S.lastIncAt = {}; S.tasks = []; S.taskKeys = {}; S.restored = {}; S.alertVer++; S.taskVer++;
+  S.alerts = []; S.alertByKey = {}; S.incIdx = 0; S.lastIncAt = {}; S.tasks = []; S.taskKeys = {}; S.restored = {}; S.act = {}; S.seenSrc = {}; S.alertVer++; S.taskVer++;
   S.sim = new Sim(S.applied, { seed: SEED });
   S.quietAlerts = true;
   try { while (S.sim.t < t) { S.sim.step(); onMinute(); } } finally { S.quietAlerts = false; }
   S.acc = 0;
 }
 function updateChip() {
+  if (cmpDropStale() && typeof toast === 'function') toast('The airport comparison was stopped, because the scenario changed.');
   const st = S.applied.stack, el = $('#scenChip');
   el.className = 'chip' + (st.length ? ' on' : '');
   el.innerHTML = st.length ? `Scenario: <b>${esc(st.map(s => SCEN[s.sid]?.name || s.sid).join(' + '))}</b>` : 'Baseline · no scenario';
@@ -66,7 +69,10 @@ function resetToStart() {
 $('#scenChip').addEventListener('click', () => { if (S.applied.stack.length) resetToStart(); });
 
 /* ---------- main loop ---------- */
-let last = performance.now(), lastPanel = 0;
+let last = performance.now(), lastPanel = 0, lastDraw = -1e9;
+/* In these views the map is only a dim background, so it is redrawn once a second instead of on every frame. Drawing it
+   at full speed there used most of the browser's time and made the panels feel slow. */
+const MAP_BEHIND = ['lab', 'deg', 'alr', 'exp'], MAP_BEHIND_MS = 1000;
 function frame(now) {
   const dt = Math.min(0.25, (now - last) / 1000); last = now;
   const sim = S.sim;
@@ -75,7 +81,7 @@ function frame(now) {
     while (S.acc >= 1 && sim.t < HORIZON && n++ < 40) { S.acc -= 1; sim.step(); onMinute(); }
     if (S.sim.t >= HORIZON) { seek(0); if (typeof toast === 'function') toast('Run complete. Restarting from the start.'); }
   }
-  zoomStep(); draw();
+  zoomStep(); if (!MAP_BEHIND.includes(S.view) || now - lastDraw > MAP_BEHIND_MS) { lastDraw = now; draw(); }
   if (now - lastPanel > 250) { lastPanel = now; refreshPanels(); drawTimeline(); }
   requestAnimationFrame(frame);
 }
@@ -89,6 +95,7 @@ function resize() {
   const L = $('#sfcL'), R = $('#sfcR'); if (L && R) { const inside = R.parentElement === L; if (innerWidth <= 820 && !inside) L.append(R); else if (innerWidth > 820 && inside) L.after(R); }
   DPR = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight;
   CV.width = W * DPR; CV.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  lastDraw = -1e9; // resizing clears the canvas
   const tl = $('#tlc'); const r = tl.parentElement.getBoundingClientRect(); tl.width = Math.max(10, r.width) * DPR; tl.height = Math.max(10, r.height) * DPR;
 }
 function freeArea() { // area not covered by side panels
@@ -104,24 +111,22 @@ function freeArea() { // area not covered by side panels
   const r = sidePanels && W > 820 ? (W > 1100 ? 368 : 306) : 0;
   return { cx: l + (W - l - r) / 2, cy: 58 + (H - 58 - 96) / 2, w: W - l - r, h: H - 154 };
 }
-function fitUS() { if (typeof ZM !== 'undefined') ZM.s = null; const a = freeArea(); cam.x = 23.2; cam.y = 13.4; cam.s = Math.max(0.5, Math.min(a.w / 47.5, a.h / 27.5)); }
+const usScale = () => { const a = freeArea(); return Math.max(0.5, Math.min(a.w / 47.5, a.h / 27.5)); };
+function fitUS() { if (typeof ZM !== 'undefined') ZM.s = null; cam.x = 23.2; cam.y = 13.4; cam.s = usScale(); }
 /* The focus airport and the area around it (in New York this also covers the metro neighbours). */
 function focusMetro() { if (typeof ZM !== 'undefined') ZM.s = null; const a = freeArea(); cam.x = AP[FOC].x; cam.y = AP[FOC].y; cam.s = Math.min(a.w / 7.5, a.h / 6.5); }
 function focusAp(id) { if (typeof ZM !== 'undefined') ZM.s = null; const a = freeArea(); cam.x = AP[id].x; cam.y = AP[id].y; cam.s = Math.max(cam.s, 40); }
 const w2s = (x, y) => { const a = freeArea(); return [(x - cam.x) * cam.s + a.cx, (y - cam.y) * cam.s + a.cy]; };
 const s2w = (px, py) => { const a = freeArea(); return [(px - a.cx) / cam.s + cam.x, (py - a.cy) / cam.s + cam.y]; };
-function traceBaseLand() {
-  ctx.beginPath();
+function traceBaseLand(g = ctx) {
+  g.beginPath();
   // Draw each contiguous state polygon. Michigan's disconnected peninsulas
   // and islands are restored as separate polygons by michigan.js.
   // This shared path drives land fill, borders, weather and sector clipping.
   for (const [, polygons] of US_STATES) for (const polygon of polygons) for (const ring of polygon) {
-    ring.forEach(([lon, lat], i) => { const [x, y] = w2s(lon2x(lon), lat2y(lat)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
-    ctx.closePath();
+    ring.forEach(([lon, lat], i) => { const [x, y] = w2s(lon2x(lon), lat2y(lat)); i ? g.lineTo(x, y) : g.moveTo(x, y); });
+    g.closePath();
   }
-}
-function traceWeatherLand() {
-  traceBaseLand();
 }
 let dragging = null, moved = 0;
 CV.addEventListener('pointerdown', e => { ZM.s = null; dragging = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y }; moved = 0; CV.setPointerCapture(e.pointerId); CV.classList.add('drag'); });
@@ -184,28 +189,39 @@ const sectorColor = p => p < 0.04 ? 'rgba(90,169,255,0.028)' : `rgba(${f0(245 + 
 
 /* ---------- network map ---------- */
 const SEC = { cv: document.createElement('canvas'), key: '' }; SEC.cv.width = 118; SEC.cv.height = 52; SEC.x = SEC.cv.getContext('2d');
-function drawNet() {
-  const sim = S.sim, tt = sim.t + Math.min(0.999, S.acc), fx = sim.fx;
-  const L = S.layers, P = sectorPressure(sim);
-  // Base land: detailed local state/coastline outlines in the landing preview,
-  // original schematic U.S. outline in the full network view.
-  traceBaseLand();
-  ctx.fillStyle = PREVIEW_MODE ? '#101d2a' : '#090d14'; ctx.fill('evenodd');
+/* Everything that hardly changes between frames (land, sector shading, borders, clouds and rain) is painted once on its
+   own canvas and then copied. It is repainted when the camera moves, or when the weather picture refreshes. */
+const GROUND = { cv: document.createElement('canvas'), key: '' }; GROUND.x = GROUND.cv.getContext('2d');
+function drawGround(sim, tt) {
+  const L = S.layers, a = freeArea(), haze = L.wx || L.cloud ? wxNetImage(tt) : null, cam3 = [cam.x, cam.y, cam.s, a.cx, a.cy, W, H, DPR].join();
+  const key = [cam3, FOC, haze ? WXN.at : Math.floor(performance.now() / WX_REFRESH_MS), L.sectors, L.wx, L.cloud, S.wxAmt].join('|');
+  if (GROUND.key === key) return GROUND.cv;
+  const moving = GROUND.cam !== cam3, g = GROUND.x; GROUND.key = key; GROUND.cam = cam3;
+  if (GROUND.cv.width !== CV.width || GROUND.cv.height !== CV.height) { GROUND.cv.width = CV.width; GROUND.cv.height = CV.height; }
+  g.setTransform(DPR, 0, 0, DPR, 0, 0); g.globalAlpha = 1; g.fillStyle = PREVIEW_MODE ? '#08121c' : '#05070b'; g.fillRect(0, 0, W, H);
+  traceBaseLand(g); g.fillStyle = PREVIEW_MODE ? '#101d2a' : '#090d14'; g.fill('evenodd');
+  const [x0, y0] = w2s(0, 0), [x1, y1] = w2s(lon2x(-66), lat2y(24)), image = cv => g.drawImage(cv, x0, y0, x1 - x0, y1 - y0);
+  g.save(); traceBaseLand(g); g.clip('evenodd'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = moving ? 'low' : 'high'; // finer smoothing once the map stands still
   if (L.sectors) {
-    const key = Object.values(P).map(v => v.toFixed(2)).join();
-    if (SEC.key !== key) { SEC.key = key; SEC.x.clearRect(0, 0, 118, 52); for (const c of SECTOR_CELLS.cells) { SEC.x.fillStyle = sectorColor(P[c.c]); SEC.x.fillRect(c.gx, 51 - c.gy, 1, 1); } }
-    ctx.save(); traceBaseLand(); ctx.clip('evenodd');
-    const [x0, y0] = w2s(0, 0), [x1, y1] = w2s(lon2x(-66), lat2y(24)); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(SEC.cv, x0, y0, x1 - x0, y1 - y0); ctx.restore();
-    ctx.strokeStyle = `rgba(138,150,168,${cam.s > 36 ? 0.07 : 0.16})`; ctx.lineWidth = 0.7; ctx.beginPath();
-    for (const e of SECTOR_CELLS.edges) { const [ax, ay] = w2s(e[0], e[1]), [bx, by] = w2s(e[2], e[3]); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); }
-    ctx.stroke();
+    const P = sectorPressure(sim), k = Object.values(P).map(v => v.toFixed(2)).join();
+    if (SEC.key !== k) { SEC.key = k; SEC.x.clearRect(0, 0, 118, 52); for (const c of SECTOR_CELLS.cells) { SEC.x.fillStyle = sectorColor(P[c.c]); SEC.x.fillRect(c.gx, 51 - c.gy, 1, 1); } }
+    image(SEC.cv);
   }
-  if (L.wx || L.cloud) { ctx.save(); traceWeatherLand(); ctx.clip('evenodd'); const [x0, y0] = w2s(0, 0), [x1, y1] = w2s(lon2x(-66), lat2y(24)); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.globalAlpha = S.wxAmt; if (L.cloud) ctx.drawImage(wxCloudImage(tt), x0, y0, x1 - x0, y1 - y0); if (L.wx) ctx.drawImage(wxNetImage(tt), x0, y0, x1 - x0, y1 - y0); ctx.restore(); }
+  if (haze) { g.globalAlpha = S.wxAmt; if (L.cloud) image(WXN.cc); if (L.wx) image(WXN.cv); }
+  g.restore();
+  if (L.sectors) {
+    g.strokeStyle = `rgba(138,150,168,${cam.s > 36 ? 0.07 : 0.16})`; g.lineWidth = 0.7; g.beginPath();
+    for (const e of SECTOR_CELLS.edges) { const [ax, ay] = w2s(e[0], e[1]), [bx, by] = w2s(e[2], e[3]); g.moveTo(ax, ay); g.lineTo(bx, by); }
+    g.stroke();
+  }
+  traceBaseLand(g); g.strokeStyle = PREVIEW_MODE ? '#435d73' : '#2a3446'; g.lineWidth = PREVIEW_MODE ? 1.35 : 1.2; g.stroke();
+  return GROUND.cv;
+}
+function drawNet() {
+  const sim = S.sim, tt = sim.t + Math.min(0.999, S.acc), fx = sim.fx, L = S.layers;
+  ctx.drawImage(drawGround(sim, tt), 0, 0, W, H);
   if (L.wind) wxDrawWind(tt);
   if (L.wx) wxDrawFront(tt);
-  traceBaseLand();
-  ctx.strokeStyle = PREVIEW_MODE ? '#435d73' : '#2a3446'; ctx.lineWidth = PREVIEW_MODE ? 1.35 : 1.2; ctx.stroke();
-  if (L.sectors && cam.s > 14) { ctx.fillStyle = 'rgba(138,150,168,.5)'; ctx.font = '500 10px Geist Mono,monospace'; ctx.textAlign = 'center'; for (const c of CENTERS) { const [x, y] = w2s(c.x, c.y); ctx.fillText(c.id, x, y); } }
   // weather disks
   for (const id in fx.wx) { const w = fx.wx[id], a = AP[id], [x, y] = w2s(a.x, a.y), r = (0.5 + 1.1 * w.sev) * cam.s; const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(177,140,255,${0.32 * w.f})`); g.addColorStop(1, 'rgba(177,140,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
   // routes (aggregated by pair)
@@ -242,21 +258,74 @@ function drawNet() {
     for (const id of sim.ids) { const hs = sim.A[id].h; hs.forEach((f, i) => { if (L.jfk && !NYAP.has(id) && !NYAP.has(f.from || f.o)) return; const a = AP[id], [cx, cy] = w2s(a.x, a.y), ang = tt * 0.25 + i * 0.9, r = 16 + (i % 3) * 4; drawPlane(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r, ang + Math.PI / 2, 8, tt - f.hold0 > 20 ? '#ff4d5e' : '#f5b942'); }); }
   }
   if (L.storm) wxDrawCells(tt);
-  // airports
+  drawAirports(sim, tt);
+  drawHover(flows, HIT, tt);
+}
+
+/* ---------- airports and their labels ----------
+   Labels are placed in order of importance: the focus airport, the selected one, its metro neighbours, airports in
+   trouble, then the rest. Each takes the first free side of its dot. A label with no free side is left out, and appears
+   when the map is zoomed in. */
+const LABEL_SIDES = [[1, 0], [-1, 0], [0, -1], [0, 1]];
+const hits2 = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+function labelRank(a, bad) {
+  if (a.id === FOC) return 100; if (a.id === S.sel) return 90; if (NYAP.has(a.id)) return 80;
+  return (bad > 0.2 ? 60 : a.detailed ? 50 : a.cap >= 70 ? 40 : 10) + a.cap / 1000;
+}
+/* What the scenario is doing at the focus airport, in a few words, for the line under its name. */
+function focusEffects(fx) {
+  const out = [], w = fx.wx[FOC], src = Object.keys(fx.src).filter(k => [FOC + '_TWR', FOC + '_GND'].includes(k.split('|')[0])).map(k => SRC_LABEL[k.split('|')[1]]);
+  if (w && w.f > 0.1) out.push(w.type); for (const r in fx.rwy[FOC] || {}) out.push(`Runway ${r} closed`);
+  if (src.length) out.push(`${src[0]} ${src.length > 1 ? 'and more ' : ''}out`); if (fx.cap[FOC] != null) out.push('Reduced capacity'); if (fx.taxi.size) out.push('Taxiway blocked');
+  return out.length > 2 ? [...out.slice(0, 2), `+${out.length - 2} more`] : out;
+}
+function drawAirports(sim, tt) {
+  const L = S.layers, taken = [], stations = [], list = [];
   for (const a of AIRPORTS) {
     const A = sim.A[a.id], [x, y] = w2s(a.x, a.y); if (x < -30 || y < -30 || x > W + 30 || y > H + 30) continue;
-    const bad = Math.max(1 - A.arrM, clamp(A.delay60 / 40, 0, 1)), col = bad > 0.5 ? '#ff4d5e' : bad > 0.2 ? '#f5b942' : '#3ddc97', r = a.id === FOC ? 7 : NYAP.has(a.id) ? 5.5 : 2.4 + a.cap / 45;
-    ctx.fillStyle = col; ctx.globalAlpha = a.id === FOC ? 1 : 0.85; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
-    if (L.xw) wxStation(a, x, y, r, tt);
-    if (a.id === FOC) { ctx.strokeStyle = '#5aa9ff'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(x, y, r + 4, 0, 7); ctx.stroke(); }
-    if (a.id === S.sel) { ctx.strokeStyle = '#eef2f7'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, r + 8, 0, 7); ctx.stroke(); }
-    if (PREVIEW_MODE && NYAP.has(a.id)) {
-      const labels = { EWR: [-8, -9, 'right'], LGA: [9, -8, 'left'], JFK: [10, 13, 'left'] };
-      const [dx, dy, align] = labels[a.id];
-      ctx.fillStyle = '#eef2f7'; ctx.font = '600 11px Geist,sans-serif'; ctx.textAlign = align; ctx.fillText(a.id, x + dx, y + dy);
-    } else if (L.labels && (NYAP.has(a.id) || a.id === S.sel || cam.s > 12 || a.cap >= 70)) { ctx.fillStyle = NYAP.has(a.id) ? '#eef2f7' : 'rgba(205,214,228,.7)'; ctx.font = `${NYAP.has(a.id) ? 600 : 500} ${a.id === FOC ? 12 : NYAP.has(a.id) ? 11.5 : 10}px Geist,sans-serif`; ctx.textAlign = 'left'; ctx.fillText(a.id, x + r + 6, y + 3.5); }
+    const bad = Math.max(1 - A.arrM, clamp(A.delay60 / 40, 0, 1));
+    list.push({ a, x, y, bad, rank: labelRank(a, bad), r: a.id === FOC ? 7 : NYAP.has(a.id) ? 5.5 : 2.4 + a.cap / 45 });
   }
-  drawHover(flows, HIT, tt);
+  list.sort((p, q) => q.rank - p.rank);
+  // Weather station symbols need room: one that would cover a more important one is left out until you zoom in.
+  if (L.xw) for (const p of list) p.station = wxShowStation(p.a, tt) && !stations.some(q => Math.hypot(q.x - p.x, q.y - p.y) < 44) && !!stations.push(p);
+  for (const p of [...list].reverse()) { // the most important are drawn last, on top
+    const { a, x, y, r } = p; ctx.fillStyle = p.bad > 0.5 ? '#ff4d5e' : p.bad > 0.2 ? '#f5b942' : '#3ddc97'; ctx.globalAlpha = a.id === FOC ? 1 : 0.85; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+    if (p.station) wxStation(a, x, y, r, tt);
+    const R = p.R = p.station ? wxStationR(a, r) : r;
+    if (a.id === FOC) { ctx.strokeStyle = '#5aa9ff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, R + 4, 0, 7); ctx.stroke(); }
+    if (a.id === S.sel && a.id !== FOC) { ctx.strokeStyle = '#eef2f7'; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.arc(x, y, R + 5, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+    taken.push({ id: a.id, box: p.station ? [x - R - 20, y - R - 10, x + R, y + R + 15] : [x - r, y - r, x + r, y + r] });
+  }
+  if (!L.labels) return;
+  // Kept on the function so a test can check that labels never overlap or leave the map.
+  const boxes = drawAirports.boxes = []; let effects = null; ctx.save(); ctx.lineJoin = 'round'; ctx.textBaseline = 'alphabetic';
+  for (const p of list) {
+    const { a, x, y } = p, foc = a.id === FOC, main = p.rank >= 80;
+    if (!main && p.rank < 40 && cam.s < 16) continue; // small airports only once there is room
+    // Metro neighbours too close to separate at this zoom are named next to the focus airport.
+    const near = foc ? list.filter(q => q !== p && NYAP.has(q.a.id) && Math.hypot(q.x - x, q.y - y) < 30) : []; for (const q of near) q.named = true;
+    if (p.named) continue;
+    const size = foc ? 12.5 : main ? 11.5 : 10.5; ctx.font = `${main ? 600 : 500} ${size}px Geist,sans-serif`;
+    const extra = near.length ? '  ' + near.map(q => q.a.id).join(' ') : '', w0 = ctx.measureText(a.id).width, w = w0 + (extra ? ctx.measureText(extra).width : 0), pad = foc ? 5 : 1, gap = p.R + (foc || a.id === S.sel ? 9 : 5);
+    let spot = null;
+    for (const [sx, sy] of LABEL_SIDES) {
+      const cx = x + sx * (gap + w / 2 + pad) , cy = y + sy * (gap + size / 2 + pad + (p.station && sy > 0 ? 12 : 0)), box = [cx - w / 2 - pad, cy - size / 2 - pad, cx + w / 2 + pad, cy + size / 2 + pad];
+      const inside = box[0] >= 4 && box[1] >= 4 && box[2] <= W - 4 && box[3] <= H - 4; if (!inside && x >= 0 && x <= W && y >= 0 && y <= H) continue;
+      const free = !boxes.some(b => hits2(b, box)) && !taken.some(t => t.id !== a.id && !near.some(q => q.a.id === t.id) && hits2(t.box, box));
+      if (free || (foc && !spot)) { spot = box; if (free) break; }
+    }
+    if (!spot) continue; boxes.push(spot);
+    const tx = spot[0] + pad, ty = spot[3] - pad - size * 0.14; ctx.textAlign = 'left';
+    if (foc) { ctx.fillStyle = 'rgba(14,42,78,.94)'; ctx.strokeStyle = '#5aa9ff'; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(spot[0], spot[1], spot[2] - spot[0], spot[3] - spot[1], 5); ctx.fill(); ctx.stroke(); effects = spot; }
+    else { ctx.strokeStyle = 'rgba(5,8,14,.85)'; ctx.lineWidth = 3; ctx.strokeText(a.id, tx, ty); }
+    ctx.fillStyle = main ? '#eef2f7' : 'rgba(214,222,235,.85)'; ctx.fillText(a.id, tx, ty); if (extra) { ctx.fillStyle = '#a9c8ee'; ctx.fillText(extra, tx + w0, ty); }
+  }
+  // what the scenario does at the focus airport
+  if (effects) { ctx.font = '600 10px Geist,sans-serif'; focusEffects(sim.fx).forEach((t, i) => { const tx = Math.max(4, Math.min(effects[0] + 1, W - 4 - ctx.measureText(t).width)), ty = effects[3] + 12 + i * 13; ctx.strokeStyle = 'rgba(5,8,14,.9)'; ctx.lineWidth = 3; ctx.strokeText(t, tx, ty); ctx.fillStyle = '#d9c8ff'; ctx.fillText(t, tx, ty); boxes.push([tx, ty - 10, tx + ctx.measureText(t).width, ty + 2]); }); }
+  // control-center names, only where nothing else is written
+  if (L.sectors && cam.s > 14) { ctx.fillStyle = 'rgba(138,150,168,.5)'; ctx.font = '500 10px Geist Mono,monospace'; ctx.textAlign = 'center'; for (const c of CENTERS) { const [x, y] = w2s(c.x, c.y), box = [x - 12, y - 10, x + 12, y + 3]; if (!boxes.some(b => hits2(b, box)) && !taken.some(t => hits2(t.box, box))) ctx.fillText(c.id, x, y); } }
+  ctx.restore();
 }
 
 /* ---------- hover: a flight's route appears only when you point at the flight (or its line) ---------- */
@@ -381,7 +450,7 @@ $('#spd').onclick = e => { const b = e.target.closest('button'); if (!b) return;
 
 /* ---------- navigation ---------- */
 function setView(v) {
-  S.view = v; $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.view === v)); $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  S.view = v; lastDraw = -1e9; $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.view === v)); $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   $('#zoomc').style.display = v === 'net' ? 'flex' : 'none'; if (v === 'net' && cam.s < 8.5) fitUS(); CV.style.cursor = v === 'sfc' ? 'default' : 'grab'; refreshPanels(true);
   try { history.replaceState(null, '', '#' + v); } catch (e) { }
   tellParent({ type: 'airspace-zip-view-changed', view: v });
