@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { askAssistant } from "./ai.mjs";
+import { askAssistant, unsourcedNumbers } from "./ai.mjs";
 import { handleApi } from "./index.mjs";
 
 function responseHarness() {
@@ -173,7 +173,7 @@ test("the assistant receives the simulated response ranking, sanitized, for 'wha
         mode: "simulation", view: "us", aircraft: [],
         responseRanking: [
           { response: "Activate backup communications", selectionSeedChange: -740, selectionSeedChangePct: -74, verdict: "helps", recommended: true, tradeoffs: [], benefits: ["the modeled risk index falls 29 points"],
-            evaluation: { seeds: 16, verdict: "Consistently improved in the tested simulations", decision: "Recommended in the model", exploratory: false, noResponseScore: 1000, medianChange: -520, medianChangePct: -52, improved: 15, worsened: 1, unchanged: 0, limitedSample: true, scoreWeights: "first in 27 of the 27 tested score-weight combinations" } },
+            evaluation: { seeds: 16, verdict: "Consistently improved in the tested simulations", decision: "Recommended in the model", exploratory: false, noResponseScore: 1000, withResponseScore: 490, interval95: [-700, -310], medianChange: -520, medianChangePct: -52, improved: 15, worsened: 1, unchanged: 0, limitedSample: true, scoreWeights: "first in 27 of the 27 tested score-weight combinations" } },
           { response: "x".repeat(500), selectionSeedChangePct: 99999, verdict: "<script>", recommended: "yes", tradeoffs: "not-an-array", evaluation: { seeds: -3, improved: 1.5, medianChangePct: "big", medianChange: 1e12, verdict: "v".repeat(500) } },
         ],
       },
@@ -184,13 +184,13 @@ test("the assistant receives the simulated response ranking, sanitized, for 'wha
     const input = JSON.parse(sent.messages.at(-1).content);
     const [best, junk] = input.currentMapContext.responseRanking;
     assert.deepEqual(best, { response: "Activate backup communications", selectionSeedChange: -740, selectionSeedChangePct: -74, verdict: "helps", recommended: true, tradeoffs: [], benefits: ["the modeled risk index falls 29 points"],
-      evaluation: { seeds: 16, verdict: "Consistently improved in the tested simulations", decision: "Recommended in the model", exploratory: false, noResponseScore: 1000, medianChange: -520, medianChangePct: -52, improved: 15, worsened: 1, unchanged: 0, limitedSample: true, scoreWeights: "first in 27 of the 27 tested score-weight combinations" } });
+      evaluation: { seeds: 16, verdict: "Consistently improved in the tested simulations", decision: "Recommended in the model", exploratory: false, noResponseScore: 1000, withResponseScore: 490, interval95: [-700, -310], medianChange: -520, medianChangePct: -52, improved: 15, worsened: 1, unchanged: 0, limitedSample: true, scoreWeights: "first in 27 of the 27 tested score-weight combinations" } });
     assert.match(prompt, /selection seed|selectionSeedChangePct/);
     assert.equal(junk.response.length, 120);
     assert.equal(junk.selectionSeedChangePct, 1000);
     assert.equal(junk.selectionSeedChange, null);
     assert.match(prompt, /no response is recommended/);
-    assert.deepEqual(junk.evaluation, { seeds: null, verdict: "v".repeat(80), decision: "", exploratory: false, noResponseScore: null, medianChange: 1e7, medianChangePct: null, improved: null, worsened: null, unchanged: null, limitedSample: false, scoreWeights: "" });
+    assert.deepEqual(junk.evaluation, { seeds: null, verdict: "v".repeat(80), decision: "", exploratory: false, noResponseScore: null, withResponseScore: null, interval95: null, medianChange: 1e7, medianChangePct: null, improved: null, worsened: null, unchanged: null, limitedSample: false, scoreWeights: "" });
     assert.equal(junk.verdict, "none");
     assert.equal(junk.recommended, false);
     assert.deepEqual(junk.tradeoffs, []);
@@ -198,4 +198,38 @@ test("the assistant receives the simulated response ranking, sanitized, for 'wha
     if (oldGroqKey === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = oldGroqKey;
     globalThis.fetch = oldFetch;
   }
+});
+
+test("numbers that were not in the supplied data are found, and names and times are not mistaken for them", () => {
+  const supplied = JSON.stringify({ medianChange: -2587, noResponseScore: 5745.4, seeds: 16, minute: 32 });
+  assert.deepEqual(unsourcedNumbers("The median change is \u22122,587 from 5,745 on 16 seeds at 08:32. AAL1027 (B738) used 31L, 04L/22R.", supplied), []);
+  assert.deepEqual(unsourcedNumbers("It saves $45,000 and cuts delay by 73%, or 73 percent.", supplied), ["45,000", "73"]);
+});
+
+async function withGroq(reply, run) {
+  const key = process.env.GROQ_API_KEY, fetchWas = globalThis.fetch;
+  try { process.env.GROQ_API_KEY = "test_groq_key"; globalThis.fetch = reply; return await run(); }
+  finally { globalThis.fetch = fetchWas; if (key === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = key; }
+}
+const says = output => new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ evidence: [], assumptions: [], proposal: null, kind: "answer", ...output }) } }] }), { status: 200 });
+
+test("the assistant is told which airport the results belong to, apart from the airport open on the map", async () => {
+  let input;
+  const response = await withGroq(async (_url, options) => { input = JSON.parse(JSON.parse(options.body).messages.at(-1).content); return says({ answer: "Delays at LAX fell by 9,999 minutes." }); },
+    () => askAssistant({ message: "Explain this", context: { mode: "simulation", view: "us", aircraft: [], focusAirport: "LAX", selectedAirport: "DEN" } }));
+  assert.equal(input.currentMapContext.focusAirport, "LAX");
+  assert.deepEqual(response.body.unsourcedNumbers, ["9,999"]);
+  await withGroq(async (_url, options) => { input = JSON.parse(JSON.parse(options.body).messages.at(-1).content); return says({ answer: "ok" }); },
+    () => askAssistant({ message: "Explain this", context: { mode: "simulation", view: "us", aircraft: [], focusAirport: "<script>" } }));
+  assert.equal(input.currentMapContext.focusAirport, null);
+});
+
+test("a service outage gives a plain error without provider details, and no key is a clear setup message", async () => {
+  for (const status of [401, 429, 500]) {
+    const r = await withGroq(async () => new Response(JSON.stringify({ error: { message: "org_secret_detail" } }), { status }), () => askAssistant({ message: "Explain", context: { view: "us", aircraft: [] } }));
+    assert.ok(r.status >= 400, String(status)); assert.ok(r.body.error.length > 10); assert.doesNotMatch(r.body.error, /org_secret_detail|test_groq_key/);
+  }
+  const key = process.env.GROQ_API_KEY; delete process.env.GROQ_API_KEY;
+  try { const r = await askAssistant({ message: "Explain", context: { view: "us", aircraft: [] } }); assert.ok(r.status >= 400); assert.match(r.body.error, /configured|GROQ_API_KEY/i); }
+  finally { if (key !== undefined) process.env.GROQ_API_KEY = key; }
 });

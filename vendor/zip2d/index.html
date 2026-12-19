@@ -21,6 +21,7 @@
   <button data-view="sfc">Airport Surface</button>
   <button data-view="lab">What-If Lab</button>
   <button data-view="deg">Degraded Ops</button>
+  <button data-view="exp">Saved</button>
   <button data-view="alr">Alerts &amp; Checks<span id="bell" class="bell"></span></button>
 </nav>
 <div id="topr">
@@ -60,6 +61,9 @@
     <aside class="panel" id="alrLedger" tabindex="0" aria-label="Instruction and activity consistency"></aside>
     <aside class="panel" id="alrLog"></aside>
   </section>
+  <section id="v-exp" class="view grid exp">
+    <aside class="panel" id="expMain" aria-label="Saved experiments"></aside>
+  </section>
 </main>
 
 <div id="zoomc" class="zoomc"><button data-z="in" aria-label="Zoom in" title="Zoom in (+ or double-click)">+</button><button data-z="out" aria-label="Zoom out" title="Zoom out (− or shift + double-click)">−</button><button data-z="fit" aria-label="Fit the U.S. map" title="Fit US (0)">⤢</button></div>
@@ -77,6 +81,7 @@
 </footer>
 <div id="modal" class="modal"></div>
 
+<div id="toasts" role="status" aria-live="polite"></div>
 <div id="advLive" class="sr-only" role="status" aria-live="polite"></div>
 <script>/*JS*/</script>
 </body>

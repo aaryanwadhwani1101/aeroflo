@@ -205,7 +205,7 @@ export function MethodsPage() {
         </section>
 
         <section id="records"><h2>Run records and links</h2>
-          <p>Every saved run records the model version, the airport profile version, the traffic seed, the focus airport and the time saved. You can export runs from step 4 of the What-if lab as JSON or CSV. A record includes:</p>
+          <p>Every saved run records the model version, the airport profile version, the traffic seed, the focus airport and the time saved. You can export one or all of them from <i>Saved experiments</i> as JSON or CSV. A record includes:</p>
           <ul>
             <li>every scenario with its parameters and timing, plus the full definition of custom and AI-proposed scenarios;</li>
             <li>every response, with its start time and duration;</li>
@@ -217,7 +217,7 @@ export function MethodsPage() {
             <li>all metrics with their definitions, split into focus-airport and network-wide groups, and the parts of the score.</li>
           </ul>
           <p>A record is marked <code>reproducible: false</code>, with reasons, if anything is missing or the model or airport profile version has changed. Scenario links carry the exact built-in setup and the model version. Links can't carry custom or AI-proposed scenarios, so export a record for those. A link with a scenario always opens as a simulation, even if it was made from the traffic demo.</p>
-          <p>Saved runs belong to one focus airport. Switching airports clears the running scenario and the saved runs, so export them first. <i>Reset to start</i> clears the running scenario and returns to 08:00, but keeps the saved runs.</p>
+          <p>Saved experiments are kept in your browser, not on a server. They stay when you switch airports, reset or refresh, and each one keeps its own airport, settings, seed and versions. Clearing your browser data removes them, so export the ones that matter. Experiments made with different model versions, profile versions or seeds are never compared number by number, and experiments at different airports are shown only against their own normal day.</p>
         </section>
 
         <section id="ai"><h2>The AI assistant</h2>
@@ -226,20 +226,20 @@ export function MethodsPage() {
             <li><b>What is sent, and where.</b> Your message (up to 1,000 characters) goes from the browser to AeroFlo's own server, together with the current map context:
               <ul>
                 <li>mode, view and model minute;</li>
-                <li>counts of aircraft and alerts;</li>
-                <li>up to 30 synthetic aircraft, with call sign, position, altitude, speed, track and status;</li>
+                <li>the focus airport, the airport open on the map, and how many aircraft are shown;</li>
+                <li>up to 30 synthetic aircraft, with call sign, position, speed, track, origin, destination and status (altitude is not modeled);</li>
                 <li>the active scenario and its assumptions;</li>
                 <li>the ranked responses with their support.</li>
               </ul>
               The server checks and trims this context, then sends it to <b>Groq</b>, an external AI provider, for one reply. Groq's own data-handling terms apply. Earlier messages are not sent: each question stands alone.</li>
             <li><b>API keys.</b> The Groq key is read only on the server from the <code>GROQ_API_KEY</code> environment variable. It is never sent to the browser, never put in URLs, and never written into run records or exports. Requests are rate-limited: 8 a minute per visitor and 60 a minute overall.</li>
-            <li><b>Its role.</b> The assistant answers only from the supplied context. It describes rankings as synthetic-model comparisons, not instructions. It can't change the simulation. A proposal appears in the What-if lab labelled "AI proposal", and nothing runs until you review it and press Play or Save run. The proposal's details are kept with the scenario and appear in exported run records:
+            <li><b>Its role.</b> The assistant answers only from the supplied context. It describes rankings as synthetic-model comparisons, not instructions. It can't change the simulation. A proposal appears in the What-if lab labelled "AI proposal", and nothing runs until you review it and press Play or Save experiment. You can also reject it. The proposal's details are kept with the scenario and appear in exported run records:
               <ul>
                 <li>event type, location, timing and description;</li>
                 <li>the modelling assumption used;</li>
                 <li>when it was proposed.</li>
               </ul></li>
-            <li><b>What it is not.</b> The assistant doesn't browse, cite external sources or see real flight data. Treat its explanations as a reading of the model's numbers, which the simulator results themselves always show separately.</li>
+            <li><b>What it is not.</b> The assistant doesn't browse, cite external sources or see real flight data. It can still make mistakes. AeroFlo flags numbers in an answer that were not in the data it was sent, but that check cannot catch a wrong explanation. Treat its explanations as a reading of the model's numbers, which the simulator results themselves always show separately.</li>
           </ul>
         </section>
 
@@ -277,7 +277,7 @@ export function MethodsPage() {
             <li>None of the capacity factors, response effects, rates or score weights are calibrated against real operations. A domain expert should review them before any result is used in research.</li>
             <li>The ground delay program is a simple first-come slot model with a 180-minute cap. In the benchmark it often scores worse than doing nothing in severe weather, because the ground delay it assigns outweighs the holding it saves. That may say more about the model than about real ground delay programs.</li>
             <li>Results are for the lab's default severity and timing. Other settings can change the ranking.</li>
-            <li>Airport data gaps: the hourly rates of all airports, the flows and runway-loss shares of every detailed airport, the diversion alternates outside New York, and the surface layouts of LAX, ORD, DFW, IAH and DTW are not sourced. FAA capacity and operations documents could not be retrieved for this version, so no airport rate is calibrated. Chicago, Dallas and Houston each have a second large airport (MDW, DAL, HOU) that is not in the network, so those metros have no modeled spill-over.</li>
+            <li>Airport data gaps: the hourly rates of all airports, the flows and runway-loss shares of every detailed airport, the diversion alternates outside New York, and the surface layouts of LAX, ORD, DFW, IAH and DTW are not sourced. FAA capacity and operations documents could not be retrieved for this version, so no airport rate is calibrated. The FAA publishes <a href="/research#validation">capacity profiles</a> that could be used for this. Chicago, Dallas and Houston each have a second large airport (MDW, DAL, HOU) that is not in the network, so those metros have no modeled spill-over.</li>
             <li>{FACTS.evalDefault} evaluation seeds in the app and {benchN} in the benchmark give a rough sense of spread, not tight intervals. The assumption ranges in the sensitivity study are illustrative, not expert estimates.</li>
             <li>The verdict rules, the small-baseline limit and the size of a meaningful change are the project's own choices and need statistical review.</li>
             <li>The advisor searches a small set of options (singles, pairs of the best three, and three start times). A better option may exist outside that set.</li>

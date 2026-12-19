@@ -388,3 +388,43 @@
   .research-scroll tbody th{grid-column:1/-1;font-size:14px}
   .research-scroll td[data-label]::before{content:attr(data-label);display:block;color:#4f6676;font-size:12px}
 }
+
+/* ---------- saved experiments, link notices and assistant proposals ---------- */
+.nav-badge.count{background:#2f4a63;color:#dcebf6}
+.portal-sidebar .nav-group nav button .nav-short{display:none}
+.portal-sidebar{scrollbar-width:thin;scrollbar-color:#2f4a63 transparent}
+.link-notice{position:absolute;left:12px;right:12px;top:12px;z-index:15;display:flex;align-items:flex-start;gap:10px;max-width:760px;margin:0 auto;padding:11px 12px;border:1px solid #8a6a2c;border-radius:10px;background:#2a2213;color:#f6e3b8;font-size:13px;line-height:1.5;box-shadow:0 8px 26px rgba(0,0,0,.45)}
+.link-notice svg{flex:none;margin-top:2px}.link-notice p{flex:1;min-width:0;margin:0;overflow-wrap:anywhere}
+.link-notice button{flex:none;display:grid;place-items:center;width:32px;height:32px;margin:-5px -5px 0 0;border:0;border-radius:7px;background:transparent;color:inherit;cursor:pointer}
+.link-notice button:hover{background:#46391d}.link-notice button:focus-visible{outline:2px solid #78c5fc}
+.link-manual{display:grid;gap:5px;margin:4px 0;color:#f0cf9c;font-size:11px;line-height:1.4}
+.link-manual input{width:100%;min-width:0;padding:7px 8px;border:1px solid #3a4f63;border-radius:6px;background:#0f1d2c;color:#e4eef5;font:11px 'IBM Plex Mono',monospace}
+.link-none{display:block;margin:4px 1px;color:#a0b3c2;font-size:11px;line-height:1.4}
+.assistant-panel .text-button{padding:0;border:0;background:none;color:#8ccbff;font:inherit;font-weight:650;text-decoration:underline;cursor:pointer}
+.assistant-panel .text-button:focus-visible,.proposal-reject:focus-visible{outline:2px solid #78c5fc;outline-offset:2px}
+.assistant-error .text-button{margin-left:6px;color:#ffe2de}
+.proposal-reject{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:32px;margin-top:6px;border:1px solid #3d566d;border-radius:6px;background:transparent;color:#c3d4e1;font-size:11px;font-weight:650;cursor:pointer}
+.proposal-reject:hover{background:#1a3045}
+.proposal-review>p.proposal-note{color:#d9c591;font-size:11px}
+.unsourced-note{margin-top:9px;padding:8px 9px;border:1px solid #8a6a2c;border-radius:7px;background:#2a2213;color:#f2dfb2;font-size:11px;line-height:1.5}
+@media(max-width:560px){.portal-sidebar .nav-group nav button .nav-long{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.portal-sidebar .nav-group nav button .nav-short{display:inline}.portal-sidebar .nav-group:first-of-type{width:40%}.portal-sidebar .nav-group:last-of-type{width:60%}}
+@media(min-width:1121px){.portal-sidebar .nav-group nav button .nav-long{white-space:normal;text-align:left;line-height:1.25}}
+
+/* ---------- research dashboard ---------- */
+.research-hypotheses{display:grid;gap:8px;max-width:820px;padding-left:0;list-style:none;line-height:1.5}.research-hypotheses small{color:#4f6676}
+.research-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.research-cards>div{display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:12px 14px;border:1px solid #d6e3ee;border-radius:8px;background:#fff}
+.research-cards dt{color:#4f6676;font-size:13px;line-height:1.35}.research-cards dd{margin:0;color:#0d1b31;font-size:26px;font-weight:650;line-height:1}.research-cards dd small{margin-left:6px;color:#4f6676;font-size:13px;font-weight:400}
+.base-chart{margin:16px 0;padding:14px 16px;border:1px solid #d6e3ee;border-radius:8px;background:#fff}
+.base-chart figcaption{color:#4f6676;font-size:13px;line-height:1.5}.chart-legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px;color:#22384a}.chart-legend>span{display:inline-flex;align-items:center;gap:7px}.chart-legend .bar{display:inline-block;width:22px}
+.base-chart ul{display:grid;gap:12px;max-height:75vh;margin:14px 0 0;padding:0;overflow:auto;list-style:none}
+.base-chart li{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr) 110px;gap:14px;align-items:center;font-size:13px}
+.base-chart small{display:block;color:#4f6676;font-size:12px}.bars{display:grid;gap:2px}.bar-line{display:flex;align-items:center;gap:7px;padding-right:56px}
+.bar{flex:none;height:10px;border-radius:0 4px 4px 0}.bar.none{background:#8496a6}.bar.with{background:#1f6fb5}.bar-value{color:#22384a;font-size:12px;font-variant-numeric:tabular-nums}
+.bar-change{text-align:right;font-variant-numeric:tabular-nums}
+.research-body h3{margin:26px 0 6px;font-size:17px}
+.research-empty{padding:18px;border:1px dashed #9db4c6;border-radius:8px}.research-clear{padding:7px 11px;border:1px solid #1d5f92;border-radius:7px;background:#fff;color:#1d5f92;font-weight:600}
+@media(max-width:700px){.base-chart{padding:12px}.base-chart ul{max-height:none}.base-chart li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.base-chart .bars{grid-column:1/-1;grid-row:2}}
+/* Tablets and landscape phones: the sidebar scrolls by itself, so the map and playback controls always fit the screen. */
+@media(min-width:561px){.portal{height:100vh;height:100dvh;min-height:0}}
+.hero-copy .hero-first{margin-top:18px}

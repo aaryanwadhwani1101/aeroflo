@@ -24,6 +24,8 @@ export interface AiReply {
   evidence: string[];
   assumptions: string[];
   proposal: ScenarioProposal | null;
+  /** Numbers in the answer that were not in the data the assistant was given. */
+  unsourcedNumbers?: string[];
   source: string;
   sourceTimestamp: number | null;
   label: string;

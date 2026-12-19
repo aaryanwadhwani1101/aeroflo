@@ -57,7 +57,7 @@ addEventListener('message', event => {
     parent.postMessage({ type: 'airspace-zip-proposal-result', requestId, status: 'loaded' }, location.origin);
     return;
   }
-  if (event.data?.type === 'airspace-zip-view' && ['net', 'sfc', 'lab', 'deg', 'alr'].includes(event.data.view)) {
+  if (event.data?.type === 'airspace-zip-view' && VIEWS.includes(event.data.view)) {
     setView(event.data.view);
     return;
   }
@@ -69,20 +69,22 @@ addEventListener('message', event => {
   // Shared links (?scenario=weather,runway&focus=LGA): load built-in scenarios by id.
   if (event.data?.type === 'airspace-zip-load-scenarios') {
     const focus = event.data.focus;
-    if (AIRFIELD[focus] && focus !== FOC) setFocus(focus);
-    const ids = (Array.isArray(event.data.ids) ? event.data.ids : [])
-      .filter(id => typeof id === 'string' && SCEN[id] && !SCEN[id].custom).slice(0, 6);
-    ADV.first = event.data.first === true; // guided first experiment: the Impact card explains each part
+    if (AIRFIELD[focus] && focus !== FOC) setFocus(focus, true);
+    const asked = (Array.isArray(event.data.ids) ? event.data.ids : []).filter(id => typeof id === 'string').slice(0, 8), ids = asked.filter(id => SCEN[id] && !SCEN[id].custom);
+    const said = String(event.data.model || '').slice(0, 20);
+    // What could not be restored. The portal shows it until it is dismissed, because it changes what the numbers mean.
+    const report = how => tellParent({ type: 'airspace-zip-link-result', how, unknown: asked.filter(id => !ids.includes(id)).map(id => id.slice(0, 40)), model: said && said !== MODEL.version ? said : null, current: MODEL.version });
+    ADV.first = 0;
+    if (event.data.first === true) { openGuided(focus); return; } // guided experiment: the person chooses the airport and problem
     const exact = event.data.setup ? decodeSetup(event.data.setup) : null;
     if (exact) {
       ADV.nEval = exact._nEval || ADV_EVAL_DEFAULT;
       S.cfg = exact; newSim(exact); refreshPanels(true);
-      const older = event.data.model && event.data.model !== MODEL.version;
-      toast(older ? `Loaded the shared setup. It was made with model ${String(event.data.model).slice(0, 12)}; this is ${MODEL.version}, so numbers may differ.` : 'Loaded the exact shared setup: ' + exact.stack.map(s => SCEN[s.sid].name).join(' + '));
+      report('exact'); toast(`Loaded the shared setup at ${FOC}: ${exact.stack.map(s => SCEN[s.sid].name).join(' + ')}`);
     } else if (ids.length) {
       const c = newCfg(); c.stack = ids.map(id => mkInst(id)); S.cfg = c; newSim(c); refreshPanels(true);
-      toast((event.data.setup ? 'The shared setup could not be read, so default settings were loaded: ' : 'Loaded shared scenario: ') + ids.map(id => SCEN[id].name).join(' + '));
-    }
+      report(event.data.setupGiven ? 'defaults' : 'ids'); toast(`Loaded at ${FOC}: ${ids.map(id => SCEN[id].name).join(' + ')}`);
+    } else if (asked.length || event.data.setupGiven) report('none');
     return;
   }
   if (event.data?.type === 'airspace-zip-reset') {
@@ -173,7 +175,8 @@ if (zipMode === 'demo' || zipMode === 'simulation') {
       dataKind: 'synthetic_model',
       mode: zipMode,
       mapView: S.view,
-      selectedAirport: S.sel,
+      focusAirport: FOC,
+      selectedAirport: S.sel, // the airport card open on the map, which may not be the focus airport
       currentMinute: sim.t + Math.min(0.999, S.acc),
       activeScenario,
       responseRanking: advForAssistant(),

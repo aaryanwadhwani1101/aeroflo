@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowLeft, BookOpen, Download, FlaskConical, Plane } from "lucide-react";
 import { openAtSection } from "../openAtSection";
+import { FACTS } from "./MethodsPage";
 // The study outputs themselves, so every number on this page is one the scripts wrote. Nothing is retyped here.
 import benchmarkJson from "../../docs/benchmark/airports.json";
 import sensitivityJson from "../../docs/research/airports.json";
@@ -40,21 +41,43 @@ function Results({ caption, cols, rows }: { caption: string; cols: string[]; row
     <thead role="rowgroup"><tr role="row">{cols.map(c => <th key={c} role="columnheader" scope="col">{c}</th>)}</tr></thead>
     <tbody role="rowgroup">{rows.map(r => <tr key={r.key} role="row">{r.cells.map((c, i) => i === 0 ? <th key={i} role="rowheader" scope="row">{c}</th> : <td key={i} role="cell" data-label={cols[i]}><span>{c}</span></td>)}</tr>)}</tbody></table></div>;
 }
-const sections = [["glance", "What the results show"], ["read", "How to read them"], ["benchmark", "Benchmark"], ["weak", "Weak and mixed results"], ["sensitivity", "Assumption sensitivity"], ["uncertainty", "Three kinds of uncertainty"], ["downloads", "Downloads"], ["limits", "Limitations"]];
+type Row = Benchmark["rows"][number];
+// What happened in a case, in the words of the filter. Every case has exactly one outcome.
+const OUTCOMES = { improved: "Response chosen: improved", mixed: "Response chosen: mixed or no real change", worsened: "Response chosen: made it worse", declined: "No response preferred" } as const;
+type Outcome = keyof typeof OUTCOMES;
+const outcomeOf = (r: Row): Outcome => r.exploratory ? "declined" : r.verdict === "improved" ? "improved" : r.verdict === "worsened" ? "worsened" : "mixed";
+
+// Two bars per case on one shared scale: no response, and the tested response. The numbers are printed, so nothing depends on color or length alone.
+function BaselineChart({ rows }: { rows: Row[] }) {
+  const max = Math.max(1, ...rows.flatMap(r => [r.noResponseScore, r.withScore ?? 0]));
+  const bar = (value: number, kind: string) => <div className="bar-line"><span className={`bar ${kind}`} style={{ width: `${Math.max(0.4, value / max * 100)}%` }}/><span className="bar-value">{whole(value)}</span></div>;
+  return <figure className="base-chart"><figcaption>Median disruption score without and with the response, in weighted flight-minutes. Shorter is better.
+    <span className="chart-legend"><span><i className="bar none"/>No response</span><span><i className="bar with"/>With the response tested</span></span></figcaption>
+    <ul tabIndex={0} aria-label="Chart rows">{rows.map(r => <li key={r.airport + r.disruption}><div className="bar-label"><b>{r.airport}</b> {r.name}<small>{r.exploratory ? `exploratory: ${r.tested}` : r.choice}</small></div>
+      <div className="bars" aria-label={`No response ${whole(r.noResponseScore)}${r.withScore == null ? "" : `, with the response ${whole(r.withScore)}`}`} role="img">{bar(r.noResponseScore, "none")}{r.withScore != null && bar(r.withScore, "with")}</div>
+      <div className="bar-change"><b>{signed(r.change?.median)}</b><small>{r.pctStatus === "ok" ? pct(r.pctChange, r.pctStatus) : "small baseline"}</small></div></li>)}</ul></figure>;
+}
+const sections = [["question", "Question and hypotheses"], ["model", "Model and data"], ["glance", "What the results show"], ["read", "How to read them"], ["benchmark", "Benchmark"], ["weak", "Weak and mixed results"], ["sensitivity", "Assumption sensitivity"], ["uncertainty", "Three kinds of uncertainty"], ["downloads", "Downloads"], ["reproduce", "Reproduce it"], ["limits", "Limitations"], ["validation", "Testing it against real data"]];
 
 export function ResearchPage() {
   const [airport, setAirport] = useState("all");
+  const [disruption, setDisruption] = useState("all");
+  const [outcome, setOutcome] = useState<"all" | Outcome>("all");
   const [measure, setMeasure] = useState("avgJfkDep");
   useEffect(() => {
     document.title = "Research results · AeroFlo";
     return openAtSection();
   }, []);
-  const shown = <T extends { airport: string }>(rows: T[]) => rows.filter(r => airport === "all" || r.airport === airport);
+  const shown = <T extends { airport: string; disruption?: string }>(rows: T[]) => rows.filter(r => (airport === "all" || r.airport === airport) && (disruption === "all" || !r.disruption || r.disruption === disruption));
+  const cases = shown(bench.rows).filter(r => outcome === "all" || outcomeOf(r) === outcome), tally = (o: Outcome) => cases.filter(r => outcomeOf(r) === o).length;
+  const disruptions = [...new Map(bench.rows.map(r => [r.disruption, r.name]))], checks = Object.values(sens.meta.hypotheses).flat();
   const chosen = bench.rows.filter(r => !r.exploratory && r.change), declined = bench.rows.filter(r => r.exploratory), by = (rows: Benchmark["rows"], v: Verdict) => rows.filter(r => r.verdict === v);
   const missed = by(declined, "improved"), small = bench.rows.filter(r => r.pctStatus !== "ok"), gdp = bench.rows.filter(r => r.disruption === "weather" && r.playbook.verdict === "worsened");
   const changed = sens.rows.filter(r => r.shares.samePick < 0.75), metric = bench.meta.metrics.find(m => m.key === measure) ?? bench.meta.metrics[0];
   const m = bench.meta, s = sens.meta, grid = s.scoreWeightGrid, gridSize = grid.hold.length * grid.diversion.length * grid.missing.length;
   const filter = <label className="research-filter">Airport <select aria-label="Airport" value={airport} onChange={event => setAirport(event.target.value)}><option value="all">All {m.airports.length} detailed airports</option>{m.airports.map(id => <option key={id}>{id}</option>)}</select></label>;
+  const filterType = <label className="research-filter">Disruption <select aria-label="Disruption" value={disruption} onChange={event => setDisruption(event.target.value)}><option value="all">All {disruptions.length} types</option>{disruptions.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label>;
+  const atAirport = bench.rows.filter(r => r.airport === airport), smallHere = atAirport.filter(r => r.pctStatus !== "ok");
 
   return <div className="methods research">
     <header className="methods-header">
@@ -65,6 +88,28 @@ export function ResearchPage() {
       <h1>Research results</h1>
       <p className="methods-banner"><b>Synthetic model. Not for operational use.</b> These studies test how AeroFlo's advisor behaves inside its own simulation. They are not evidence about real airports, and the model has not been validated against real operations.</p>
       <nav className="research-toc" aria-label="Contents">{sections.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
+
+      <section id="question"><h2>Question and hypotheses</h2>
+        <p><b>Research question.</b> When one airport's capacity is disrupted, can a simple simulate-and-choose advisor pick a response that still reduces delay on synthetic traffic it has not seen, and does that choice survive changes to the model's uncertain assumptions?</p>
+        <p>Six hypotheses were written down before the first sensitivity run. Each was checked at {s.airports.length} airports, which makes {checks.length} checks. <b>{checks.filter(h => h.result === "supported").length} of {checks.length} were supported.</b></p>
+        <ol className="research-hypotheses">{s.hypothesisText.map(h => <li key={h.id}><b>{h.id}.</b> {h.statement} <small>Supported at {s.airports.filter(id => s.hypotheses[id].find(x => x.id === h.id)?.result === "supported").length} of {s.airports.length} airports.</small></li>)}</ol>
+        <p className="research-note">They were written for JFK and an earlier version of the advisor, so treat them as a consistency check. The <a href="#sensitivity">sensitivity section</a> has the result at each airport.</p>
+      </section>
+
+      <section id="model"><h2>Model and data</h2>
+        <p>AeroFlo simulates 08:00–14:00 minute by minute on a synthetic network of U.S. airports. Flights queue for a limited hourly capacity. A disruption lowers that capacity, and a response changes how flights are held, spaced or routed. One airport at a time has the detailed model, with runways.</p>
+        <Results caption="What is real here, and what is not" cols={["Kind", "What it covers", "Where it comes from"]} rows={[
+          { key: "observed", cells: [<b>Observed public information</b>, "Runway layouts of the detailed airports: names, positions and lengths", "FAA airport data (NASR)"] },
+          { key: "synthetic", cells: [<b>Synthetic inputs</b>, "Every flight, schedule, traffic flow, call sign and disruption", "Generated by the model from a traffic seed"] },
+          { key: "estimated", cells: [<b>Assumed parameters</b>, "Hourly rates, runway-loss shares, weather losses, response effects and score weights", "Chosen by the project. Not fitted to data and not reviewed by experts"] },
+          { key: "simulated", cells: [<b>Simulated outcomes</b>, "Every delay, queue, score, change and verdict on this page", "Calculated by running the model"] }]}/>
+        <ul>
+          <li><b>Airport profiles.</b> Each detailed airport combines its real runway layout with assumed flows, an assumed hourly rate and an assumed share of capacity lost per closed runway. See <a href="/methods#profiles">how profiles are built</a>.</li>
+          <li><b>Score.</b> Departure delay + ground delay at origins + {FACTS.weights.hold} × airborne holding + {FACTS.weights.diversion} × diversions + {FACTS.weights.missing} × flights that no longer operate, at the focus airport. See <a href="/methods#ranking">the formula and why</a>.</li>
+          <li><b>Choosing.</b> Options are screened on seed {m.selectionSeed}, chosen on seeds {range(m.validationSeeds)}, and tested on seeds that played no part in the choice.</li>
+          <li><b>Versions.</b> Model {m.model.version}, advisor method {m.advisorMethod.version}, airport profiles {m.profileVersion}. Benchmark {m.generated}, sensitivity study {s.generated}. Code fingerprint <code>{m.fingerprint.hash.slice(0, 12)}</code>.</li>
+        </ul>
+      </section>
 
       <section id="glance"><h2>What the results show</h2>
         <p><b>Question.</b> When the advisor chooses a response to a disruption, does that choice still help on synthetic traffic days it has never seen, and does it depend on uncertain assumptions?</p>
@@ -88,18 +133,30 @@ export function ResearchPage() {
       </section>
 
       <section id="benchmark"><h2>Benchmark: the advisor's choice on unseen traffic</h2>
+        <div className="research-tools">{filter}{filterType}<label className="research-filter">Outcome <select aria-label="Outcome" value={outcome} onChange={event => setOutcome(event.target.value as "all" | Outcome)}><option value="all">All outcomes</option>{(Object.keys(OUTCOMES) as Outcome[]).map(o => <option key={o} value={o}>{OUTCOMES[o]}</option>)}</select></label></div>
+        <dl className="research-cards" aria-live="polite"><div><dt>Cases shown</dt><dd>{cases.length}<small>of {bench.rows.length}</small></dd></div>{(Object.keys(OUTCOMES) as Outcome[]).map(o => <div key={o} className={o}><dt>{OUTCOMES[o]}</dt><dd>{tally(o)}</dd></div>)}<div><dt>Small baseline</dt><dd>{cases.filter(r => r.pctStatus !== "ok").length}</dd></div></dl>
+        {airport !== "all" && smallHere.length > 0 && <p className="methods-banner"><b>Why {airport} may show little improvement.</b> In {smallHere.length} of {atAirport.length} disruptions, {airport} scores under {m.smallBaselineBelow} with no response. There is little delay to remove, so a response cannot help much and can easily add some. This comes from {airport}'s assumed hourly rate and traffic, not from its real performance.</p>}
+        {cases.length ? <BaselineChart rows={cases}/> : <p className="research-empty" role="status">No case matches these filters. <button className="research-clear" onClick={() => { setAirport("all"); setDisruption("all"); setOutcome("all"); }}>Show all cases</button></p>}
+        <p className="research-note">The number on the right is the median of the paired changes, seed by seed. It is usually not the same as subtracting the two bars, which are separate medians. Bars share one scale, so a short gray bar means there was little disruption to begin with. Different airports are not a ranking.</p>
+        <h3>Every number</h3>
         <p>The advisor screens options on seed {m.selectionSeed} and chooses on seeds {range(m.validationSeeds)}. This table tests the choice on seeds {range(m.evaluationSeeds)}. Model {m.model.version}, advisor method {m.advisorMethod.version}, airport profiles {m.profileVersion}, generated {m.generated}.</p>
-        <div className="research-tools">{filter}<label className="research-filter">Individual measure <select aria-label="Individual measure" value={measure} onChange={event => setMeasure(event.target.value)}>{(["airport", "network"] as const).map(scope => <optgroup key={scope} label={scope === "airport" ? "Focus airport" : "All network airports"}>{m.metrics.filter(x => x.scope === scope).map(x => <option key={x.key} value={x.key}>{x.label}</option>)}</optgroup>)}</select></label></div>
+        <div className="research-tools"><label className="research-filter">Individual measure <select aria-label="Individual measure" value={measure} onChange={event => setMeasure(event.target.value)}>{(["airport", "network"] as const).map(scope => <optgroup key={scope} label={scope === "airport" ? "Focus airport" : "All network airports"}>{m.metrics.filter(x => x.scope === scope).map(x => <option key={x.key} value={x.key}>{x.label}</option>)}</optgroup>)}</select></label></div>
         <Results caption={`Advisor's choice compared with no response on ${m.evaluationSeeds.length} benchmark seeds`}
-          cols={["Case", "Advisor's choice", "No-response score", "Selection seed", "Validation", "Benchmark change (95% interval)", "% change", "Improved / worse / unchanged", "Verdict", `${metric.label} (${metric.unit}; ${metric.betterWhen} is better)`, "Playbook instead"]}
-          rows={shown(bench.rows).map(r => { const x = r.measures?.[measure]; return { key: r.airport + r.disruption, cells: [<><b>{r.airport}</b> {r.name}</>, r.exploratory ? <>No response <small>exploratory: {r.tested}</small></> : r.choice, whole(r.noResponseScore), signed(r.selection?.change), signed(r.validation?.change),
+          cols={["Case", "Advisor's choice", "No-response score", "Score with the response", "Selection seed", "Validation", "Benchmark change (95% interval)", "% change", "Improved / worse / unchanged", "Verdict", `${metric.label} (${metric.unit}; ${metric.betterWhen} is better)`, "Playbook instead"]}
+          rows={cases.map(r => { const x = r.measures?.[measure]; return { key: r.airport + r.disruption, cells: [<><b>{r.airport}</b> {r.name}</>, r.exploratory ? <>No response <small>exploratory: {r.tested}</small></> : r.choice, whole(r.noResponseScore), r.withScore == null ? "not tested" : whole(r.withScore), signed(r.selection?.change), signed(r.validation?.change),
             r.change ? <><b>{signed(r.change.median)}</b>{r.change.ci95 && <small>{signed(r.change.ci95[0])} to {signed(r.change.ci95[1])}</small>}</> : "not tested", r.change ? pct(r.pctChange, r.pctStatus) : "—", r.change ? `${r.improved} / ${r.worsened} / ${r.unchanged}` : "—",
             r.verdict ? <span className={`verdict-tag ${r.verdict}`}>{VERDICTS[r.verdict]}</span> : "—", x ? <>{signed(x.median, 1)}<small>{x.improved} / {x.worsened} / {x.unchanged}</small></> : "unavailable", <>{r.playbook.label}<small>{signed(r.playbook.change)}, {VERDICTS[r.playbook.verdict].toLowerCase()}</small></>] }; })}/>
         <p className="research-note">The playbook is a fixed rule per disruption type, written before any results were seen: {m.playbook.join("; ")}. Many comparisons are shown and the intervals are not adjusted for that, so a few apparent effects can be chance.</p>
       </section>
 
       <section id="weak"><h2>Weak, mixed or surprising results</h2>
-        <p>The benchmark script writes this list itself, so unfavourable results cannot be left out.</p>
+        <p>The benchmark script writes this list itself, so unfavourable results cannot be left out. The main failure cases are:</p>
+        <ul>
+          <li><b>The choice backfired.</b> {list(by(chosen, "worsened")) || "None"}. The advisor's own validation seeds favoured the response, and the unseen seeds did not.</li>
+          <li><b>The choice was inconsistent.</b> {by(chosen, "mixed").length} cases gave mixed results.</li>
+          <li><b>The advisor was too cautious.</b> {missed.length ? `It preferred no response for ${list(missed)}, but the candidate it turned down improved the benchmark.` : "No case: whenever it preferred no response, the candidate it turned down did not consistently improve the benchmark."}</li>
+          <li><b>The choice depends on assumptions.</b> {changed.length} of {sens.rows.length} choices were kept in fewer than three-quarters of the assumption sets.</li>
+        </ul>
         {shown(m.airports.map(id => ({ airport: id }))).map(({ airport: id }) => <details key={id} className="research-details"><summary>{id}: {count(bench.flags[id].length, "note")}</summary><ul>{bench.flags[id].map(f => <li key={f}>{f}</li>)}</ul></details>)}
       </section>
 
@@ -107,7 +164,7 @@ export function ResearchPage() {
         <p><b>Question.</b> If the model's uncertain assumptions were different, would the advisor choose the same response, and would it still help?</p>
         <p>The study drew {s.samples} sets of {s.tested.length} assumptions at random within the ranges below (Latin hypercube sampling) and repeated the advisor's whole search for each set, at all {s.airports.length} airports. Each choice was then scored on traffic seeds {range(s.evaluationSeeds)}. Model {s.model.version}, advisor method {s.advisorMethod.version}, generated {s.generated}.</p>
         <p className="methods-banner">The ranges are <b>illustrative and not expert-reviewed</b>. The study shows which conclusions depend on which assumption, not how likely any of them is.</p>
-        <div className="research-tools">{filter}</div>
+        <div className="research-tools">{filter}{filterType}</div>
         <Results caption={`How the advisor's choice holds up across ${s.samples} assumption sets`}
           cols={["Case", "Choice at default assumptions", "Same choice", "Improved / unchanged / worse", "Score change: best 10% / median / worst 10%", "Chosen instead (sets)", "Strongest driver (rank correlation)", "Airport: avg departure delay, median (min)", "Network: avg departure delay, median (min)"]}
           rows={shown(sens.rows).map(r => ({ key: r.airport + r.disruption, cells: [<><b>{r.airport}</b> {r.name}</>, r.defaultPick, <b>{share(r.shares.samePick)}</b>, `${share(r.shares.improved)} / ${share(r.shares.unchanged)} / ${share(r.shares.worse)}`, `${signed(r.change.p10)} / ${signed(r.change.median)} / ${signed(r.change.p90)}`,
@@ -138,6 +195,18 @@ export function ResearchPage() {
         <p>Inputs: <a href="/research-data/assumptions.json">assumption ranges</a> and <a href="/research-data/hypotheses.json">hypotheses</a>. With the project's code, <code>{m.command}</code> and <code>{s.command}</code> give the same numbers every time. Automated tests fail if the model changes without re-running both studies.</p>
       </section>
 
+      <section id="reproduce"><h2>Reproduce it</h2>
+        <p><b>One result, in the browser.</b> Open <a href="/portal?mode=simulation&view=us&scenario=weather&focus=JFK&tab=alr">severe weather at JFK</a> and wait for the analysis. The same setup, seeds and version always give the same numbers. The app tests on fewer seeds than the benchmark, so its median differs slightly. Save the experiment and export it to keep the full record.</p>
+        <p><b>Both studies, from the project's code.</b> You need Node.js 22 or later.</p>
+        <ol>
+          <li><code>npm ci</code> installs the tools.</li>
+          <li><code>npm test</code> checks the model, the rules and that these published files match the code.</li>
+          <li><code>{m.command}</code> rebuilds the benchmark in about a minute.</li>
+          <li><code>{s.command}</code> rebuilds the sensitivity study in several minutes.</li>
+          <li>Compare the new files in <code>docs/</code> with the downloads above. Only the generation date should differ.</li>
+        </ol>
+      </section>
+
       <section id="limits"><h2>Limitations</h2>
         <ul>
           <li>The scenarios, responses, playbook and score all come from one synthetic model. Good results here say nothing about real operations.</li>
@@ -147,6 +216,23 @@ export function ResearchPage() {
           <li>The risk index is a composite made for this model. A lower value is not a safety result.</li>
           <li>The score, its weights, the verdict rules and the assumption ranges need review by people with aviation and statistics expertise.</li>
         </ul>
+      </section>
+
+      <section id="validation"><h2>Testing it against real data</h2>
+        <p className="methods-banner"><b>This has not been done.</b> It is a plan for what an outside check could look like, using public aggregate data. No result on this page comes from these sources.</p>
+        <Results caption="Public sources that could be compared with the model" cols={["Source", "What could be compared", "What it cannot show"]} rows={[
+          { key: "ontime", cells: [<><a href="https://www.transtats.bts.gov/DatabaseInfo.asp?QO_VQ=EFD" target="_blank" rel="noopener noreferrer">Airline on-time performance</a> <small>Bureau of Transportation Statistics</small></>, "The spread of departure delays by hour and airport, on ordinary days and bad-weather days", "Reporting airlines' domestic flights only. It shows what happened, not what would have happened with another response"] },
+          { key: "opsnet", cells: [<><a href="https://www.aspm.faa.gov/aspmhelp/index/OPSNET__Delays.html" target="_blank" rel="noopener noreferrer">OPSNET reportable delays</a> <small>FAA</small></>, "How often and how strongly weather, runway and equipment problems cause delay at each airport", "Counts only air traffic control delays of 15 minutes or more, so it is not the same measure as the AeroFlo score"] },
+          { key: "capacity", cells: [<><a href="https://www.faa.gov/airports/planning_capacity/profiles" target="_blank" rel="noopener noreferrer">Airport capacity profiles</a> <small>FAA</small></>, "The assumed hourly rates and how much they fall in poor weather", "Published for set runway layouts and dates (JFK's is from 2014), so later changes are missing"] },
+          { key: "weather", cells: [<><a href="https://mesonet.agron.iastate.edu/request/download.phtml" target="_blank" rel="noopener noreferrer">Airport weather observations</a> <small>Iowa Environmental Mesonet</small></>, "Which hours had storms, low cloud or wind, so days can be sorted before looking at delays", "Little quality control, and weather at the airport misses storms along the route"] }]}/>
+        <ol>
+          <li><b>Write down the tests and pass marks first,</b> and choose the days by weather, not by delay.</li>
+          <li><b>Check the inputs.</b> Compare the assumed hourly rates with the capacity profiles. Correct them, then re-run both studies.</li>
+          <li><b>Check ordinary days.</b> Compare the shape of the hourly delay curve, not single flights.</li>
+          <li><b>Check disrupted days.</b> Compare how much delay grows and how long recovery takes.</li>
+          <li><b>Hold back some months</b> that are never used for tuning, and report them whatever they show.</li>
+        </ol>
+        <p>Even a good match would not show that a recommended response works. That needs comparable days with and without the response, and review by people who run these operations. Check each source's access and reuse terms before downloading.</p>
       </section>
     </main>
     <footer className="methods-footer">Synthetic traffic and simulations for education and research. Not for operational use.</footer>

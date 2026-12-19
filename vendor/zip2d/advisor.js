@@ -432,6 +432,7 @@ function advChanged() {
   if (S.view === 'alr' || S.view === 'deg') renderAdvPanels();
   if (S.view === 'lab' && typeof renderLabAdv === 'function') renderLabAdv();
   const a = advise(S.view === 'lab' && S.cfg.stack.length ? S.cfg.stack : S.applied.stack); advAnnounce(a);
+  if (a.status === 'done' && ADV.attached !== a.key) { ADV.attached = a.key; expAttachAdvice(); } // experiments saved before this finished
   const live = advise(S.applied.stack), e = live.status === 'done' && live.evaluation;
   const msg = { type: 'airspace-zip-advice', status: live.status, focus: FOC,
     best: e ? { name: live.candidate.label, recommend: live.decision.recommend, verdict: e.classification.key, change: Math.round(e.score.change.median), pct: e.score.pctStatus === 'ok' ? Math.round(e.score.medianPctChange * 100) : null, improved: e.score.improved, n: e.score.n } : null };
@@ -446,7 +447,7 @@ function advForAssistant() {
   return list.slice(0, 8).map(o => { const me = c && o.id === c.id;
     return { response: o.label, selectionSeedChange: Math.round(o.delta), selectionSeedChangePct: advPctStatus(o.base) === 'ok' ? Math.round(-o.pct * 100) : null, verdict: o.verdict, recommended: !!me && a.decision.recommend === 'response',
       tradeoffs: me && e ? e.tradeoffs.slice(0, 3).map(tradeTxt) : [], benefits: [],
-      evaluation: me && e ? { seeds: e.n, verdict: e.classification.label, decision: DECISION_TITLE[a.decision.recommend], exploratory: !!c.exploratory, noResponseScore: Math.round(e.score.medianBase), medianChange: Math.round(e.score.change.median), medianChangePct: e.score.pctStatus === 'ok' ? Math.round(e.score.medianPctChange * 100) : null,
+      evaluation: me && e ? { seeds: e.n, verdict: e.classification.label, decision: DECISION_TITLE[a.decision.recommend], exploratory: !!c.exploratory, noResponseScore: Math.round(e.score.medianBase), withResponseScore: Math.round(e.score.medianWith), interval95: e.score.change.ci95 && e.score.change.ci95.map(Math.round), medianChange: Math.round(e.score.change.median), medianChangePct: e.score.pctStatus === 'ok' ? Math.round(e.score.medianPctChange * 100) : null,
         improved: e.score.improved, worsened: e.score.worsened, unchanged: e.score.unchanged, limitedSample: e.limited, scoreWeights: weightTxt(a.sensitivity) } : null }; });
 }
 
@@ -534,6 +535,27 @@ function advOthersHTML(a) {
   return `<div class="adv-others"><p class="adv-screen-note">Other options, screened on selection seed ${a.seed} only (change in ${SCORE_UNIT}; one seed is not evidence):</p>${helps.length ? `<div><label>Lowered it</label>${chips(helps, 'good')}</div>` : ''}${safer.length ? `<div><label>Lower risk index, slower</label>${chips(safer, 'warn')}</div>` : ''}${worse.length ? `<div><label>Makes it worse</label>${chips(worse, 'bad')}</div>` : ''}${none.length ? `<div><label>No meaningful effect</label>${none.map(o => `<span class="vd none">${esc(o.label)}</span>`).join('')}</div>` : ''}</div>`;
 }
 const weightTxt = se => `Same choice in ${se.same} of the ${se.total} tested score-weight combinations`;
+/* How many options were screened, and why that is more than the number of responses. */
+function optionsTxt(a) {
+  const pairs = a.list.filter(o => o.on.length > 1).length, timings = a.tested - MITS.length - pairs, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  return `${a.tested} options: each of the ${MITS.length} responses on its own${pairs ? `, ${plural(pairs, 'pair')} of the best ones` : ''}${timings ? `${pairs ? ' and' : ','} ${plural(timings, 'other start time')} for the best one` : ''}`
+    + (pairs || timings ? '' : '. Pairs and other start times are only tried when a response helps enough on its own');
+}
+/* The score explained with this disruption's own numbers (no response, selection seed). */
+function advScoreHelpHTML(a) {
+  const p = advParts(a.base, null), item = (n, t) => `<li><b>${nf(n)}</b> ${t}</li>`;
+  return `<details class="more adv-help"><summary>What do these words and numbers mean?</summary>
+  <p><b>Weighted flight-minutes</b> add up delay across all flights at ${esc(a.focus)}. Ten departures that each leave 12 minutes late are 10 × 12 = 120. Some minutes count for more: airborne holding counts ${ADV_W.hold} times, and each diversion, or flight that no longer operates by 14:00, counts as ${ADV_W.diversion} minutes. Lower is better.</p>
+  <p>On traffic seed ${a.seed} with no response, this disruption scores <b>${nf(a.baseCost)}</b>:</p>
+  <ul>${item(p.depDelay, `departure delay (${nf(a.base.depN)} departures × ${f1(a.base.avgJfkDep || 0)} min average)`)}${item(p.originWait, 'waiting on the ground at other airports')}${item(p.holding, `airborne holding (${nf(a.base.holdN)} arrivals × ${f1(a.base.avgJfkHold || 0)} min average × ${ADV_W.hold})`)}${item(p.diversions, `diversions (${a.base.diverted} × ${ADV_W.diversion})`)}</ul>
+  <p class="muted">Averages are rounded here, so multiplying them can be slightly off. Flights that no longer operate are counted only against this no-response run.</p>
+  <dl class="adv-terms"><dt>Baseline (no response)</dt><dd>The same disruption and traffic with nobody doing anything. Every response is compared with it.</dd>
+  <dt>Seed</dt><dd>A number that generates one synthetic traffic day. The same seed always gives the same day.</dd>
+  <dt>Selection and validation</dt><dd>The days used to choose: seed ${a.seed} screens ${optionsTxt(a)}. Seeds ${seedRange(advValidationSeeds())} then pick between the best ${ADV_CANDIDATES}, or no response.</dd>
+  <dt>Evaluation</dt><dd>Days that played no part in choosing. They are a fair test, so they are the result to read.</dd>
+  <dt>95% interval</dt><dd>A range for the typical change, worked out from how much the evaluation days differ. A wide range, or one that includes 0, means the result is uncertain. It covers traffic luck only, not whether the model is right.</dd>
+  <dt>Sensitivity analysis</dt><dd>Changing the model's assumptions to see whether the answer changes. It is done offline, with <a href="/research#sensitivity" target="_blank" rel="noopener">published results</a>.</dd></dl></details>`;
+}
 const scenWhen = s => `${esc(SCEN[s.sid]?.name || s.sid)} (${clock(s.start)}–${clock(s.start + s.dur)})`;
 const nSelect = () => `<label class="adv-n">Evaluation seeds <select data-adv-n aria-label="Number of evaluation seeds">${ADV_EVAL_OPTIONS.map(n => `<option value="${n}"${n === ADV.nEval ? ' selected' : ''}>${n}${n === ADV_EVAL_DEFAULT ? ' (default)' : ''}</option>`).join('')}</select></label>`;
 /* Everything needed to judge the result: candidates, per-seed values, the three sources of variation, limits. */
@@ -565,17 +587,13 @@ function advCardHTML(a, lab) {
   const head = `<h3>${lab ? 'Response for this setup' : 'Recommended response'} <span class="sp"></span>${tag('SIMULATED')}<button class="link" data-adv-how aria-expanded="${ADV.showHow}">${ADV.showHow ? 'Hide method' : 'How is this decided?'}</button><a class="link" href="/methods#ranking" target="_blank" rel="noopener">Methods</a></h3>`;
   const how = ADV.showHow ? `<div class="note">${ADV_HOW}</div>` : '';
   const foc = a.focus || FOC;
-  const intro = !lab && ADV.first && a.status !== 'none' ? `<div class="first-run-note" role="note"><b>Your first experiment.</b><ol>
-    <li><b>The problem:</b> severe weather cuts capacity at ${esc(foc)} from 08:30 to 10:30${metroOf(foc) ? `, and less at its metro neighbours (${metroMembers(foc).filter(x => x !== foc).join(', ')})` : ''}. All traffic is synthetic.</li>
-    <li><b>The search:</b> AeroFlo screens ${MITS.length} responses on one traffic day, then compares the best few on ${ADV_VAL_N} more days and picks one, or none.</li>
-    <li><b>The check:</b> that choice is run against doing nothing on ${ADV.nEval} traffic days it has never seen. The change there, and how many days improved, is the main result. It can come out mixed, or worse.</li>
-    <li><b>Then:</b> <i>Replay with this</i> plays it on the map, <i>Open in lab</i> lets you change the setup, and <i>Compare across airports</i> tries it elsewhere.</li></ol>
-    <button class="btn sm" data-adv-first-done>Got it</button></div>` : '';
+  const intro = !lab && ADV.first && a.status !== 'none' ? guidedHTML(a) : '';
   if (a.status === 'none') return head + `<div class="empty">${lab ? 'Pick a problem in step 1 and AeroFlo will test every response against it.' : 'No scenario is running, so there is nothing to respond to. Start one in the What-if lab.'}</div>` + how;
   if (a.status === 'running') return head + intro + advProgressHTML(a) + how;
   if (a.status === 'cancelled' || a.status === 'error') return head + `<div class="empty" role="alert">${a.status === 'cancelled' ? 'Analysis cancelled.' : `The analysis failed: ${esc(a.message)}`} <button class="btn sm" data-adv-retry="${esc(a.key)}">Run it again</button></div>` + how;
   const modeled = `<b>Modeled:</b> ${a.stack.map(scenWhen).join(' + ')} at ${esc(a.focus)}.`, d = a.decision, c = a.candidate, cmp = lab ? '' : '<div class="cmp-slot" data-cmp-slot></div>';
-  if (!c) return head + intro + `<div class="adv-best none"><div class="adv-main"><div class="adv-title">No response preferred</div><div class="adv-sub">${modeled} ${esc(d.why)}</div></div></div>${advOthersHTML(a)}${cmp}<p class="adv-limit">${ADV_LIMITS}</p>` + how;
+  const keep = lab ? '' : `<div class="row adv-keep"><button class="btn" data-exp-save>Save experiment</button><button class="btn" data-exp-share>Copy link</button><span class="muted">Both include the disruption${c ? ` and ${esc(c.label)}` : ''}.</span></div>`;
+  if (!c) return head + intro + `<div class="adv-best none"><div class="adv-main"><div class="adv-title">No response preferred</div><div class="adv-sub">${modeled} ${esc(d.why)}</div></div></div>${keep}${advOthersHTML(a)}<p class="adv-sub">Screening tried ${optionsTxt(a)}.</p>${advScoreHelpHTML(a)}${cmp}<p class="adv-limit">${ADV_LIMITS}</p>` + how;
   const live = !lab && c.on.every(([k]) => S.applied.mit && S.applied.mit[k] && S.applied.mit[k].on), pri = d.recommend === 'response' ? ' pri' : '';
   const act = lab ? `<button class="btn${pri}" data-adv-use>${d.recommend === 'response' ? 'Use this' : 'Try it anyway'}</button>`
     : live ? `<span class="vd good">Active in the live sim</span>` : `<button class="btn${pri}" data-adv-apply>Replay with this</button><button class="btn" data-adv-lab>Open in lab</button>`;
@@ -586,11 +604,11 @@ function advCardHTML(a, lab) {
     <div class="adv-trade"><b>Trade-offs:</b> ${a.evaluation.tradeoffs.length ? esc(a.evaluation.tradeoffs.map(tradeTxt).join('; ')) + '.' : 'no measure got worse on most evaluation seeds.'}</div>
     <p class="adv-sub adv-why"><b>Why:</b> ${esc(d.why)}${d.recommend === 'none' && d.support === 'contradicts' && !a.chosen ? ' The evaluation seeds look better than validation did, but switching to it now would mean choosing on the evaluation seeds, so the answer stays as it is.' : ''}</p>
     <div class="adv-sub">${modeled} It starts ${whenTxt(c.on)}. ${weightTxt(a.sensitivity)}. Model assumptions are not varied here (<a href="/research#sensitivity" target="_blank" rel="noopener">study results</a>).</div>
-  </div><div class="adv-act">${act}</div></div>${advStagesHTML(a)}${cmp}<details class="more"><summary>All measures, airport and network</summary>${advEvalTableHTML(a.evaluation, a.focus)}</details>${advOthersHTML(a)}${advDetailsHTML(a)}<p class="adv-limit">Synthetic model output (v${MODEL.version}), not operational advice and not validated against real operations. See <a href="/methods" target="_blank" rel="noopener">Methods &amp; limitations</a>.</p>${how}`;
+  </div><div class="adv-act">${act}</div></div>${keep}${advStagesHTML(a)}<p class="adv-sub">Screening tried ${optionsTxt(a)}.</p>${advScoreHelpHTML(a)}${cmp}<details class="more"><summary>All measures, airport and network</summary>${advEvalTableHTML(a.evaluation, a.focus)}</details>${advOthersHTML(a)}${advDetailsHTML(a)}<p class="adv-limit">Synthetic model output (v${MODEL.version}), not operational advice and not validated against real operations. See <a href="/methods" target="_blank" rel="noopener">Methods &amp; limitations</a>.</p>${how}`;
 }
 function renderAdvPanels() {
   const a = advise(S.applied.stack);
-  for (const id of ['alrAdv', 'degAdv']) { const el = document.getElementById(id); if (el) { advPaint(el, a, false); const slot = el.querySelector('[data-cmp-slot]'); if (slot && !slot.childElementCount) cmpPaint(slot); } }
+  for (const id of ['alrAdv', 'degAdv']) { const el = document.getElementById(id); if (el) { el.dataset.guide = ADV.first || ''; advPaint(el, a, false); const slot = el.querySelector('[data-cmp-slot]'); if (slot && !slot.childElementCount) cmpPaint(slot); } }
 }
 
 /* ---------- exports ---------- */
@@ -631,8 +649,7 @@ function advPick(a, where) {
 const advShown = () => advise(S.view === 'lab' ? S.cfg.stack : S.applied.stack);
 if (typeof document !== 'undefined') {
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-adv-how],[data-adv-apply],[data-adv-lab],[data-adv-first-done],[data-adv-cancel],[data-adv-retry],[data-adv-export]'); if (!t) return;
-    if (t.hasAttribute('data-adv-first-done')) { ADV.first = false; renderAdvPanels(); return; }
+    const t = e.target.closest('[data-adv-how],[data-adv-apply],[data-adv-lab],[data-adv-cancel],[data-adv-retry],[data-adv-export]'); if (!t) return;
     if (t.hasAttribute('data-adv-how')) { ADV.showHow = !ADV.showHow; const id = t.closest('[id]')?.id; renderAdvPanels(); if (typeof renderLabAdv === 'function') renderLabAdv(); if (id) document.querySelector(`#${id} [data-adv-how]`)?.focus(); return; }
     if (t.hasAttribute('data-adv-cancel')) { advCancel(); return; }
     if (t.hasAttribute('data-adv-retry')) { advRetry(t.dataset.advRetry); return; }

@@ -23,8 +23,8 @@ const recClock = m => m == null ? null : clock(m);
 const MIT_FIELDS = m => ({ key: m.key, name: m.name });
 
 /* Turn one stack entry into a self-contained description. */
-function recScenario(inst) {
-  const s = SCEN[inst.sid], out = { id: inst.sid, name: s ? s.name : inst.sid, category: s ? s.cat : null,
+function recScenario(inst, defs) {
+  const s = SCEN[inst.sid] || (defs && defs[inst.sid] ? { ...defs[inst.sid], custom: true } : null), out = { id: inst.sid, name: s ? s.name : inst.sid, category: s ? s.cat : null,
     startMin: inst.start, startClock: recClock(inst.start), durationMin: inst.dur, recoveryMin: inst.restore || 0, params: { ...(inst.p || {}) } };
   if (!s) out.missingDefinition = true;
   else if (s.custom) {
@@ -56,11 +56,11 @@ function recChanges(r, base) {
 }
 const recDefs = () => Object.fromEntries(Object.entries(REC_SCOPES).flatMap(([sc, keys]) => keys.map(k => { const d = METRIC_DEFS[k], e = EVAL_METRICS.find(x => x[0] === k); return [k, { label: d[0], unit: d[1], scope: sc, definition: d[2], betterWhen: e ? (e[3] === 'lo' ? 'lower' : 'higher') : null }]; })));
 /* The full record for a saved run. `base` is the normal-day run it is compared with. */
-function runRecord(run, base) {
+function runRecord(run, base = { name: 'Baseline (no scenario)', seed: run.seed, result: run.baseline }) {
   const cfg = run.cfg, missing = [];
   if (run.seed == null) missing.push('traffic seed not recorded');
   if (!run.model) missing.push('model version not recorded');
-  const scenarios = cfg.stack.map(recScenario);
+  const scenarios = cfg.stack.map(s => recScenario(s, run.defs));
   for (const s of scenarios) if (s.missingDefinition) missing.push(`definition of scenario "${s.id}" is not available`);
   if (run.model && run.model.version !== MODEL.version) missing.push(`saved with model ${run.model.version}; this app runs ${MODEL.version}`);
   const focus = run.focus || null;
@@ -88,16 +88,13 @@ function runRecord(run, base) {
       vsSameScenarioWithoutResponses: run.noResponse ? recChanges(run.result, run.noResponse) : null },
     metricDefinitions: recDefs(),
     evaluationDesign: { ...advDesign(ADV.nEval), process: 'Options are screened on the selection seed, one (or no response) is chosen on the validation seeds, and the choice is then evaluated against no response on the evaluation seeds, which play no part in choosing.', percentages: PCT_NOTE },
-    recommendation: recRecommendation(cfg),
+    recommendation: cfg.stack.length ? run.advice || expAdvice(run) || { status: 'not computed', note: 'Open Impact or the lab with this setup to compute it, then export again.' } : null,
     config: cloneCfg(cfg),
   };
 }
 
-/* The advisor's result for this run's scenarios, if it has been computed (never started just for an export). */
-function recRecommendation(cfg) {
-  if (!cfg.stack.length) return null;
-  const a = ADV.cache.get(advKey(cfg.stack));
-  if (!a || a.status !== 'done') return { status: 'not computed', note: 'Open Impact or the lab with this setup to compute it, then export again.' };
+/* A finished advisor result in the form that is saved and exported. */
+function recAdvice(a) {
   if (!a.candidate) return { status: 'done', decision: a.decision, response: null };
   const e = a.evaluation, c = a.candidate, sc = x => ({ n: x.n, missing: x.missing, medianNoResponseScore: r2(x.medianBase), medianWithResponseScore: r2(x.medianWith), medianChange: r2(x.change.median), spread: { q1: r2(x.change.q1), q3: r2(x.change.q3), min: r2(x.change.min), max: r2(x.change.max) }, ci95ForMedian: x.change.ci95 && x.change.ci95.map(r2), medianPctChange: x.medianPctChange == null ? null : Math.round(x.medianPctChange * 10000) / 100, pctStatus: x.pctStatus, improved: x.improved, worsened: x.worsened, unchanged: x.unchanged });
   return { status: 'done', decision: a.decision, response: { label: c.label, on: onOut(c.on), exploratory: c.exploratory },
@@ -132,12 +129,11 @@ function download(name, text, type) {
 }
 const stamp = () => new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
 function exportRuns(kind, id) {
-  const base = S.runs[0], runs = S.runs.filter(r => r.id !== 0 && (id == null || r.id === id));
-  if (!runs.length) { toast('Save a run first'); return; }
-  const recs = runs.map(r => runRecord(r, base));
-  if (kind === 'csv') download(`aeroflo-runs-${FOC}-${stamp()}.csv`, recordsCSV(recs), 'text/csv');
-  else download(`aeroflo-run${id != null ? '-' + id : 's'}-${FOC}-${stamp()}.json`, JSON.stringify(id != null ? recs[0] : recs, null, 2), 'application/json');
-  toast(`Exported ${recs.length} run${recs.length === 1 ? '' : 's'} as ${kind.toUpperCase()}`);
+  const runs = S.runs.filter(r => id == null || r.id === id); if (!runs.length) { toast('Save an experiment first'); return; }
+  const recs = runs.map(r => runRecord(r)), where = [...new Set(runs.map(r => r.focus))].join('-'); // every experiment is compared with its own airport's normal day
+  if (kind === 'csv') download(`aeroflo-experiments-${where}-${stamp()}.csv`, recordsCSV(recs), 'text/csv');
+  else download(`aeroflo-experiment${id != null ? '' : 's'}-${where}-${stamp()}.json`, JSON.stringify(id != null ? recs[0] : recs, null, 2), 'application/json');
+  toast(`Exported ${recs.length} experiment${recs.length === 1 ? '' : 's'} as ${kind.toUpperCase()}`);
 }
 
 /* ---------- setup links ----------
@@ -145,11 +141,11 @@ function exportRuns(kind, id) {
    Custom and AI-proposed scenarios are not put in links; export the run record instead. */
 const b64u = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64u = s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
-function encodeSetup(cfg) {
+function encodeSetup(cfg, n = ADV.nEval) {
   if (!cfg.stack.length || cfg.stack.some(s => !SCEN[s.sid] || SCEN[s.sid].custom)) return null;
   const m = MITS.filter(x => cfg.mit[x.key] && cfg.mit[x.key].on).map(x => [x.key, cfg.mit[x.key].at, cfg.mit[x.key].dur]);
   const out = { s: cfg.stack.map(x => [x.sid, x.p, x.start, x.dur, x.restore || 0]), m };
-  if (ADV.nEval !== ADV_EVAL_DEFAULT) out.e = ADV.nEval; // evaluation sample size, when not the default
+  if (n !== ADV_EVAL_DEFAULT && ADV_EVAL_OPTIONS.includes(n)) out.e = n; // evaluation sample size, when not the default
   return b64u(JSON.stringify(out));
 }
 const intIn = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
@@ -157,7 +153,7 @@ const intIn = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
 function decodeSetup(str) {
   if (typeof str !== 'string' || str.length > 2000) return null;
   let d; try { d = JSON.parse(unb64u(str)); } catch (e) { return null; }
-  if (!d || !Array.isArray(d.s) || !d.s.length || d.s.length > 6 || !Array.isArray(d.m || [])) return null;
+  if (!d || !Array.isArray(d.s) || !d.s.length || d.s.length > 8 || !Array.isArray(d.m || [])) return null;
   const c = newCfg(); c.mit = defMit();
   for (const e of d.s) {
     if (!Array.isArray(e)) return null; const [sid, p, start, dur, restore] = e, s = SCEN[sid];

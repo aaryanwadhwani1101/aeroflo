@@ -14,6 +14,7 @@ export default defineConfig({
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
   use: {
     baseURL: "http://127.0.0.1:5173",
+    actionTimeout: 30_000, // a control that never becomes clickable fails quickly instead of using the whole test time
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },

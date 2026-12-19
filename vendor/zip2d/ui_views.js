@@ -71,7 +71,7 @@ function onMinute() {
   // runways
   for (const r in (fx.rwy[FOC] || {})) raise('rwy:' + r, { sev: 'warning', cat: 'Infrastructure', cls: 'SIMULATED', title: `${FOC} runway ${r} closed`, trigger: `Runway closure active since ${clock(fx.rwy[FOC][r])} (simulated NOTAM). Runway data feed lag: ${sim.jfk.lag} min.`, sources: ['Runway status feed', 'NOTAM data'], unc: sim.jfk.lag ? `Feed is lagging, so some positions may still show ${r} as open.` : 'Reopening time unknown.', recs: ['Confirm all positions show the closure and the active configuration', 'Review the runway configuration with the remaining runways'] });
   // throughput gap
-  if (t >= 10) { const base = S.runs[0] && S.runs[0].series[t], exp = base ? base.thr : 0, obs = sim.jfkOps.length; if (exp > 20 && obs < exp * 0.7 && q >= 6) {
+  if (t >= 10) { const base = S.base && S.base.series[t], exp = base ? base.thr : 0, obs = sim.jfkOps.length; if (exp > 20 && obs < exp * 0.7 && q >= 6) {
     const known = [Object.keys(fx.src).some(k => NYSET.includes(k.split('|')[0])) && 'data / comms degradation', fx.wx[FOC] && 'weather', fx.rwy[FOC] && 'runway closure'].filter(Boolean);
     raise('thr-gap', { sev: obs < exp * 0.5 ? 'critical' : 'warning', cat: 'Consistency', cls: 'ESTIMATED', title: `Observed ${FOC} throughput ${obs}/hr vs expected ~${exp}/hr (${f0((obs / exp - 1) * 100)}%)`, trigger: `Rolling 60-min runway operations count is well below the expected profile while ${q} aircraft wait to depart.`, sources: ['Runway operations (synthetic)', 'Expected profile (modeled baseline)'], unc: known.length ? `Known contributing factors: ${known.join(', ')}.` : 'No active alert or source flag explains the gap — consider checking the surface (e.g., a blocked taxiway or crossing).', recs: known.length ? ['Compare against the active alerts above to confirm they explain the shortfall'] : [`Open the Surface view and check taxiway congestion`, 'Ask ground control / ramp for any blockage not yet reported'] });
   } }
@@ -144,7 +144,9 @@ $('#v-net').addEventListener('click', e => {
   if (x.dataset.close === 'netCard') showNetCard(false); else netPop(null);
 });
 addEventListener('keydown', e => { if (e.key === 'Escape' && S.view === 'net') { netPop(null); showNetCard(false); } });
-function toast(msg) { const t = document.createElement('div'); t.className = 'chip'; t.style.cssText = 'position:fixed;left:50%;top:58px;transform:translateX(-50%);z-index:60;color:var(--text);border-color:#3d6fb0'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
+/* A short message, read out by screen readers. Longer messages stay longer; a new one replaces the last. */
+let toastTimer = 0;
+function toast(msg) { const t = $('#toasts'); clearTimeout(toastTimer); t.innerHTML = ''; const d = document.createElement('div'); d.className = 'chip'; d.textContent = msg; t.appendChild(d); toastTimer = setTimeout(() => { t.innerHTML = ''; }, Math.min(9000, 2200 + 45 * Math.max(0, msg.length - 25))); }
 
 /* ---------- refresh (dynamic zones) ---------- */
 function refreshPanels(force) {
@@ -157,6 +159,7 @@ function refreshPanels(force) {
   else if (v === 'sfc') renderSurface(sim);
   else if (v === 'deg') { renderAdvPanels(); renderDeg(sim, force); }
   else if (v === 'alr') { renderAdvPanels(); renderAlerts(sim, force); }
+  else if (v === 'exp') { if (force) renderExp(); }
   else if (v === 'lab' && (force || !$('#labMain')._built)) { renderLab(); }
 }
 function airportFacilityChips(id) {
@@ -256,7 +259,7 @@ function renderAlerts(sim, force) {
   const feed = $('#alrFeed'), t = sim.t;
   if (force || feed._v !== S.alertVer + alrFilter + S.alertSel || !feed._built) { feed._v = S.alertVer + alrFilter + S.alertSel; feed._built = true; renderFeed(); }
   // ledger (no controls inside: safe to refresh)
-  const sq = sim.surveillanceQuality(t), cq = sim.commsQuality(t), base = S.runs[0] && S.runs[0].series[Math.max(0, t - 1)], exp = base ? base.thr : 0, obs = sim.jfkOps.length;
+  const sq = sim.surveillanceQuality(t), cq = sim.commsQuality(t), base = S.base && S.base.series[Math.max(0, t - 1)], exp = base ? base.thr : 0, obs = sim.jfkOps.length;
   const gauge = (l, v, c) => `<div><div class="row sb" style="font-size:12px"><span>${l}</span><span class="mono">${f0(v * 100)}%</span></div><div class="bar ${c}"><i style="width:${clamp(v, 0, 1) * 100}%"></i></div></div>`;
   const L = [...sim.ledger].reverse().slice(0, 14), inc = [...sim.incons].filter(e => e.t >= 0).reverse().slice(0, 6);
   setHTML($('#alrLedger'), `<h3>Instruction ↔ activity consistency ${tag('SIMULATED')}</h3>
@@ -306,16 +309,18 @@ const METRICS = [
 ];
 const stepHead = (n, title, sub, extra = '') => `<div class="step-h"><span class="step-n">${n}</span><div class="grow"><h3>${title}</h3><div class="step-sub">${sub}</div></div>${extra}</div>`;
 const winTxt = inst => `${clock(inst.start)}–${clock(inst.start + inst.dur)}${inst.restore ? `, back to normal by ${clock(inst.start + inst.dur + inst.restore)}` : ''}`;
+/* A custom closure names a runway at one airport, so it does nothing while another airport has the detailed model. */
+const otherRwy = s => { const x = (s.staticEvents || []).find(e => e.k === 'rwy' && e.ap !== FOC); return x ? `<br><b class="up">Closes runway ${esc(x.rwy)} at ${esc(x.ap)}. That part has no effect while ${FOC} is the focus airport.</b>` : ''; };
 function renderLab() {
   for (const m of MITS) if (!S.cfg.mit[m.key]) S.cfg.mit[m.key] = { on: false, at: 10, dur: 40 };
   const lib = $('#labLib'), main = $('#labMain'); main._built = true;
   const cats = ['All', ...new Set(Object.values(SCEN).map(s => s.cat))], picked = new Set(S.cfg.stack.map(s => s.sid));
   lib.innerHTML = stepHead(1, 'Choose what goes wrong', 'Pick one or more problems. Picked problems happen together, so you can stack them into a bad day.') + `
   <div class="tog" id="labCats" style="margin:4px 0 10px">${cats.map(c => `<button data-c="${esc(c)}" class="${c === labCat ? 'on' : ''}">${esc(c)}</button>`).join('')}</div>
-  <div class="list">${Object.values(SCEN).filter(s => labCat === 'All' || s.cat === labCat).map(s => { const on = picked.has(s.id); return `<div class="card pick${on ? ' on' : ''}"><div class="row sb"><h4>${esc(s.name)}</h4><span class="tag SIMULATED">${esc(s.cat.toUpperCase())}</span></div><div class="muted" style="font-size:12px;margin:3px 0 8px">${esc(s.blurb || '')}</div><div class="row">${on ? `<button class="btn sm on" data-unpick="${s.id}" aria-pressed="true">✓ Added · remove</button>` : `<button class="btn sm pri" data-add="${s.id}" aria-pressed="false">+ Add</button>`}${s.custom ? `<button class="btn sm dng" data-del="${s.id}">Delete</button>` : ''}</div></div>`; }).join('')}</div>
+  <div class="list">${Object.values(SCEN).filter(s => labCat === 'All' || s.cat === labCat).map(s => { const on = picked.has(s.id); return `<div class="card pick${on ? ' on' : ''}"><div class="row sb"><h4>${esc(s.name)}</h4><span class="tag SIMULATED">${esc(s.cat.toUpperCase())}</span></div><div class="muted" style="font-size:12px;margin:3px 0 8px">${esc(s.blurb || '')}${otherRwy(s)}</div><div class="row">${on ? `<button class="btn sm on" data-unpick="${s.id}" aria-pressed="true">✓ Added · remove</button>` : `<button class="btn sm pri" data-add="${s.id}" aria-pressed="false">+ Add</button>`}${s.custom ? `<button class="btn sm dng" data-del="${s.id}">Delete</button>` : ''}</div></div>`; }).join('')}</div>
   <details class="more"><summary>More options</summary><div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn sm" data-lib="new">Build your own problem</button><button class="btn sm" data-lib="io">Import / export JSON</button><button class="btn sm" data-lib="sweep">Compare every problem</button></div></details>`;
   const cfg = S.cfg, has = cfg.stack.length;
-  main.innerHTML = `<section class="step">${stepHead(2, 'Set it up', 'When it happens, how long it lasts and how bad it is. The model day runs 08:00–14:00.', has ? '<button class="btn sm" id="bClear">Clear all</button>' : '')}
+  main.innerHTML = `${expNoteHTML()}<section class="step">${stepHead(2, 'Set it up', 'When it happens, how long it lasts and how bad it is. The model day runs 08:00–14:00.', has ? '<button class="btn sm" id="bClear">Clear all</button>' : '')}
   <div class="list" id="labStack">${has ? cfg.stack.map(inst => { const s = SCEN[inst.sid]; return `<div class="card"><div class="row sb"><h4>${esc(s.name)}</h4><span class="when mono" data-when="${inst.uid}">${winTxt(inst)}</span><button class="btn sm dng" data-rm="${inst.uid}" aria-label="Remove ${esc(s.name)}">Remove</button></div>
     <div class="row setup">${(s.params || []).map(q => paramField(inst, q)).join('')}
     <div class="field"><label>Starts (min after 08:00)</label><input type="number" min="0" max="340" value="${inst.start}" data-uid="${inst.uid}" data-n="start" aria-label="${esc(s.name)}: starts, minutes after 08:00"></div><div class="field"><label>Lasts (min)</label><input type="number" min="5" max="300" value="${inst.dur}" data-uid="${inst.uid}" data-n="dur" aria-label="${esc(s.name)}: lasts, minutes"></div><div class="field"><label>Recovery (min)</label><input type="number" min="0" max="120" value="${inst.restore}" data-uid="${inst.uid}" data-n="restore" aria-label="${esc(s.name)}: recovery, minutes"></div></div></div>`; }).join('') : '<div class="empty">Nothing picked yet. Choose a problem in step 1, for example <b>Severe weather</b>.</div>'}</div></section>
@@ -323,13 +328,13 @@ function renderLab() {
   <div id="labAdv" class="adv-box"></div>
   <div class="list resp" style="gap:6px">${MITS.map(m => { const c = cfg.mit[m.key]; return `<div class="card resp-row${c.on ? ' on' : ''}" data-row="${m.key}"><label class="resp-main"><input type="checkbox" data-m="${m.key}" ${c.on ? 'checked' : ''}><span class="grow"><span class="row" style="gap:8px;flex-wrap:wrap"><b>${m.name}</b><span class="verdict" data-verdict="${m.key}"></span></span><span class="muted resp-desc">${m.desc}</span></span></label>
     <div class="resp-time"><span>starts</span><input type="number" min="0" max="300" value="${c.at}" data-ma="${m.key}" aria-label="${m.name}: minutes after the problem starts"><span>min after the problem</span>${m.extra ? `<span>for</span><input type="number" min="5" max="240" value="${c.dur}" data-md="${m.key}" aria-label="${m.name}: duration in minutes"><span>min</span>` : ''}</div></div>`; }).join('')}</div></section>
-  <section class="step">${stepHead(4, 'Run it', 'Watch it play out on the map, or save a run to compare it with a normal day.')}
-  <div class="row" style="flex-wrap:wrap;margin-bottom:12px"><button class="btn pri" id="bApply"${has ? '' : ' disabled'}>▶ Play on the map</button><button class="btn" id="bRun">Save run &amp; compare</button><input id="runName" placeholder="Run name (optional)" value="${esc(runName)}" style="width:180px" aria-label="Run name"><span class="sp"></span><button class="btn sm" id="bCopy" title="Copy this setup as JSON">Copy setup</button></div>
-  <div class="row rec-row"><span class="muted">Model ${MODEL.version} · traffic seed ${SEED} · ${FOC} · 08:00–14:00</span><span class="sp"></span><button class="btn sm" data-export="json"${S.runs.length > 1 ? '' : ' disabled'}>Export runs (JSON)</button><button class="btn sm" data-export="csv"${S.runs.length > 1 ? '' : ' disabled'}>Export runs (CSV)</button></div>
+  <section class="step">${stepHead(4, 'Run it', 'Watch it play out on the map, or save it as an experiment you can reopen, compare and export.')}
+  <div class="row" style="flex-wrap:wrap;margin-bottom:12px"><button class="btn pri" id="bApply"${has ? '' : ' disabled'}>▶ Play on the map</button><button class="btn" id="bRun">Save experiment</button><input id="runName" maxlength="120" placeholder="Name (optional)" value="${esc(runName)}" style="width:180px" aria-label="Experiment name"><span class="sp"></span><button class="btn sm" id="bLink" title="Copy a link that opens this exact setup">Copy link</button><button class="btn sm" id="bCopy" title="Copy this setup as JSON">Copy setup</button></div>
+  <div class="row rec-row"><span class="muted">Model ${MODEL.version} · traffic seed ${SEED} · ${FOC} · 08:00–14:00</span><span class="sp"></span><button class="btn sm" data-exp-go="exp">Saved experiments (${S.runs.length})</button></div>
   <div id="labSummary"></div>
-  <div class="row sb" style="margin-top:12px"><h4 style="margin:0">Over the day</h4><select id="cmpM" aria-label="Chart metric">${[['q', `${FOC} departure queue`], ['h', `${FOC} aircraft holding`], ['thr', `${FOC} operations per hour`], ['net', 'Network avg delay'], ['risk', 'Risk index']].map(([k, l]) => `<option value="${k}"${S.cmp === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
-  <div style="height:170px;position:relative;margin-top:6px"><canvas id="labChart" style="width:100%;height:100%" role="img" aria-label="Line chart of the selected measure over the model day for each saved run. The same runs are compared in the table under All metrics for every saved run."></canvas></div>
-  <details class="more" id="labAll"><summary>All metrics for every saved run</summary><div id="labTable" style="margin-top:8px;overflow:auto"></div></details></section>`;
+  <div class="row sb" style="margin-top:12px"><h4 style="margin:0">Over the day</h4><select id="cmpM" aria-label="Chart metric">${CHART_MEASURES(FOC).map(([k, l]) => `<option value="${k}"${S.cmp === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+  <div class="chart-box"><canvas id="labChart" role="img" aria-label="Line chart of the selected measure over the model day for a normal day and each experiment saved at ${FOC}. The table below it has the same runs' totals."></canvas></div><div id="labKey"></div>
+  <details class="more" id="labAll"><summary>All metrics for every experiment saved at ${FOC}</summary><div id="labTable" style="margin-top:8px;overflow:auto"></div></details></section>`;
   renderLabAdv(); renderCompare();
 }
 /* Step 3: the recommendation box and a verdict next to each response, for the setup being edited. */
@@ -351,38 +356,34 @@ function renderLabAdv() {
 }
 const LAB_TILES = [['avgJfkDep', 'Avg departure delay', v => f1(v) + ' min'], ['avgJfkHold', 'Avg airborne holding', v => f1(v) + ' min'], ['late', 'Flights 15+ min late, all airports', v => f0(v)], ['diverted', 'Diversions, all airports', v => f0(v)], ['recovery', 'Back to normal', v => v == null ? 'not by 14:00' : f0(v) + ' min after it ends']];
 function renderCompare() {
-  const runs = S.runs, b = runs[0], last = runs.length > 1 ? runs[runs.length - 1] : null, sum = $('#labSummary');
+  const runs = labRuns(), b = runs[0], last = runs.length > 1 ? runs[runs.length - 1] : null, sum = $('#labSummary');
   if (sum) sum.innerHTML = last ? `<div class="sum-h"><i class="sev" style="background:${last.color}"></i><b>${esc(last.name)}</b><span class="muted">compared with a normal day at ${FOC}</span></div><div class="tiles">${LAB_TILES.map(([k, l, fmt]) => { const v = last.result[k], bv = b.result[k]; let d = ''; if (v != null && bv != null && k !== 'recovery') { const df = v - bv; d = Math.abs(df) < 0.05 * Math.max(1, Math.abs(bv)) ? '<small class="muted">about normal</small>' : `<small class="${df > 0 ? 'up' : 'down'}">${df > 0 ? '▲' : '▼'} ${k.startsWith('avg') ? f1(Math.abs(df)) + ' min' : f0(Math.abs(df))} vs normal</small>`; } return `<div class="tile"><label>${l}</label><b class="mono">${fmt(v)}</b>${d}</div>`; }).join('')}</div>`
-    + labResponseHTML(last) : '<div class="empty">Save a run to see how your setup compares with a normal day.</div>';
-  const head = runs.map((r, i) => `<th style="min-width:104px"><div class="row" style="gap:5px"><i class="sev" style="background:${r.color}"></i><span style="text-transform:none;letter-spacing:0;color:var(--text);white-space:normal">${esc(r.name)}</span></div>${i ? `<div class="row" style="margin-top:4px"><button class="btn sm" data-load="${r.id}">Play on map</button><button class="btn sm" data-run-export="${r.id}" aria-label="Export run record for ${esc(r.name)} as JSON">Export</button><button class="btn sm dng" data-run-del="${r.id}" aria-label="Delete run ${esc(r.name)}">✕</button></div>` : '<div class="muted" style="text-transform:none;letter-spacing:0;font-weight:400">normal day</div>'}</th>`).join('');
+    + labResponseHTML(last) : `<div class="empty">Save an experiment to see how your setup compares with a normal day at ${FOC}.</div>`;
+  const head = runs.map((r, i) => `<th style="min-width:104px"><div class="row" style="gap:5px"><i class="sev" style="background:${r.color}"></i><span style="text-transform:none;letter-spacing:0;color:var(--text);white-space:normal">${esc(r.name)}</span></div>${i ? `<div class="row" style="margin-top:4px"><button class="btn sm" data-exp-play="${r.id}" aria-label="Play ${esc(r.name)} on the map">Play on map</button><button class="btn sm" data-run-export="${r.id}" aria-label="Export run record for ${esc(r.name)} as JSON">Export</button><button class="btn sm dng" data-exp-del="${r.id}" aria-label="Delete ${esc(r.name)}">✕</button></div>` : '<div class="muted" style="text-transform:none;letter-spacing:0;font-weight:400">normal day</div>'}</th>`).join('');
   const rows = METRICS.map(([k, l, fmt, dir]) => `<tr><td style="white-space:nowrap">${l}</td>${runs.map((r, i) => { const v = r.result[k]; let d = ''; if (i && dir && v != null && b.result[k] != null) { const df = v - b.result[k]; if (Math.abs(df) > 0.05 * Math.max(1, Math.abs(b.result[k]))) { const bad = dir === 'lo' ? df > 0 : df < 0; d = ` <span class="${bad ? 'up' : 'down'}" style="font-size:10.5px">${df > 0 ? '▲' : '▼'}${Math.abs(k === 'thr' || k.startsWith('avg') ? +df.toFixed(1) : f0(df))}</span>`; } } return `<td class="mono">${fmt(v)}${d}</td>`; }).join('')}</tr>`).join('');
   $('#labTable').innerHTML = `<table><tr><th>Metric</th>${head}</tr>${rows}</table><div class="note">${tag('SIMULATED')} ${tag('ESTIMATED')} Same synthetic traffic and random seed for every run, so differences come from the scenario and responses only. ▲/▼ = change vs a normal day (red = worse). Risk index is a modeled composite, not an operational safety rating.</div>`;
-  drawLabChart();
+  drawLabChart(); setHTML($('#labKey'), chartKey(runs));
 }
 /* What the ticked responses changed: the same scenario and seed, with and without them. One seed, so it is labelled. */
 function labResponseHTML(run) {
-  if (!run.noResponse) return run.cfg.stack.length ? '<p class="note">No response was ticked in this run. Tick one in step 3 and save again to see what it changes.</p>' : '';
+  if (!run.noResponse) return run.cfg.stack.length ? '<p class="note">No response was ticked. Tick one in step 3 and save again to see what it changes.</p>' : '';
   const p = advPairRow({ seed: run.seed, base: run.noResponse, r: run.result });
   return `<p class="note lab-resp"><b>What the responses changed:</b> disruption score ${nf(p.baseScore)} without them, ${nf(p.withScore)} with them: <b>${signedN(p.delta)} ${SCORE_UNIT}</b> (${pctChange(p.pctChange, p.pctStatus)}; negative is better). This is one traffic seed (${run.seed}), so it is an illustration. The evaluation in step 3 uses separate seeds.</p>`;
 }
-function drawLabChart() {
-  const c = $('#labChart'); if (!c) return; const r = c.getBoundingClientRect(); c.width = r.width * DPR; c.height = r.height * DPR; const g = c.getContext('2d'); g.setTransform(DPR, 0, 0, DPR, 0, 0);
-  const w = r.width, h = r.height, pl = 34, pb = 16, k = S.cmp; let mx = 1; for (const run of S.runs) for (const s of run.series) mx = Math.max(mx, s[k]); mx *= 1.08;
-  g.font = '10px Geist Mono,monospace'; g.textAlign = 'right'; g.fillStyle = '#5b667a';
-  for (let i = 0; i <= 4; i++) { const y = 4 + (h - pb - 8) * (1 - i / 4); g.fillStyle = 'rgba(255,255,255,.05)'; g.fillRect(pl, y, w - pl, 1); g.fillStyle = '#5b667a'; g.fillText(f0(mx * i / 4), pl - 5, y + 3); }
-  g.textAlign = 'center'; for (let t = 0; t <= 360; t += 60) { const x = pl + (w - pl) * t / 360; g.fillStyle = '#5b667a'; g.fillText(clock(t), x, h - 3); }
-  const last = S.runs[S.runs.length - 1]; if (last && last.cfg.stack.length) last.cfg.stack.forEach(s => { g.fillStyle = 'rgba(177,140,255,.12)'; g.fillRect(pl + (w - pl) * s.start / 360, 4, (w - pl) * s.dur / 360, h - pb - 8); });
-  S.runs.forEach(run => { g.strokeStyle = run.color; g.lineWidth = run === S.runs[0] ? 1.2 : 1.8; g.beginPath(); run.series.forEach((s, i) => { const x = pl + (w - pl) * s.t / 360, y = 4 + (h - pb - 8) * (1 - s[k] / mx); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); });
+const CHART_MEASURES = who => [['q', `${who} departure queue`], ['h', `${who} aircraft holding`], ['thr', `${who} operations per hour`], ['net', 'Network avg delay'], ['risk', 'Risk index']];
+const DASH = [[], [7, 3], [2, 3], [9, 3, 2, 3]]; // lines differ by pattern as well as color
+const dashOf = (runs, i) => DASH[i % DASH.length];
+function drawLabChart() { const runs = labRuns(); drawRunChart($('#labChart'), runs, S.cmp); }
+function drawRunChart(c, runs, k) {
+  if (!c) return; const r = c.getBoundingClientRect(); c.width = r.width * DPR; c.height = r.height * DPR; const g = c.getContext('2d'); g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const w = r.width, h = r.height, pl = 34, pb = 16; let mx = 1; for (const run of runs) for (const s of run.series) mx = Math.max(mx, s[k]); mx *= 1.08;
+  g.font = '10px Geist Mono,monospace'; g.textAlign = 'right';
+  for (let i = 0; i <= 4; i++) { const y = 4 + (h - pb - 8) * (1 - i / 4); g.fillStyle = 'rgba(255,255,255,.05)'; g.fillRect(pl, y, w - pl, 1); g.fillStyle = '#8a96a8'; g.fillText(mx < 8 ? f1(mx * i / 4) : f0(mx * i / 4), pl - 5, y + 3); }
+  for (let t = 0; t <= 360; t += 60) { const x = pl + (w - pl) * t / 360; g.textAlign = t === 0 ? 'left' : t === 360 ? 'right' : 'center'; g.fillStyle = '#8a96a8'; g.fillText(clock(t), x, h - 3); }
+  const last = runs[runs.length - 1]; if (last && last.cfg.stack.length) last.cfg.stack.forEach(s => { g.fillStyle = 'rgba(177,140,255,.12)'; g.fillRect(pl + (w - pl) * s.start / 360, 4, (w - pl) * s.dur / 360, h - pb - 8); });
+  runs.forEach((run, n) => { g.strokeStyle = run.color; g.lineWidth = run.id === 0 ? 1.2 : 1.8; g.setLineDash(dashOf(runs, n)); g.beginPath(); run.series.forEach((s, i) => { const x = pl + (w - pl) * s.t / 360, y = 4 + (h - pb - 8) * (1 - s[k] / mx); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); }); g.setLineDash([]);
 }
-function addRun(name, cfg) {
-  const c = cloneCfg(cfg), r = runHeadless(c, HORIZON, SEED), id = ++S.runSeq, meta = runMeta();
-  const auto = c.stack.length ? c.stack.map(s => SCEN[s.sid].name).join(' + ') : 'No scenario';
-  // With responses on, also run the same scenario without them, so the run can show what the responses changed.
-  const on = Object.values(c.mit).some(m => m.on), noResponse = on && c.stack.length ? runHeadless({ ...cloneCfg(c), mit: {} }, HORIZON, SEED).result : null;
-  S.runs.push({ id, noResponse, name: name || `Run ${id} · ${auto}${on ? ' + responses' : ''}`, color: RUN_COLORS[S.runs.length % RUN_COLORS.length], cfg: c, result: r.result, series: r.series, ...meta });
-}
-/* What a run record needs besides the setup: seed, model version, airport and time saved. */
-const runMeta = () => ({ seed: SEED, model: { ...MODEL }, focus: FOC, profileVersion: PROFILE_VERSION, savedAt: new Date().toISOString() });
+const chartKey = runs => `<ul class="chart-key">${runs.map((r, i) => `<li><svg width="26" height="6" aria-hidden="true"><line x1="0" y1="3" x2="26" y2="3" stroke="${r.color}" stroke-width="2" stroke-dasharray="${dashOf(runs, i).join(' ')}"/></svg>${esc(r.id === 0 ? 'Normal day' : r.name)}</li>`).join('')}${runs.length && runs[runs.length - 1].cfg.stack.length ? '<li class="muted">Shaded: when the last one’s disruption is active</li>' : ''}</ul>`;
 function labClick(e) {
   const t = e.target;
   let b;
@@ -390,28 +391,31 @@ function labClick(e) {
   else if ((b = t.closest('[data-add]'))) { S.cfg.stack.push(mkInst(b.dataset.add)); renderLab(); }
   else if ((b = t.closest('[data-unpick]'))) { S.cfg.stack = S.cfg.stack.filter(s => s.sid !== b.dataset.unpick); renderLab(); }
   else if (t.closest('[data-adv-use]')) { const a = advise(S.cfg.stack); if (a.status === 'done' && a.candidate) { const c = advCfg(S.cfg.stack, a.candidate.on); S.cfg.mit = c.mit; renderLab(); toast('Ticked: ' + a.candidate.label); } }
-  else if ((b = t.closest('[data-quick]'))) { const c = newCfg(); c.mit = defMit(); c.stack = [mkInst(b.dataset.quick)]; addRun('', c); renderLab(); }
-  else if ((b = t.closest('[data-del]'))) { delete SCEN[b.dataset.del]; saveCustom(); renderLab(); }
+  else if ((b = t.closest('[data-quick]'))) { const c = newCfg(); c.mit = defMit(); c.stack = [mkInst(b.dataset.quick)]; saveExperiment('', c); renderLab(); }
+  else if ((b = t.closest('[data-del]'))) { const id = b.dataset.del; if (S.applied.stack.some(s => s.sid === id)) { toast('This scenario is running. Reset to start first, then delete it.'); return; } S.cfg.stack = S.cfg.stack.filter(s => s.sid !== id); delete SCEN[id]; saveCustom(); renderLab(); }
   else if ((b = t.closest('[data-rm]'))) { S.cfg.stack = S.cfg.stack.filter(s => s.uid !== +b.dataset.rm); renderLab(); }
   else if ((b = t.closest('[data-export]'))) exportRuns(b.dataset.export);
-  else if ((b = t.closest('[data-run-export]'))) exportRuns('json', +b.dataset.runExport);
-  else if ((b = t.closest('[data-load]'))) { const r = S.runs.find(x => x.id === +b.dataset.load); S.cfg = cloneCfg(r.cfg); newSim(S.cfg); setView('net'); toast('Loaded into live sim: ' + r.name); }
-  else if ((b = t.closest('[data-run-del]'))) { S.runs = S.runs.filter(x => x.id !== +b.dataset.runDel); renderCompare(); }
-  else if ((b = t.closest('[data-lib]'))) { const k = b.dataset.lib; if (k === 'new') openBuilder(); else if (k === 'io') openIO(); else { b.disabled = true; b.textContent = 'Running…'; setTimeout(() => { for (const s of Object.values(SCEN)) { const c = newCfg(); c.stack = [mkInst(s.id)]; addRun(s.name, c); } renderLab(); }, 30); } }
-  else if (t.id === 'bRun') { const nm = $('#runName').value.trim(); t.disabled = true; t.textContent = 'Running…'; setTimeout(() => { addRun(nm, S.cfg); runName = ''; renderLab(); }, 30); }
+  else if ((b = t.closest('[data-run-export]'))) exportRuns('json', b.dataset.runExport);
+  else if ((b = t.closest('[data-lib]'))) { const k = b.dataset.lib; if (k === 'new') openBuilder(); else if (k === 'io') openIO(); else { b.disabled = true; b.textContent = 'Running…'; setTimeout(() => { const all = Object.values(SCEN), before = S.runs.length; if (before + all.length > EXP_MAX) { toast(`This saves ${all.length} experiments, which would pass the limit of ${EXP_MAX}. Delete some first.`); renderLab(); return; } for (const s of all) { const c = newCfg(); c.stack = [mkInst(s.id)]; addRun('', c, false); } expStore(); renderLab(); toast(`Saved ${S.runs.length - before} experiments, one for each problem, at ${FOC}.`); }, 30); } }
+  else if (t.id === 'bRun') { const nm = $('#runName').value.trim(); t.disabled = true; t.textContent = 'Running…'; setTimeout(() => { if (saveExperiment(nm, S.cfg)) runName = ''; renderLab(); $('#bRun').focus(); }, 30); }
   else if (t.id === 'bApply') { newSim(S.cfg); setView('net'); toast('Playing your setup on the map'); }
   else if (t.id === 'bClear') { S.cfg.stack = []; S.cfg.mit = defMit(); renderLab(); }
+  else if (t.id === 'bLink') copySetup(S.cfg, FOC);
   else if (t.id === 'bCopy') { const txt = JSON.stringify(cloneCfg(S.cfg), null, 1); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('Configuration copied'), () => openIO(txt)); }
 }
 let labAdvTimer = 0; // re-rank responses shortly after the setup stops changing
 function labAdvSoon() { clearTimeout(labAdvTimer); labAdvTimer = setTimeout(renderLabAdv, 450); }
+/* A number field's value, kept to whole minutes inside its limits, so a setup can always be simulated, saved and linked.
+   The field itself is corrected when the person finishes typing. */
+function numIn(t, e) { const lo = +t.min, hi = +t.max, raw = t.value === '' ? NaN : +t.value, v = Math.min(hi, Math.max(lo, Math.round(isFinite(raw) ? raw : lo)));
+  if (e.type === 'change' && String(v) !== t.value) { t.value = v; toast(`Changed to ${v}. This field takes whole minutes from ${lo} to ${hi}.`); } return v; }
 function labInput(e) {
   const t = e.target;
   if (t.dataset.p) { const inst = S.cfg.stack.find(s => s.uid === +t.dataset.uid); if (!inst) return; inst.p[t.dataset.p] = t.dataset.num ? +t.value : t.value; evCacheClear(inst); if (t.dataset.num) t.nextElementSibling.textContent = (+t.value).toFixed(2); labAdvSoon(); }
-  else if (t.dataset.n) { const inst = S.cfg.stack.find(s => s.uid === +t.dataset.uid); if (inst) { inst[t.dataset.n] = +t.value; evCacheClear(inst); const w = $(`[data-when="${inst.uid}"]`); if (w) w.textContent = winTxt(inst); labAdvSoon(); } }
+  else if (t.dataset.n) { const inst = S.cfg.stack.find(s => s.uid === +t.dataset.uid); if (inst) { inst[t.dataset.n] = numIn(t, e); evCacheClear(inst); const w = $(`[data-when="${inst.uid}"]`); if (w) w.textContent = winTxt(inst); labAdvSoon(); } }
   else if (t.dataset.m) { S.cfg.mit[t.dataset.m].on = t.checked; t.closest('.resp-row')?.classList.toggle('on', t.checked); }
-  else if (t.dataset.ma) S.cfg.mit[t.dataset.ma].at = +t.value;
-  else if (t.dataset.md) S.cfg.mit[t.dataset.md].dur = +t.value;
+  else if (t.dataset.ma) S.cfg.mit[t.dataset.ma].at = numIn(t, e);
+  else if (t.dataset.md) S.cfg.mit[t.dataset.md].dur = numIn(t, e);
   else if (t.id === 'cmpM') { S.cmp = t.value; drawLabChart(); }
   else if (t.id === 'runName') runName = t.value;
 }
@@ -444,7 +448,9 @@ addEventListener('keydown', e => {
 
 /* ---------- custom scenarios (builder + import/export) ---------- */
 function saveCustom() { try { localStorage.setItem('airspace.custom', JSON.stringify(Object.values(SCEN).filter(s => s.custom).map(({ id, name, cat, blurb, start, dur, restore, staticEvents, ai }) => ({ id, name, cat, blurb, start, dur, restore, staticEvents, ai })))); } catch (e) { } }
-function regCustom(d) { const id = d.id && !SCEN[d.id] ? d.id : 'custom_' + (S.uid++); return reg({ id, name: d.name || 'Custom scenario', cat: 'Custom', blurb: d.blurb || 'User-defined scenario.', start: d.start ?? 30, dur: d.dur ?? 60, restore: d.restore ?? 20, params: [], staticEvents: d.staticEvents || [], custom: true, ...(d.ai && typeof d.ai === 'object' ? { ai: d.ai, cat: 'AI proposal' } : {}) }); }
+/* Unique across visits: a counter restarts with the page and could replace an older custom scenario. */
+const customId = () => 'custom_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function regCustom(d) { const id = d.id && !SCEN[d.id] ? d.id : customId(); return reg({ id, name: d.name || 'Custom scenario', cat: 'Custom', blurb: d.blurb || 'User-defined scenario.', start: d.start ?? 30, dur: d.dur ?? 60, restore: d.restore ?? 20, params: [], staticEvents: d.staticEvents || [], custom: true, ...(d.ai && typeof d.ai === 'object' ? { ai: d.ai, cat: 'AI proposal' } : {}) }); }
 try { JSON.parse(localStorage.getItem('airspace.custom') || '[]').forEach(regCustom); } catch (e) { }
 const EFF_TYPES = { src: 'Source outage', wx: 'Weather', rwy: 'Runway closed', cap: 'Capacity multiplier', taxi: 'Taxiway blockage' };
 function effRow(type, v = {}) {
@@ -491,7 +497,7 @@ function guideHTML() {
   return `<div class="box"><div class="row sb"><h2>How AeroFlo works</h2><button class="btn sm" data-close="1">Close</button></div>
   <p class="muted" style="margin:8px 0 12px">A research and teaching simulator for disruptions in a synthetic air traffic network. All traffic, capacities and outcomes are generated by a model. It has not been validated against real operations, and it never issues clearances or directs aircraft.</p>
   <div class="list guide" style="gap:10px;font-size:12.5px">
-  ${row(`Focus airport: ${FOC} now`, `${DETAILED_IDS.length} airports have a detailed model with runways, flows, queues and a surface view: ${DETAILED_IDS.join(', ')}. Choose one with the airport selector, or from an airport card on the map. Changing it clears the scenario and the saved runs, because they belong to the old airport.`)}
+  ${row(`Focus airport: ${FOC} now`, `${DETAILED_IDS.length} airports have a detailed model with runways, flows, queues and a surface view: ${DETAILED_IDS.join(', ')}. Choose one with the airport selector, or from an airport card on the map. Changing it clears the running scenario. Saved experiments are kept.`)}
   ${row(`${net} network-only airports`, `The other ${net} airports each have one synthetic hourly rate. They send, receive and delay flights, but have no runways or surface view and cannot be the focus airport.`)}
   ${row('Network map and Surface', 'The map shows synthetic flights between all airports and how delay spreads as aircraft fly on. Surface shows the focus airport only: runways in use, taxiways, the departure queue and arrivals.')}
   ${row('Try a guided experiment', `In the What-if lab, add <b>Severe weather</b> and open Impact. AeroFlo screens ${MITS.length} responses on traffic seed ${ADV_SELECT_SEED}, chooses between the best few, or no response, on seeds ${seedRange(advValidationSeeds())}, then tests that choice on ${ADV.nEval} seeds it has not used. The last step is the result to read.`)}
@@ -505,12 +511,11 @@ function guideHTML() {
 $('#guide').onclick = () => openModal('How AeroFlo works', guideHTML());
 
 /* ---------- focus airport: any airport with a detailed profile (profiles.js) ---------- */
-function setFocus(id) {
+function setFocus(id, quiet) { // the new airport starts with no scenario; saved experiments are kept
   if (!AIRFIELD[id] || id === FOC) return;
-  applyAirfield(id); S.sel = id; S.pick = null; S.runs = []; S.cfg = newCfg(); S.applied = newCfg(); S.selTaxi = null; S.cmpSeed = 0;
-  const b = runHeadless(newCfg(), HORIZON, SEED); S.runs.push({ id: 0, name: 'Baseline (no scenario)', color: RUN_COLORS[0], cfg: newCfg(), result: b.result, series: b.series, ...runMeta() });
-  newSim(S.cfg); $$('#focsw button').forEach(x => { x.classList.toggle('on', x.dataset.f === id); x.setAttribute('aria-pressed', x.dataset.f === id); }); labCat = 'All';
-  refreshPanels(true); if (S.view === 'lab') renderLab(); toast('Focus airport: ' + id);
+  applyAirfield(id); S.sel = id; S.pick = null; EXP.note = null; ADV.first = 0; const had = !quiet && S.applied.stack.length; S.cfg = newCfg(); S.applied = newCfg(); S.selTaxi = null; S.cmpSeed = 0;
+  setBaseline(); newSim(S.cfg); $$('#focsw button').forEach(x => { x.classList.toggle('on', x.dataset.f === id); x.setAttribute('aria-pressed', x.dataset.f === id); }); labCat = 'All';
+  refreshPanels(true); if (S.view === 'lab') renderLab(); if (!quiet) toast(`Focus airport: ${id}.${had ? ' The scenario was cleared.' : ''}${S.runs.length ? ' Your saved experiments are kept.' : ''}`);
   tellParent({ type: 'airspace-zip-focus-changed', id });
 }
 // Focus switch: one button per detailed airport profile.
@@ -522,8 +527,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-focu
 (function init() {
   resize();
   // baseline reference run (no scenario) — used for "expected" values and comparisons
-  const b = runHeadless(newCfg(), HORIZON, SEED);
-  S.runs.push({ id: 0, name: 'Baseline (no scenario)', color: RUN_COLORS[0], cfg: newCfg(), result: b.result, series: b.series, ...runMeta() });
+  setBaseline(); if (!PREVIEW_MODE) { expLoad(); expCount(); }
   newSim(newCfg());
   if (PREVIEW_MODE) {
     seek(120);
@@ -532,7 +536,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-focu
     cam.y = lat2y(40.7);
     cam.s = Math.min(area.w / 5.4, area.h / 3.4);
   } else fitUS();
-  const h = location.hash.slice(1); if (['net', 'sfc', 'lab', 'deg', 'alr'].includes(h)) setView(h); else refreshPanels(true);
+  const h = location.hash.slice(1); if (VIEWS.includes(h)) setView(h); else refreshPanels(true);
   requestAnimationFrame(frame);
   window.__S = S;
 })();

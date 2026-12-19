@@ -107,7 +107,7 @@ test.describe("recommended response", () => {
     await map.getByRole("button", { name: "Use this" }).click();
     await expect(map.locator('[data-m="manualProc"]')).toBeChecked();
     // Saving a run shows plain-language results against a normal day.
-    await map.getByRole("button", { name: "Save run & compare" }).click();
+    await map.getByRole("button", { name: "Save experiment" }).click();
     await expect(map.locator("#labSummary")).toContainText("compared with a normal day");
   });
 });
@@ -118,7 +118,11 @@ test.describe("research workflow", () => {
     await page.goto("/");
     await page.getByRole("link", { name: "Run your first experiment" }).click();
     const card = mapFrame(page).locator("#alrAdv");
-    await expect(card).toContainText("Your first experiment");
+    const modal = mapFrame(page).locator("#modal");
+    await expect(modal.getByRole("radio", { name: /JFK/ })).toBeChecked();
+    await modal.getByRole("button", { name: "Next: choose a problem" }).click();
+    await modal.getByRole("button", { name: "Run it" }).click();
+    await expect(card).toContainText("Understand the baseline");
     // The headline is the evaluation across separate seeds: absolute change, n and counts, before the selection-seed result.
     const headline = card.locator(".adv-headline");
     await expect(headline).toContainText(/Median change [−+]?[\d,]+ weighted flight-min.*across 16 evaluation seeds \(n = 16\): \d+ of 16 improved, \d+ worse, \d+ unchanged/, ANALYSIS);
@@ -177,7 +181,7 @@ test.describe("research workflow", () => {
     for (const id of ["LAX", "ORD", "DFW", "IAH", "DTW", "LGA", "EWR", "JFK"]) {
       await group.getByRole("radio", { name: id, exact: true }).click();
       await expect(group.getByRole("radio", { name: id, exact: true })).toHaveAttribute("aria-checked", "true");
-      await expect.poll(() => map.locator("body").evaluate(() => (0, eval)("FOC + '|' + RWY.length + '|' + S.runs.length"))).toMatch(new RegExp(`^${id}\\|\\d+\\|1$`));
+      await expect.poll(() => map.locator("body").evaluate(() => (0, eval)("FOC + '|' + RWY.length + '|' + S.runs.length"))).toMatch(new RegExp(`^${id}\\|\\d+\\|0$`));
     }
     await group.getByRole("radio", { name: "ORD", exact: true }).click();
     await page.getByRole("button", { name: "Surface" }).click();
@@ -188,8 +192,11 @@ test.describe("research workflow", () => {
   test("the first experiment runs at the chosen airport and compares airports on the same seeds", async ({ page }) => {
     test.setTimeout(240_000);
     await page.goto("/portal?mode=simulation&view=us&focus=LAX");
-    await page.getByRole("button", { name: /Run your first experiment.*Severe weather at LAX/ }).click();
-    const card = mapFrame(page).locator("#alrAdv");
+    await page.getByRole("button", { name: /Run your first experiment/ }).click();
+    const card = mapFrame(page).locator("#alrAdv"), modal = mapFrame(page).locator("#modal");
+    await expect(modal.getByRole("radio", { name: /LAX/ })).toBeChecked();
+    await modal.getByRole("button", { name: "Next: choose a problem" }).click();
+    await modal.getByRole("button", { name: "Run it" }).click();
     await expect(card.locator(".adv-headline")).toContainText(/across 16 evaluation seeds \(n = 16\)/, ANALYSIS);
     await expect(card).toContainText("at LAX");
     await card.getByText("All measures, airport and network").click();
@@ -270,9 +277,10 @@ test.describe("research workflow", () => {
     const map = mapFrame(page);
     await map.locator('[data-add="weather"]').click();
     await map.locator('[data-m="rwycfg"]').check();
-    await map.getByRole("button", { name: "Save run & compare" }).click();
+    await map.getByRole("button", { name: "Save experiment" }).click();
     await expect(map.locator("#labSummary")).toContainText("compared with a normal day");
-    const [json] = await Promise.all([page.waitForEvent("download"), map.getByRole("button", { name: "Export runs (JSON)" }).click()]);
+    await map.getByRole("button", { name: "Saved experiments (1)" }).click();
+    const [json] = await Promise.all([page.waitForEvent("download"), map.getByRole("button", { name: "Export all (JSON)" }).click()]);
     const recs = JSON.parse(readFileSync(await json.path(), "utf8"));
     expect(recs).toHaveLength(1);
     expect(recs[0]).toMatchObject({ schema: "aeroflo.run-record/3", reproducible: true, seed: 11, focusAirport: "JFK", model: { version: "2.0.0" }, airportProfile: { id: "JFK", detailed: true, profileVersion: "1.0.0" } });
@@ -289,7 +297,7 @@ test.describe("research workflow", () => {
     expect(["ok", "small", "zero"]).toContain(vs.pctStatus);
     expect(recs[0].metricDefinitions.avgNet).toMatchObject({ scope: "network", betterWhen: "lower" });
     expect(JSON.stringify(recs[0])).not.toMatch(/gsk_|GROQ_API_KEY|apiKey/i);
-    const [csv] = await Promise.all([page.waitForEvent("download"), map.getByRole("button", { name: "Export runs (CSV)" }).click()]);
+    const [csv] = await Promise.all([page.waitForEvent("download"), map.getByRole("button", { name: "Export all (CSV)" }).click()]);
     const lines = readFileSync(await csv.path(), "utf8").trim().split("\n");
     expect(lines[0]).toContain("run_id,run_name,model_version,profile_version,seed,focus_airport");
     expect(lines[0]).toContain("no_response_value,change_vs_no_response,pct_change_vs_no_response,pct_status,unit");
@@ -398,10 +406,10 @@ test.describe("research workflow", () => {
     await page.getByRole("button", { name: "Surface" }).click();
     await expect(page.locator(".header-context")).toContainText("IAH");
     // Reset clears the scenario and keeps the airport and any saved runs.
-    await sim("(S.runs.push({ ...S.runs[0], id: 99, name: 'kept' }), 1)");
+    await sim("(S.runs.push({ ...S.base, id: 'kept', name: 'kept' }), 1)");
     await page.getByRole("button", { name: "Reset to start" }).click();
     await expect(page.locator(".sidebar-status > strong")).toHaveText("Baseline, no scenario");
-    expect(await sim("FOC + S.runs.length + S.applied.stack.length")).toBe("IAH20");
+    expect(await sim("FOC + S.runs.length + S.applied.stack.length")).toBe("IAH10");
   });
 
   test("How it works matches the current app and returns focus when closed", async ({ page }) => {

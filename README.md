@@ -9,6 +9,8 @@
 
 ![AeroFlo network map with a severe weather and runway closure scenario running](docs/screenshots/network-map.png)
 
+**New here?** Read the [project overview](docs/PROJECT.md): what it does, how it was tested, what was found, and who did what.
+
 > Educational and research tool. All traffic is synthetic and nothing here is operational guidance.
 
 ## Origin
@@ -48,6 +50,10 @@ The original hackathon code is at [Jeetski2980/EMUHackathon](https://github.com/
 | **Impact.** The tested response for the running scenario, or a clear "no response preferred", sits at the top. Below it, alerts and consistency checks show how instructions diverge from observed activity as comms, radar and data degrade, and each alert explains its uncertainty. | **Surface.** Runway configuration, crosswind, departure queue, arrival flow and taxiway congestion for the chosen detailed airport. |
 | ![Impact view](docs/screenshots/impact.png) | ![Surface view](docs/screenshots/surface.png) |
 
+**Saved experiments.** Runs from any airport stay in your browser. AeroFlo compares them side by side when that is fair, and explains why when it is not.
+
+![Saved experiments](docs/screenshots/saved-experiments.png)
+
 It also includes:
 
 - **AI assistant (Groq).** It answers questions about the current simulation snapshot and drafts scenarios. Every proposal is labeled and needs a human to apply it, and its details are kept in exported run records. [What it sends to Groq](https://aeroflo.vercel.app/methods#ai) is documented.
@@ -62,9 +68,9 @@ AeroFlo is a synthetic model, and its results are conditional model outputs, not
 
 - **Reproducible runs.** The model is deterministic: the same setup, traffic seed and model version always give the same numbers.
   - Every saved run records its model version (`MODEL` in [`engine.js`](vendor/zip2d/engine.js)), airport profile and its version, seed, focus airport, scenarios, responses with their timing, objective and baseline. Metrics are split into focus-airport and network-wide groups.
-  - Step 4 of the lab exports runs as JSON or CSV ([`records.js`](vendor/zip2d/records.js)).
+  - Saved experiments stay in the browser when you switch airports or refresh. Each keeps its own airport, seed, versions and baseline, and can be reopened, renamed, compared or exported as JSON or CSV ([`experiments.js`](vendor/zip2d/experiments.js), [`records.js`](vendor/zip2d/records.js)).
   - Records say `reproducible: false`, with reasons, when something is missing.
-  - Scenario links carry the exact setup (`?setup=`) and model version (`?model=`).
+  - Scenario links carry the exact setup (`?setup=`) and model version (`?model=`). If a link can't be restored exactly, the portal says why. Custom scenarios can't go in links.
 - **Selection kept apart from evaluation.** Three separate groups of traffic seeds:
   - *Selection* (seed 11) screens every response, a few pairs and start times.
   - *Validation* (seeds 51–58) compares the best three with no response and chooses one, or no response.
@@ -74,7 +80,8 @@ AeroFlo is a synthetic model, and its results are conditional model outputs, not
 - **Benchmark.** `npm run benchmark` runs at all 8 detailed airports and compares no response, a fixed rule-based playbook, and the advisor's choice on 20 held-out seeds (1001–1020) across seven disruptions. When the advisor prefers no response, its closest candidate is run too, so that decision is tested. Reports flag weak, mixed and surprising results automatically. Airport profiles are not held equal, so it is not a ranking of airports, and it is not validation against real airport performance. Reports: [`docs/benchmark/README.md`](docs/benchmark/README.md).
 - **Assumption sensitivity.** `npm run sensitivity` varies 15 of the model's uncertain assumptions by Latin hypercube sampling at each airport. It reports how stable each choice is, what is chosen instead, how measures change, which assumptions drive it, and whether the hypotheses written beforehand hold. The ranges are illustrative, not expert-reviewed. Reports: [`docs/research/README.md`](docs/research/README.md).
 - **Both studies are on the website** at [aeroflo.vercel.app/research](https://aeroflo.vercel.app/research). `npm test` fails if either is stale.
-- **First experiment.** [`/portal?mode=simulation&experiment=first`](https://aeroflo.vercel.app/portal?mode=simulation&view=us&experiment=first) walks through one disruption and its recommended response.
+- **First experiment.** [`/portal?mode=simulation&experiment=first`](https://aeroflo.vercel.app/portal?mode=simulation&view=us&experiment=first) walks through choosing an airport and a problem, reading the result, comparing airports and saving it.
+- **External validation.** None has been done. The [plan](docs/VALIDATION_PLAN.md) lists public data that could be used and what it could not show.
 
 ## Tech stack
 
@@ -133,7 +140,7 @@ Keep keys in `.env.local`, which Git ignores. On Vercel, add them as project env
 | `npm test` | API, data, advisor and model-version unit tests (`node --test`) |
 | `npm run sensitivity` | Assumption-sensitivity sweep at all 8 detailed airports in parallel; writes `docs/research/<airport>/` and `docs/research/README.md` (several minutes). Options: `--samples 64 --seeds 6 --focus EWR` |
 | `npm run benchmark` | Multi-seed benchmark at all 8 detailed airports; writes `docs/benchmark/<airport>/` and `docs/benchmark/README.md` (well under a minute on a 10-core laptop). Options: `--seeds 40 --focus LGA` |
-| `npm run test:e2e` | Playwright browser tests: navigation, map popovers, share and setup links, the first experiment, run export, phone layout and accessibility. The first time, run `npx playwright install chromium`. |
+| `npm run test:e2e` | Playwright browser tests: navigation, saved experiments, links at all 8 airports, the guided experiment, exports, the assistant with a mocked service, phone and tablet layouts, and accessibility. The first time, run `npx playwright install chromium`. |
 | `npm run typecheck` | `tsc -b` |
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Serves the production build with the local API |

@@ -3,7 +3,7 @@
    AIRSPACE — UI core: state, loop, map + airport surface renderers, timeline
    ============================================================ */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const HORIZON = 360, SEED = 11;
+const HORIZON = 360, SEED = 11, VIEWS = ['net', 'sfc', 'lab', 'exp', 'deg', 'alr'];
 const PREVIEW_MODE = new URLSearchParams(location.search).get('preview') === '1';
 if (PREVIEW_MODE) document.body.classList.add('preview-mode');
 /* Inside the AeroFlo portal the sidebar owns navigation and status, so the
@@ -16,7 +16,7 @@ const RUN_COLORS = ['#8a96a8', '#5aa9ff', '#ff8a3d', '#3ddc97', '#b18cff', '#f5b
 const S = {
   view: 'net', sim: null, cfg: newCfg(), applied: newCfg(), speed: 10 / 60, playing: true, acc: 0, sel: FOC,
   wxAmt: 0.6, layers: { jfk: 1, sectors: 1, wx: 1, cloud: 1, wind: 1, storm: 1, xw: 1, routes: 0, aircraft: 1, rings: 1, labels: 1 },
-  runs: [], runSeq: 0, uid: 1, cmp: 'q', aiProposalRequests: new Set(),
+  base: null, runs: [], uid: 1, cmp: 'q', aiProposalRequests: new Set(),
   alerts: [], alertByKey: {}, alertSeq: 1, alertVer: 0, alertSel: null, incIdx: 0, lastIncAt: {},
   tasks: [], taskKeys: {}, taskVer: 0, restored: {}, decisions: [], selTaxi: null,
 };
@@ -48,7 +48,7 @@ function updateChip() {
   const st = S.applied.stack, el = $('#scenChip');
   el.className = 'chip' + (st.length ? ' on' : '');
   el.innerHTML = st.length ? `Scenario: <b>${esc(st.map(s => SCEN[s.sid]?.name || s.sid).join(' + '))}</b>` : 'Baseline · no scenario';
-  tellParent({ type: 'airspace-zip-scenario', names: st.map(s => SCEN[s.sid]?.name || s.sid), ids: st.filter(s => SCEN[s.sid] && !SCEN[s.sid].custom).map(s => s.sid), focus: FOC,
+  tellParent({ type: 'airspace-zip-scenario', names: st.map(s => SCEN[s.sid]?.name || s.sid), ids: st.some(s => !SCEN[s.sid] || SCEN[s.sid].custom) ? [] : st.map(s => s.sid), focus: FOC, // a link cannot carry a custom scenario, so it never offers part of one
     setup: typeof encodeSetup === 'function' ? encodeSetup(S.applied) : null, model: MODEL.version });
   const badge = $('#nbScenN'); if (badge) { badge.hidden = !st.length; badge.textContent = st.length ? `${st.length} running` : ''; }
   el.title = st.length ? 'Click to clear the scenario and return to normal operations' : '';
@@ -56,9 +56,9 @@ function updateChip() {
   if (typeof advChanged === 'function') advChanged(); // start ranking responses for the new scenario
 }
 /* Back to the beginning: no scenarios or advisory responses, clock at minute 0.
-   Saved comparison runs in the What-If Lab are kept. */
+   Saved experiments are kept. */
 function resetToStart() {
-  const c = newCfg(); S.cfg = c; S.pick = null; newSim(c);
+  const c = newCfg(); S.cfg = c; S.pick = null; EXP.note = null; ADV.first = 0; newSim(c);
   if (typeof refreshPanels === 'function') refreshPanels(true);
   if (S.view === 'lab' && typeof renderLab === 'function') renderLab();
   if (typeof toast === 'function') toast('Reset to the start. No scenarios running.');
@@ -355,9 +355,9 @@ function draw() {
 const TL = $('#tlc'), tctx = TL.getContext('2d');
 function drawTimeline() {
   const w = TL.width / DPR, h = TL.height / DPR; tctx.setTransform(DPR, 0, 0, DPR, 0, 0); tctx.clearRect(0, 0, w, h);
-  const sim = S.sim, padB = 14, X = t => t / HORIZON * w, base = S.runs[0];
+  const sim = S.sim, padB = 14, X = t => t / HORIZON * w, base = S.base;
   tctx.font = '10px Geist Mono,monospace'; tctx.fillStyle = '#5b667a'; tctx.textAlign = 'left';
-  for (let t = 0; t <= HORIZON; t += 60) { const x = X(t); tctx.fillStyle = 'rgba(255,255,255,.05)'; tctx.fillRect(x, 0, 1, h - padB); tctx.fillStyle = '#5b667a'; tctx.fillText(clock(t), Math.min(x + 3, w - 30), h - 3); }
+  for (let t = 0; t <= HORIZON; t += 60) { const x = X(t); tctx.fillStyle = 'rgba(255,255,255,.05)'; tctx.fillRect(x, 0, 1, h - padB); tctx.fillStyle = '#5b667a'; if (w > 420 || t % 120 === 0) tctx.fillText(clock(t), Math.min(x + 3, w - 30), h - 3); }
   S.applied.stack.forEach((s, i) => { tctx.fillStyle = 'rgba(177,140,255,.16)'; tctx.fillRect(X(s.start), 0, X(s.dur) , h - padB); tctx.fillStyle = 'rgba(177,140,255,.8)'; tctx.fillRect(X(s.start), 0, X(s.dur), 2); tctx.fillStyle = '#c9b2ff'; tctx.fillText((SCEN[s.sid]?.name || s.sid).slice(0, 26), X(s.start) + 4, 12 + i * 11); });
   const b0 = S.applied.stack.length ? Math.min(...S.applied.stack.map(s => s.start)) : 0;
   for (const m of MITS) { const c = S.applied.mit[m.key]; if (c && c.on) { const x = X(b0 + (c.at || 0)); tctx.fillStyle = '#3ddc97'; tctx.fillRect(x, 0, 1.5, h - padB); } }
@@ -388,7 +388,7 @@ function setView(v) {
 }
 $('#zoomc').onclick = e => { const b = e.target.closest('[data-z]'); if (!b) return; if (b.dataset.z === 'fit') { ZM.s = null; fitUS(); } else zoomBy(b.dataset.z === 'in' ? 2 : 0.5); };
 $('#nav').onclick = e => { const b = e.target.closest('button'); if (b) setView(b.dataset.view); };
-addEventListener('hashchange', () => { const v = location.hash.slice(1); if (['net', 'sfc', 'lab', 'deg', 'alr'].includes(v)) setView(v); });
+addEventListener('hashchange', () => { const v = location.hash.slice(1); if (VIEWS.includes(v)) setView(v); });
 // If the map was fitted while its frame was still collapsed (common on phones), the zoom is
 // unusable; fit the U.S. again once the frame has a real size.
 addEventListener('resize', () => { resize(); if (!PREVIEW_MODE && S.view === 'net' && !(cam.s >= 2)) fitUS(); });

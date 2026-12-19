@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { ArrowLeft, ArrowRight, BarChart3, BookOpen, Bot, Check, Link2, CircleHelp, FlaskConical, Gauge, Lightbulb, List, Map as MapIcon, MapPin, Menu, Plane, PlaneTakeoff, RotateCcw, Search, Settings, TriangleAlert, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BarChart3, Bookmark, BookOpen, Bot, Check, Link2, CircleHelp, FlaskConical, Gauge, Lightbulb, List, Map as MapIcon, MapPin, Menu, Plane, PlaneTakeoff, RotateCcw, Search, Settings, TriangleAlert, Volume2, VolumeX, X } from "lucide-react";
 import { Assistant } from "./Assistant";
 import { createAlertVoice, readMuted, saveMuted, type AlertSeverity } from "../alertVoice";
 import { locations } from "../data/locations";
@@ -7,7 +7,7 @@ import { GROQ_API_KEYS_URL, isLocalDevelopment, VERCEL_ENVIRONMENT_SETTINGS_URL 
 import type { Mode, ScenarioProposal } from "../types";
 
 type Panel = "overview" | "flights" | "assistant" | "status" | "help";
-type ZipView = "net" | "sfc" | "lab" | "deg" | "alr";
+type ZipView = "net" | "sfc" | "lab" | "exp" | "deg" | "alr";
 type ZipAircraft = {
   id: string; callsign: string | null; latitude: number; longitude: number;
   altitudeM: null; groundSpeedMs: number | null; trackDeg: number | null;
@@ -19,7 +19,7 @@ type Zip2DSnapshot = {
   visibleCount: number; returnedCount: number; positionedCount: number;
   aircraft: ZipAircraft[]; altitudeAvailability: string;
   activeScenario: Array<{ id: string; name: string; startMinute: number; durationMinutes: number; restorationMinutes: number }>;
-  assumptions: string[]; responseRanking?: ResponseRanking; receivedAt: number;
+  assumptions: string[]; responseRanking?: ResponseRanking; focusAirport?: string; receivedAt: number;
 };
 type ResponseRanking = Array<{ response: string; selectionSeedChange: number; selectionSeedChangePct: number | null; verdict: string; recommended: boolean; tradeoffs: string[]; benefits?: string[];
   evaluation?: { seeds: number; verdict: string; decision: string; exploratory: boolean; noResponseScore: number; medianChange: number; medianChangePct: number | null; improved: number; worsened: number; unchanged: number; limitedSample: boolean; scoreWeights: string } | null }>;
@@ -52,18 +52,19 @@ const initialPanel: Panel = requestedPanel === "assistant" ? "assistant"
 const firstExperimentParam = initialQuery.get("experiment") === "first";
 // ?tab= restores the view a link was copied from. Without it, simulation links open the lab and the others open the map.
 const tabParam = initialQuery.get("tab");
-const initialZipView: ZipView = firstExperimentParam ? "alr" : (["net", "sfc", "lab", "deg", "alr"] as const).find(v => v === tabParam) ?? (initialQuery.get("mode") === "simulation" ? "lab" : "net");
-const viewLabel: Record<ZipView, string> = { net: "Network map", sfc: "Surface", lab: "What-if lab", deg: "Degraded ops", alr: "Alerts & checks" };
-const views: ZipView[] = ["net", "sfc", "lab", "deg", "alr"];
+const initialZipView: ZipView = firstExperimentParam ? "alr" : (["net", "sfc", "lab", "exp", "deg", "alr"] as const).find(v => v === tabParam) ?? (initialQuery.get("mode") === "simulation" ? "lab" : "net");
+const viewLabel: Record<ZipView, string> = { net: "Network map", sfc: "Surface", lab: "What-if lab", exp: "Saved experiments", deg: "Degraded ops", alr: "Alerts & checks" };
+const views: ZipView[] = ["net", "sfc", "lab", "exp", "deg", "alr"];
 // The sidebar groups the five simulator views into four items: Degraded ops and
 // Alerts & checks are two tabs of one "Impact" item, since both show a scenario's effects.
-type NavItem = "net" | "sfc" | "lab" | "impact";
+type NavItem = "net" | "sfc" | "lab" | "impact" | "exp";
 const navGroups: Array<{ caption: string; items: NavItem[] }> = [
   { caption: "Explore", items: ["net", "sfc"] },
-  { caption: "Simulate", items: ["lab", "impact"] },
+  { caption: "Simulate", items: ["lab", "impact", "exp"] },
 ];
-const navLabel: Record<NavItem, string> = { net: "Network map", sfc: "Surface", lab: "What-if lab", impact: "Impact" };
-const navIcon: Record<NavItem, typeof MapIcon> = { net: MapIcon, sfc: PlaneTakeoff, lab: FlaskConical, impact: TriangleAlert };
+const navLabel: Record<NavItem, string> = { net: "Network map", sfc: "Surface", lab: "What-if lab", impact: "Impact", exp: "Saved experiments" };
+const navShort: Partial<Record<NavItem, string>> = { net: "Map", lab: "Lab", exp: "Saved" }; // phones
+const navIcon: Record<NavItem, typeof MapIcon> = { net: MapIcon, sfc: PlaneTakeoff, lab: FlaskConical, impact: TriangleAlert, exp: Bookmark };
 type ImpactView = "alr" | "deg";
 const isImpact = (view: ZipView): view is ImpactView => view === "alr" || view === "deg";
 const impactLabel: Record<ImpactView, string> = { alr: "Alerts & checks", deg: "Degraded ops" };
@@ -79,9 +80,12 @@ type FocusAirport = (typeof FOCUS_AIRPORTS)[number];
 type Place = (typeof locations)[number];
 // Shareable links: ?scenario=weather,runway&focus=LGA reopens the same simulation.
 const SCENARIO_ID = /^[a-z0-9_]{1,40}$/;
-const sharedScenarioIds = (initialQuery.get("scenario") ?? "").split(",").filter(id => SCENARIO_ID.test(id)).slice(0, 6);
+const sharedScenarioIds = (initialQuery.get("scenario") ?? "").split(",").filter(id => SCENARIO_ID.test(id)).slice(0, 8);
 const sharedFocusParam = initialQuery.get("focus");
 const sharedFocus = (FOCUS_AIRPORTS as readonly string[]).includes(sharedFocusParam ?? "") ? sharedFocusParam as FocusAirport : null;
+// A link for an airport without a detailed model must not quietly run somewhere else.
+const unsupportedFocus = sharedFocusParam && !sharedFocus ? sharedFocusParam.replace(/[^A-Za-z0-9 ]/g, "").slice(0, 12).toUpperCase() : null;
+const linkNoticeAtStart = !unsupportedFocus ? null : `This link is for ${unsupportedFocus || "an unknown airport"}, which ${locations.some(place => place.id === unsupportedFocus) ? "is a network-only airport here, without runways or a detailed model" : "is not an airport in this model"}.${sharedScenarioIds.length || firstExperimentParam ? " Its scenario was not started." : ""} Choose one of the detailed airports instead: ${FOCUS_AIRPORTS.join(", ")}.`;
 // ?setup= is the exact setup (parameters, timing, responses) and ?model= the model version that made it.
 // The map validates both; here we only check the shape.
 const SETUP = /^[A-Za-z0-9_-]{1,2000}$/, MODEL_VERSION = /^[0-9A-Za-z.\-]{1,20}$/;
@@ -116,7 +120,9 @@ export function Portal() {
   const [scenarioSetup, setScenarioSetup] = useState<{ setup: string; model: string } | null>(null);
   // Leave the address bar alone until the map has reported its scenario, so a reload during start-up keeps a shared link.
   const [mapReported, setMapReported] = useState(false);
-  const [linkCopied, setLinkCopied] = useState(false);
+  const [linkState, setLinkState] = useState<"idle" | "copied" | "failed">("idle");
+  const [linkNotice, setLinkNotice] = useState<string | null>(linkNoticeAtStart);
+  const [savedCount, setSavedCount] = useState(0);
   const [muted, setMuted] = useState(readMuted);
   const mutedRef = useRef(muted);
   const serverVoiceRef = useRef(false);
@@ -170,6 +176,18 @@ export function Portal() {
         setAlerts({ critical: count(event.data.critical), warning: count(event.data.warning), total: count(event.data.total) });
         return;
       }
+      if (event.data?.type === "airspace-zip-experiments") { setSavedCount(isCount(event.data.count) ? event.data.count : 0); return; }
+      if (event.data?.type === "airspace-zip-link-result") {
+        const { how, unknown, model, current } = event.data, skipped = (Array.isArray(unknown) ? unknown : []).filter((id): id is string => typeof id === "string" && SCENARIO_ID.test(id));
+        const parts = [
+          how === "defaults" ? "This link's exact settings could not be read, so its scenario was loaded with default severity, timing and no responses. Results will not match the sender's." : "",
+          how === "none" ? "This link's scenario could not be read, so nothing was started." : "",
+          skipped.length ? `This version has no scenario called ${skipped.join(", ")}, so it was left out.` : "",
+          typeof model === "string" && MODEL_VERSION.test(model) ? `This link was made with model ${model}. This site runs model ${current}, which can give different numbers for the same setup, so do not expect them to match.` : "",
+        ].filter(Boolean);
+        setLinkNotice(parts.length ? parts.join(" ") : null);
+        return;
+      }
       if (event.data?.type === "airspace-zip-alert-raised") {
         const sev = event.data.sev as AlertSeverity;
         if (["critical", "warning", "watch", "info"].includes(sev) && typeof event.data.title === "string" && Number.isInteger(event.data.id)) {
@@ -194,7 +212,7 @@ export function Portal() {
       if (event.data?.type === "airspace-zip-scenario" && Array.isArray(event.data.names)) {
         setScenarioNames(event.data.names.filter((name: unknown): name is string => typeof name === "string").slice(0, 6));
         const ids: unknown[] = Array.isArray(event.data.ids) ? event.data.ids : [];
-        setScenarioIds(ids.filter((id): id is string => typeof id === "string" && SCENARIO_ID.test(id)).slice(0, 6));
+        setScenarioIds(ids.filter((id): id is string => typeof id === "string" && SCENARIO_ID.test(id)).slice(0, 8));
         const { setup, model } = event.data;
         setScenarioSetup(typeof setup === "string" && SETUP.test(setup) && typeof model === "string" && MODEL_VERSION.test(model) ? { setup, model } : null);
         if (zipFrameReadyRef.current) setMapReported(true); // ignore the empty report the map sends while starting up
@@ -238,8 +256,8 @@ export function Portal() {
     if (url.href !== window.location.href) window.history.replaceState(null, "", url);
   }, [mapReported, scenarioIds, scenarioNames, scenarioSetup, focusAirport, zipView]);
   async function copyScenarioLink() {
-    try { await navigator.clipboard.writeText(window.location.href); setLinkCopied(true); setTimeout(() => setLinkCopied(false), 2000); }
-    catch { window.prompt("Copy this link:", window.location.href); }
+    try { await navigator.clipboard.writeText(window.location.href); setLinkState("copied"); setTimeout(() => setLinkState("idle"), 2500); }
+    catch { setLinkState("failed"); } // the link is then shown in a box to copy by hand
   }
 
   function showView(view: ZipView) {
@@ -270,7 +288,7 @@ export function Portal() {
   }
   function chooseFocusAirport(id: FocusAirport) {
     if (id === focusAirport) return;
-    setFocusAirport(id);
+    setFocusAirport(id); setLinkNotice(null); setLinkState("idle");
     // The map starts fresh at a new airport, so never show the old scenario or its result next to the new name.
     setScenarioNames([]); setScenarioIds([]); setScenarioSetup(null); setAdvice({ status: "none", best: null });
     zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-set-focus", id }, window.location.origin);
@@ -318,10 +336,10 @@ export function Portal() {
 
   const selected = snapshot?.aircraft.find(plane => plane.id === selectedId) ?? null;
   const aiContext = {
-    mode, view: "us", location: `${snapshot?.selectedAirport ?? "JFK"} · U.S. network`, sourceTimestamp: null,
+    mode, view: "us", location: `${focusAirport} (focus airport) · U.S. network`, focusAirport, sourceTimestamp: null,
     dataState: "ZIP 2D synthetic model", visibleCount: snapshot?.visibleCount ?? 0,
     returnedCount: snapshot?.returnedCount ?? 0, positionedCount: snapshot?.positionedCount ?? 0,
-    selectedAircraftId: selectedId, selectedAirport: snapshot?.selectedAirport ?? "JFK",
+    selectedAircraftId: selectedId, selectedAirport: snapshot?.selectedAirport ?? focusAirport,
     mapView: snapshot?.mapView ?? zipView, modelMinute: snapshot?.currentMinute ?? null,
     altitudeAvailability: snapshot?.altitudeAvailability ?? "not modeled by the ZIP simulation engine",
     activeScenario: snapshot?.activeScenario ?? [], assumptions: snapshot?.assumptions ?? [],
@@ -360,8 +378,9 @@ export function Portal() {
             const active = item === "impact" ? isImpact(zipView) : zipView === item;
             const badge = item === "impact" && alerts.total > 0;
             return <button key={item} className={active ? "active" : ""} aria-current={active ? "page" : undefined} onClick={() => showView(item === "impact" ? impactTab : item)}>
-              <Icon size={16}/><span className="nav-text">{navLabel[item]}</span>
-              {badge && <span className={`nav-badge ${alerts.critical ? "critical" : alerts.warning ? "warning" : "info"}`} aria-label={`${alerts.total} active alerts`}>{alerts.critical || alerts.warning || alerts.total}</span>}
+              <Icon size={16}/><span className={`nav-text ${navShort[item] ? "nav-long" : ""}`}>{navLabel[item]}</span>{navShort[item] && <span className="nav-text nav-short" aria-hidden="true">{navShort[item]}</span>}
+              {item === "exp" && savedCount > 0 && <span className="nav-badge count" role="img" aria-label={`${savedCount} saved`}>{savedCount}</span>}
+              {badge && <span className={`nav-badge ${alerts.critical ? "critical" : alerts.warning ? "warning" : "info"}`} role="img" aria-label={`${alerts.total} active alerts`}>{alerts.critical || alerts.warning || alerts.total}</span>}
             </button>;
           })}
         </nav>
@@ -383,15 +402,17 @@ export function Portal() {
             : advice.best ? <span>{advice.best.recommend === "response" ? <>Recommended in the model: <b>{advice.best.name}</b></> : advice.best.recommend === "unclear" ? <>No clear recommendation. Candidate: <b>{advice.best.name}</b></> : <>No response preferred. Closest: <b>{advice.best.name}</b></>} · median {signedScore(advice.best.change)} weighted flight-min, {advice.best.improved} of {advice.best.n} seeds improved</span>
             : <span>No response preferred: none changed the score</span>}
         </button>}
-        {scenarioNames.length === 0 && <button className="first-run" onClick={startFirstExperiment} title={`Start severe weather at ${focusAirport} and see how AeroFlo compares the responses. Pick another focus airport above to run it there.`}>
-          <FlaskConical size={14}/><span><b>Run your first experiment</b><small>Severe weather at {focusAirport} · about a minute</small></span>
+        {scenarioNames.length === 0 && <button className="first-run" onClick={startFirstExperiment} title="Choose an airport and a problem, then follow the result step by step">
+          <FlaskConical size={14}/><span><b>Run your first experiment</b><small>A guided run in about a minute</small></span>
         </button>}
-        <button className="reset-button" onClick={resetToStart} title="Clear every scenario and advisory response and restart the clock at minute 0. Saved comparison runs are kept.">
+        <button className="reset-button" onClick={resetToStart} title="Clear every scenario and advisory response and restart the clock at minute 0. Saved experiments are kept.">
           <RotateCcw size={14}/><span>Reset to start</span>
         </button>
         {scenarioIds.length > 0 && <button className="reset-button share-button" onClick={copyScenarioLink} title="Copy a link that opens this scenario">
-          {linkCopied ? <Check size={14}/> : <Link2 size={14}/>}<span>{linkCopied ? "Link copied" : "Copy scenario link"}</span>
+          {linkState === "copied" ? <Check size={14}/> : <Link2 size={14}/>}<span>{linkState === "copied" ? "Link copied" : "Copy scenario link"}</span>
         </button>}
+        {linkState === "failed" && scenarioIds.length > 0 && <label className="link-manual"><span role="alert">This browser blocked copying. Select the link and copy it:</span><input readOnly value={window.location.href} onFocus={event => event.target.select()}/></label>}
+        {scenarioNames.length > 0 && scenarioIds.length === 0 && <span className="link-none">Custom and AI-proposed scenarios can't go in a link. Save the experiment and export it instead.</span>}
         <span className="sidebar-advisory" title="AeroFlo never issues clearances, directs aircraft or activates procedures.">Advisory only · synthetic traffic</span>
         <button className={`voice-toggle ${muted ? "muted" : ""}`} aria-pressed={!muted} onClick={toggleMuted}
           title={muted ? "Alerts are silent. Click to have new alerts read aloud." : "New alerts are read aloud. Click to mute."}>
@@ -433,19 +454,25 @@ export function Portal() {
         {searchScope === "surface" && <span className="header-context">Showing <strong>{focusAirport}</strong> surface</span>}
       </header>}
       {searchError && <div className="search-error" role="alert">{searchError}<button onClick={() => setSearchError(null)} aria-label="Dismiss search error"><X size={15}/></button></div>}
+      {linkNotice && <div className="link-notice" role="alert"><TriangleAlert size={16}/><p>{linkNotice}</p><button onClick={() => setLinkNotice(null)} aria-label="Dismiss notice about this link"><X size={15}/></button></div>}
       <iframe ref={zipFrameRef} className="zip2d-frame" title={`${viewLabel[zipView]}, ${zipView === "net" ? "U.S. network with" : "for"} focus airport ${focusAirport}: ${scenarioNames.length ? "simulation running" : "no scenario"}, synthetic traffic`} src={`/zip2d/airspace.html?mode=${mode}&embed=1#${zipView}`} onLoad={() => {
         zipFrameReadyRef.current = true;
         zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-view", view: zipView }, window.location.origin);
         const pending = pendingProposalRef.current;
         if (pending) zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-scenario-proposal", ...pending }, window.location.origin);
+        if (unsupportedFocus !== null) return; // nothing is started for an airport that has no detailed model
         if (firstExperimentParam) zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-load-scenarios", ids: ["weather"], focus: sharedFocus ?? "JFK", first: true }, window.location.origin);
-        else if (sharedScenarioIds.length || sharedFocus) zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-load-scenarios", ids: sharedScenarioIds, focus: sharedFocus, setup: sharedSetup, model: sharedModel }, window.location.origin);
+        else if (sharedScenarioIds.length || sharedFocus) zipFrameRef.current?.contentWindow?.postMessage({ type: "airspace-zip-load-scenarios", ids: sharedScenarioIds, focus: sharedFocus, setup: sharedSetup, setupGiven: sharedSetupParam !== null, model: sharedModel }, window.location.origin);
       }}/>
       {panel !== "overview" && <aside className={`portal-drawer ${panel === "assistant" ? "portal-drawer-assistant" : ""}`} aria-label={`${panel} panel`}>
         {panel === "assistant" ? <Assistant
           configured={Boolean(serverStatus?.ai.configured)}
           providerState={serverStatus?.ai.state ?? "unverified"}
           context={aiContext}
+          focusAirport={focusAirport}
+          scenarioName={scenarioNames.join(" + ") || null}
+          onFocusAirport={id => { if ((FOCUS_AIRPORTS as readonly string[]).includes(id)) chooseFocusAirport(id as FocusAirport); }}
+          canFocus={id => (FOCUS_AIRPORTS as readonly string[]).includes(id)}
           proposalHandoff={proposalHandoff}
           onRunProposal={runProposal}
           onProviderChange={state => setServerStatus(previous => previous ? { ...previous, ai: { ...previous.ai, state } } : previous)}

@@ -176,3 +176,10 @@ test("assumption overrides change results only when given", () => {
   assert.ok(d.avgJfkDep > a.avgJfkDep, "less normal capacity should delay departures more");
   assert.equal(M.MODEL.warmupMin, M.ASSUME.warmupMin);
 });
+
+test("the findings in docs/PROJECT.md match the published studies", () => {
+  const text = readFileSync(root("docs/PROJECT.md"), "utf8"), { rows } = json("docs/benchmark/airports.json"), sens = json("docs/research/airports.json");
+  const chosen = rows.filter(r => !r.exploratory), n = v => chosen.filter(r => r.verdict === v).length, checks = Object.values(sens.meta.hypotheses).flat();
+  for (const s of [`${rows.length} cases`, `chose a response in ${chosen.length} and preferred no response in ${rows.length - chosen.length}`, `${n("improved")} consistently improved`, `${n("mixed")} gave mixed results and ${n("worsened")} made it worse`,
+    `${sens.rows.filter(r => r.shares.samePick < 0.75).length} of the ${sens.rows.length} choices`, `${checks.filter(h => h.result === "supported").length} of ${checks.length} hypothesis checks`, `${rows.filter(r => r.pctStatus !== "ok").length} of the ${rows.length} cases`]) assert.ok(text.includes(s), s);
+});
