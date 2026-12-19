@@ -114,7 +114,7 @@ addEventListener('message', event => {
   if (AP[id]) {
     S.sel = id;
     focusAp(id);
-    showNetCard(true);
+    showOverview(true);
     refreshPanels(true);
   } else if (Number.isFinite(event.data.longitude) && Number.isFinite(event.data.latitude)) {
     cam.x = lon2x(event.data.longitude);

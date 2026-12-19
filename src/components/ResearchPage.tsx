@@ -41,6 +41,7 @@ const markDetail = (x: Mark) => x.id === "V2" ? `${share(x.modeled!)} modeled, $
 // The words used on this page and in the app, for someone who has never seen them.
 const TERMS: [string, ReactNode][] = [
   ["Weighted flight-minutes", <>The unit of the disruption score. One flight delayed by one minute counts as 1. Some minutes count for more: a minute of circling in the air counts as {FACTS.weights.hold}, and a diverted flight adds {FACTS.weights.diversion}. Example: 10 departures that are each 12 minutes late score 120.</>],
+  ["Weighted flight-minutes are not real delay", <>Delay in public records is the minutes between a flight's scheduled and actual times. The score is different in three ways: its flights are made up, it adds up a whole airport's day instead of averaging per flight, and it counts some minutes more than others. A change of −500 means 500 fewer weighted minutes in the model. It does not mean passengers would save 500 minutes.</>],
   ["Baseline", <>The same problem on the same traffic with <b>no response</b>. Every change is measured from it.</>],
   ["Traffic seed", <>A number that generates one made-up day of flights. The same seed always gives the same day, so two setups can be compared fairly. Different seeds show whether a result was luck.</>],
   ["Screening", <>Trying every response on one traffic day to find the few worth a closer look.</>],

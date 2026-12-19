@@ -107,7 +107,6 @@ function evalTasks(sim) {
 }
 
 /* ---------- panel skeletons (static; created once) ---------- */
-const scenQuick = () => Object.values(SCEN).map(s => `<button data-q="${s.id}">${esc(s.name)}</button>`).join('') + `<button data-q="__clear" style="border-style:dashed">✕ Clear scenario</button>`;
 const popHead = (title, key) => `<div class="pop-head"><h3>${title}</h3><button type="button" class="pop-x" data-close="${key}" aria-label="Close ${title}">✕</button></div>`;
 $('#netL').innerHTML = `${popHead('Layers &amp; legend', 'netL')}
   <div class="sec"><h3>Map symbols</h3><div class="wxkey2"><div><i class="ap foc"></i><span><b>Blue ring and label</b>: the focus airport. The scenario happens here. The line under its name says what is wrong.</span></div><div><i class="ap sel"></i><span><b>Dashed white ring</b>: the airport you clicked.</span></div><div><i class="ap dots"></i><span><b>Dots</b>: green runs normally, yellow is slowed, red is badly delayed. Small airports are named when you zoom in.</span></div><div><i class="pl"></i><span><b>Aircraft</b>: white is on time, yellow left over 20 min late, purple was diverted.</span></div><div><i class="rp"></i><span><b>Orange rings and dashed lines</b>: delay spreading to other airports.</span></div><div><i class="ou"></i><span><b>Dashed red or yellow circle</b>: radio, radar or data is lost or degraded there.</span></div><div><i class="hzp"></i><span><b>Purple haze</b>: severe weather added by a scenario.</span></div></div></div>
@@ -117,9 +116,6 @@ $('#netL').innerHTML = `${popHead('Layers &amp; legend', 'netL')}
     <div>${tag('PUBLIC')} airport locations, runway names, facilities</div><div>${tag('SYNTHETIC')} generated flights &amp; rotations</div>
     <div>${tag('ESTIMATED')} queues, ETAs, capacity, ripple</div><div>${tag('SIMULATED')} scenario failures &amp; weather</div></div></div>
   <div class="note">Map is a schematic. Sector regions are nearest-centre approximations, not official ARTCC boundaries.</div>`;
-$('#netR').innerHTML = `${popHead('Scenarios', 'netR')}
-  <div class="sec"><h3>Try a scenario <span class="sp"></span>${tag('SIMULATED')}</h3><div class="tog" id="nrQuick">${scenQuick()}</div><div class="note">Loads the scenario with default parameters into the simulation timeline. Build and compare your own in the What-If Lab.</div></div>
-  <div class="sec" id="nrRip"></div>`;
 $('#sfcL').innerHTML = `<div id="slA"></div><div id="slW"></div><div id="slB"></div><div id="slC"></div>`;
 $('#sfcR').innerHTML = `<div id="srA"></div><div id="srB"></div><div class="note">Schematic, not to scale. Queue positions, runway assignments and taxi flows are synthetic or estimated. Nothing here is a clearance or instruction.</div>`;
 $('#netL').addEventListener('click', e => {
@@ -127,7 +123,6 @@ $('#netL').addEventListener('click', e => {
   const v = e.target.closest('[data-v]'); if (v) { v.dataset.v === 'us' ? fitUS() : v.dataset.v === 'focus' ? focusMetro() : focusAp(S.sel); }
 });
 $('#wxAmt').oninput = e => { S.wxAmt = +e.target.value; };
-$('#nrQuick').onclick = e => { const b = e.target.closest('[data-q]'); if (!b) return; if (b.dataset.q === '__clear') { const c0 = newCfg(); S.cfg = c0; newSim(c0); toast('Scenario cleared. Back to normal operations.'); return; } const c = newCfg(); c.stack = [mkInst(b.dataset.q)]; S.cfg = c; newSim(c); toast('Loaded: ' + SCEN[b.dataset.q].name); };
 /* Network map: floating panels open on demand so the map keeps the full width. */
 function netPop(id) { // id: 'netL' | 'netR' | null; only one popover is open at a time
   for (const [pop, btn] of [['netL', 'nbLayers'], ['netR', 'nbScen']]) {
@@ -135,16 +130,15 @@ function netPop(id) { // id: 'netL' | 'netR' | null; only one popover is open at
     $('#' + pop).hidden = !open; $('#' + btn).setAttribute('aria-expanded', String(open)); $('#' + btn).classList.toggle('on', open);
   }
   document.body.classList.toggle('net-pop-open', !$('#netL').hidden || !$('#netR').hidden);
-  if (id === 'netR' && !$('#netR').hidden) renderNetRip(S.sim);
+  if (id === 'netR' && !$('#netR').hidden) renderQuick();
 }
-function showNetCard(show) { const c = $('#netCard'); c.hidden = !show; if (show) renderNetSel(S.sim); }
 $('#nbLayers').onclick = () => netPop('netL');
 $('#nbScen').onclick = () => netPop('netR');
 $('#v-net').addEventListener('click', e => {
   const x = e.target.closest('[data-close]'); if (!x) return;
-  if (x.dataset.close === 'netCard') showNetCard(false); else netPop(null);
+  netPop(null);
 });
-addEventListener('keydown', e => { if (e.key === 'Escape' && S.view === 'net') { netPop(null); showNetCard(false); } });
+addEventListener('keydown', e => { if (e.key === 'Escape' && S.view === 'net') netPop(null); });
 /* A short message, read out by screen readers. Longer messages stay longer; a new one replaces the last. */
 let toastTimer = 0;
 function toast(msg) { const t = $('#toasts'); clearTimeout(toastTimer); t.innerHTML = ''; const d = document.createElement('div'); d.className = 'chip'; d.textContent = msg; t.appendChild(d); toastTimer = setTimeout(() => { t.innerHTML = ''; }, Math.min(9000, 2200 + 45 * Math.max(0, msg.length - 25))); }
@@ -156,10 +150,10 @@ function refreshPanels(force) {
   bell.className = 'bell' + (nc ? ' show' : nw ? ' show w' : crit.length ? ' show i' : ''); bell.textContent = nc || nw || crit.length || '';
   const alertState = `${nc}/${nw}/${crit.length}`;
   if (alertState !== S.lastAlertState) { S.lastAlertState = alertState; tellParent({ type: 'airspace-zip-alerts', critical: nc, warning: nw, total: crit.length }); }
-  if (v === 'net') { if (!$('#netCard').hidden) renderNetSel(sim); if (!$('#netR').hidden) renderNetRip(sim); }
+  if (v === 'net') renderOverview(sim);
   else if (v === 'sfc') renderSurface(sim);
   else if (v === 'deg') { renderAdvPanels(); renderDeg(sim, force); }
-  else if (v === 'alr') { renderAdvPanels(); renderAlerts(sim, force); }
+  else if (v === 'alr') { renderAdvPanels(); renderImpactNet(sim); renderAlerts(sim, force); }
   else if (v === 'exp') { if (force) renderExp(); }
   else if (v === 'lab' && (force || !$('#labMain')._built)) { renderLab(); }
 }
@@ -167,27 +161,6 @@ function airportFacilityChips(id) {
   const a = AP[id], out = [];
   for (const f of [id + '_TWR', a.tracon, a.ctr, id === FOC ? FOC + '_GND' : null].filter(Boolean)) for (const s of SRCS) { const r = S.sim.fx.src[f + '|' + s]; if (r) out.push(`<span class="cell ${r.restoring ? 'restoring' : r.st}">${esc(f.replace('_TWR', ''))} ${SRC_SHORT[s]}</span>`); }
   return out.length ? `<div class="tog" style="margin-top:8px;gap:4px">${out.slice(0, 10).join('')}</div>` : '';
-}
-function renderNetSel(sim) {
-  const a = AP[S.sel], A = sim.A[a.id], eff = A.aar * A.arrM, effD = A.adr * A.depM;
-  setHTML($('#netCard'), `<div class="sec"><div class="pop-head"><h3>Selected airport ${tag('PUBLIC')}</h3><button type="button" class="pop-x" data-close="netCard" aria-label="Close airport card">✕</button></div><h2>${a.id} <span class="muted" style="font-weight:400;font-size:13px">${esc(a.name)}</span></h2><div class="sub2" style="margin-bottom:9px">${a.ctr} · ${a.tracon || 'no TRACON modeled'} · click any airport on the map</div>
-  <div class="note" style="margin:0 0 9px">${a.detailed ? `<b>Detailed model</b>: runways from FAA airport data, flows and losses are synthetic assumptions. ${a.id === FOC ? 'This is the focus airport.' : `<button type="button" class="btn sm" data-focus="${a.id}">Make ${a.id} the focus airport</button>`}` : '<b>Network-only</b>: one synthetic hourly rate, no runways or surface model.'}</div>
-  <div class="kv"><div><label>Arrival rate</label><b>${f0(eff)}</b> <small>/ ${A.aar} hr</small></div><div><label>Departure rate</label><b>${f0(effD)}</b> <small>/ ${A.adr} hr</small></div>
-  <div><label>Dep queue</label><b>${A.q.length}</b> <small>aircraft</small></div><div><label>Holding</label><b>${A.h.length}</b> <small>aircraft</small></div>
-  <div><label>Avg delay 60m</label><b>${f1(A.delay60)}</b> <small>min</small></div><div><label>Capacity</label><b>${f0(A.arrM * 100)}%</b> <small>of normal</small></div></div>
-  <div style="margin-top:6px">${tag('ESTIMATED')} <span class="muted" style="font-size:11px">rates, queue and delay are modeled</span></div>${airportFacilityChips(a.id)}${wxLine(a.id)}</div>`);
-}
-function renderNetRip(sim) {
-  const rp = sim.ripple(), J = sim.A[FOC], ent = Object.entries(rp).sort((a, b) => b[1].sum - a[1].sum);
-  const tot = ent.reduce((s, [, r]) => s + r.sum, 0), hops = [1, 2, 3].map(h => { const L = ent.filter(([, r]) => (h === 3 ? r.hop >= 3 : r.hop === h)); return { h, n: L.length, s: L.reduce((x, [, r]) => x + r.sum, 0) }; });
-  const mx = Math.max(60, ...ent.map(([, r]) => r.sum));
-  const P = sectorPressure(sim), top = Object.entries(P).sort((a, b) => b[1] - a[1]).filter(x => x[1] > 0.05).slice(0, 4);
-  setHTML($('#nrRip'), `<h3>Ripple from ${FOC} ${tag('ESTIMATED')}</h3>
-  <div class="kv"><div><label>${FOC} queue wait</label><b>${f0(sim.jfkQueueWait())}</b> <small>min</small></div><div><label>Airports affected</label><b>${ent.length}</b> <small>downstream</small></div></div>
-  ${ent.length ? `<div class="row" style="margin:9px 0 6px;gap:6px">${hops.map(h => `<div class="card grow" style="padding:6px 8px"><div class="muted" style="font-size:10px">HOP ${h.h}${h.h === 3 ? '+' : ''}</div><b class="mono">${h.n}</b> <span class="muted" style="font-size:11px">apts · ${f0(h.s)} min</span></div>`).join('')}</div>
-  <div class="list" style="gap:5px">${ent.slice(0, 7).map(([id, r]) => `<div><div class="row sb" style="font-size:12px"><span><b>${id}</b> <span class="muted">hop ${r.hop} · ${r.n} late deps${r.inb ? ' · ' + r.inb + ' inbound late' : ''}</span></span><span class="mono">${f0(r.sum)} min</span></div><div class="bar ${sevOf(r.sum, 80, 250, 600)}"><i style="width:${r.sum / mx * 100}%"></i></div></div>`).join('')}</div>
-  <div class="note">Delay-minutes from departures made late by an aircraft that arrived late from a ${FOC}-affected leg, plus late aircraft still inbound. Delay reaches distant airports hours later. Orange arcs show the busiest links.</div>` : `<div class="empty">No measurable delay propagation from ${FOC} right now. Load a scenario above (or scrub the timeline into a scenario window) to see how a ${FOC} disruption spreads through aircraft rotations and connecting airports.</div>`}
-  ${top.length ? `<h3 style="margin-top:14px">Sector (ARTCC) pressure</h3><div class="list" style="gap:5px">${top.map(([id, p]) => `<div class="row sb" style="font-size:12px"><span>${id} <span class="muted">${CTR[id].name.replace(' Center', '')}</span></span><span style="width:90px"><span class="bar ${sevOf(p, .1, .35, .65)}" style="display:block"><i style="width:${p * 100}%"></i></span></span></div>`).join('')}</div>` : ''}`);
 }
 function renderSurface(sim) {
   const J = sim.jfk, A = sim.A[FOC], cong = surfaceCong(sim), t = sim.t;
@@ -317,12 +290,13 @@ function renderLab() {
   const lib = $('#labLib'), main = $('#labMain'); main._built = true;
   const cats = ['All', ...new Set(Object.values(SCEN).map(s => s.cat))], picked = new Set(S.cfg.stack.map(s => s.sid));
   lib.innerHTML = stepHead(1, 'Choose what goes wrong', 'Pick one or more problems. Picked problems happen together, so you can stack them into a bad day.') + `
+  ${presetsHTML()}
   <div class="tog" id="labCats" style="margin:4px 0 10px">${cats.map(c => `<button data-c="${esc(c)}" class="${c === labCat ? 'on' : ''}">${esc(c)}</button>`).join('')}</div>
-  <div class="list">${Object.values(SCEN).filter(s => labCat === 'All' || s.cat === labCat).map(s => { const on = picked.has(s.id); return `<div class="card pick${on ? ' on' : ''}"><div class="row sb"><h4>${esc(s.name)}</h4><span class="tag SIMULATED">${esc(s.cat.toUpperCase())}</span></div><div class="muted" style="font-size:12px;margin:3px 0 8px">${esc(s.blurb || '')}${otherRwy(s)}</div><div class="row">${on ? `<button class="btn sm on" data-unpick="${s.id}" aria-pressed="true">✓ Added · remove</button>` : `<button class="btn sm pri" data-add="${s.id}" aria-pressed="false">+ Add</button>`}${s.custom ? `<button class="btn sm dng" data-del="${s.id}">Delete</button>` : ''}</div></div>`; }).join('')}</div>
-  <details class="more"><summary>More options</summary><div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn sm" data-lib="new">Build your own problem</button><button class="btn sm" data-lib="io">Import / export JSON</button><button class="btn sm" data-lib="sweep">Compare every problem</button></div></details>`;
+  <div class="list">${Object.values(SCEN).filter(s => labCat === 'All' || s.cat === labCat).map(s => { const on = picked.has(s.id); return `<div class="card pick${on ? ' on' : ''}"><div class="row sb"><h4>${esc(s.name)}</h4><span class="tag SIMULATED">${esc(s.cat.toUpperCase())}</span></div><div class="muted" style="font-size:12px;margin:3px 0 8px">${esc(s.blurb || '')}${otherRwy(s)}</div><details class="more"><summary>Default settings</summary>${setupHTML([mkInst(s.id)])}${worksAt(s)}</details><div class="row">${on ? `<button class="btn sm on" data-unpick="${s.id}" aria-pressed="true">✓ Added · remove</button>` : `<button class="btn sm pri" data-add="${s.id}" aria-pressed="false">+ Add</button>`}${s.custom ? `<button class="btn sm dng" data-del="${s.id}">Delete</button>` : ''}</div></div>`; }).join('')}</div>
+  <details class="more"><summary>More options</summary><div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn sm" data-lib="new">Build your own problem</button><button class="btn sm" data-lib="io">Import / export custom problems</button><button class="btn sm" data-import>Import an experiment</button><button class="btn sm" data-lib="sweep">Compare every problem</button></div></details>`;
   const cfg = S.cfg, has = cfg.stack.length;
   main.innerHTML = `${expNoteHTML()}<section class="step">${stepHead(2, 'Set it up', 'When it happens, how long it lasts and how bad it is. The model day runs 08:00–14:00.', has ? '<button class="btn sm" id="bClear">Clear all</button>' : '')}
-  <div class="list" id="labStack">${has ? cfg.stack.map(inst => { const s = SCEN[inst.sid]; return `<div class="card"><div class="row sb"><h4>${esc(s.name)}</h4><span class="when mono" data-when="${inst.uid}">${winTxt(inst)}</span><button class="btn sm dng" data-rm="${inst.uid}" aria-label="Remove ${esc(s.name)}">Remove</button></div>
+  ${presetNote()}<div class="list" id="labStack">${has ? cfg.stack.map(inst => { const s = SCEN[inst.sid]; return `<div class="card"><div class="row sb"><h4>${esc(s.name)}</h4><span class="when mono" data-when="${inst.uid}">${winTxt(inst)}</span><button class="btn sm dng" data-rm="${inst.uid}" aria-label="Remove ${esc(s.name)}">Remove</button></div>
     <div class="row setup">${(s.params || []).map(q => paramField(inst, q)).join('')}
     <div class="field"><label>Starts (min after 08:00)</label><input type="number" min="0" max="340" value="${inst.start}" data-uid="${inst.uid}" data-n="start" aria-label="${esc(s.name)}: starts, minutes after 08:00"></div><div class="field"><label>Lasts (min)</label><input type="number" min="5" max="300" value="${inst.dur}" data-uid="${inst.uid}" data-n="dur" aria-label="${esc(s.name)}: lasts, minutes"></div><div class="field"><label>Recovery (min)</label><input type="number" min="0" max="120" value="${inst.restore}" data-uid="${inst.uid}" data-n="restore" aria-label="${esc(s.name)}: recovery, minutes"></div></div></div>`; }).join('') : '<div class="empty">Nothing picked yet. Choose a problem in step 1, for example <b>Severe weather</b>.</div>'}</div></section>
   <section class="step">${stepHead(3, 'Choose a response', 'AeroFlo screens every response on one synthetic traffic day, chooses between the best few (or none) on eight more, then tests that choice on days it has never used. Tick the ones you want to try.')}
@@ -389,12 +363,12 @@ function labClick(e) {
   const t = e.target;
   let b;
   if ((b = t.closest('[data-c]'))) { labCat = b.dataset.c; renderLab(); }
-  else if ((b = t.closest('[data-add]'))) { S.cfg.stack.push(mkInst(b.dataset.add)); renderLab(); }
-  else if ((b = t.closest('[data-unpick]'))) { S.cfg.stack = S.cfg.stack.filter(s => s.sid !== b.dataset.unpick); renderLab(); }
+  else if ((b = t.closest('[data-add]'))) { S.cfg.stack.push(mkInst(b.dataset.add)); S.cfg._preset = null; renderLab(); }
+  else if ((b = t.closest('[data-unpick]'))) { S.cfg.stack = S.cfg.stack.filter(s => s.sid !== b.dataset.unpick); S.cfg._preset = null; renderLab(); }
   else if (t.closest('[data-adv-use]')) { const a = advise(S.cfg.stack); if (a.status === 'done' && a.candidate) { const c = advCfg(S.cfg.stack, a.candidate.on); S.cfg.mit = c.mit; renderLab(); toast('Ticked: ' + a.candidate.label); } }
-  else if ((b = t.closest('[data-quick]'))) { const c = newCfg(); c.mit = defMit(); c.stack = [mkInst(b.dataset.quick)]; saveExperiment('', c); renderLab(); }
+  else if ((b = t.closest('[data-preset]'))) usePreset(b.dataset.preset);
   else if ((b = t.closest('[data-del]'))) { const id = b.dataset.del; if (S.applied.stack.some(s => s.sid === id)) { toast('This scenario is running. Reset to start first, then delete it.'); return; } S.cfg.stack = S.cfg.stack.filter(s => s.sid !== id); delete SCEN[id]; saveCustom(); renderLab(); }
-  else if ((b = t.closest('[data-rm]'))) { S.cfg.stack = S.cfg.stack.filter(s => s.uid !== +b.dataset.rm); renderLab(); }
+  else if ((b = t.closest('[data-rm]'))) { S.cfg.stack = S.cfg.stack.filter(s => s.uid !== +b.dataset.rm); S.cfg._preset = null; renderLab(); }
   else if ((b = t.closest('[data-export]'))) exportRuns(b.dataset.export);
   else if ((b = t.closest('[data-run-export]'))) exportRuns('json', b.dataset.runExport);
   else if ((b = t.closest('[data-lib]'))) { const k = b.dataset.lib; if (k === 'new') openBuilder(); else if (k === 'io') openIO(); else { b.disabled = true; b.textContent = 'Running…'; setTimeout(() => { const all = Object.values(SCEN), before = S.runs.length; if (before + all.length > EXP_MAX) { toast(`This saves ${all.length} experiments, which would pass the limit of ${EXP_MAX}. Delete some first.`); renderLab(); return; } for (const s of all) { const c = newCfg(); c.stack = [mkInst(s.id)]; addRun('', c, false); } expStore(); renderLab(); toast(`Saved ${S.runs.length - before} experiments, one for each problem, at ${FOC}.`); }, 30); } }
@@ -473,7 +447,7 @@ function openBuilder() {
 }
 function openIO(txt) {
   const cur = txt || JSON.stringify(Object.values(SCEN).filter(s => s.custom).map(({ id, name, blurb, start, dur, restore, staticEvents }) => ({ id, name, blurb, start, dur, restore, staticEvents })), null, 1);
-  openModal('Import or export scenarios', `<div class="box"><div class="row sb"><h2>Import / export scenarios</h2><button class="btn sm" data-close="1">Close</button></div><div class="note">Custom scenarios as JSON. Copy this to share with teammates, or paste a JSON array here and import.</div><textarea id="ioText">${esc(cur)}</textarea><div class="row" style="margin-top:10px"><button class="btn" id="ioCopy">Copy</button><button class="btn pri" id="ioImport">Import pasted JSON</button></div></div>`);
+  openModal('Import or export custom problems', `<div class="box"><div class="row sb"><h2>Import / export custom problems</h2><button class="btn sm" data-close="1">Close</button></div><div class="note">The problems you built yourself, as JSON. Copy this to share it, or paste a list here and import it. For saved runs, use Import an experiment instead.</div><textarea id="ioText">${esc(cur)}</textarea><div class="row" style="margin-top:10px"><button class="btn" id="ioCopy">Copy</button><button class="btn pri" id="ioImport">Import pasted JSON</button></div></div>`);
 }
 $('#modal').addEventListener('click', e => {
   const t = e.target;
@@ -488,7 +462,9 @@ $('#modal').addEventListener('click', e => {
     saveCustom(); closeModal(); renderLab(); toast('Scenario saved to library');
   }
   if (t.id === 'ioCopy') { const v = $('#ioText').value; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast('Copied'), () => { $('#ioText').select(); toast('Press Ctrl/Cmd+C to copy'); }); }
-  if (t.id === 'ioImport') { try { let d = JSON.parse($('#ioText').value); if (!Array.isArray(d)) d = [d]; d.forEach(x => { if (x.staticEvents) regCustom({ ...x, id: null }); }); saveCustom(); closeModal(); renderLab(); toast('Imported ' + d.length + ' scenario(s)'); } catch (err) { toast('Could not read JSON'); } }
+  if (t.id === 'ioImport') { try { let d = JSON.parse($('#ioText').value); if (!Array.isArray(d)) d = [d]; const ok = d.map(x => isObj(x) && checkEvents(x.staticEvents)).map((ev, i) => ev && { name: shortTxt(d[i].name) || 'Custom scenario', blurb: shortTxt(d[i].blurb, 400), start: intIn(d[i].start, 0, 340) ? d[i].start : 30, dur: intIn(d[i].dur, 5, 300) ? d[i].dur : 60, restore: intIn(d[i].restore, 0, 240) ? d[i].restore : 20, staticEvents: ev, id: null }).filter(Boolean);
+    if (!ok.length) { toast(d.some(x => isObj(x) && x.schema) ? 'This is an experiment. Use "Import an experiment" instead.' : 'No custom problem in this text could be read.'); return; }
+    ok.forEach(regCustom); saveCustom(); closeModal(); renderLab(); toast(`Imported ${ok.length} custom problem${ok.length === 1 ? '' : 's'}${ok.length < d.length ? `. ${d.length - ok.length} could not be read` : ''}`); } catch (err) { toast('This text is not complete JSON, so nothing was imported.'); } }
 });
 
 /* ---------- guide ----------

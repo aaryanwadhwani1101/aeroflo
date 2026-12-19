@@ -87,7 +87,7 @@ function runRecord(run, base = { name: 'Baseline (no scenario)', seed: run.seed,
     changes: { note: `change = this run minus the comparison, on seed ${run.seed ?? 'unknown'} only. One seed is not evidence of a typical effect; see recommendation.evaluation.`, vsNormalDay: recChanges(run.result, base.result),
       vsSameScenarioWithoutResponses: run.noResponse ? recChanges(run.result, run.noResponse) : null },
     metricDefinitions: recDefs(),
-    evaluationDesign: { ...advDesign(ADV.nEval), process: 'Options are screened on the selection seed, one (or no response) is chosen on the validation seeds, and the choice is then evaluated against no response on the evaluation seeds, which play no part in choosing.', percentages: PCT_NOTE },
+    evaluationDesign: { ...advDesign(run.nEval || ADV.nEval), process: 'Options are screened on the selection seed, one (or no response) is chosen on the validation seeds, and the choice is then evaluated against no response on the evaluation seeds, which play no part in choosing.', percentages: PCT_NOTE },
     recommendation: cfg.stack.length ? run.advice || expAdvice(run) || { status: 'not computed', note: 'Open Impact or the lab with this setup to compute it, then export again.' } : null,
     config: cloneCfg(cfg),
   };
@@ -156,12 +156,7 @@ function decodeSetup(str) {
   if (!d || !Array.isArray(d.s) || !d.s.length || d.s.length > 8 || !Array.isArray(d.m || [])) return null;
   const c = newCfg(); c.mit = defMit();
   for (const e of d.s) {
-    if (!Array.isArray(e)) return null; const [sid, p, start, dur, restore] = e, s = SCEN[sid];
-    if (!s || s.custom || !intIn(start, 0, 340) || !intIn(dur, 5, 300) || !intIn(restore, 0, 240) || typeof p !== 'object' || !p) return null;
-    const inst = mkInst(sid, { start, dur, restore });
-    for (const q of s.params || []) { const v = SCOPE_ALIAS[p[q.key]] || p[q.key]; if (v == null) continue; // older links use "NY metro" / "Northeast"
-      if (q.type === 'select') { if (!q.options.includes(v)) return null; } else if (typeof v !== 'number' || v < q.min || v > q.max) return null;
-      inst.p[q.key] = v; }
+    if (!Array.isArray(e)) return null; const { inst } = checkInst(...e.slice(0, 5)); if (!inst) return null; // checked as strictly as an imported file (importer.js)
     c.stack.push(inst);
   }
   for (const e of d.m || []) {

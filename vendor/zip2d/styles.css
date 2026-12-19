@@ -383,3 +383,45 @@ button.link{min-height:24px}
 .wxkey2 i.rp{height:0;border-top:2px dashed #ff8a3d;margin-top:8px}
 .wxkey2 i.ou{width:12px;height:12px;border-radius:50%;border:1.5px dashed #ff4d5e;margin:2px 5px 0}
 .wxkey2 i.hzp{background:radial-gradient(closest-side,rgba(177,140,255,.75),rgba(177,140,255,.05))}
+
+/* ---------- airport overview (beside the map; a card at the bottom on small screens) ---------- */
+#netCard{padding:0;display:flex;flex-direction:column;overflow:hidden}
+#netCard.closed{width:auto;max-width:300px}
+.ov-head{flex:none;display:flex;align-items:center;gap:9px;width:100%;min-height:40px;padding:8px 13px;background:none;border:0;color:var(--text);font:inherit;font-size:12.5px;text-align:left;cursor:pointer;border-radius:15px}
+.ov-head:hover{background:var(--act)}
+.ov-head b{font-size:15px}.ov-sum{flex:1;color:var(--mut);white-space:nowrap}.ov-arrow{color:var(--mut)}
+.ov-head:focus-visible,.ov-detail:focus-visible{outline:2px solid #78c5fc;outline-offset:-2px}
+.ov-body{overflow:auto;padding:0 13px 13px;scrollbar-width:thin;scrollbar-color:#2a3345 transparent;font-size:12px;line-height:1.45}
+.ov-body h2{font-size:14px;margin:0}.ov-body p{margin:6px 0}.ov-body .kv>div{padding:6px 9px}
+.ov-time b{font-size:15px}.ov-sub{display:block;font-size:10.5px!important}
+ul.ov-scen,.ov-top{list-style:none;margin:6px 0 9px;padding:0}.ov-scen li{margin:2px 0}
+.ov-net{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}.ov-net h3{margin:0 0 4px}
+.ov-top li{display:grid;grid-template-columns:44px 1fr;gap:0 6px;margin:4px 0}.ov-top small{grid-column:2;font-size:11px}
+.ov-note{color:var(--mut);font-size:11px}
+#alrNet{grid-column:1/-1;padding:4px 15px}#alrNet summary{padding:8px 0}
+.ov-detail{max-height:38vh;overflow:auto}.ov-detail .adv-table{max-width:none}
+.alr:has(#alrNet:not([hidden])){grid-template-rows:auto auto minmax(0,1fr)}
+@media (max-width:820px){
+  #netCard,body.embedded #netCard{top:auto;bottom:96px;left:60px;right:8px;width:auto;max-height:min(56vh,430px)}
+  #netCard.closed{max-width:none}
+  body.ov-open #netCard{left:8px}body.ov-open .zoomc,body.net-pop-open #netCard{display:none!important}
+  .ov-head{min-height:44px}
+}
+@media (max-width:600px){#netCard,body.embedded #netCard{bottom:84px}.netbar button{min-height:40px}}
+
+/* ---------- scenario library and quick scenario ---------- */
+#netR fieldset{border:0;margin:0 0 10px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#netR legend{font-size:12px;font-weight:600;padding:0 0 5px}
+.q-opt{display:flex;align-items:center;gap:7px;min-height:34px;padding:5px 9px;border:1px solid var(--chipl);border-radius:9px;background:var(--chip);font-size:12px;line-height:1.3;cursor:pointer}
+.q-opt:has(:checked){border-color:#5aa9ff;background:var(--act)}.q-opt:focus-within{outline:2px solid #78c5fc;outline-offset:1px}
+.q-opt input{flex:none;margin:0;accent-color:var(--info)}
+.q-run{border:1px solid rgba(255,138,61,.4);border-radius:11px;padding:8px 11px;margin-bottom:10px;font-size:12px}.q-run p{margin:0 0 6px}
+.q-pick{border-top:1px solid var(--line);padding-top:9px;font-size:12.5px;line-height:1.5}.q-pick p{margin:5px 0}.q-act{flex-wrap:wrap;margin:10px 0 0;position:sticky;bottom:-14px;padding:9px 0 12px;background:#11151c}
+.lib-set{margin:6px 0;display:grid;gap:3px;font-size:12px}.lib-set div{display:grid;grid-template-columns:108px 1fr;gap:8px}.lib-set dt{color:var(--mut)}.lib-set dd{margin:0}
+.lib-at{font-size:11.5px;color:var(--mut);margin:4px 0}.lib-presets{margin:0 0 10px}.lib-presets p{font-size:12px;margin:3px 0 8px}.card .more{margin:0 0 8px}
+.lib-note{margin:0 0 10px}
+
+/* ---------- importing ---------- */
+.imp-file{display:grid;gap:6px;margin:12px 0;font-size:12.5px;font-weight:600}.imp-file input{font:inherit;font-weight:400;color:var(--text);max-width:100%}
+.imp-item h5{margin:9px 0 2px;font-size:12.5px}.imp-item ul{padding-left:28px}.exp-imp{font-size:12px;margin:2px 0 6px}
+#impOut{margin-top:12px}

@@ -33,12 +33,12 @@
 <main>
   <section id="v-net" class="view on">
     <div id="netBar" class="netbar">
-      <button id="nbScen" type="button" aria-expanded="false" aria-controls="netR">Scenarios<span id="nbScenN" class="nb-n" hidden></span></button>
+      <button id="nbScen" type="button" aria-expanded="false" aria-controls="netR">Quick scenario<span id="nbScenN" class="nb-n" hidden></span></button>
       <button id="nbLayers" type="button" aria-expanded="false" aria-controls="netL">Layers &amp; legend</button>
     </div>
-    <aside class="panel pop" id="netCard" aria-label="Selected airport" hidden></aside>
+    <aside class="panel pop" id="netCard" aria-label="Airport overview"></aside>
     <aside class="panel pop popR" id="netL" aria-label="Layers and legend" hidden></aside>
-    <aside class="panel pop popR" id="netR" aria-label="Scenarios" hidden></aside>
+    <aside class="panel pop popR" id="netR" aria-label="Quick scenario" hidden></aside>
   </section>
   <section id="v-sfc" class="view">
     <aside class="panel L" id="sfcL"></aside>
@@ -57,6 +57,7 @@
   </section>
   <section id="v-alr" class="view grid alr">
     <aside class="panel advp" id="alrAdv" tabindex="0" aria-label="Recommended response"></aside>
+    <aside class="panel" id="alrNet" aria-label="Network impact" hidden></aside>
     <aside class="panel" id="alrFeed"></aside>
     <aside class="panel" id="alrLedger" tabindex="0" aria-label="Instruction and activity consistency"></aside>
     <aside class="panel" id="alrLog"></aside>

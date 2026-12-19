@@ -35,7 +35,7 @@ The original hackathon code is at [Jeetski2980/EMUHackathon](https://github.com/
 - **Eight detailed airports.** JFK, LGA, EWR, LAX, ORD, DFW, IAH and DTW can each be the focus airport. Their airport-specific values live in one profile file ([`profiles.js`](vendor/zip2d/profiles.js)): runway layouts from FAA airport data, plus clearly labelled synthetic flows, runway-loss shares and surface items. The other 22 network airports stay network-only. Impact can compare airports in two ways, on the same seeds: the same response everywhere, or the response selected at each airport. Airport and network results are kept apart.
 - **Shareable scenario links.** The URL tracks the running scenarios and the focus airport, so `?scenario=weather,runway&focus=LGA` reopens the same simulation for anyone. Ids are allow-listed on both sides of the iframe boundary.
 - **API rate limiting.** A sliding-window limiter applies per-visitor and global caps to the AI and voice endpoints and returns `429` with `Retry-After`. Repeated voice alerts are served from an LRU audio cache, which cuts ElevenLabs spend.
-- **Decluttered map and navigation.** The network map is now full-width, and layers, scenarios and airport details open as on-demand popovers. The views are grouped into Explore and Simulate, and the separate alert and degraded-ops pages are merged into one Impact view.
+- **Decluttered map and navigation.** The network map has one foldable airport panel, and layers and scenarios open on demand. The views are grouped into Explore and Simulate, and the separate alert and degraded-ops pages are merged into one Impact view.
 - **Research results page.** [`/research`](https://aeroflo.vercel.app/research) shows the benchmark and the assumption-sensitivity study for all eight airports, including weak and negative results, with CSV and JSON downloads.
 - **Phone layout.** The portal works from 320 px wide, with a compact airport picker, a menu, and tables that become cards.
 - **Accessibility.** The site passes automated WCAG 2 A/AA checks (axe-core), after contrast fixes and ARIA roles on tabs and toggles.
@@ -46,12 +46,12 @@ The original hackathon code is at [Jeetski2980/EMUHackathon](https://github.com/
 
 | | |
 | --- | --- |
-| **Network map.** Synthetic flights move between 30 U.S. airports on a six-hour timeline, with weather cells, en-route sectors and airport congestion. | **What-if lab.** Four guided steps: stack scenarios such as severe weather, runway closure, comms loss, data-feed outage and power-failure cascade. Then test advisory responses (ground delay program, ground stop, diverting long holds) and compare runs. |
+| **Network map.** Synthetic flights move between 30 U.S. airports on a six-hour timeline, with weather cells, en-route sectors and airport congestion. The airport overview compares queues, holding and delay with a normal synthetic day and shows delay spreading to other airports. Quick scenario loads any problem or ready-made experiment. | **What-if lab.** Four guided steps: stack scenarios such as severe weather, runway closure, comms loss, data-feed outage and power-failure cascade. Then test advisory responses (ground delay program, ground stop, diverting long holds) and compare runs. |
 | ![Network map](docs/screenshots/network-map.png) | ![What-if lab](docs/screenshots/what-if-lab.png) |
 | **Impact.** The tested response for the running scenario, or a clear "no response preferred", sits at the top. Below it, alerts and consistency checks show how instructions diverge from observed activity as comms, radar and data degrade, and each alert explains its uncertainty. | **Surface.** Runway configuration, crosswind, departure queue, arrival flow and taxiway congestion for the chosen detailed airport. |
 | ![Impact view](docs/screenshots/impact.png) | ![Surface view](docs/screenshots/surface.png) |
 
-**Saved experiments.** Runs from any airport stay in your browser. AeroFlo compares them side by side when that is fair, and explains why when it is not.
+**Saved experiments.** Runs from any airport stay in your browser. AeroFlo compares them side by side when that is fair, and explains why when it is not. Export them as JSON and import them in another browser: each one is checked, previewed, run again and compared with the numbers in the file.
 
 ![Saved experiments](docs/screenshots/saved-experiments.png)
 
@@ -141,7 +141,7 @@ Keep keys in `.env.local`, which Git ignores. On Vercel, add them as project env
 | `npm test` | API, data, advisor and model-version unit tests (`node --test`) |
 | `npm run sensitivity` | Assumption-sensitivity sweep at all 8 detailed airports in parallel; writes `docs/research/<airport>/` and `docs/research/README.md` (several minutes). Options: `--samples 64 --seeds 6 --focus EWR` |
 | `npm run benchmark` | Multi-seed benchmark at all 8 detailed airports; writes `docs/benchmark/<airport>/` and `docs/benchmark/README.md` (well under a minute on a 10-core laptop). Options: `--seeds 40 --focus LGA` |
-| `npm run test:e2e` | Playwright browser tests: navigation, saved experiments, links at all 8 airports, the guided experiment, exports, the assistant with a mocked service, phone and tablet layouts, and accessibility. The first time, run `npx playwright install chromium`. |
+| `npm run test:e2e` | Playwright browser tests: navigation, the airport overview, quick scenarios, saved experiments, importing, links at all 8 airports, the guided experiment, exports, the assistant with a mocked service, phone and tablet layouts, and accessibility. The first time, run `npx playwright install chromium`. |
 | `npm run typecheck` | `tsc -b` |
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Serves the production build with the local API |

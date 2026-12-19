@@ -15,7 +15,7 @@ const marks = Object.values(validation.results).flatMap(r => r.marks), passed = 
 
 // A blank in src/data/about.ts: a reminder while developing, nothing on the live site.
 const Todo = ({ children }: { children: ReactNode }) => import.meta.env.DEV ? <p className="about-todo"><b>To add in src/data/about.ts:</b> {children}</p> : null;
-const sections = [["what", "What it does"], ["question", "Research question"], ["found", "What was found"], ["built", "How it is built"], ["decisions", "Decisions"], ["lessons", "Challenges"], ["timeline", "Timeline and awards"], ["next", "What comes next"]];
+const sections = [["tour", "Two-minute tour"], ["what", "What it does"], ["question", "Research question"], ["found", "What was found"], ["built", "How it is built"], ["decisions", "Decisions"], ["limits", "Limitations"], ["lessons", "Challenges"], ["timeline", "Timeline and awards"], ["next", "What comes next"]];
 
 export function AboutPage() {
   useEffect(() => { document.title = "About · AeroFlo"; return openAtSection(); }, []);
@@ -31,6 +31,15 @@ export function AboutPage() {
         <h1>About AeroFlo</h1>
         <p className="about-lead">When an airport loses capacity, does responding help, and would the same response help on a different day? AeroFlo is a simulator built to test that question, and to show the answer even when it is no.</p>
         <p><a className="button-primary" href="/portal?mode=simulation&view=us&experiment=first">Run your first experiment <FlaskConical size={18}/></a></p>
+
+        <section id="tour"><h2>Two-minute tour</h2>
+          <ol>
+            <li><b>See the problem.</b> Open the <a href="/portal?mode=simulation&view=us&focus=JFK&scenario=weather&tab=net">storm at JFK</a> and press 60×. The panel on the left compares the airport with a normal day and shows delay spreading to other airports.</li>
+            <li><b>See the advice.</b> Open Impact. It names a response, how much it changed delay on new traffic, and what got worse.</li>
+            <li><b>See where it fails.</b> Read <a href="/research#weak">the weak and surprising results</a> and <a href="/research#validation">the check against real data</a>.</li>
+          </ol>
+          <p>Short on time? <a href="/research#glance">What the results show</a> is the research summary.</p>
+        </section>
 
         <section id="what"><h2>What it does</h2>
           <p>You choose one of {FACTS.detailedAirports.length} airports and a problem, such as a storm or a closed runway. AeroFlo simulates a six-hour day across {FACTS.networkAirports} U.S. airports, tries seven possible responses, and chooses one, or none. It then tests that choice on traffic it has not seen.</p>
@@ -71,6 +80,16 @@ export function AboutPage() {
             <li><b>Bad results are published.</b> The study script writes its own list of weak results, so none can be left out.</li>
             <li><b>Predictions come first.</b> Hypotheses and pass marks were written down before the sensitivity study and the check against real data.</li>
           </ul>
+        </section>
+
+        <section id="limits"><h2>Limitations</h2>
+          <ul>
+            <li><b>The traffic is made up.</b> Results describe this model, not any real airport.</li>
+            <li><b>Many numbers are assumptions.</b> Hourly rates, weather losses and response effects were chosen for the project. No aviation expert has reviewed them.</li>
+            <li><b>Airports differ in more than one way.</b> Their rates, traffic and runways are all different, so a gap between two airports has no single cause.</li>
+            <li><b>The tests are narrow.</b> The studies cover one severity and one time of day for each problem.</li>
+          </ul>
+          <p>The <a href="/research#limits">research page</a> has the full list.</p>
         </section>
 
         <section id="lessons"><h2>Challenges</h2>

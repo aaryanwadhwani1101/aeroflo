@@ -29,6 +29,20 @@ The app was slow from the start of heavy use, not only after a long time: the fi
 
 After the fix, memory rose for about 30 cycles and then stayed near 12 MB (worker: 2.8 MB at most). Remembered simulation days stop at 3,000.
 
+**With the airport overview, quick scenarios and importing added** (same slowed-down session, 15 minutes, final build):
+
+| | Result |
+| --- | --- |
+| Work cycles finished | 51 in 15 min |
+| Frames per second: playback / comparing / switching views / 300× speed | 58.2 / 50.8 / 46.5 / 34.8 |
+| Time to answer a click while comparing (median, 95th percentile) | 32 ms, 40 ms |
+| Time to answer a click at high speed (median, 95th percentile) | 112 ms, 120 ms |
+| Page memory, first and last cycle | 8.9 and 13.2 MB (highest 13.4 MB) |
+| Event listeners, first and last cycle | 275 and 273 |
+| Errors | 0 |
+
+These numbers are better than the earlier "after" run mainly because less was running on the laptop. They show that the new panels did not slow the app down, not that they made it faster. Memory grew by about 0.4 MB over the last 25 cycles, so a session of several hours has not been ruled out as a problem. The session keeps the overview open but does not import files.
+
 **At normal speed** (about one minute):
 
 | | Before | After |
@@ -45,8 +59,8 @@ Seeds, sample sizes and the order of calculations are unchanged. Tests check tha
 ## Limits of these measurements
 
 - The 4× slowdown applies to the page but not to the worker, so calculation times are compared only at normal speed.
-- Other work, including test runs, ran on the laptop during both long runs. Treat differences of a few percent as noise.
-- The 15-minute "after" run used a build from just before the last small fixes (label positions, renaming and wording). The one-minute run used the final code.
+- Other work, including test runs, ran on the laptop during the "before" and first "after" runs. Treat differences of a few percent as noise.
+- The first 15-minute "after" run used a build from just before the last small fixes (label positions, renaming and wording). The one-minute run used the final code.
 - One laptop and one browser engine were tested, not real phones, Safari or Firefox.
 - At 300× speed on a slow computer the page still falls to about 21 frames per second.
 

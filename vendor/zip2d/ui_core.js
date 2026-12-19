@@ -105,9 +105,9 @@ function freeArea() { // area not covered by side panels
     const top = EMBEDDED ? 16 : 58, bottom = Math.round(H * 0.42) + 100;
     return { cx: W / 2, cy: top + (H - top - bottom) / 2, w: W, h: Math.max(60, H - top - bottom) };
   }
-  // The network map uses floating, on-demand panels, so it keeps the full width.
+  // The network map keeps the full width unless the airport overview is open beside it.
   const sidePanels = S.view === 'sfc';
-  const l = sidePanels ? (W > 1100 ? 334 : Math.min(286, W * 0.62)) : 0;
+  const l = sidePanels ? (W > 1100 ? 334 : Math.min(286, W * 0.62)) : S.view === 'net' && OV.open && W > 820 ? 316 : 0;
   const r = sidePanels && W > 820 ? (W > 1100 ? 368 : 306) : 0;
   return { cx: l + (W - l - r) / 2, cy: 58 + (H - 58 - 96) / 2, w: W - l - r, h: H - 154 };
 }
@@ -143,8 +143,8 @@ CV.addEventListener('pointerup', e => {
     S.pick = null;
     parent.postMessage({ type: 'airspace-zip-selected', id: null }, location.origin);
     let best = null, bd = 18; for (const a of AIRPORTS) { const [x, y] = w2s(a.x, a.y); const d = Math.hypot(x - e.clientX, y - e.clientY); if (d < bd) { bd = d; best = a.id; } }
-    if (best) { S.sel = best; showNetCard(true); refreshPanels(true); }
-    else { showNetCard(false); netPop(null); }
+    S.sel = best || FOC; if (best) showOverview(true); else netPop(null); // empty map: back to the focus airport
+    refreshPanels(true);
   }
 });
 /* smooth zoom: wheel / double-click / buttons / keys set a target; the loop eases toward it, keeping the point under the cursor fixed */
@@ -317,12 +317,15 @@ function drawAirports(sim, tt) {
     }
     if (!spot) continue; boxes.push(spot);
     const tx = spot[0] + pad, ty = spot[3] - pad - size * 0.14; ctx.textAlign = 'left';
-    if (foc) { ctx.fillStyle = 'rgba(14,42,78,.94)'; ctx.strokeStyle = '#5aa9ff'; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(spot[0], spot[1], spot[2] - spot[0], spot[3] - spot[1], 5); ctx.fill(); ctx.stroke(); effects = spot; }
+    if (foc) { ctx.fillStyle = 'rgba(14,42,78,.94)'; ctx.strokeStyle = '#5aa9ff'; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(spot[0], spot[1], spot[2] - spot[0], spot[3] - spot[1], 5); ctx.fill(); ctx.stroke();
+      // What the scenario does here goes on the far side of the label from the marker. Its space is kept before other labels are placed.
+      const font = ctx.font, up = spot[3] <= y, F = focusEffects(sim.fx); ctx.font = '600 10px Geist,sans-serif';
+      effects = F.map((t, i) => { const w = ctx.measureText(t).width, ex = Math.max(4, Math.min(spot[0] + 1, W - 4 - w)), ey = up ? spot[1] - 6 - (F.length - 1 - i) * 13 : spot[3] + 12 + i * 13; boxes.push([ex, ey - 10, ex + w, ey + 2]); return [t, ex, ey]; });
+      ctx.font = font; }
     else { ctx.strokeStyle = 'rgba(5,8,14,.85)'; ctx.lineWidth = 3; ctx.strokeText(a.id, tx, ty); }
     ctx.fillStyle = main ? '#eef2f7' : 'rgba(214,222,235,.85)'; ctx.fillText(a.id, tx, ty); if (extra) { ctx.fillStyle = '#a9c8ee'; ctx.fillText(extra, tx + w0, ty); }
   }
-  // what the scenario does at the focus airport
-  if (effects) { ctx.font = '600 10px Geist,sans-serif'; focusEffects(sim.fx).forEach((t, i) => { const tx = Math.max(4, Math.min(effects[0] + 1, W - 4 - ctx.measureText(t).width)), ty = effects[3] + 12 + i * 13; ctx.strokeStyle = 'rgba(5,8,14,.9)'; ctx.lineWidth = 3; ctx.strokeText(t, tx, ty); ctx.fillStyle = '#d9c8ff'; ctx.fillText(t, tx, ty); boxes.push([tx, ty - 10, tx + ctx.measureText(t).width, ty + 2]); }); }
+  if (effects) { ctx.font = '600 10px Geist,sans-serif'; ctx.textAlign = 'left'; for (const [t, ex, ey] of effects) { ctx.strokeStyle = 'rgba(5,8,14,.9)'; ctx.lineWidth = 3; ctx.strokeText(t, ex, ey); ctx.fillStyle = '#d9c8ff'; ctx.fillText(t, ex, ey); } }
   // control-center names, only where nothing else is written
   if (L.sectors && cam.s > 14) { ctx.fillStyle = 'rgba(138,150,168,.5)'; ctx.font = '500 10px Geist Mono,monospace'; ctx.textAlign = 'center'; for (const c of CENTERS) { const [x, y] = w2s(c.x, c.y), box = [x - 12, y - 10, x + 12, y + 3]; if (!boxes.some(b => hits2(b, box)) && !taken.some(t => hits2(t.box, box))) ctx.fillText(c.id, x, y); } }
   ctx.restore();

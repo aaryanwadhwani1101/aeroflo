@@ -8,7 +8,7 @@ const root = new URL("../", import.meta.url);
 const read = name => readFile(new URL(`vendor/zip2d/${name}`, root), "utf8");
 const html = await read("index.html");
 const css = await read("styles.css");
-const files = ["profiles.js", "data.js", "us-states.js", "michigan.js", "nyc-basemap.js", "engine.js", "advisor.js", "jobs.js", "records.js", "ui_core.js", "weather.js", "experiments.js", "ui_views.js", "guided.js", "live-bridge.js"];
+const files = ["profiles.js", "data.js", "us-states.js", "michigan.js", "nyc-basemap.js", "engine.js", "advisor.js", "jobs.js", "records.js", "ui_core.js", "weather.js", "experiments.js", "overview.js", "library.js", "importer.js", "ui_views.js", "guided.js", "live-bridge.js"];
 
 // advisor.js has two halves: the method, which the worker needs, and the part that draws on the page.
 const method = (await read("advisor.js")).split("/* ---------- background runner")[0];

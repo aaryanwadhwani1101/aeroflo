@@ -11,10 +11,11 @@ Text in **[brackets]** is for the author to fill in, and so are the blanks in [`
 ## What it does
 
 - Simulates a day (08:00–14:00) minute by minute across 30 U.S. airports, with a detailed runway model at one of eight: JFK, LGA, EWR, LAX, ORD, DFW, IAH, DTW.
-- Lets you combine disruptions and change their severity, timing and length.
+- Compares the chosen airport with a normal synthetic day, and shows how much delay it passes to other airports.
+- Lets you combine disruptions and change their severity, timing and length, or start from a ready-made experiment.
 - Tests responses, shows the trade-offs, and says "no response preferred" when that is the better answer.
 - Saves experiments from any airport, reopens them exactly, compares the ones that can be compared, and explains when they can't be.
-- Exports every run and both studies as CSV and JSON.
+- Exports every run and both studies as CSV and JSON, and imports run files again after checking them.
 - Has an optional AI assistant that explains the numbers on screen and can propose a scenario for a person to approve or reject.
 
 ## Why I built it
@@ -39,6 +40,9 @@ These are standard research habits, not new methods. **[Optional: how your proje
 | Simulator | Plain JavaScript with no framework: traffic, queues, disruptions, responses | [`engine.js`](../vendor/zip2d/engine.js), [`data.js`](../vendor/zip2d/data.js), [`profiles.js`](../vendor/zip2d/profiles.js) |
 | Advisor | Screens, chooses and tests responses | [`advisor.js`](../vendor/zip2d/advisor.js) |
 | Saved experiments, records and links | Storage, comparison rules, exports | [`experiments.js`](../vendor/zip2d/experiments.js), [`records.js`](../vendor/zip2d/records.js) |
+| Airport overview and network impact | The panel on the map, and the normal-day comparison | [`overview.js`](../vendor/zip2d/overview.js) |
+| Presets and quick scenarios | Ready-made setups of the same seven problems | [`library.js`](../vendor/zip2d/library.js) |
+| Importing | Checks a file, previews it, runs it again and compares the results | [`importer.js`](../vendor/zip2d/importer.js) |
 | Portal and pages | React and TypeScript around the simulator | [`src/`](../src/) |
 | Server | Small Node.js API for the assistant and voice. It holds the keys | [`server/`](../server/) |
 | Background worker | Runs the long calculations away from the page, with a fallback for browsers without workers | [`jobs.js`](../vendor/zip2d/jobs.js) |

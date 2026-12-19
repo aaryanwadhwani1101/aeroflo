@@ -82,8 +82,7 @@ function openExperiment(id, view) {
   if (r.focus !== FOC) setFocus(r.focus, true);
   const c = newCfg(); c.mit = { ...defMit(), ...JSON.parse(JSON.stringify(r.cfg.mit || {})) }; const gone = [];
   for (const s of r.cfg.stack) {
-    let sid = s.sid; const d = r.defs && r.defs[sid], cur = SCEN[sid];
-    if (d && !(cur && JSON.stringify(cur.staticEvents) === JSON.stringify(d.staticEvents))) { if (cur) sid = customId(); reg({ id: sid, params: [], custom: true, ...JSON.parse(JSON.stringify(d)) }); }
+    const d = r.defs && r.defs[s.sid], sid = d ? customFor(s.sid, d) : s.sid;
     if (!SCEN[sid]) { gone.push(sid); continue; }
     c.stack.push(mkInst(sid, { p: { ...s.p }, start: s.start, dur: s.dur, restore: s.restore || 0 }));
   }
@@ -158,7 +157,7 @@ function expCardHTML(r) {
   const on = EXP.pick.has(r.id), p = r.noResponse && expPair(r), e = r.advice && r.advice.evaluation, id = esc(r.id), nm = esc(r.name);
   const title = EXP.rename === r.id ? `<form class="row exp-rename" data-exp-rename-form="${id}"><input id="expName" maxlength="120" value="${nm}" aria-label="New name"><button class="btn sm pri">Save name</button><button type="button" class="btn sm" data-exp-rename-cancel>Cancel</button></form>` : `<h3 class="exp-name">${nm}</h3>`;
   return `<li class="card exp-card${on ? ' on' : ''}" data-exp="${id}"><div class="row exp-top"><label class="exp-pick"><input type="checkbox" data-exp-pick="${id}" ${on ? 'checked' : ''} aria-label="Compare ${nm}"> Compare</label><span class="tag SIMULATED exp-air">${esc(r.focus)}</span>${sameVersion(r) ? '' : `<span class="vd warn">Saved with model ${esc(r.model.version)}</span>`}<span class="sp"></span><span class="muted exp-date">${esc(new Date(r.savedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))}</span></div>
-    ${title}
+    ${title}${r.imported ? `<p class="muted exp-imp">${importedTxt(r)}</p>` : ''}
     <dl class="exp-facts"><div><dt>Disruption</dt><dd>${esc(stackTxt(r))}${paramTxt(r) ? `<small>${esc(paramTxt(r))}</small>` : ''}</dd></div><div><dt>Response</dt><dd>${esc(respTxt(r.cfg))}</dd></div>
     <div><dt>Disruption score</dt><dd>${nf(runScore(r))} <small>normal day ${nf(advCost(r.baseline, null))}; traffic seed ${r.seed}</small></dd></div>
     ${p ? `<div><dt>What the response changed</dt><dd>${signedN(p.delta)} <small>${pctChange(p.pctChange, p.pctStatus)}, on this one seed</small></dd></div>` : ''}
@@ -172,8 +171,8 @@ function renderExp() {
   const shown = [...S.runs].reverse().filter(r => EXP.filter === 'all' || r.focus === EXP.filter), picked = S.runs.filter(r => EXP.pick.has(r.id));
   const warn = EXP.error ? `<p class="exp-compat no" role="alert">This browser is not letting AeroFlo ${EXP.error === 'read' ? 'read' : 'store'} saved experiments, so they last only until you close or refresh this page. Export the ones you want to keep.</p>` : EXP.unread.length ? `<p class="exp-compat care" role="note">${EXP.unread.length} saved item${EXP.unread.length === 1 ? '' : 's'} could not be read by this version. Nothing was deleted.</p>` : '';
   const head = `<h2>Saved experiments</h2><p class="muted exp-lead">Runs you saved, from any airport. They are stored only in this browser, so export them to back them up or move them.</p>${warn}`;
-  if (!S.runs.length) { setHTML(el, `${head}<div class="exp-empty"><p>Nothing saved yet. Set up a disruption in the What-if lab and choose <b>Save experiment</b>, or save a tested response from Impact.</p><button class="btn pri" data-exp-go="lab">Open the What-if lab</button></div>`); return; }
-  setHTML(el, `${head}<div class="row exp-tools"><label>Airport <select data-exp-filter aria-label="Show experiments at"><option value="all">All (${S.runs.length})</option>${airports.map(id => `<option value="${esc(id)}"${EXP.filter === id ? ' selected' : ''}>${esc(id)} (${S.runs.filter(r => r.focus === id).length})</option>`).join('')}</select></label><span class="sp"></span><button class="btn sm" data-export="json">Export all (JSON)</button><button class="btn sm" data-export="csv">Export all (CSV)</button><button class="btn sm dng" data-exp-clear>Delete all…</button></div>
+  if (!S.runs.length) { setHTML(el, `${head}<div class="exp-empty"><p>Nothing saved yet. Set up a disruption in the What-if lab and choose <b>Save experiment</b>, or save a tested response from Impact.</p><div class="row" style="justify-content:center"><button class="btn pri" data-exp-go="lab">Open the What-if lab</button><button class="btn" data-import>Import an experiment</button></div></div>`); return; }
+  setHTML(el, `${head}<div class="row exp-tools"><label>Airport <select data-exp-filter aria-label="Show experiments at"><option value="all">All (${S.runs.length})</option>${airports.map(id => `<option value="${esc(id)}"${EXP.filter === id ? ' selected' : ''}>${esc(id)} (${S.runs.filter(r => r.focus === id).length})</option>`).join('')}</select></label><span class="sp"></span><button class="btn sm" data-import>Import…</button><button class="btn sm" data-export="json">Export all (JSON)</button><button class="btn sm" data-export="csv">Export all (CSV)</button><button class="btn sm dng" data-exp-clear>Delete all…</button></div>
   <ul class="exp-list">${shown.map(expCardHTML).join('')}</ul><h3 id="expCmpH" tabindex="-1">Compare${picked.length ? ` (${picked.length} ticked)` : ''}</h3>${expCompareHTML(picked)}`);
   if (EXP.rename) { const i = $('#expName'); if (i && i !== typing) { i.focus(); if (typed) { i.value = typed.text; i.setSelectionRange(typed.from, typed.to); } else i.select(); } }
   if (picked.length > 1) drawRunChart($('#expChart'), picked, EXP.chart);
